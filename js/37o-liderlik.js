@@ -6,8 +6,10 @@
 (function () {
   'use strict';
   const T = (a, b) => (window.dilCevir ? window.dilCevir(a) : a);
+  // Firebase web yapılandırması (gizli değil). aktif:false → sunucu fonksiyonları yayına alınana kadar özellik GİZLİ kalır.
+  window.LB_CONFIG = window.LB_CONFIG || { apiKey: 'AIzaSyCrYDzBL0r3v88bJ9pnEPgLJ-nq6m8VhVA', projectId: 'colonix-lig', bolge: 'europe-west1', aktif: false };
   const C = () => window.LB_CONFIG || {};
-  const acikMi = () => !!(window.__lbSahte || C().projectId);
+  const acikMi = () => !!(window.__lbSahte || (C().projectId && C().aktif));
   const L = () => (v3.lb = v3.lb || { iz: 0, kuyruk: [], haf: '', bas: 0, son: 0, kimlik: null });
   const hafta = (t) => { const d = new Date(t || Date.now()); const g = (d.getUTCDay() + 6) % 7; const pzt = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - g); return new Date(pzt).toISOString().slice(0, 10); };
   const kalanGun = () => { const p = new Date(hafta() + 'T00:00:00Z').getTime() + 7 * 864e5; return Math.max(0, Math.ceil((p - Date.now()) / 864e5)); };
