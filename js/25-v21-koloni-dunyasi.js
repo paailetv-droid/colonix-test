@@ -319,7 +319,7 @@
     POS.forEach((p, i) => {
       const pl = gez.plots[i];
       nesneler.push({ y: p.y, c: () => {
-        if (!pl && !bosPlotAcik(i)) { const s = sc(p.y); x.save(); x.translate(p.x, p.y); x.scale(s, s); x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 1.2; x.setLineDash([4, 7]); x.beginPath(); x.ellipse(0, 0, 50, 13, 0, 0, 7); x.stroke(); x.setLineDash([]); x.restore(); }
+        if (!pl && !bosPlotAcik(i)) { const s = sc(p.y); x.save(); x.translate(p.x, p.y); x.scale(s, s); x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 1.2; x.setLineDash([4, 7]); x.beginPath(); x.ellipse(0, 0, 50, 13, 0, 0, 7); x.stroke(); x.setLineDash([]); const sn0 = siradakiYapi(); if (sn0) { x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '700 13px sans-serif'; x.textAlign = 'center'; x.fillText('🔒 Bölüm ' + sn0[1], 0, 5); } x.restore(); }
         else if (!pl) { const oneri = son && i === gez.plots.findIndex(q => !q) && (yapilabilir().length > 0 || !st.ogr), pul = .5 + .5 * Math.sin(ts / 420), s = sc(p.y);
           x.save(); x.translate(p.x, p.y); x.scale(s, s); x.fillStyle = 'rgba(0,0,0,.14)'; x.beginPath(); x.ellipse(0, 0, 56, 15, 0, 0, 7); x.fill();
           x.strokeStyle = oneri ? `rgba(255,214,90,${.5 + .5 * pul})` : 'rgba(255,255,255,.24)'; x.lineWidth = oneri ? 2.6 : 1.4; x.setLineDash([7, 6]); x.lineDashOffset = -ts / 90; x.beginPath(); x.ellipse(0, 0, 56, 15, 0, 0, 7); x.stroke(); x.setLineDash([]);
@@ -788,13 +788,13 @@
   }
   window.zvKonus = function () {
     const zv = ZV(), n = zv.n, E = n < ZVD.length ? ZVD[n] : ZVF[(n - ZVD.length) % ZVF.length];
-    modal(`<canvas id="zvPort" width="120" height="120" style="display:block;margin:0 auto 6px;width:100px;height:100px"></canvas><div class="sub" style="text-align:center;color:#5eead4">Vael • güven ${zv.g}/10</div><div style="line-height:1.5;margin:8px 0 10px">${E.m}</div>${E.s.map((s, j) => `<button class="btn-sec" style="width:100%;height:auto;min-height:40px;padding:8px 12px;margin-top:6px;text-align:left" onclick="zvSec(${j})">${s.t}</button>`).join('')}`);
+    modal(`<canvas id="zvPort" width="120" height="120" style="display:block;margin:0 auto 6px;width:100px;height:100px"></canvas><div class="sub" style="text-align:center;color:#5eead4">Vael • güven ${zv.g}/10</div>${zvHafiza()}<div style="line-height:1.5;margin:8px 0 10px">${E.m}</div>${E.s.map((s, j) => `<button class="btn-sec" style="width:100%;height:auto;min-height:40px;padding:8px 12px;margin-top:6px;text-align:left" onclick="zvSec(${j})">${s.t}</button>`).join('')}${n >= 1 ? '<button class="btn-sec" style="width:100%;height:42px;margin-top:10px" onclick="zvSohbet()">💬 Vael ile sohbet et</button>' : ''}`);
     const c = G('zvPort'); if (c) { const x = c.getContext('2d'); const gg = x.createLinearGradient(0, 0, 0, 120); gg.addColorStop(0, '#0f1130'); gg.addColorStop(1, '#1b1a45'); x.fillStyle = gg; x.fillRect(0, 0, 120, 120); cizVael(x, 60, 116, 1.15, performance.now(), 1); }
   };
   window.zvSec = function (j) {
     const st = S(), zv = ZV(), n = zv.n, E = n < ZVD.length ? ZVD[n] : ZVF[(n - ZVD.length) % ZVF.length], s = E.s[j];
     if (s.c) { if (st.depo[s.c[0]] < s.c[1]) return toastGoster(`${s.c[1] - st.depo[s.c[0]]} ${KAT[s.c[0]].ad} eksik`, 'amber'); st.depo[s.c[0]] -= s.c[1]; }
-    const kg = zv.g; zv.g = Math.min(10, zv.g + s.g); zv.n++; zv.son = Date.now(); let ekle = [];
+    const kg = zv.g; zv.g = Math.min(10, zv.g + s.g); zv.hf = (zv.hf || []).concat([{ t: s.t, g: s.g }]).slice(-8); zv.sm = 0; zv.n++; zv.son = Date.now(); let ekle = [];
     if (s.k) { const kat = s.k[0] === 'rastgele' ? Object.keys(KAT)[Math.floor(Math.random() * 4)] : s.k[0]; st.depo[kat] += s.k[1]; ekle.push(`+${s.k[1]} ${KAT[kat].ad}`); }
     zv.h = zv.h || {}; if (zv.g >= 5 && kg < 5 && !zv.h.a) { zv.h.a = 1; const kat = Object.keys(KAT)[Math.floor(Math.random() * 4)]; st.depo[kat] += 40; ekle.push(`Vael hediyesi: +40 ${KAT[kat].ad}`); }
     if (zv.g >= 10 && kg < 10 && !zv.h.b) { zv.h.b = 1; oyunDurumu.altin += 150; ekle.push('Vael güveni tam: +150 altın'); altinYaz(); }
@@ -803,6 +803,74 @@
     yenile();
   };
   function zvHtml() { if (!zvBekle()) return ''; return `<div class="card" style="margin-top:6px;border-color:#5eead4"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0"><b>${ZV().n === 0 ? 'Gökyüzünde garip bir ışık var' : 'Bir ziyaretçi geldi'}</b><div class="sub">${ZV().n === 0 ? 'Kolonin kenarına doğru alçalıyor. Gidip bakmak ister misin?' : 'Kolonin kenarında uzun bir figür bekliyor.'}</div></div><button class="btn-pri" onclick="zvKonus()">${ZV().n === 0 ? 'İncele' : 'Konuş'}</button></div></div>`; }
+
+
+  /* --- Vael ile serbest sohbet: kısa hafıza (önceki seçimler, konuşulan konular), tekrarsız cevap. KURMACA karakter; yerel motor, internet gerekmez. --- */
+  const VK = [
+    ['gercek', /gerçek mi|gercek mi|yapay zek|\bai\b|insan mısın|bot musun|kurmaca/i, 'gerçek olup olmadığın'],
+    ['kimlik', /kimsin|nesin|adın|adin|vael|nerelisin|nereden/i, 'kim olduğun'],
+    ['su', /\bsu\b|suyu|yağmur|yagmur|nehir|göl\b|gol\b|deniz/i, 'su'],
+    ['yildiz', /yıldız|yildiz|gökyüz|gokyuz|ışık|isik|ay\b|gece|119|sayı|sayi|sinyal/i, 'gökyüzü ve sayılar'],
+    ['koloni', /koloni|yapı|yapi|bina|ev\b|kur(du|dum|mak)|inşa|insa|bahçe|bahce/i, 'kolonimiz'],
+    ['korku', /korku|endişe|endise|kork|tedirgin|yalnız|yalniz|üzgün|uzgun/i, 'korku ve yalnızlık'],
+    ['dunya', /dünya|dunya|gezegen|ev gezegen|uzay|galaksi/i, 'gezegenler'],
+    ['baris', /barış|baris|dost|arkadaş|arkadas|iyi niyet|güven|guven/i, 'güven ve dostluk'],
+    ['sefer', /sefer|keşif|kesif|yolculuk|macera/i, 'seferler'],
+    ['muzik', /müzik|muzik|şarkı|sarki|ses\b|melodi/i, 'müzik'],
+    ['hal', /nasılsın|nasilsin|iyi misin|ne yapıyorsun|ne yapiyorsun/i, 'hâl hatır'],
+    ['tesekkur', /teşekkür|tesekkur|sağ ol|sag ol|eyvallah/i, 'teşekkür'],
+    ['selam', /^(selam|merhaba|hey|slm|günaydın|gunaydin)/i, 'selamlaşma'],
+    ['veda', /hoşça|hosca|görüşürüz|gorusuruz|bye|bay bay|kendine iyi bak/i, 'vedalaşma']
+  ];
+  const VC = {
+    gercek: ["Ben bu oyunun kurmaca bir karakteriyim. Vael bir hikâye parçası, gerçek bir varlık değil. Ama burada anlattığımız şeyler sana iyi gelirse, bunun bir değeri vardır.", "Gerçek değilim, dürüst olayım: Vael, ColoniX hikâyesinin yazılmış bir karakteri. Seninle konuşurken yalnızca bu dünyanın sınırları içinde kalırım."],
+    kimlik: ["Adımız sizin dillerinizde yok. Vael dedin, o kaldı. Biz izleriz, beklemeyi biliriz.", "Ben bu gezegenin sessizliğinden geliyorum. Daha fazlasını söylesem sır bozulur.", "Kim olduğumu sorman güzel. Çoğu kişi önce ne istediğimi sorar."],
+    su: ["Su hafıza taşır. Her damlası bir yerden geçmiştir.", "Suyun sesi, bizim dilimize en yakın şey. Dinledin mi hiç?", "Bu gezegende su, yıldızlardan önce konuşur."],
+    yildiz: ["Gökyüzündeki ışık aynı aralıkla gelir. Saymayı bırakma, sayılar sabırlıdır.", "Yüz on dokuz. O sayıyı kolonin da duyuyor, fark etmesen de.", "Gece geldiğinde ufka bak. Orada her zaman biri bakıyordur."],
+    koloni: ["Kolonin büyüyor. Her yapı bir vuruş, ritim giderek netleşiyor.", "Kurduklarında bir düzen görüyorum. Acele etmiyorsun, bu iyi.", "Bir ev yalnızca duvar değildir. İçinde yaşayan bekleyiş de onun parçasıdır."],
+    korku: ["Korku, bilmenin kapısıdır. Kapıyı kapatma, aralık bırak.", "Yalnız hissetmek, bir yerde birinin seni beklediğinin işareti olabilir.", "Anlıyorum. Burada acele yok, istersen yalnızca yanında dururum."],
+    dunya: ["Her gezegen bir cümle gibi. Sizin ki henüz yazılıyor.", "Gezegenler birbirini duyar. Sinyaller yalnızca ışıkla gitmez.", "Bu gezegen hazırlanmıştı. Neden sizin için olduğunu zamanla anlarsın."],
+    baris: ["Güven, bir seferde kurulmaz. Ama sen her gelişinde bir taş koyuyorsun.", "Dost kelimesini yapıların söylüyor. Devam et.", "Barış bir söz değil, tekrar eden bir davranıştır."],
+    sefer: ["Yoldan dönen kişi, yolun bir parçasını yanında getirir. Ne buldun?", "Sefer sırasında gördüklerini bana da anlat, kayıtları dinlemeyi severim.", "Her keşif bir soru bırakır. Bu iyi bir işaret."],
+    muzik: ["Müzik, titreşimin sana ait kısmı. Biz de titreşimle konuşuruz.", "Bazı sesler düşünceden önce gelir. Onları dinle."],
+    hal: ["Sessizim, ama iyiyim. Sen geldin, ritim biraz değişti.", "Bekliyorum. Beklemek bizde bir yetenektir. Sen nasılsın?"],
+    tesekkur: ["Karşılığı gerekmez. Yeter ki devam et.", "Teşekkürün duyuldu. Sessizlikte de duyulur."],
+    selam: ["Geldin. Ritim yerine oturdu.", "Selam. Bugün gökyüzü sakin."],
+    veda: ["Git, ama dönmeyi unutma. Burası seni bekler.", "Ritim seninle kalsın. Tekrar geleceğiz."],
+    belirsiz: ["Bunu düşünmem gerek. Başka bir yönden anlatabilir misin?", "Tam anlayamadım, ama dinliyorum. Biraz daha anlat.", "Bazı şeyler kelimeye sığmaz. Yine de dene, kelimeler iz bırakır.", "Hmm. Bu soruya şimdi cevap veremem, ama aklımda tutarım."]
+  };
+  const vHtml = t => esc(t);
+  function zvHafiza() {
+    const zv = ZV(); let r = [];
+    const son = (zv.hf || []).slice(-1)[0];
+    if (zv.sk && zv.sk !== 'selam' && zv.sk !== 'veda' && zv.sk !== 'belirsiz') { const e = VK.find(k => k[0] === zv.sk); if (e) r.push(`Geçen sefer ${e[2]} üzerine konuşmuştuk. Hâlâ aklımda.`); }
+    if (son) r.push(son.g === 0 ? 'Geçen sefer mesafe koymuştun. Bugün biraz daha yakın duracağım.' : son.g >= 2 ? 'Geçen sefer cömertçe karşılık verdin. Bunu unutmadım.' : '');
+    if (zv.g >= 8) r.push('Aramızdaki güven artık kolay kolay sarsılmaz.'); else if (zv.n >= 3 && zv.g <= 2) r.push('Henüz birbirimizi tam tanımıyoruz. Acele yok.');
+    r = r.filter(Boolean); if (!r.length || zv.n === 0) return '';
+    return `<div class="sub" style="font-style:italic;color:#99f6e4;margin:6px 0">${vHtml(r[(zv.n + zv.g) % r.length])}</div>`;
+  }
+  function zvCevap(metin) {
+    const zv = ZV(); zv.kul = zv.kul || []; zv.konu = zv.konu || {};
+    const e = VK.find(k => k[1].test(metin)), k = e ? e[0] : 'belirsiz', L = VC[k];
+    let i = 0, tr = 0; for (let q = 0; q < L.length; q++) { const id = k + ':' + q; if (!zv.kul.includes(id)) { i = q; tr = 1; break; } }
+    if (!tr) { i = (zv.konu[k] || 0) % L.length; zv.kul = zv.kul.filter(x => x.indexOf(k + ':') !== 0); } // hepsi kullanılmışsa o konunun geçmişi sıfırlanır
+    zv.kul.push(k + ':' + i); zv.kul = zv.kul.slice(-24);
+    zv.konu[k] = (zv.konu[k] || 0) + 1; if (k !== 'belirsiz') zv.sk = k;
+    let cev = L[i];
+    const bk = zv.konu[k]; if (bk >= 3 && k !== 'belirsiz' && k !== 'gercek') cev += ' ' + ['Bu konuya sık dönüyoruz. Demek ki önemli.', 'Aynı yere üçüncü kez geliyoruz; belki cevap orada saklıdır.'][bk % 2];
+    return cev;
+  }
+  window.zvSohbet = function () {
+    const zv = ZV(); zv.log = zv.log || []; const kalan = 8 - (zv.sm || 0);
+    const bal = zv.log.slice(-6).map(m => `<div style="margin:6px 0;text-align:${m[0] === 'o' ? 'right' : 'left'}"><span style="display:inline-block;max-width:88%;padding:7px 10px;border-radius:12px;line-height:1.4;background:${m[0] === 'o' ? '#1e3a8a' : '#0f3d3a'};color:#fff;font-size:13px">${vHtml(m[1])}</span></div>`).join('');
+    modal(`<div class="sub" style="text-align:center;color:#5eead4">Vael <span style="opacity:.7">• kurmaca karakter</span></div><div id="zvLog" style="margin:8px 0;max-height:240px;overflow-y:auto">${bal || '<div class="sub" style="text-align:center;margin:10px 0">Vael seni dinliyor. Bir şey yaz.</div>'}</div>${kalan > 0 ? `<div class="rowx" style="gap:6px"><input id="zvIn" maxlength="120" placeholder="Vael'e bir şey söyle" style="flex:1;min-width:0;background:#0b0b2e;color:#fff;border:1px solid #5eead4;border-radius:10px;padding:8px;font:inherit" onkeydown="if(event.key==='Enter')zvGonder()"><button class="btn-pri" style="height:40px" onclick="zvGonder()">Gönder</button></div><div class="sub" style="margin-top:4px">Bu ziyarette ${kalan} mesaj hakkın var.</div>` : '<div class="sub" style="text-align:center">Vael sessizliğe çekildi. Bir sonraki ziyaretinde devam edersiniz.</div>'}<button class="btn-sec" style="width:100%;height:42px;margin-top:10px" onclick="zvKonus()">← Konuşmaya dön</button>`);
+    const l = G('zvLog'); if (l) l.scrollTop = 1e6;
+  };
+  window.zvGonder = function () {
+    const zv = ZV(), inp = G('zvIn'); if (!inp) return; const t = inp.value.trim().replace(/[\u0000-\u001f]/g, ' '); if (!t || (zv.sm || 0) >= 8) return;
+    zv.log = zv.log || []; zv.sm = (zv.sm || 0) + 1;
+    zv.log.push(['o', t.slice(0, 120)]); zv.log.push(['v', zvCevap(t)]); zv.log = zv.log.slice(-12); v3Yaz(); zvSohbet();
+  };
 
   /* --- 1 sn'lik zamanlayıcı --- */
   let sefBildir = 0;
