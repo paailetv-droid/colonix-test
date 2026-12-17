@@ -481,18 +481,44 @@
     if (fill) for (let s = 12; s < 16; s++) hat(g, t0 + s * sd + sd * .5, 0.05, false);
   }
 
-  KM.track = 'cosmos';
-  KM.setTrack = t => { KM.track = (t === 'pulsar' || t === 'derin' || t === 'olay' || t === 'hiper' || t === 'ref') ? t : 'cosmos'; KM.bar = 0; try { localStorage.setItem('cosmos_track', KM.track); } catch (e) { hataKaydi(e); } };
-  try { const sv = localStorage.getItem('cosmos_track'); if (sv === 'pulsar' || sv === 'derin' || sv === 'olay' || sv === 'hiper' || sv === 'ref') KM.track = sv; } catch (e) { hataKaydi(e); }
+  /* ---- "Sakin Uzay" (müzik-a): davulsuz, yavaş, ambiyans. La minör renkli akorlar (Am9 → Fmaj7 → Cmaj7 → Gsus), uzun yumuşak pad,
+     derin drone, seyrek çan notaları, havadar gecikmeli arpej. Menüde daha da sade; tehlikede biraz hızlanır + kalp atışı gibi alçak vuruş. ---- */
+  function soft(g, t, notes, len, v) { // yumuşak pad: sinüs + hafif detune üçgen, yavaş giriş/çıkış
+    const ctx = KM.ctx;
+    notes.forEach((n, i) => [[0, 'sine'], [i % 2 ? 6 : -6, 'triangle']].forEach(([det, ty]) => {
+      const o = ctx.createOscillator(), fl = ctx.createBiquadFilter(), a = ctx.createGain();
+      o.type = ty; o.frequency.value = midiHz(n); o.detune.value = det; fl.type = 'lowpass'; fl.frequency.setValueAtTime(600, t); fl.frequency.linearRampToValueAtTime(1500, t + len * 0.5); fl.frequency.linearRampToValueAtTime(700, t + len);
+      a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(v * (ty === 'sine' ? 1 : 0.5), t + len * 0.4); a.gain.linearRampToValueAtTime(0.0001, t + len + 0.6);
+      o.connect(fl); fl.connect(a); a.connect(g.duck); a.connect(g.verbIn); o.start(t); o.stop(t + len + 0.65);
+    }));
+  }
+  const SK = [[45, [57, 60, 64, 67, 71]], [41, [53, 57, 60, 64, 67]], [48, [55, 59, 62, 64, 67]], [43, [50, 55, 57, 62, 67]]]; // [kök, akor notaları]
+  function scheduleBar7(g, bar, t0, sd, mode, danger, pack) {
+    const idx = bar % 16, ak = Math.floor(idx / 2) % 4, [kok, notlar] = SK[ak], menu = mode === 'menu', barLen = sd * 16, beat = sd * 4, shift = pack === 'ufuk' ? -5 : 0, N = n => n + shift, ilk = idx % 2 === 0;
+    if (ilk) { soft(g, t0, notlar.map(N), barLen * 2, menu ? 0.034 : 0.03); drone(g, t0, N(kok - 12), barLen * 2, menu ? 0.05 : 0.04); }
+    if (idx % 8 === 7) riser(g, t0 + barLen * 0.2, barLen * 0.8, menu ? 0.05 : 0.07); // 8 ölçüde bir nefes alan yükseliş
+    // seyrek çanlar: ölçü başına 1-3 nota, pentatonik üst oktav
+    const P = [[0, 4], [6, 2], [10, 3], [13, 1]], say = menu ? 1 : (idx % 4 === 3 ? 3 : 2);
+    for (let k = 0; k < say; k++) { const [s0, ni] = P[(idx + k * 2) % P.length]; lead(g, t0 + s0 * sd, N(notlar[ni % notlar.length] + 12), sd * 6, menu ? 0.03 : 0.036, 'bell'); }
+    // havadar arpej (gecikmeye gönderilen yumuşak pluck): menüde yalnız ilk yarı
+    if (!menu || ilk) [2, 5, 8, 11, 14].forEach((s, i) => { if (danger ? false : (idx + i) % 3 === 0) return; pluck(g, t0 + s * sd, N(notlar[(i + idx) % notlar.length] + 12), sd * 2.4, menu ? 0.016 : 0.02, 1600); });
+    // tehlike: kalp atışı gibi alçak vuruş + hızlanan arpej
+    if (danger && !menu) { for (let b = 0; b < 4; b++) bass(g, t0 + b * beat, N(kok - 12), beat * 0.7, 0.11, 220); [1, 3, 6, 9, 12, 15].forEach((s, i) => pluck(g, t0 + s * sd, N(notlar[i % notlar.length] + 12), sd * 1.5, 0.022, 2200)); }
+  }
+
+  KM.sakinBar = scheduleBar7;
+  KM.track = 'sakin';
+  KM.setTrack = t => { KM.track = (t === 'sakin' || t === 'pulsar' || t === 'derin' || t === 'olay' || t === 'hiper' || t === 'ref') ? t : 'cosmos'; KM.bar = 0; try { localStorage.setItem('cosmos_track', KM.track); } catch (e) { hataKaydi(e); } };
+  try { const sv = localStorage.getItem('cosmos_track'); if (sv === 'sakin' || sv === 'pulsar' || sv === 'derin' || sv === 'olay' || sv === 'hiper' || sv === 'ref') KM.track = sv; } catch (e) { hataKaydi(e); }
 
   /* ---- Zamanlayıcı ---- */
-  function bpmNow() { const p = KM.track === 'pulsar', o = KM.track === 'olay', h = KM.track === 'hiper'; if (KM.track === 'ref') return 99.3; if (KM.track === 'cosmos') return 112.35; return (KM.mode === 'menu' ? (p ? 108 : o ? 90 : h ? 100 : 88) : (p ? 124 : o ? 100 : h ? 128 : 97)) * (KM.pack === 'ufuk' ? 0.92 : 1) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); }
+  function bpmNow() { const p = KM.track === 'pulsar', o = KM.track === 'olay', h = KM.track === 'hiper'; if (KM.track === 'sakin') return (KM.mode === 'menu' ? 58 : 64) * (KM.danger && KM.mode !== 'menu' ? 1.18 : 1); if (KM.track === 'ref') return 99.3; if (KM.track === 'cosmos') return 112.35; return (KM.mode === 'menu' ? (p ? 108 : o ? 90 : h ? 100 : 88) : (p ? 124 : o ? 100 : h ? 128 : 97)) * (KM.pack === 'ufuk' ? 0.92 : 1) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); }
   function pump() {
     const ctx = KM.ctx; if (!ctx || !KM.started) return;
     while (KM.nextBarTime < ctx.currentTime + 0.45) {
       const sd = 60 / bpmNow() / stepsPerBeat;
       KM.stepDur = sd;
-      try { (KM.track === 'pulsar' ? scheduleBar2 : KM.track === 'olay' ? scheduleBar3 : KM.track === 'hiper' ? scheduleBar4 : KM.track === 'ref' ? scheduleBar5 : KM.track === 'cosmos' ? scheduleBar6 : scheduleBar)(KM.bus, KM.bar, KM.nextBarTime, sd, KM.mode, KM.danger, KM.pack); } catch (e) { /* tek ölçü hatası müziği durdurmasın */ }
+      try { (KM.track === 'sakin' ? scheduleBar7 : KM.track === 'pulsar' ? scheduleBar2 : KM.track === 'olay' ? scheduleBar3 : KM.track === 'hiper' ? scheduleBar4 : KM.track === 'ref' ? scheduleBar5 : KM.track === 'cosmos' ? scheduleBar6 : scheduleBar)(KM.bus, KM.bar, KM.nextBarTime, sd, KM.mode, KM.danger, KM.pack); } catch (e) { /* tek ölçü hatası müziği durdurmasın */ }
       KM.nextBarTime += sd * 16; KM.bar++;
       if (KM.comboEnergy > 0) KM.comboEnergy = Math.max(0, KM.comboEnergy - 1);
     }
