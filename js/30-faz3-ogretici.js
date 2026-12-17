@@ -19,10 +19,10 @@
       hazirla(d) { d.aktifParca = parca('T', hedefler()[0]); d.sonrakiParca = parca('L', hedefler()[1]); OGR.x0 = d.aktifParca.x; } },
     { b: 'Döndür', t: 'Parçayı döndür', a: 'Döndür düğmesi ya da tahtaya dokun', vurgu: ['btnDondur'], hazirla(d) { OGR._m0 = JSON.stringify(d.aktifParca.matris); } },
     { b: 'Bırak', t: 'Parçayı aşağı bırak', a: 'İndir düğmesi ya da parmağını aşağı çek', vurgu: ['btnIndir'], hazirla() { } },
-    { b: 'Satırı tamamla', t: 'Boşluğa denk getirip bırak', a: 'Dolan satırdaki hedef elementlerden en çok olan sayılır', vurgu: ['btnIndir'], bosluk: [6, 2],
+    { b: 'Satırı tamamla', t: 'Boşluğa denk getirip bırak', a: 'Dolan satırdaki hedef elementlerden en çok olan sayılır', vurgu: ['btnIndir'], bosluk: [SUTUN - 3, 2],
       hazirla(d) {
         const [A, B] = hedefler(); d.izgara = bosTahtaOlustur();
-        [0, 1, 2, 3].forEach(c => { d.izgara[SATIR - 1][c] = A; }); [4, 5, 8].forEach(c => { d.izgara[SATIR - 1][c] = B; });
+        [0, 1, 2, 3, 4].forEach(c => { d.izgara[SATIR - 1][c] = A; }); for (let c = 5; c < SUTUN; c++) if (c < SUTUN - 3 || c > SUTUN - 2) d.izgara[SATIR - 1][c] = B; // boşluk: SUTUN-3 ve SUTUN-2
         d.aktifParca = parca('O', A); d.sonrakiParca = parca('I', hedefler()[1]); OGR.ilerleme0 = (d.ilerleme[A] || 0) + (d.ilerleme[B] || 0);
       } }
   ];

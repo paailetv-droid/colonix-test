@@ -2,7 +2,7 @@
    Klasik betik: tüm js/*.js dosyaları index.html'deki sırayla TEK ortak kapsamda çalışır (modül değil). */
     /**
      * ColoniX — kristal blok / periyodik tablo bulmaca motoru
-     * - 9x14 tahta, bölüme göre değişen süre ve hedef (bkz. hedefEsigiHesapla, sureHesapla)
+     * - 12x16 tahta, bölüme göre değişen süre ve hedef (bkz. hedefEsigiHesapla, sureHesapla)
      * - Satır/sütunda iki hedef varsa yalnız ÇOĞUNLUKTAKİ element adedi kadar sayılır (eşitlikte ikisi);
      *   kesişim hücresi satır ve sütunda ayrı sayılır (kesişim bonusu)
      * - Hedef dışı elementler sera dengesini bozar; yabancılar biriktikçe yardımcı meteor düşer
@@ -86,10 +86,10 @@
     };
     const SEKIL_TIPLERI = Object.keys(SEKILLER);
 
-    /* Tahta boyutu 9×14. TEST: test sitesinde adrese ?tahta=10x16 eklenirse o boyut (yalnız github.io/localhost; mağaza sürümü etkilenmez). */
+    /* Tahta boyutu 12×16 (kalıcı karar). TEST: test sitesinde adrese ?tahta=10x16 eklenirse o boyut (yalnız github.io/localhost; mağaza sürümü etkilenmez). */
     const _TB = /[?&]tahta=(\d{1,2})x(\d{1,2})\b/.exec(location.search), _TBOK = _TB && /(github\.io|^localhost$|^127\.0\.0\.1$)/.test(location.hostname) && !window.Capacitor;
-    const SUTUN = _TBOK ? Math.max(6, Math.min(12, +_TB[1])) : 9;
-    const SATIR = _TBOK ? Math.max(10, Math.min(24, +_TB[2])) : 14;
+    const SUTUN = _TBOK ? Math.max(6, Math.min(12, +_TB[1])) : 12;
+    const SATIR = _TBOK ? Math.max(10, Math.min(24, +_TB[2])) : 16;
     const DEPO_ANAHTARI = 'cosmos_block_kayit_v2';
 
     const TURNUVA_LISTE = [
