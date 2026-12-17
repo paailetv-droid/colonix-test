@@ -147,7 +147,7 @@
   };
 
   /* ---------- Ana sayfa ---------- */
-  const tileHtml = (e, s) => { const d = ELEMENTLER[e] || ELEMENTLER.O; return `<span class="tile" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .43)}px;background:${d.ust};color:${d.alt}"><small style="font-size:7px;left:3px;top:1px">${TUM_EL.indexOf(e) + 1}</small>${d.simge}</span>`; };
+  const tileHtml = (e, s) => { const d = ELEMENTLER[e] || ELEMENTLER.O; return `<span class="tile" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .43)}px;${blokStil(e)}"><small style="font-size:7px;left:3px;top:1px">${TUM_EL.indexOf(e) + 1}</small>${d.simge}</span>`; };
   const LOGO = [['C','O'],['O','H'],['S','Li'],['M','B'],['O','N'],['S','C']], LOGO2 = [['T','Ne'],['E','Ar'],['T','O'],['R','H'],['İ','Li'],['S','B']];
   const LC = [['#7DD3FC','#0C4A6E'],['#F2B84B','#5A2E08'],['#D9F27A','#3F5212'],['#F9A8D4','#831843'],['#C4B5FD','#3B0764'],['#FDA4AF','#881337']];
   const logoHtml = (arr, sz, off) => `<div style="display:flex;gap:5px;justify-content:center">${arr.map((x, i) => { const c = LC[(i + off) % 6]; return `<div style="width:${sz}px;height:${sz}px;border-radius:${Math.round(sz * .22)}px;background:${c[0]};color:${c[1]};font:700 ${Math.round(sz * .52)}px Unbounded,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.35)">${x[0]}</div>`; }).join('')}</div>`;

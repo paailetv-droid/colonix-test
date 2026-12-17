@@ -305,7 +305,7 @@
           const mevcut = oyunDurumu.ilerleme[elKey] || 0;
           const oran = Math.min(100, Math.round((mevcut / hedef) * 100));
           const bitti = mevcut >= hedef;
-          return `<div class="hedef"><span class="tile" style="background:${def.ust};color:${def.alt}"><small>${TUM_EL.indexOf(elKey) + 1}</small>${def.simge}</span><div style="flex:1;min-width:0"><div class="nm tabular-nums">${mevcut}<span>/${hedef}</span></div><div class="bar"><i style="width:${oran}%;background:${bitti ? 'var(--ion)' : def.ust}"></i></div></div></div>`;
+          return `<div class="hedef"><span class="tile" style="${blokStil(elKey)}"><small>${TUM_EL.indexOf(elKey) + 1}</small>${def.simge}</span><div style="flex:1;min-width:0"><div class="nm tabular-nums">${mevcut}<span>/${hedef}</span></div><div class="bar"><i style="width:${oran}%;background:${bitti ? 'var(--ion)' : def.ust}"></i></div></div></div>`;
         }).join('');
 
         const ibreYuzde = Math.min(96, Math.max(4, oyunDurumu.sera));

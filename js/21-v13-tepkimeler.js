@@ -109,7 +109,7 @@
     }, 350 + (gecikme++) * 900));
   });
   /* ---- Bileşikler paneli (Elementler sekmesinin altı) ---- */
-  const tile = (e, s) => { const q = ELEMENTLER[e] || ELEMENTLER.O; return `<span class="tile" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .43)}px;background:${q.ust};color:${q.alt};flex:none"><small style="font-size:7px;left:3px;top:1px">${TUM_EL.indexOf(e) + 1}</small>${q.simge || e}</span>`; };
+  const tile = (e, s) => { const q = ELEMENTLER[e] || ELEMENTLER.O; return `<span class="tile" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .43)}px;${blokStil(e)};flex:none"><small style="font-size:7px;left:3px;top:1px">${TUM_EL.indexOf(e) + 1}</small>${q.simge || e}</span>`; };
   window.__bilesikHtml = function () {
     const v = vs(), n = TEP.filter(t => v.bil[t[2]]).length;
     return `<div class="h2" style="margin-top:18px">Bileşikler ${n}/${TEP.length}</div><div class="sub" style="margin-bottom:8px">Aynı satırı ya da sütunu patlatırken iki elementi birlikte yakalarsan bileşik oluşur.</div>` +

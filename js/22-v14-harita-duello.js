@@ -5,7 +5,7 @@
    ===================================================================== */
 (function () {
   const $i = id => document.getElementById(id);
-  const tile = (e, s, dim) => { const q = ELEMENTLER[e] || ELEMENTLER.O; return `<span class="tile" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .43)}px;background:${dim ? 'var(--panel2)' : q.ust};color:${dim ? 'var(--mute)' : q.alt};flex:none${dim ? ';opacity:.55' : ''}"><small style="font-size:${s > 50 ? 10 : 7}px;left:${s > 50 ? 6 : 3}px;top:${s > 50 ? 4 : 1}px">${TUM_EL.indexOf(e) + 1}</small>${dim ? '?' : (q.simge || e)}</span>`; };
+  const tile = (e, s, dim) => { const q = ELEMENTLER[e] || ELEMENTLER.O; return `<span class="tile" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .43)}px;${dim ? 'background:var(--panel2);color:var(--mute)' : blokStil(e)};flex:none${dim ? ';opacity:.55' : ''}"><small style="font-size:${s > 50 ? 10 : 7}px;left:${s > 50 ? 6 : 3}px;top:${s > 50 ? 4 : 1}px">${TUM_EL.indexOf(e) + 1}</small>${dim ? '?' : (q.simge || e)}</span>`; };
   const kutu = (id, html, z) => { let o = $i(id); if (!o) { o = document.createElement('div'); o.id = id; document.body.appendChild(o); } o.style.cssText = `position:fixed;inset:0;z-index:${z || 9000};display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(13,18,32,.88)`; o.innerHTML = html; o.onclick = e => { if (e.target === o) o.remove(); }; return o; };
 
   /* ---------- 6) GEZEGEN HARİTASI ---------- */

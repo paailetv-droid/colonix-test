@@ -59,6 +59,14 @@
     if (bs >= 22) { const sx = bx + bs * .8, sy = by + bs * .2, u = bs * .07; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.moveTo(sx, sy - u * 1.7); ctx.quadraticCurveTo(sx, sy, sx + u * 1.7, sy); ctx.quadraticCurveTo(sx, sy, sx, sy + u * 1.7); ctx.quadraticCurveTo(sx, sy, sx - u * 1.7, sy); ctx.quadraticCurveTo(sx, sy, sx, sy - u * 1.7); ctx.fill(); }
     ctx.restore();
   };
+  /* HTML'deki element kutuları (hedef çipleri, tepkime/harita/kutlama listeleri) oyundaki blokla AYNI görünsün: aynı çizim, resim olarak. */
+  const blokOnb = new Map();
+  window.blokStil = function (e) {
+    const def = ELEMENTLER[e] || ELEMENTLER.O; let u = blokOnb.get(e);
+    if (!u) { try { const c = document.createElement('canvas'); c.width = c.height = 120; kristalTasCiz(c.getContext('2d'), 0, -1.3 + 0, 120, e, 1); const b64 = atob(c.toDataURL('image/png').split(',')[1]), ar = new Uint8Array(b64.length); for (let k = 0; k < b64.length; k++) ar[k] = b64.charCodeAt(k); u = URL.createObjectURL(new Blob([ar], { type: 'image/png' })); blokOnb.set(e, u); } catch (er) { hataKaydi(er); return 'background:' + def.ust + ';color:' + def.alt; } }
+    return 'background:url(' + u + ') center/100% 100% no-repeat;color:transparent;box-shadow:none;text-shadow:none';
+  };
+  try { document.fonts && document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => { blokOnb.forEach(u => { try { URL.revokeObjectURL(u); } catch (x) { hataKaydi(x); } }); blokOnb.clear(); }); } catch (e) { hataKaydi(e); }
   karanlikMaddeIziCiz = function (ctx, x, y, boyut) {
     const p = 2.2, bx = x + p, by = y + p, bs = Math.max(4, boyut - p * 2);
     ctx.save(); ctx.fillStyle = 'rgba(63,208,201,.09)'; ctx.beginPath(); ctx.roundRect(bx, by, bs, bs, 4); ctx.fill();
