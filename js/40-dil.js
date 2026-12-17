@@ -1,12 +1,13 @@
 /* ColoniX — Dil motoru (TR varsayılan, EN ek). Çağrı yerlerine dokunmadan ÇALIŞMA ANINDA çevirir:
    metin düğümleri + title/aria-label/placeholder, MutationObserver ile dinamik içerik (toast, modal, menü) de kapsanır.
    Sözlük: js/39-dil-en.js → window.DIL_EN = { tam: {'Türkçe': 'English'}, kalip: [[/regex/, (m,...)=>'...']] }.
-   Dil: localStorage kozmos_dil ('tr'|'en'); kayıt yoksa cihaz dili 'tr' ise TR, değilse EN. Canvas içi metinler henüz çevrilmez. */
+   Dil: localStorage kozmos_dil ('tr'|'en'); kayıt yoksa cihazın birinci tercih dili 'tr' ise TR, değilse EN (kullanıcı Ayarlar'dan seçerse o kalıcıdır). Canvas içi metinler henüz çevrilmez. */
 (function () {
   'use strict';
   const ANAHTAR = 'kozmos_dil';
   const ilk = () => { try { const k = localStorage.getItem(ANAHTAR); if (k === 'tr' || k === 'en') return k; } catch (e) { hataKaydi(e, 'dil-oku'); }
-    return /^tr/i.test((navigator.language || 'tr')) ? 'tr' : 'en'; };
+    const cd = (navigator.languages && navigator.languages[0]) || navigator.language || 'tr'; // cihazın birinci tercih dili
+    return /^tr/i.test(cd) ? 'tr' : 'en'; }; // desteklenen: tr, en; diğer tüm diller → en
   let dil = ilk();
   const ozgun = new WeakMap(); // düğüm/öznitelik → Türkçe özgün
   const ATTR = ['title', 'aria-label', 'placeholder'];
