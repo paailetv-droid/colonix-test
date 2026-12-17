@@ -547,6 +547,13 @@
     if (!menu && (idx === 3 || idx === 7 || idx === 1 || idx === 5)) organ(g, t0 + sd * (idx === 3 || idx === 7 ? 4 : 8), N(akor[(idx + 1) % 4] + 24), sd * 8, 0.022 * sisme, 0.6);
     // tehlike: alçak nabız (her vuruşta)
     if (danger && !menu) for (let b = 0; b < 4; b++) organ(g, t0 + b * sd * 4, N(kok - 12 + 12), sd * 2.4, 0.06, 0.01, true);
+    // oyunda tempo: yumuşak nabız (4'lük kick) + seyrek hi-hat; 3. ölçüden sonra biraz daha dolgun
+    if (!menu) {
+      const dolgun = idx >= 2;
+      for (let b = 0; b < 4; b++) kick(g, t0 + b * sd * 4, b === 0 ? 0.42 : 0.3);
+      for (let b = 0; b < 4; b++) hat(g, t0 + (b * 4 + 2) * sd, dolgun ? 0.05 : 0.03, false);
+      if (dolgun) for (let s2 = 1; s2 < 16; s2 += 4) hat(g, t0 + (s2 + 1) * sd, 0.018, false);
+    }
     if (idx === 7 && !menu) riser(g, t0 + barLen * 0.5, barLen * 0.5, 0.03);
   }
 
@@ -557,7 +564,7 @@
   try { const sv = localStorage.getItem('cosmos_track'); if (sv === 'yildiz' || sv === 'sakin' || sv === 'pulsar' || sv === 'derin' || sv === 'olay' || sv === 'hiper' || sv === 'ref') KM.track = sv; } catch (e) { hataKaydi(e); }
 
   /* ---- Zamanlayıcı ---- */
-  function bpmNow() { const p = KM.track === 'pulsar', o = KM.track === 'olay', h = KM.track === 'hiper'; if (KM.track === 'yildiz') return (KM.mode === 'menu' ? 66 : 74) * (KM.danger && KM.mode !== 'menu' ? 1.12 : 1); if (KM.track === 'sakin') return (KM.mode === 'menu' ? 58 : 64) * (KM.danger && KM.mode !== 'menu' ? 1.18 : 1); if (KM.track === 'ref') return 99.3; if (KM.track === 'cosmos') return 112.35; return (KM.mode === 'menu' ? (p ? 108 : o ? 90 : h ? 100 : 88) : (p ? 124 : o ? 100 : h ? 128 : 97)) * (KM.pack === 'ufuk' ? 0.92 : 1) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); }
+  function bpmNow() { const p = KM.track === 'pulsar', o = KM.track === 'olay', h = KM.track === 'hiper'; if (KM.track === 'yildiz') return (KM.mode === 'menu' ? 66 : 88) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); if (KM.track === 'sakin') return (KM.mode === 'menu' ? 58 : 64) * (KM.danger && KM.mode !== 'menu' ? 1.18 : 1); if (KM.track === 'ref') return 99.3; if (KM.track === 'cosmos') return 112.35; return (KM.mode === 'menu' ? (p ? 108 : o ? 90 : h ? 100 : 88) : (p ? 124 : o ? 100 : h ? 128 : 97)) * (KM.pack === 'ufuk' ? 0.92 : 1) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); }
   function pump() {
     const ctx = KM.ctx; if (!ctx || !KM.started) return;
     while (KM.nextBarTime < ctx.currentTime + 0.45) {
