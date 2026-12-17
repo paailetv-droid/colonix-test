@@ -17,8 +17,22 @@
         this.notaAdimi = 0;
       }
 
+      /* iOS: sessiz mod anahtarı (🔕) WebAudio'yu susturur. "playback" oturumu + sessiz <audio> döngüsü sesi medya kanalına alır; kullanıcı dokunuşunda çağrılır. */
+      iosSesAc() {
+        try {
+          if (navigator.audioSession) navigator.audioSession.type = 'playback';
+          if (!this.sessizEl) {
+            const n = 800, v = new DataView(new ArrayBuffer(44 + n * 2)), y = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+            y(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); y(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); y(36, 'data'); v.setUint32(40, n * 2, true);
+            const el = document.createElement('audio'); el.src = URL.createObjectURL(new Blob([v.buffer], { type: 'audio/wav' })); el.loop = true; el.volume = 0.01; el.setAttribute('playsinline', ''); el.setAttribute('aria-hidden', 'true'); this.sessizEl = el;
+          }
+          if (this.sessizEl.paused) { const pr = this.sessizEl.play(); if (pr && pr.catch) pr.catch(() => {}); }
+        } catch (e) { hataKaydi(e); }
+      }
+
       kilidiAcVeCal() {
         try {
+          this.iosSesAc();
           if (!this.ctx) {
             const AudioContextSinifi = window.AudioContext || window.webkitAudioContext;
             if (!AudioContextSinifi) return;
@@ -45,7 +59,7 @@
             this.yankiGecikme.connect(this.anaKazanc);
           }
 
-          if (this.ctx.state === 'suspended') {
+          if (this.ctx.state !== 'running') {
             this.ctx.resume().catch(() => {});
           }
 
@@ -86,7 +100,7 @@
           if (oyunDurumu.aktifEkran === 'blackhole') return;
 
           try {
-            if (this.ctx.state === 'suspended') {
+            if (this.ctx.state !== 'running') {
               this.ctx.resume().catch(() => {});
             }
             const tehlikede = oyunDurumu.kirmiziAlarm ||
@@ -220,3 +234,6 @@
 
     const baslangicAyarlari = ayarlariOku();
     const muzikMotoru = new SicakOrgMuzikMotoru(baslangicAyarlari);
+    /* iOS/Safari: ses ancak dokunuşla açılır ve sessiz modda susar → her dokunuşta (ses 'running' olana dek) kilidi aç; uygulamaya dönünce de devam et */
+    ['touchend', 'pointerup', 'click'].forEach(ad => document.addEventListener(ad, () => { try { const c = muzikMotoru.ctx; if (!c || c.state !== 'running' || (muzikMotoru.sessizEl && muzikMotoru.sessizEl.paused)) muzikMotoru.kilidiAcVeCal(); } catch (e) { /* ses yok */ } }, { capture: true, passive: true }));
+    document.addEventListener('visibilitychange', () => { try { if (!document.hidden && muzikMotoru.ctx) { muzikMotoru.ctx.resume().catch(() => {}); muzikMotoru.iosSesAc(); } } catch (e) { /* ses yok */ } });

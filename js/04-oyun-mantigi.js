@@ -266,7 +266,7 @@
           const eklenecek = kazananlar.reduce((a, q) => a + (sayim[q] || 0), 0);
           const def = ELEMENTLER[kazananlar[0]] || ELEMENTLER.O;
           kazananlar.forEach(q => { oyunDurumu.ilerleme[q] = Math.min(hedefler[q] || 5, (oyunDurumu.ilerleme[q] || 0) + (sayim[q] || 0)); });
-          oyunDurumu.altin += 10;
+          oyunDurumu.altin += ZORLUK.ekonomi.hedefAltin;
           hedefToplandi = true;
           parcacikUret(x, y, def.ust, 22);
           const etiket = kazananlar.length === 2 ? `${h1}+${h2} (Eşit)` : `${def.simge} (${eksen} Çoğunluk)`;

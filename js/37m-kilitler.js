@@ -27,9 +27,21 @@
         b.insertAdjacentHTML('afterbegin', `<div data-noemoji="1" style="margin:0 0 8px;padding:8px 10px;border-radius:12px;border:2px solid #fde68a;background:rgba(253,230,138,.1)"><b style="color:#fde68a">${t('Yeni açıldı', 'Unlocked')}:</b> ${yeni.map(ad).join(', ')}</div>`);
         try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 40, 20]); } catch (e) { hataKaydi(e, 'kilit-ses'); }
         if (window.analitik) analitik('kilit_acildi', { bolum: v3.zirve, n: yeni.length });
+        if (yeni.includes('koloni')) koloniAcildi();
       }
     } catch (e) { hataKaydi(e, 'kilit-zirve'); }
   });
+
+  /* ---- Koloni açılış anı (Bölüm 5): kısa, tek kart ---- */
+  function koloniAcildi() {
+    if ($('kilitKutla')) return;
+    const e = document.createElement('div'); e.id = 'kilitKutla'; e.setAttribute('data-noemoji', '1'); e.setAttribute('role', 'dialog');
+    e.style.cssText = 'position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(5,4,20,.72);padding:24px';
+    e.innerHTML = `<div class="card" style="max-width:320px;text-align:center;border:2px solid #fde68a;padding:22px"><div style="font:900 22px Unbounded,sans-serif;color:#fde68a">${t('Koloni açıldı!', 'Colony unlocked!')}</div><div class="sub" style="margin:10px 0 16px;font-size:15px">${t('Topladığın elementler artık koloniye gidiyor. İlk evini kur.', 'Your elements now go to the colony. Build your first house.')}</div><button class="btn-pri" id="kilitGit" style="width:100%;height:46px">${t('Koloniye git', 'Go to colony')}</button><button class="btn-sec" id="kilitSonra" style="width:100%;height:40px;margin-top:8px">${t('Sonra', 'Later')}</button></div>`;
+    document.body.appendChild(e);
+    const kapat = () => e.remove(); $('kilitSonra').onclick = kapat; $('kilitGit').onclick = () => { kapat(); try { kolonAc(); } catch (er) { hataKaydi(er, 'kilit-git'); } };
+  }
+  window.__kilitTest = window.__kilitTest || {};
 
   /* ---- koloni kapısı ---- */
   { const _k = window.kolonAc; window.kolonAc = function () { if (!acik('koloni')) { try { toastGoster(t(`Koloni: Bölüm ${ZORLUK.kilit.koloni} bitince açılır`, `Colony opens after Level ${ZORLUK.kilit.koloni}`), 'amber'); } catch (e) { hataKaydi(e); } return; } return _k.apply(this, arguments); }; }
@@ -51,5 +63,5 @@
     const s = siradaki(); if (!s) return '';
     return `<div class="card" style="margin-top:6px;opacity:.8" data-noemoji="1"><div style="display:flex;gap:8px;align-items:center">${window.svgIk ? svgIk('lock', 18) : ''}<span><b>${t('Sıradaki', 'Next')}:</b> ${grup(s[1]).map(ad).join(', ')} <span class="sub">• ${t('Bölüm', 'Level')} ${s[1]} ${t('bitince', 'cleared')}</span></span></div></div>`;
   };
-  window.__kilitTest = { siradaki, grup, acik, zirve, AD };
+  window.__kilitTest = { siradaki, grup, acik, zirve, AD, koloniAcildi };
 })();

@@ -72,11 +72,13 @@
 
   /* ---- arayüz kademesi: düğmeler / sera çubuğu kendi bölümünde belirir ---- */
   const gizle = (e, g) => { if (!e) return; if (e.__gd === undefined) e.__gd = e.style.display === 'none' ? '' : e.style.display; e.style.display = g ? 'none' : e.__gd; }; // özgün satır içi display korunur (flex düzeni bozulmasın)
+  let _gizSon = null;
   function arayuz() {
     const b = oyunDurumu.bolumNo || 1, A = ad => kademeAcik(ad, b), $ = id => document.getElementById(id);
     gizle($('btnKalkan'), !A('kalkan')); gizle($('btnKaraDelik'), !A('karaDelik')); gizle($('btnFirlat'), !A('yabanci'));
     const bk = $('btnKalkan'); if (bk && bk.parentElement) gizle(bk.parentElement, !A('kalkan') && !A('karaDelik'));
     const sm = $('hudSeraMetin'); if (sm && sm.parentElement && sm.parentElement.parentElement) gizle(sm.parentElement.parentElement, !A('sera'));
+    const imza = [A('kalkan'), A('karaDelik'), A('yabanci'), A('sera')].join(); if (_gizSon !== null && imza !== _gizSon) [0, 150, 500].forEach(ms => setTimeout(() => window.dispatchEvent(new Event('resize')), ms)); _gizSon = imza;
   }
   window.__kademeArayuz = arayuz;
   { const _h = hudYenile; hudYenile = function () { const r = _h.apply(this, arguments); try { arayuz(); } catch (e) { hataKaydi(e, 'kademe-arayuz'); } return r; }; }

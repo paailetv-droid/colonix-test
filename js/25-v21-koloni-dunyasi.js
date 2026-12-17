@@ -68,13 +68,15 @@
   const lvOf = p => (p && p.lv) || 1;
   const UPK = [0, 0, 2.5, 5, 9, 16], DKS = { 1: 3, 2: 10, 3: 30, 4: 90 };
   /* ---- İNŞAAT MATEMATİĞİ ----
-     Yeni yapı süresi (dk) = round(1.75^n × gezegenKatsayısı), n = bu gezegende zaten dolu arsa sayısı → 1, 2, 3, 5, 9, 16, 29, 50 dk (Kızıl Vadi).
+     Yeni yapı süresi (dk) = ZORLUK.ekonomi.insaatDk[n] × gezegenKatsayısı, n = bu gezegende zaten dolu arsa sayısı → 4, 8, 15, 30, 55, 90, 150, 240 dk (Kızıl Vadi).
+     Her yapı türünden gezegen başına 1 tane (Bölüm 20'den sonra 2); gerisi yükseltilir. Bölüm bitince her aktif inşaattan clamp(1 + 0.25 × toplananElement, 1, 4) dk düşer.
+     Altın: ücretsiz hızlandırma yok; ceil(2.2 × dk^0.9). Reklam −15 dk. (eski notlar aşağıda)
      Yükseltme (dk): Sv1→2: 3, 2→3: 10, 3→4: 30, 4→5: 90 (× gezegenKatsayısı).  gezegenKatsayısı = 1 + 0.2 × gezegenNo  (5. gezegen = 2×).
      Ekip: aynı anda 2 inşaat (4 yapı bitince 3). Bölüm bitince her aktif inşaattan  clamp(2 + 0.5 × toplananElement, 2, 14) dk düşer.
      Hızlandırma (altın): ≤2 dk ücretsiz; aksi hâlde ceil(1.5 × dk^0.93) (10 dk→13, 30→36, 60→69, 120→131). Reklam: −15 dk (günde 8). */
   const gezKat = () => 1 + .2 * (S().cur || 0);
-  const insaatDk = n => Math.max(1, Math.round(Math.pow(1.75, n) * gezKat()));
-  const hizlaAltin = ms => { const dk = Math.ceil(ms / 60000); return dk <= 2 ? 0 : Math.ceil(1.5 * Math.pow(dk, .93)); };
+  const insaatDk = n => Math.max(2, Math.round(ZORLUK.ekonomi.insaatDk[Math.min(n, ZORLUK.ekonomi.insaatDk.length - 1)] * gezKat()));
+  const hizlaAltin = ms => { const dk = Math.ceil(ms / 60000); return dk <= 0 ? 0 : Math.ceil(ZORLUK.ekonomi.hizK * Math.pow(dk, ZORLUK.ekonomi.hizUs)); };
   const ekipSayisi = () => 2 + (Object.values(S().gez).reduce((n, g) => n + g.plots.filter(p => p && p.born).length, 0) >= 4 ? 1 : 0);
   const yukMal = (t, lv) => Math.round(YAPI[t].taban * UPK[lv + 1] * (S().avatar === 5 ? .9 : 1));
   const yukDk = lv => Math.round((DKS[lv] || 0) * gezKat());
@@ -85,7 +87,13 @@
   const hasarlar = () => { const r = []; Object.keys(S().gez).forEach(gi => S().gez[gi].plots.forEach((p, i) => { if (p && p.born && p.hasar) r.push({ gi: +gi, i, t: p.t }); })); return r; };
   const onarMal = t => Math.max(4, Math.round(YAPI[t].taban * .5));
   const bosVar = () => GZ(S().cur).plots.some(p => !p);
-  const yapilabilir = () => SIRA.filter(t => KA('yapi_' + t) && bosVar() && S().depo[YAPI[t].kat] >= maliyet(t, sayi(t)));
+  /* Yapı türü sınırı: gezegen başına her türden 1 (Bölüm ZORLUK.ekonomi.ikinciYapi sonrası 2) — arsalar diğer yapılara kalsın. Test bayrağı __kademeHepsi sınırı kaldırır. */
+  const turSay = t => GZ(S().cur).plots.filter(p => p && p.t === t).length;
+  const turSinir = () => (v3.zirve || 0) >= ZORLUK.ekonomi.ikinciYapi ? 2 : 1;
+  const turDolu = t => !window.__kademeHepsi && turSay(t) >= turSinir();
+  const bosHak = () => SIRA.filter(t => KA('yapi_' + t) && !turDolu(t)).length;
+  const bosPlotAcik = i => { const g = GZ(S().cur).plots; let r = 0; for (let k = 0; k < i; k++) if (!g[k]) r++; return !g[i] && r < bosHak(); };
+  const yapilabilir = () => SIRA.filter(t => KA('yapi_' + t) && !turDolu(t) && bosVar() && S().depo[YAPI[t].kat] >= maliyet(t, sayi(t)));
 
   /* ---------- renk ---------- */
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
@@ -311,7 +319,8 @@
     POS.forEach((p, i) => {
       const pl = gez.plots[i];
       nesneler.push({ y: p.y, c: () => {
-        if (!pl) { const oneri = son && i === gez.plots.findIndex(q => !q) && (yapilabilir().length > 0 || !st.ogr), pul = .5 + .5 * Math.sin(ts / 420), s = sc(p.y);
+        if (!pl && !bosPlotAcik(i)) { const s = sc(p.y); x.save(); x.translate(p.x, p.y); x.scale(s, s); x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 1.2; x.setLineDash([4, 7]); x.beginPath(); x.ellipse(0, 0, 50, 13, 0, 0, 7); x.stroke(); x.setLineDash([]); x.restore(); }
+        else if (!pl) { const oneri = son && i === gez.plots.findIndex(q => !q) && (yapilabilir().length > 0 || !st.ogr), pul = .5 + .5 * Math.sin(ts / 420), s = sc(p.y);
           x.save(); x.translate(p.x, p.y); x.scale(s, s); x.fillStyle = 'rgba(0,0,0,.14)'; x.beginPath(); x.ellipse(0, 0, 56, 15, 0, 0, 7); x.fill();
           x.strokeStyle = oneri ? `rgba(255,214,90,${.5 + .5 * pul})` : 'rgba(255,255,255,.24)'; x.lineWidth = oneri ? 2.6 : 1.4; x.setLineDash([7, 6]); x.lineDashOffset = -ts / 90; x.beginPath(); x.ellipse(0, 0, 56, 15, 0, 0, 7); x.stroke(); x.setLineDash([]);
           { const rr = 13 + (oneri ? 2.5 * pul : 0); x.fillStyle = `rgba(255,214,90,${oneri ? .92 : .78})`; x.beginPath(); x.arc(0, -8, rr, 0, 7); x.fill(); x.strokeStyle = 'rgba(58,42,5,.95)'; x.lineWidth = 3.2; x.lineCap = 'round'; x.beginPath(); x.moveTo(-6.5, -8); x.lineTo(6.5, -8); x.moveTo(0, -14.5); x.lineTo(0, -1.5); x.stroke(); if (oneri) { x.strokeStyle = `rgba(255,214,90,${.35 * (1 - pul)})`; x.lineWidth = 2; x.beginPath(); x.arc(0, -8, rr + 5 + 8 * pul, 0, 7); x.stroke(); } } x.restore();
@@ -379,7 +388,7 @@
   function minik() { document.querySelectorAll('#kolListe canvas[data-t]').forEach(c => { const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 112, 112); minikBir(c, x); }); }
   window.__kolYenile = () => yenile();
   window.__kolAv = () => av; window.__kolGit = (gx, gy) => { av.tx = cl(gx, 24, WW - 24); av.ty = cl(gy, YT, YB); av.hedefPlot = -1; av.ins = 0; };
-  window.__kolTest = { av: () => av, TEL, GOL, yakin: () => telYakin, golYakin: () => golYakin, golSecili: () => !!golSecili, plotTik: (i) => plotAc(i), yapiTik: (i) => yapiAc(i) };
+  window.__kolTest = { turDolu, bosHak, insaatDk, hizlaAltin, bosPlotAcik, av: () => av, TEL, GOL, yakin: () => telYakin, golYakin: () => golYakin, golSecili: () => !!golSecili, plotTik: (i) => plotAc(i), yapiTik: (i) => yapiAc(i) };
   window.__kolBilgi = () => { const g = GZ(S().cur); return { cur: S().cur, ad: ad(S().cur), kol: (g.tabela && g.tabela.m) || '', yapi: yapiSay(), gece: geceMi(), ev: g.plots.some(q => q && q.born && q.t === 'ev') }; }; // arşiv/teleskop gibi dış modüller için
   function yenile() {
     const l = G('kolListe'); if (!l) return; l.innerHTML = listeHtml(); minik();
@@ -412,7 +421,7 @@
       if (Math.abs(wx - TEL.x) < 30 && vy > TEL.y - 85 * sc(TEL.y) && vy < TEL.y + 12) { av.tx = TEL.x - 34; av.ty = TEL.y; av.hedefPlot = -1; av.ins = 0; return; } // teleskoba yürü
       if (vy < 130 && geceMi() && yapiSay() >= 3) { gokAc(); return; }
       if (zvBekle() && Math.abs(wx - 600) < 34 && vy > 120 && vy < 270) { zvKonus(); return; }
-      const ep = POS.findIndex((p, i) => !gez.plots[i] && Math.abs(p.x - wx) < 54 * sc(p.y) && vy > p.y - 40 * sc(p.y) && vy < p.y + 18); if (ep >= 0) { plotAc(ep); return; }
+      const ep = POS.findIndex((p, i) => !gez.plots[i] && Math.abs(p.x - wx) < 54 * sc(p.y) && vy > p.y - 40 * sc(p.y) && vy < p.y + 18); if (ep >= 0) { if (bosPlotAcik(ep)) plotAc(ep); else { const sn = siradakiYapi(); toastGoster(sn ? `Yeni yapı: ${YAPI[sn[0]].ad} • Bölüm ${sn[1]} bitince` : 'Önce kurduklarını yükselt', 'amber'); } return; }
       const ip = POS.findIndex((p, i) => gez.plots[i] && (gez.plots[i].born || gez.plots[i].bitis) && Math.abs(p.x - wx) < 42 * sc(p.y) && vy > p.y - 100 * sc(p.y) && vy < p.y + 12);
       if (ip >= 0) { yapiAc(ip); return; }
       av.tx = cl(wx, 24, WW - 24); av.ty = cl(vy < YT ? YT : vy, YT, YB); av.hedefPlot = -1; av.ins = 0;
@@ -429,6 +438,7 @@
   window.kolonKur = function (t, pi) {
     const st = S(), gez = GZ(st.cur), y = YAPI[t], c = sayi(t), mal = maliyet(t, c);
     let i = -1, md = 1e9; if (pi != null && !gez.plots[pi]) i = pi; else gez.plots.forEach((p, k) => { if (!p) { const dd = Math.abs(POS[k].x - av.x); if (dd < md) { md = dd; i = k; } } });
+    if (turDolu(t)) return toastGoster(`${y.ad}: bu gezegende zaten var. Yükseltmeyi dene.`, 'amber');
     if (i < 0) return toastGoster('Tüm arsalar dolu', 'amber');
     if (st.depo[y.kat] < mal) return toastGoster(`${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik. ${y.ipucu}.`, 'amber');
     if (ekipMesgul()) return toastGoster(`İnşaat ekibi meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır ya da bir bölüm oyna.`, 'amber');
@@ -598,7 +608,7 @@
   const ekipMesgul = () => aktifInsaat() >= ekipSayisi();
   function insaatBaslat(p, i) { p.yolda = 0; const dk = p.dk || insaatDk(i); p.bitis = Date.now() + dk * 60000; p.dk = 0; v3Yaz(); try { toastGoster(`${YAPI[p.t].ad} inşaatı başladı: ${fmtDk(dk)}`, 'sky'); } catch (e) { hataKaydi(e); } if (kolAcik()) yenile(); }
   function insaatGucu(topElement) { // bölüm sonu: toplanan elementlere göre aktif inşaatlar kısalır
-    const dk = Math.max(2, Math.min(14, Math.round(2 + .5 * topElement))); let n = 0; Object.values(S().gez).forEach(g => g.plots.forEach(p => { if (p && p.bitis && p.bitis > Date.now()) { p.bitis -= dk * 60000; n++; } })); if (n) { v3Yaz(); bitisKontrol(); } return n ? dk : 0;
+    const E = ZORLUK.ekonomi, dk = Math.max(E.bolumMin, Math.min(E.bolumMax, Math.round(E.bolumMin + E.bolumK * topElement))); let n = 0; Object.values(S().gez).forEach(g => g.plots.forEach(p => { if (p && p.bitis && p.bitis > Date.now()) { p.bitis -= dk * 60000; n++; } })); if (n) { v3Yaz(); bitisKontrol(); } return n ? dk : 0;
   }
   function bitisKontrol() {
     const st = S(), t = Date.now(); let ch = false;
@@ -665,10 +675,11 @@
     const st = S(), y = YAPI[t], c = sayi(t), mal = maliyet(t, c), var_ = st.depo[y.kat], yeter = var_ >= mal, kt = KAT[y.kat], noksan = yeter ? 0 : mal - var_;
     return `<div class="card kol-yapi" style="margin:0 0 8px"><div class="kol-mini"><canvas width="112" height="112" data-t="${t}"></canvas></div><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span class="sub">${c ? c + ' adet' : ''}</span></div><div class="sub">${y.perk(c + 1)}</div><div class="sub" style="color:${kt.renk}">${y.ipucu}</div></div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="${yeter ? '' : 'opacity:.7'}" onclick="kolonKurPlot('${t}',${pi})"><span style="display:block;line-height:1.1">${yeter ? 'Kur' : 'Eksik'}</span><span style="display:block;font-size:11px;opacity:.85">${mal} ${kt.ad}</span></button><div class="sub" style="width:100%;margin-top:2px">⏱ İnşaat süresi: ${fmtDk(Math.max(1, Math.round(insaatDk(GZ(S().cur).plots.filter(Boolean).length) * (st.avatar === 3 ? .8 : 1))))}</div>${noksan ? `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${noksan} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${noksan},'altin')">${IC.coin} ${noksan * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${noksan},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>` : ''}</div>`;
   }
+  const siradakiYapi = () => SIRA.map(t => [t, ZORLUK.kilit['yapi_' + t]]).filter(a => a[1] && !KA('yapi_' + a[0])).sort((a, b) => a[1] - b[1])[0];
   const ekipBanner = () => { const n = aktifInsaat(), e = ekipSayisi(); return `<div class="sub" style="margin:4px 0 8px;color:${n >= e ? '#fca5a5' : '#86efac'}">🔨 İnşaat ekibi: ${n}/${e} çalışıyor${n >= e ? ' • yeni iş için birini hızlandır ya da bir bölüm oyna (her bölüm inşaatları kısaltır)' : ''}</div>`; };
   function plotIcerik() {
     if (!plotModal) return ''; const st = S(), gez = GZ(st.cur);
-    if (plotModal.tip === 'bos') { if (gez.plots[plotModal.i]) { plotModal = null; return ''; } return `<div class="h2" style="margin:0 0 2px">Ne kuralım?</div>${ekipBanner()}<div class="sub" style="margin-bottom:8px">Bu arsaya bir yapı seç. Karakterin gidip kurar. Elinde: ${Object.keys(KAT).map(k => `<b style="color:${KAT[k].renk}">${st.depo[k]} ${KAT[k].ad}</b>`).join(' • ')}</div><div id="plotMsj" class="sub" style="color:#fca5a5;min-height:0"></div>` + SIRA.filter(t => KA('yapi_' + t)).map(t => yapiKarti(t, plotModal.i)).join('') + SIRA.filter(t => !KA('yapi_' + t)).map(t => `<div class="card" data-noemoji="1" style="opacity:.55;margin:4px 0;display:flex;align-items:center;gap:8px">${window.svgIk ? svgIk('lock', 18) : ''}<span><b>${YAPI[t].ad}</b> <span class="sub">• Bölüm ${ZORLUK.kilit['yapi_' + t]} bitince açılır</span></span></div>`).join('') + `<button class="btn-sec" style="width:100%;height:42px" onclick="kolModalKapat()">Kapat</button>`; }
+    if (plotModal.tip === 'bos') { if (gez.plots[plotModal.i]) { plotModal = null; return ''; } return `<div class="h2" style="margin:0 0 2px">Ne kuralım?</div>${ekipBanner()}<div class="sub" style="margin-bottom:8px">Bu arsaya bir yapı seç. Karakterin gidip kurar. Elinde: ${Object.keys(KAT).map(k => `<b style="color:${KAT[k].renk}">${st.depo[k]} ${KAT[k].ad}</b>`).join(' • ')}</div><div id="plotMsj" class="sub" style="color:#fca5a5;min-height:0"></div>` + SIRA.filter(t => KA('yapi_' + t) && !turDolu(t)).map(t => yapiKarti(t, plotModal.i)).join('') + SIRA.filter(t => !KA('yapi_' + t)).map(t => `<div class="card" data-noemoji="1" style="opacity:.55;margin:4px 0;display:flex;align-items:center;gap:8px">${window.svgIk ? svgIk('lock', 18) : ''}<span><b>${YAPI[t].ad}</b> <span class="sub">• Bölüm ${ZORLUK.kilit['yapi_' + t]} bitince açılır</span></span></div>`).join('') + `<button class="btn-sec" style="width:100%;height:42px" onclick="kolModalKapat()">Kapat</button>`; }
     if (plotModal.tip === 'kart') { const K = { sefer: ['🧭 Keşif seferleri', seferHtml], olay: ['🎁 Olay', olayHtml], dukkan: ['🛒 Malzeme dükkânı', dukkan], eylem: ['🕊 Sessiz köşe', eylemHtml] }[plotModal.f]; if (!K) { plotModal = null; return ''; } return `<div class="h2" style="margin:0 0 8px">${K[0]}</div>${K[1]()}<button class="btn-sec" style="width:100%;height:42px;margin-top:10px" onclick="kolModalKapat()">Kapat</button>`; }
     const p = gez.plots[plotModal.i]; if (!p || (!p.born && !p.bitis)) { plotModal = null; return ''; }
     return `<div class="h2" style="margin:0 0 6px">${YAPI[p.t].ad}${p.born ? '' : ' (inşaat)'}</div>${ekipBanner()}${yapiSatirHtml(plotModal.i)}${p.t === 'ev' && p.born ? `<button class="btn-pri" style="width:100%;height:44px;margin-bottom:8px" onclick="evGir(${plotModal.i})">🏠 Eve gir</button>` : ''}<button class="btn-sec" style="width:100%;height:42px" onclick="kolModalKapat()">Kapat</button>`;

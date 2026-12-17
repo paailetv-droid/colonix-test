@@ -14,9 +14,18 @@ const ZORLUK_VARSAYILAN = {
   },
   dusme: { ilk2: 780, sonra: 640, dusus: 9, taban: 240, duello: 560, rahatCarpan: 1.3 }, // ms/satır: max(taban, (b≤2 ? ilk2 : sonra) - dusus·(b-1)); rahat kip ×rahatCarpan
   yabanci: [[4, 0, 0], [6, 8, 1], [9, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-4. bölümde yabancı YOK (kademeli tanıtım)
-  kademe: { meteor: 3, kalkan: 3, yabanci: 5, sera: 5, koloni: 5, karaDelik: 7, ruzgar: 15, sis: 20, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
+  kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 5, karaDelik: 7, ruzgar: 15, sis: 20, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
+  ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
+    insaatDk: [4, 8, 15, 30, 55, 90, 150, 240], // n. yapının inşaat süresi (dk)
+    hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok
+    bolumMin: 1, bolumK: 0.25, bolumMax: 4,      // bölüm sonu: her inşaattan clamp(1 + 0.25 × element, 1, 4) dk düşer
+    bolumAltin: 25, ilkGunAltin: 30,             // bölüm kazancı round(25 × (sıraÇarpanı − 1)); günün ilk galibiyeti +30
+    komboAltin: 1, komboTavan: 3,                // kombo ≥3: +1…+3 altın
+    ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
+    hedefAltin: 2, seri: [10, 15, 20, 25, 30, 40, 75]
+  },
   kilit: { koloni: 5, yapi_ev: 5, yapi_bahce: 6, gunluk: 6, sir: 7, telsiz: 8, yapi_gol: 8, yapi_panel: 9, kolonim: 9, mekik: 10, stil: 10, arsiv: 12, etkinlik: 12, yapi_kule: 12, yapi_sera: 14, teleskop: 15 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
-  meteor: { ilk: 3, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 4.5, ilkBekle: [0, 0, 0, 40, 50], tekBolum: 4 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum bölümde en çok 1 meteor
+  meteor: { ilk: 4, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 4.5, ilkBekle: [0, 0, 0, 0, 40, 50], tekBolum: 6 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum bölümde en çok 1 meteor
   sera: { yabanciBasina: 3 },                           // yabancı element patlayınca sera +yabanciBasina (hücre başına)
   ozel: { ilk: 15, periyot: 5, ruzgarAralik: [7, 10], ruzgarSikAralik: [4.5, 7], ruzgarSikK: 5, ruzgarUyariSn: 1.1 }, // özel bölüm: her `periyot`. bölüm (rüzgâr/sis); k ≥ ruzgarSikK'da rüzgâr sık
   tas: { ilkBolum: 25, periyot: 5, taban: 3, artisPeriyot: 5, ust: 7, altSatirMax: 5, odulAltin: 5, odulSn: 3 } // taş bölümleri: ilkBolum, sonra her `periyot`; sayı = min(ust, taban + ⌊(b-ilkBolum)/artisPeriyot⌋)

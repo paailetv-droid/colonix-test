@@ -88,7 +88,7 @@ function gunlukOdul() {
   const dun = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
   if (v3.seri.t === bugunStr()) return toastGoster('Bugünün ödülünü aldın');
   v3.seri = { t: bugunStr(), n: v3.seri.t === dun ? v3.seri.n + 1 : 1 };
-  const g = [20, 30, 40, 50, 60, 80, 150][(v3.seri.n - 1) % 7] * (gecisAktif() ? 2 : 1); oyunDurumu.altin += g; toastGoster(`🎁 ${v3.seri.n}. gün serisi: +${g} altın`); kaydet(); navGit('magaza');
+  const g = ZORLUK.ekonomi.seri[(v3.seri.n - 1) % 7] * (gecisAktif() ? 2 : 1); oyunDurumu.altin += g; toastGoster(`🎁 ${v3.seri.n}. gün serisi: +${g} altın`); kaydet(); navGit('magaza');
 }
 function esyaIslem(i) {
   const [tur, ad, f, v] = GOR[i];

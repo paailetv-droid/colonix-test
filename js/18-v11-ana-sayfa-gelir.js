@@ -73,7 +73,7 @@
     if (t === iso(-1)) n = v3.seri.n + 1;
     else if (t === iso(-2) && v.freeze > 0 && v3.seri.n > 0) { v.freeze--; n = v3.seri.n + 1; toastGoster('Seri koruma kullanıldı, serin devam ediyor'); }
     v3.seri = { t: iso(), n };
-    const g = [20, 30, 40, 50, 60, 80, 150][(n - 1) % 7] * (gecisAktif() ? 2 : 1); oyunDurumu.altin += g; v11Xp(10);
+    const g = ZORLUK.ekonomi.seri[(n - 1) % 7] * (gecisAktif() ? 2 : 1); oyunDurumu.altin += g; v11Xp(10);
     toastGoster(`${n}. gün serisi: +${g} altın`); kay(); yenile();
   };
   window.seriKoruAl = function () { const v = V(); if (v.freeze >= 2) return toastGoster('En fazla 2 seri korumaya sahip olabilirsin'); if (oyunDurumu.altin < 60) return toastGoster('Yetersiz altın', 'rose'); oyunDurumu.altin -= 60; v.freeze++; kay(); toastGoster('Seri koruma eklendi'); yenile(); };
@@ -111,7 +111,8 @@
       if (!kombo3 && oyunDurumu.maxKombo >= 3) { kombo3 = true; v11Ev('combo'); }
       if (v.seen == null) { v.seen = v3.kesif.slice(); kay(); }
       else if (v3.kesif.length > v.seen.length) { const yeni = v3.kesif.filter(e => !v.seen.includes(e)); v.seen = v3.kesif.slice(); yeni.forEach(e => kuyruk.push(e)); v11Ev('elem', yeni.length); v11Xp(25 * yeni.length); }
-      if (kuyruk.length && oyunDurumu.aktifEkran !== 'game' && !$id('kutlama11')) kutla(kuyruk.shift());
+      if (oyunDurumu.aktifEkran === 'blackhole' && $id('kutlama11')) $id('kutlama11').remove(); // yenilgide keşif kartı çıkmaz; kuyrukta bekler
+      if (kuyruk.length && oyunDurumu.aktifEkran === 'life' && !$id('kutlama11')) kutla(kuyruk.shift()); // yalnız bölüm kazanılınca
       SETS.forEach((s, i) => { if (!v.sets.includes(i) && !v.bil && s[1].every(e => v3.kesif.includes(e))) { toastGoster(s[0] + ' koleksiyonu tamamlandı. Görevler sekmesinden ödülü al', 'sky'); } });
       if ($id('v11Sure')) { const k = Math.max(0, v.st + 48 * 36e5 - Date.now()); $id('v11Sure').textContent = Math.floor(k / 36e5) + ':' + String(Math.floor(k / 6e4) % 60).padStart(2, '0') + ':' + String(Math.floor(k / 1e3) % 60).padStart(2, '0'); if (k <= 0) yenile(); }
     } catch (e) { hataKaydi(e); }
