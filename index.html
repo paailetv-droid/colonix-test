@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ColoniX</title><meta name="theme-color" content="#070614"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="claude:search" content="ColoniX: kimya elementleriyle oynanan uzay temalı mobil blok bulmaca oyunu. Hedef elementleri topla, gezegenlere yaşam getir, yörüngede yüksel. Tetris benzeri.">
+  <link rel="stylesheet" href="css/fontlar.css"><link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/oyun.css">
+<link rel="stylesheet" href="css/tayf.css">
+</head>
+<body>
+
+  <div id="kozmosKasa" class="kozmos-kasa px-2.5 pt-2 pb-2.5">
+    <!-- Arka Plan Sıcak Nebula, Gezegenler ve Yıldız Tuvali -->
+    <canvas id="nebulaKanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- =====================================================================
+         1. EKRAN: GİRİŞ EKRANI (AMBLEM + GEZEGEN SEÇİMİ + BAŞLA / HEMEN OYUNA GİR)
+    ====================================================================== -->
+    <section id="ekranSplash" class="katman-acik absolute inset-0 z-40 flex-col" style="padding:12px 16px 84px;gap:12px;overflow-y:auto">
+  <div class="hidden"><span class="pill"></span><span id="btnSplashMuzik"></span><span id="splashMuzikIkon"></span><span id="splashMuzikYazi"></span><span id="splashAltin"></span><span id="gezegenKart0"></span><span id="gezegenKart1"></span><span id="gezegenKart2"></span><span id="gezegenKart3"></span><button id="btnBaslaAkis"></button><button id="btnHemenOyunaGir"></button></div>
+  <div id="v11Ust" style="display:flex;align-items:center;gap:8px">
+    <button onclick="ayarlariAc()" class="ibtn" aria-label="Ayarlar"><span data-ik="settings" data-s="22"></span></button>
+    <div style="flex:1"></div>
+    <button id="v11SeriChip" class="chip" style="position:relative" onclick="v11SeriAc()" aria-label="Seri"></button>
+    <span class="chip"><span data-ik="flask" data-s="18"></span> <b id="mEl">0/118</b></span><span class="chip"><span data-ik="coin" data-s="18"></span> <b id="mAltin">120</b></span>
+  </div>
+  <div style="display:none"><div id="baslikTaslar"></div><b id="splashBolum">1</b></div>
+  <div id="v11Ana" style="display:flex;flex-direction:column;gap:10px"></div>
+</section>
+<!-- =====================================================================
+         2. EKRAN: 8 YÖRÜNGELİ GÜNLÜK TURNUVA EKRANI
+    ====================================================================== -->
+    <section id="ekranTournament" class="katman-kapali absolute inset-0 z-40 bg-[#080614]/85 flex-col justify-between p-4 text-center">
+      <canvas id="turnuvaTuval" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+      <div class="relative z-10 flex items-center justify-between gap-2">
+        <span class="sicak-cam px-3 py-1.5 rounded-2xl text-xs font-black text-amber-200">
+          🏆 Günlük Sıralama (simülasyon)
+        </span>
+        <button type="button" onclick="muzikAcKapat()"
+          class="lingo-btn lingo-altin px-3 py-1.5 rounded-2xl text-xs font-black">
+          🎵 Müzik
+        </button>
+      </div>
+
+      <div class="relative z-10 mt-auto flex flex-col gap-2">
+        <div class="sicak-cam rounded-2xl p-3 text-left">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-black uppercase tracking-wider text-emerald-300">
+              1–8. Sıra Yörüngede Kalır
+            </span>
+            <span class="text-[11px] font-black text-rose-300">9+ Sıra → Kara Delik</span>
+          </div>
+          <p class="text-xs font-semibold text-amber-50/90 leading-snug mb-2">
+            Güneş çevresinde yalnızca <strong class="text-amber-300">8 yörünge</strong> bulunur. Günlük turnuvada ilk 8 sıradaki gezegenler yörünge çarpanı kazanır; <strong class="text-rose-300">9. sıradan sonrası</strong> sıralamada gösterilmez ve kara deliğe düşer.
+          </p>
+
+          <div id="turnuvaSiralamaKutusu" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="oyunuHemenBaslat()"
+            class="lingo-btn lingo-cam py-3 rounded-2xl text-xs font-black text-amber-100">
+            Oyuna Geç
+          </button>
+          <button type="button" onclick="ekranGecis('orbit')"
+            class="lingo-btn lingo-yesil py-3 rounded-2xl font-black text-xs">
+            Devam Et →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. EKRAN: GÜNEŞ YÖRÜNGESİ TANITIM SİMÜLASYONU (6 SANİYE)
+    ====================================================================== -->
+    <section id="ekranOrbit" class="katman-kapali absolute inset-0 z-40 bg-[#080614]/85 flex-col justify-between p-4 text-center">
+      <canvas id="yorungeTuval" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+      <div class="relative z-10 flex items-center justify-between gap-2">
+        <span id="orbitGezegenEtiket" class="sicak-cam px-3 py-1.5 rounded-2xl text-xs font-black text-amber-200">
+          Kepler-452b • Güneş Yörüngesi
+        </span>
+        <button id="btnOrbitGec" type="button" onclick="ekranGecis('rules')"
+          class="lingo-btn lingo-altin px-3 py-1.5 rounded-2xl text-xs font-black">
+          Geç →
+        </button>
+      </div>
+
+      <div class="relative z-10 mt-auto sicak-cam rounded-2xl p-3.5 text-left">
+        <div class="flex items-center justify-between text-xs font-black mb-1">
+          <span id="orbitAsamaBaslik" class="text-amber-300">1 / 3 • Güneş ve Dünya Yörüngesi</span>
+          <span id="orbitZamanEtiket" class="text-slate-200 tabular-nums">0.0 / 6.0 sn</span>
+        </div>
+        <p id="orbitAciklama" class="text-xs font-semibold text-amber-50/90 leading-snug mb-2">
+          Güneş'in altın ışıkları, mavi Dünya ve hedef gezegenin yörüngesinden geçerek yaşam kuşağına yaklaşıyoruz...
+        </p>
+        <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden">
+          <div id="orbitCubuk" class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400 transition-all duration-100" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. EKRAN: KURALLAR EKRANI (GIF GİBİ CANLI OYUN GÖRSELLİ SİMÜLASYON)
+    ====================================================================== -->
+    <section id="ekranRules" class="katman-kapali absolute inset-0 z-40 flex-col justify-between p-3.5 bg-gradient-to-b from-[#170e33]/95 via-[#0e0a24]/98 to-[#070512]/99">
+      <div class="flex items-center justify-between">
+        <span id="kuralGezegenRozet" class="sicak-cam px-3 py-1 rounded-2xl text-xs font-black text-amber-200">
+          Kepler-452b • Görev Kuralları
+        </span>
+        <span class="sicak-cam px-3 py-1 rounded-2xl text-xs font-black text-emerald-300">03:00 Süre</span>
+      </div>
+
+      <div class="my-auto space-y-2">
+        <div class="text-center">
+          <h2 class="font-display text-xl font-black text-white">Görev Kuralları</h2>
+          <p class="text-[11px] font-semibold text-amber-100/80">Oynamadan önce kuralları canlı görsel sahnede incele:</p>
+        </div>
+
+        <!-- GIF Döngülü Canlı Kural Sahnesi (Gerçek Kristal Taşlar & Aksiyonlar) -->
+        <div class="sicak-cam rounded-2xl p-2.5">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span id="gifKuralBaslik" class="text-base text-xs font-black text-emerald-300 truncate">
+              GIF 1/4 • Çoğunluk Hedef Toplama
+            </span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="gifKuralDegistir(-1)" class="lingo-btn lingo-cam px-2 py-0.5 rounded-lg text-xs font-black">◀</button>
+              <button type="button" onclick="gifKuralDegistir(1)" class="lingo-btn lingo-altin px-2.5 py-0.5 rounded-lg text-[11px] font-black">Sonraki ▶</button>
+            </div>
+          </div>
+          <canvas id="gifKuralKanvas" width="340" height="300" class="w-full rounded-xl bg-[#080616] border border-amber-300/25 block"></canvas>
+          <p id="gifKuralAciklama" class="text-base font-bold text-amber-50 mt-1.5 leading-snug">
+            Satır/sütunda iki hedef varsa hangisi fazlaysa o sayı kadar hanesine eklenir (ör. Li &amp; B).
+          </p>
+        </div>
+
+        <!-- 4 Temel Kural Özeti -->
+        <div class="hidden grid-cols-1 gap-1.5 text-[11px] font-semibold text-amber-50/95">
+          <div class="sicak-cam rounded-xl px-2.5 py-2 flex items-start gap-2">
+            <span class="w-5 h-5 rounded-lg bg-sky-500/25 border border-sky-400/50 text-sky-200 flex items-center justify-center font-black shrink-0 text-[11px]">1</span>
+            <p class="leading-snug">
+              <strong class="text-white font-black">0/5 → 20/20 Hedef:</strong> İlk 5 bölüm <strong id="kuralHedefMetin" class="text-emerald-300">0/5</strong> başlar; sonraki bölümlerde 20/20'ye çıkar. İki hedef varsa çoğunlukta olanın hanesine o kadar eklenir.
+            </p>
+          </div>
+
+          <div class="sicak-cam rounded-xl px-2.5 py-2 flex items-start gap-2">
+            <span class="w-5 h-5 rounded-lg bg-rose-500/25 border border-rose-400/50 text-rose-200 flex items-center justify-center font-black shrink-0 text-[11px]">2</span>
+            <p class="leading-snug">
+              <strong class="text-white font-black">Sera Alarmı:</strong> Hedef dışı elementler tahtada biriktikçe sera bozulur. Sera çökerse koloninden bir yapı hasar alır, onarmak için kolonine git.
+            </p>
+          </div>
+
+          <div class="sicak-cam rounded-xl px-2.5 py-2 flex items-start gap-2">
+            <span class="w-5 h-5 rounded-lg bg-amber-500/25 border border-amber-400/50 text-amber-200 flex items-center justify-center font-black shrink-0 text-[11px]">3</span>
+            <p class="leading-snug">
+              <strong class="text-white font-black">Yardımcı Meteor &amp; Fırlatma:</strong> Farklı elementler doldukça yardımcı meteor düşer. Hedef dışı elementleri sınırsız fırlatabilirsin; hedef element fırlatılamaz.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnOyunaGir" type="button" onclick="oyunuHemenBaslat()"
+        class="lingo-btn lingo-yesil w-full py-3.5 rounded-2xl font-display font-black text-base tracking-wide">
+        OYUNA GİR
+      </button>
+    </section>
+
+    <!-- =====================================================================
+         5. EKRAN: ANA OYUN (100dvh - 8x12 SICAK KOZMİK TAHTA)
+    ====================================================================== -->
+    <div id="ekranGame" class="katman-kapali relative z-10 w-full h-full flex-col justify-between">
+      <!-- Kompakt Üst HUD -->
+      <header class="relative z-20 flex flex-col shrink-0" style="gap:8px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button type="button" onclick="ekranGecis('splash')" class="chip" style="flex:1;min-width:0;justify-content:flex-start" aria-label="Ana menü"><span style="flex:none;display:flex;color:var(--sun)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></svg></span><span id="hudGezegenAd" class="truncate">Kepler-452b • B1</span></button>
+          <button id="btnHudMuzik" type="button" onclick="muzikAcKapat()" aria-label="Müzik aç kapat" class="ibtn"><span data-ik="music" data-s="20"></span></button>
+          <button id="btnHudAyarlar" type="button" onclick="ayarlariAc()" aria-label="Ayarlar" class="ibtn"><span data-ik="settings" data-s="20"></span></button>
+        </div>
+        <div id="hudStats" style="display:flex;gap:8px">
+          <div class="chip"><span data-ik="clock" data-s="18"></span> <b id="hudSure" class="tabular-nums">03:00</b></div>
+          <div class="chip"><span data-ik="coin" data-s="18"></span> <b id="hudAltin" class="tabular-nums">120</b></div>
+        </div>
+        <div class="card" style="padding:10px;margin:0">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div id="hudHedefler" style="display:flex;gap:12px;flex:1;min-width:0"></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px;border-left:1px solid var(--line);padding-left:10px"><span id="siradakiEtiket" class="sub" style="font-size:11px">Sıradaki</span><canvas id="siradakiTuval" width="44" height="24" style="width:44px;height:24px"></canvas></div>
+          </div>
+          <div style="margin-top:10px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px" class="sub"><span>Sera dengesi</span><span id="hudSeraMetin" style="font-weight:700;color:var(--ion)">Güvenli</span></div>
+            <div class="sera-bar" style="position:relative;background:var(--ink)"><i style="width:68%;background:var(--ion)"></i><i style="width:17%;background:var(--sun)"></i><i style="width:15%;background:var(--neb)"></i><div id="hudSeraIbre" style="position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;border-radius:2px;background:var(--star);transition:left .2s;left:4%"></div></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Merkez: 8x12 Oyun Tahtası -->
+      <main id="tahtaAlani" class="relative z-10 flex-1 min-h-0 w-full flex items-center justify-center py-1">
+        <div id="tahtaCerceve" class="relative tahta-cerceve cerceve-guvenli rounded-2xl border-2 overflow-hidden">
+          <canvas id="tahtaKanvas"></canvas>
+
+          <!-- Yardımcı Meteor Uyarısı -->
+          <div id="meteorUyariBanner" class="katman-kapali absolute top-2 inset-x-2 rounded-xl bg-amber-500/95 border-2 border-white px-2.5 py-1.5 flex-col text-center shadow-xl z-20">
+            <div class="text-xs font-black text-slate-950"><span id="mtBaslik">☄️ METEOR</span> (<span id="meteorKalanSn">3.0</span> sn)</div>
+            <div class="text-[10px] font-extrabold text-slate-950/90"><span id="mtAlt"></span></div>
+          </div>
+
+          <!-- Anlık Bildirim -->
+          <div id="toastKutusu" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute top-12 inset-x-2 text-center z-20">
+            <span id="toastMetni" class="inline-block px-3 py-1 rounded-full text-xs font-black bg-[#0c081d]/95 border border-amber-400/70 text-amber-100 shadow-lg"></span>
+          </div>
+
+          <!-- Kalkan / Kara Delik Hak Yenileme Modalı -->
+          <div id="hakYenilePencere" class="katman-kapali absolute inset-0 bg-[#080514]/92 backdrop-blur-md flex-col items-center justify-center p-4 text-center z-30">
+            <div id="yenileSimge" class="text-3xl mb-1">🛡️</div>
+            <h3 id="yenileBaslik" class="text-base font-black text-white mb-1">Kalkan Hakkı Bitti</h3>
+            <p class="text-xs font-semibold text-amber-100/85 mb-3 max-w-[220px]">
+              Reklam izleyerek veya altınınla hemen yeni hak kazanabilirsin.
+            </p>
+
+            <div class="flex flex-col gap-2 w-full max-w-[210px]">
+              <button type="button" onclick="odulluReklamAc()"
+                class="lingo-btn lingo-yesil py-2.5 px-3 rounded-2xl text-xs font-black">
+                🎬 Reklam İzle (Yeni Hak)
+              </button>
+              <button type="button" onclick="altinlaHakAl()"
+                class="lingo-btn lingo-altin py-2.5 px-3 rounded-2xl text-xs font-black">
+                ✦ 30 Altın ile Yenile
+              </button>
+              <button type="button" onclick="hakYenileKapat()" class="mt-1 text-xs font-bold text-slate-300 underline">
+                Vazgeç
+              </button>
+            </div>
+
+            <div id="reklamSayacKutusu" class="katman-kapali mt-3 w-full max-w-[210px] p-2.5 rounded-2xl bg-slate-900 border border-amber-400/45 flex-col">
+              <div class="text-xs font-bold text-amber-300 mb-1">Ödüllü Reklam Oynatılıyor...</div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="reklamCubugu" class="h-full bg-amber-400 transition-all duration-100" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Alt Lingo Büyük Butonlu Kontrol Çubuğu -->
+      <footer class="relative z-20 flex flex-col shrink-0" style="gap:8px">
+        <div style="display:flex;gap:8px">
+          <button id="btnKalkan" type="button" onclick="kalkanEtkinlestir()" class="pw"><span data-ik="shield" data-s="20"></span><span id="txtKalkan">Kalkan (1)</span></button>
+          <button id="btnKaraDelik" type="button" onclick="karaDelikSatirSil()" class="pw"><span data-ik="hole" data-s="20"></span><span id="txtKaraDelik">Kara delik (1)</span></button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button id="btnSol" type="button" aria-label="Sola" class="ctl"><span data-ik="left" data-s="22"></span><span>Sol</span></button>
+          <button id="btnDondur" type="button" onclick="parcaDondur()" aria-label="Döndür" class="ctl"><span data-ik="rot" data-s="22"></span><span>Döndür</span></button>
+          <button id="btnIndir" type="button" onclick="parcaHizliBirak()" aria-label="İndir" class="ctl pri"><span data-ik="down" data-s="22"></span><span>İndir</span></button>
+          <button id="btnSag" type="button" aria-label="Sağa" class="ctl"><span data-ik="right" data-s="22"></span><span>Sağ</span></button>
+          <button id="btnFirlat" type="button" onclick="parcayiUzayaFirlat()" aria-label="Fırlat" class="ctl sun"><span data-ik="rocket" data-s="22"></span><span>Fırlat</span></button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- =====================================================================
+         6. KAYBETME SİMÜLASYONU: KARA DELİK VAKUM SAHNESİ + SINIRSIZ İKİNCİ ŞANS
+    ====================================================================== -->
+    <section id="ekranKaraDelik" class="katman-kapali absolute inset-0 z-50 bg-[#06040f]/97 flex-col justify-between p-5 text-center">
+      <canvas id="karaDelikTuval" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+      <div class="relative z-10 mt-3 flex flex-col items-center gap-1.5">
+        <span class="sicak-cam px-3 py-1 rounded-full text-xs font-black text-rose-200">
+          ⚠️ KARA DELİK VAKUMU AKTİF
+        </span>
+        <span id="karaDelikSayacYazi" class="text-xs font-black text-amber-300 tabular-nums">
+          Olay Ufku Vakumu: 0.0 / 6.5 sn
+        </span>
+      </div>
+
+      <div id="karaDelikSonucKart" class="katman-kapali relative z-10 sicak-cam rounded-3xl p-5 border border-rose-500/45 max-w-[325px] w-full mx-auto flex-col">
+        <h2 class="text-xl font-black text-white mb-1.5">Kara Deliğe Çekildin</h2>
+        <p id="karaDelikNeden" class="text-xs font-semibold text-amber-100/90 leading-relaxed mb-4">
+          Süre doldu ve kara delik gezegenini yörüngeden çekti.
+        </p>
+
+        <div id="ikinciSansReklamAlani" class="katman-kapali mb-3.5 p-3 rounded-2xl bg-slate-900/95 border border-amber-400/50 flex-col">
+          <div class="flex items-center justify-between text-xs font-black text-amber-300 mb-1.5">
+            <span>🎬 Ödüllü Reklam Oynatılıyor...</span>
+            <span id="ikinciSansKalanSn" class="tabular-nums">3 sn</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="ikinciSansCubuk" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-100" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="karaDelikDugmeleri" class="flex flex-col gap-2">
+          <button type="button" onclick="ikinciSansBaslat()"
+            class="lingo-btn lingo-yesil w-full py-3.5 px-3 rounded-2xl font-black text-xs tracking-wide">
+            🎬 Reklam İzle — İkinci Şans
+          </button>
+          <button type="button" onclick="oyunuHemenBaslat()"
+            class="lingo-btn lingo-cam w-full py-2.5 rounded-2xl text-xs font-black text-slate-100">
+            ↻ Yeniden Başla
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. KAZANMA SİMÜLASYONU: 12 SANİYELİK CANLI GEZEGEN YOLCULUĞU
+    ====================================================================== -->
+    <section id="ekranYasam" class="katman-kapali absolute inset-0 z-50 bg-[#070512] flex-col justify-between p-5 text-center">
+      <canvas id="yasamTuval" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+      <div class="relative z-10 mt-2">
+        <span class="sicak-cam inline-block px-3 py-1 rounded-full text-xs font-black text-emerald-300 mb-1.5">
+          ✨ YAŞAM BAŞLADI • +60 ALTIN
+        </span>
+        <h2 id="yasamGezegenBaslik" class="font-display text-2xl font-black text-white drop-shadow">Kepler-452b Canlandı!</h2>
+        <p id="yasamAciklamaYazi" class="text-xs font-bold text-amber-100 mt-1">
+          Sıcak gün ışığı altında okyanuslar parlıyor, kıyı ovaları yeşeriyor...
+        </p>
+      </div>
+
+      <div class="relative z-10 sicak-cam rounded-2xl p-3 max-w-[305px] w-full mx-auto">
+        <div class="flex items-center justify-between text-xs font-black mb-1.5">
+          <span class="text-emerald-300">Canlılık: %<span id="yasamYuzdeDeger">0</span></span>
+          <span id="yasamZamanEtiket" class="text-amber-200 tabular-nums">0.0 / 12.0 sn</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-950 overflow-hidden">
+          <div id="yasamIlerlemeCubuk" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400 transition-all duration-100" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="relative z-10 flex gap-2">
+        <button type="button" onclick="ekranGecis('splash')" aria-label="Ana menü" class="lingo-btn lingo-cam px-3 py-3 rounded-2xl text-amber-100 flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></svg></button>
+        <button type="button" onclick="yasamSahnesiniSifirla()"
+          class="lingo-btn lingo-cam px-4 py-3 rounded-2xl text-xs font-black text-amber-100">
+          ↻ Tekrar
+        </button>
+        <button type="button" onclick="sonrakiGezegeneIlerle()"
+          class="lingo-btn lingo-yesil flex-1 py-3 rounded-2xl font-black text-xs tracking-wide">
+          Sonraki Gezegen →
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. AYARLAR MODALI (⚙️)
+    ====================================================================== -->
+    <div id="ekranAyarlar" class="katman-kapali absolute inset-0 z-50 bg-[#06040f]/90 backdrop-blur-md items-center justify-center p-4">
+      <div class="w-full max-w-[335px] sicak-cam rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between border-b border-amber-200/15 pb-2.5">
+          <h3 class="font-display text-base font-black text-white">⚙️ Ayarlar</h3>
+          <button type="button" onclick="ayarlariKapat()" class="lingo-btn lingo-altin w-8 h-8 rounded-xl text-xs font-black">✕</button>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-950/80 border border-amber-200/10">
+            <div>
+              <div class="font-black text-white">🎼 Oyun müziği</div>
+              <div class="text-[11px] text-amber-100/70">Arka plan müziğini aç veya kapat</div>
+            </div>
+            <button id="ayarBtnMuzik" type="button" onclick="muzikAcKapat()" class="lingo-btn px-3.5 py-1.5 rounded-xl font-black"></button>
+          </div>
+
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-950/80 border border-amber-200/10">
+            <div>
+              <div class="font-black text-white">🔊 Ses Efektleri</div>
+              <div class="text-[11px] text-amber-100/70">Kristal patlama, fırlatma ve uyarılar</div>
+            </div>
+            <button id="ayarBtnEfekt" type="button" onclick="efektAcKapat()" class="lingo-btn px-3.5 py-1.5 rounded-xl font-black"></button>
+          </div>
+
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-950/80 border border-amber-200/10">
+            <div>
+              <div class="font-black text-white">📳 Titreşim</div>
+              <div class="text-[11px] text-amber-100/70">Dokunsal geri bildirim</div>
+            </div>
+            <button id="ayarBtnTitresim" type="button" onclick="titresimAcKapat()" class="lingo-btn px-3.5 py-1.5 rounded-xl font-black"></button>
+          </div>
+
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-950/80 border border-amber-200/10">
+            <div>
+              <div class="font-black text-white">🌿 Rahat Akış</div>
+              <div class="text-[11px] text-amber-100/70">Düşme hızını sakin ve sabit tutar</div>
+            </div>
+            <button id="ayarBtnRahat" type="button" onclick="rahatAkisAcKapat()" class="lingo-btn px-3.5 py-1.5 rounded-xl font-black"></button>
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+  </div>
+
+  <script src="js/00-zorluk.js"></script>
+  <script src="js/01-temel.js"></script>
+  <script src="js/02-muzik-motoru.js"></script>
+  <script src="js/03-durum-ekran.js"></script>
+  <script src="js/04-oyun-mantigi.js"></script>
+  <script src="js/05-sahneler.js"></script>
+  <script src="js/06-cizim-hud.js"></script>
+  <script src="js/07-dongu-girdi.js"></script>
+  <script src="js/10-v3-kayit-kancalar-menu.js"></script>
+  <script src="js/11-v4-gorsel-kurallar.js"></script>
+  <script src="js/12-v5-muzik-menu.js"></script>
+  <script src="js/13-v6-ses-magaza-intro.js"></script>
+  <script src="js/14-v7-v8-muzik-sahneler.js"></script>
+  <script src="js/15-v9-v10-ad-siralama-egitim.js"></script>
+  <script src="js/16-v12-derin-uzay-muzik.js"></script>
+  <script src="js/17-v11-tayf-arayuz.js"></script>
+  <script src="js/18-v11-ana-sayfa-gelir.js"></script>
+  <script src="js/19-v12-bolum-sistemi.js"></script>
+  <script src="js/20-v12-uzay-sekansi.js"></script>
+  <script src="js/21-v13-tepkimeler.js"></script>
+  <script src="js/22-v14-harita-duello.js"></script>
+  <script src="js/23-v15-duvar-kagidi.js"></script>
+  <script src="js/24-v29-koloni-ses.js"></script>
+  <script src="js/25-v21-koloni-dunyasi.js"></script>
+  <script src="js/26-v22-galaksi-haritasi.js"></script>
+  <script src="js/27-v23-oyun-kara-delik.js"></script>
+  <script src="js/28-faz2-guc-ipucu.js"></script>
+  <script src="js/29-faz3-ux.js"></script>
+  <script src="js/30-faz3-ogretici.js"></script>
+  <script src="js/31-faz4-yayin-odeme.js"></script>
+  <script src="js/32-faz4-analitik.js"></script>
+  <script src="js/33-faz25-ozel-bolum.js"></script>
+  <script src="js/34-faz5-pil-juice.js"></script>
+  <script src="js/35-faz2-tas-engel.js"></script>
+  <script src="js/36-zorluk-paneli.js"></script>
+  <script src="js/37-mekanik-kartlari.js"></script>
+  <script src="js/37b-teleskop.js"></script>
+  <script src="js/37c-arsiv.js"></script>
+  <script src="js/37d-profil.js"></script>
+  <script src="js/37e-telsiz.js"></script>
+  <script src="js/37f-ziyaret.js"></script>
+  <script src="js/37g-gunluk.js"></script>
+  <script src="js/37h-kolonim.js"></script>
+  <script src="js/37i-ilk-adimlar.js"></script>
+  <script src="js/37j-stil.js"></script>
+  <script src="js/37k-erisim-kalite.js"></script>
+  <script src="js/37l-etkinlik.js"></script>
+  <script src="js/37m-kilitler.js"></script>
+  <script src="js/38-erisilebilirlik.js"></script>
+  <script src="js/39-dil-en.js"></script>
+  <script src="js/39-dil-en-oyun.js"></script>
+  <script src="js/39-dil-en-bilgi.js"></script>
+  <script src="js/39-dil-en-koloni.js"></script>
+  <script src="js/40-dil.js"></script>
+
+
+</body>
+</html>

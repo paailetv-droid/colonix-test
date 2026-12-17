@@ -1,0 +1,41 @@
+/* ColoniX — Zorluk ayar tablosu (TEK YER)
+   Klasik betik: tüm js/*.js dosyaları index.html'deki sırayla TEK ortak kapsamda çalışır (modül değil).
+   Oyunun denge sayıları burada; formüller bu tablodan okur (çağrı anında, bu yüzden değişiklik hemen etki eder).
+   Varsayılanlar eski sabitlerle BİREBİR aynıdır (tests/zorluk.js bunu 60 bölüm için doğrular).
+   Geliştirme sürümünde: zorlukAyarla('sure.carpanUst', 1.3) / zorlukSifirla() / zorlukTablosu(30); telefonda Ayarlar → "Zorluk" paneli.
+   Üretim sürümünde override'lar yok sayılır. */
+const ZORLUK_VARSAYILAN = {
+  hedef: { taban: 15, artis: 0.8, ust: 40 },            // bölüm hedef eşiği: min(ust, taban + ⌊(b-1)·artis⌋) — her iki elementten bu kadar adet
+  sure: {                                               // süre = min(ust·K, max(alt·K, eşik · parçaBaşınaSn · pay · K))
+    carpanUst: 1.5, carpanArtis: 0.1,                   //   K = min(carpanUst, 1 + carpanArtis·(b-1))  (çoğunluk kuralını dengeler)
+    tppBas: 4.2, tppDusus: 0.05, tppTaban: 2.6,         //   parça başına saniye: max(tppTaban, tppBas - tppDusus·(b-1))
+    payBas: 1.8, payDusus: 0.02, payTaban: 1.25,        //   güvenlik payı: max(payTaban, payBas - payDusus·(b-1))
+    ust: 260, altIlk3: 150, alt: 100                    //   sınırlar (K ile çarpılır); altIlk3: bölüm ≤3 için alt sınır
+  },
+  dusme: { ilk2: 780, sonra: 640, dusus: 9, taban: 240, duello: 560, rahatCarpan: 1.3 }, // ms/satır: max(taban, (b≤2 ? ilk2 : sonra) - dusus·(b-1)); rahat kip ×rahatCarpan
+  yabanci: [[4, 0, 0], [6, 8, 1], [9, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-4. bölümde yabancı YOK (kademeli tanıtım)
+  kademe: { meteor: 3, kalkan: 3, yabanci: 5, sera: 5, koloni: 5, karaDelik: 7, ruzgar: 15, sis: 20, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
+  kilit: { koloni: 5, yapi_ev: 5, yapi_bahce: 6, gunluk: 6, sir: 7, telsiz: 8, yapi_gol: 8, yapi_panel: 9, kolonim: 9, mekik: 10, stil: 10, arsiv: 12, etkinlik: 12, yapi_kule: 12, yapi_sera: 14, teleskop: 15 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
+  meteor: { ilk: 3, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 4.5, ilkBekle: [0, 0, 0, 40, 50], tekBolum: 4 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum bölümde en çok 1 meteor
+  sera: { yabanciBasina: 3 },                           // yabancı element patlayınca sera +yabanciBasina (hücre başına)
+  ozel: { ilk: 15, periyot: 5, ruzgarAralik: [7, 10], ruzgarSikAralik: [4.5, 7], ruzgarSikK: 5, ruzgarUyariSn: 1.1 }, // özel bölüm: her `periyot`. bölüm (rüzgâr/sis); k ≥ ruzgarSikK'da rüzgâr sık
+  tas: { ilkBolum: 25, periyot: 5, taban: 3, artisPeriyot: 5, ust: 7, altSatirMax: 5, odulAltin: 5, odulSn: 3 } // taş bölümleri: ilkBolum, sonra her `periyot`; sayı = min(ust, taban + ⌊(b-ilkBolum)/artisPeriyot⌋)
+};
+const ZORLUK = JSON.parse(JSON.stringify(ZORLUK_VARSAYILAN));
+/* Özellik kilidi: bölüm 'kilit[ad]' bitirildi mi? (test bayrağı her şeyi açar) */
+function kilitAcik(ad) { if (window.__kademeHepsi) return true; const n = ZORLUK.kilit[ad]; return !n || (v3.zirve || 0) >= n; }
+/* Kademeli açılış: mekanik 'ad' bu bölümde (ya da sonra) açık mı? Düello ve test bayrağı (window.__kademeHepsi) her şeyi açar. */
+function kademeAcik(ad, b) { if (window.__duel || window.__kademeHepsi) return true; b = b || (typeof oyunDurumu !== 'undefined' && oyunDurumu.bolumNo) || 1; return b >= (ZORLUK.kademe[ad] || 1); }
+const ZORLUK_KEY = 'kozmos_zorluk';
+/* "a.b.c" yolundaki değeri okur/yazar */
+function zorlukOku(yol, kok = ZORLUK) { return yol.split('.').reduce((o, k) => (o == null ? o : o[k]), kok); }
+function zorlukYaz(yol, deger) { const p = yol.split('.'), son = p.pop(), o = p.reduce((a, k) => a[k], ZORLUK); if (!(son in o)) throw new Error('bilinmeyen ayar: ' + yol); o[son] = deger; }
+function zorlukDevMi() { return !(window.KOZMOS_YAYIN && window.KOZMOS_YAYIN.surum === 'uretim'); }
+/* Varsayılandan farklı olan ayarlar: { 'sure.carpanUst': 1.3, ... } */
+function zorlukFarklar() {
+  const f = {}; (function gez(a, b, on) { for (const k of Object.keys(a)) { const y = on + k; if (a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) gez(a[k], b[k], y + '.'); else if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) f[y] = a[k]; } })(ZORLUK, ZORLUK_VARSAYILAN, '');
+  return f;
+}
+function zorlukAyarla(yol, deger) { if (!zorlukDevMi()) return false; zorlukYaz(yol, deger); try { localStorage.setItem(ZORLUK_KEY, JSON.stringify(zorlukFarklar())); } catch (e) {} return true; }
+function zorlukSifirla() { Object.assign(ZORLUK, JSON.parse(JSON.stringify(ZORLUK_VARSAYILAN))); try { localStorage.removeItem(ZORLUK_KEY); } catch (e) {} }
+function zorlukYukle() { if (!zorlukDevMi()) return 0; let n = 0; try { const f = JSON.parse(localStorage.getItem(ZORLUK_KEY) || '{}'); for (const y of Object.keys(f)) { try { zorlukYaz(y, f[y]); n++; } catch (e) {} } } catch (e) {} return n; }

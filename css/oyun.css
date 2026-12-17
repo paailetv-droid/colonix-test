@@ -1,0 +1,171 @@
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      background-color: #070614;
+      color: #fffbeb;
+    }
+
+    .font-display {
+      font-family: 'Unbounded', sans-serif;
+    }
+
+    /* Tek ekrana (100dvh) sıfır kaydırma ile oturan sıcak kozmik mobil kasa */
+    .kozmos-kasa {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 14%, #261647 0%, #110d29 52%, #070512 100%);
+    }
+
+    @media (min-width: 480px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        background: radial-gradient(circle at 50% 45%, #191036 0%, #05040d 100%);
+      }
+      .kozmos-kasa {
+        height: calc(100dvh - 20px);
+        max-height: 880px;
+        border-radius: 34px;
+        border: 2px solid rgba(251, 191, 36, 0.36);
+        box-shadow:
+          0 28px 80px rgba(0, 0, 0, 0.92),
+          0 0 54px rgba(245, 158, 11, 0.16),
+          inset 0 1px 0 rgba(254, 243, 199, 0.18);
+      }
+    }
+
+    /* Sıcak bronz ve altın kenar ışıltılı cam kartlar */
+    .sicak-cam {
+      background: rgba(24, 17, 48, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(251, 191, 36, 0.28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(254, 249, 195, 0.14);
+    }
+
+    /* Lingo esintili dolgun, kabartmalı dokunmatik butonlar */
+    .lingo-btn {
+      cursor: pointer;
+      touch-action: manipulation;
+      border-bottom-width: 4px;
+      transition: transform 0.07s ease, filter 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .lingo-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+      filter: brightness(1.06);
+    }
+
+    .lingo-yesil {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      border: 2px solid #a7f3d0;
+      border-bottom-color: #064e3b;
+      color: #041b12;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.34);
+    }
+
+    .lingo-altin {
+      background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+      border: 2px solid #fef3c7;
+      border-bottom-color: #78350f;
+      color: #1c1003;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.32);
+    }
+
+    .lingo-cam {
+      background: rgba(24, 17, 48, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(251, 191, 36, 0.32);
+      border-bottom-color: rgba(10, 7, 24, 0.96);
+      color: #fffbeb;
+    }
+
+    /* 8x12 Oyun tahtası çerçevesi ve sera dengesi / kırmızı alarm ışıkları */
+    .tahta-cerceve {
+      background: linear-gradient(180deg, rgba(16, 12, 36, 0.92) 0%, rgba(9, 7, 22, 0.98) 100%);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cerceve-guvenli {
+      border-color: rgba(52, 211, 153, 0.75);
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.24), inset 0 0 18px rgba(16, 185, 129, 0.08);
+    }
+
+    .cerceve-uyari {
+      border-color: rgba(251, 191, 36, 0.95);
+      box-shadow: 0 0 32px rgba(245, 158, 11, 0.42), inset 0 0 20px rgba(245, 158, 11, 0.16);
+    }
+
+    .cerceve-tehlike {
+      border-color: #fb7185;
+      box-shadow: 0 0 42px rgba(244, 63, 94, 0.72), inset 0 0 28px rgba(244, 63, 94, 0.32);
+      animation: tehlikeAtisi 0.55s infinite alternate;
+    }
+
+    .kirmizi-alarm-ekran {
+      box-shadow: inset 0 0 0 4px #f43f5e, inset 0 0 48px rgba(244, 63, 94, 0.65);
+    }
+
+    @keyframes tehlikeAtisi {
+      from { box-shadow: 0 0 20px rgba(244, 63, 94, 0.45), inset 0 0 14px rgba(244, 63, 94, 0.2); }
+      to { box-shadow: 0 0 44px rgba(244, 63, 94, 0.92), inset 0 0 30px rgba(244, 63, 94, 0.36); }
+    }
+
+    @keyframes kasaSars {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 2px); }
+      40% { transform: translate(5px, -2px); }
+      60% { transform: translate(-3px, -2px); }
+      80% { transform: translate(3px, 2px); }
+    }
+
+    .kasa-sars {
+      animation: kasaSars 0.36s ease-in-out;
+    }
+
+    .katman-acik {
+      display: flex !important;
+      pointer-events: auto !important;
+    }
+    .katman-kapali {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    #tahtaKanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+  
+.tas{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;color:#fff;font-family:'Unbounded';font-weight:900;border:2px solid #ffffff55;border-bottom-width:5px;text-shadow:0 2px 0 #0006;box-shadow:0 6px 14px #0008,inset 0 3px 6px #ffffff55}
+.pill{background:#0f1d4acc;border:2px solid #3b82f6;border-radius:14px;padding:5px 9px;font-size:13px;font-weight:700;white-space:nowrap}
+.gez{position:absolute;border-radius:50%;animation:flot 6s ease-in-out infinite}.halka{position:absolute;left:-35%;right:-35%;top:38%;height:24%;border:5px solid #fde68a99;border-radius:50%;transform:rotate(-14deg)}
+.kartYan{position:absolute;right:0;width:46%;text-align:center;border:3px solid #60a5fa88;border-radius:22px;padding:8px;background:#1e1b4bcc;display:flex;flex-direction:column;gap:6px;color:#fcd34d;font-size:18px;line-height:1.05}
+.kartYan button{padding:7px;border-radius:12px;font-weight:900;font-size:13px}
+.sr{position:absolute;left:0;right:0;height:38px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:#1e1b4bdd;font-weight:800;transition:top 1.6s cubic-bezier(.6,0,.2,1)}.sr i{margin-left:auto;font-style:normal}
+.roket{position:absolute;right:-6px;font-size:28px;transition:top 1.6s cubic-bezier(.6,0,.2,1);filter:drop-shadow(0 0 8px #fb923c)}
+.yildiz{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 120px 90px,#fde68a,transparent),radial-gradient(1.5px 1.5px at 220px 50px,#bae6fd,transparent);background-size:240px 160px;animation:kay 5s linear infinite}
+@keyframes kay{to{background-position:0 160px}}@keyframes flot{50%{transform:translateY(-12px)}}@keyframes nabiz{50%{transform:scale(1.04)}}@keyframes kuralGecis{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#gifKuralKanvas{height:50vh!important;max-height:430px}
