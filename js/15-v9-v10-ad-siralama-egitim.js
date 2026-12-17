@@ -36,7 +36,8 @@
   /* 5) Uygulama arka plana gidince oyun duraklar; geri dönünce oyuncu "Devam" ile sürdürür
         (eskiden anında devam ediyor, düşen parçaya hazırlıksız yakalıyordu) */
   let oto = false;
-  kasaEl.insertAdjacentHTML('beforeend', '<div id="devamEkran" class="katman-kapali absolute inset-0 z-[56] flex-col items-center justify-center" style="background:rgba(4,3,13,.82);gap:14px"><div class="font-display" style="font-size:26px;font-weight:900;color:#fcd34d">Duraklatıldı</div><button class="lingo-btn lingo-yesil" style="padding:14px 34px;border-radius:18px;font-weight:900;font-size:16px" onclick="devamEt()">DEVAM</button></div>');
+  kasaEl.insertAdjacentHTML('beforeend', '<div id="devamEkran" class="katman-kapali absolute inset-0 z-[56] flex-col items-center justify-center" style="background:rgba(4,3,13,.82);gap:14px"><div class="font-display" style="font-size:26px;font-weight:900;color:#fcd34d">Duraklatıldı</div><button class="lingo-btn lingo-yesil" style="padding:14px 34px;border-radius:18px;font-weight:900;font-size:16px" onclick="devamEt()">▶ DEVAM</button><button class="lingo-btn" style="padding:11px 34px;border-radius:18px;font-weight:800;font-size:14px" onclick="devamEt();ayarlariAc()">⚙️ Ayarlar</button><button class="lingo-btn" style="padding:11px 34px;border-radius:18px;font-weight:800;font-size:14px" onclick="devamEt();ekranGecis(\'splash\')">⌂ Ana Menü</button></div>');
+  window.oyunuDurdur = function () { const d = oyunDurumu; if (d.aktifEkran !== 'game' || d.duraklatildi) return; d.duraklatildi = true; oto = true; const e = document.getElementById('devamEkran'); if (e) e.classList.replace('katman-kapali', 'katman-acik'); };
   window.devamEt = function () {
     const e = document.getElementById('devamEkran'); if (e) e.classList.replace('katman-acik', 'katman-kapali');
     if (oto) { oyunDurumu.duraklatildi = false; oto = false; }

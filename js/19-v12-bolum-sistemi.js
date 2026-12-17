@@ -13,7 +13,7 @@
     const Z = ZORLUK.sure, es = hedefEsigiHesapla(b), tpp = Math.max(Z.tppTaban, Z.tppBas - Z.tppDusus * (b - 1)), pay = Math.max(Z.payTaban, Z.payBas - Z.payDusus * (b - 1));
     // K: çoğunluk kuralı (yalnız çok olan element sayılır) satır başına ilerlemeyi düşürdüğü için süre bununla dengelenir (tests/sim.js ile ayarlanır)
     const K = window.__SURE_K || Math.min(Z.carpanUst, 1 + Z.carpanArtis * (b - 1));
-    return Math.round(Math.min(Z.ust * K, Math.max((b <= 3 ? Z.altIlk3 : Z.alt) * K, es * tpp * pay * K)));
+    return Math.round(Math.min(Z.ust * K, Math.max((b <= 5 ? Z.altIlk3 : Z.alt) * K, es * tpp * pay * K)));
   };
   // v23: düşme hızı bölümle hızlanır (ms / satır) — js/00-zorluk.js
   window.__dusmeMs = () => { const Z = ZORLUK.dusme, b = oyunDurumu.bolumNo || 1; let ms = window.__duel ? Z.duello : Math.max(Z.taban, (b <= 2 ? Z.ilk2 : Z.sonra) - Z.dusus * (b - 1)); if (muzikMotoru.ayarlar.rahat) ms *= Z.rahatCarpan; return ms; };
