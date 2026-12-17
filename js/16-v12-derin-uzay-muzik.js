@@ -560,8 +560,8 @@
   KM.yaBar = scheduleBar8;
   KM.sakinBar = scheduleBar7;
   KM.track = 'yildiz';
-  KM.setTrack = t => { KM.track = (t === 'yildiz' || t === 'sakin' || t === 'pulsar' || t === 'derin' || t === 'olay' || t === 'hiper' || t === 'ref') ? t : 'cosmos'; KM.bar = 0; try { localStorage.setItem('cosmos_track', KM.track); } catch (e) { hataKaydi(e); } };
-  try { const sv = localStorage.getItem('cosmos_track'); if (sv === 'yildiz' || sv === 'sakin' || sv === 'pulsar' || sv === 'derin' || sv === 'olay' || sv === 'hiper' || sv === 'ref') KM.track = sv; } catch (e) { hataKaydi(e); }
+  KM.setTrack = t => { KM.track = t === 'cosmos' ? 'cosmos' : 'yildiz'; /* yalnız iki parça kaldı: Yıldızlar Arası (varsayılan) ve Cosmos */ KM.bar = 0; try { localStorage.setItem('cosmos_track', KM.track); } catch (e) { hataKaydi(e); } };
+  try { const sv = localStorage.getItem('cosmos_track'); if (sv === 'cosmos') KM.track = 'cosmos'; /* eski kayıtlı diğer parçalar → Yıldızlar Arası */ } catch (e) { hataKaydi(e); }
 
   /* ---- Zamanlayıcı ---- */
   function bpmNow() { const p = KM.track === 'pulsar', o = KM.track === 'olay', h = KM.track === 'hiper'; if (KM.track === 'yildiz') return (KM.mode === 'menu' ? 66 : 88) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); if (KM.track === 'sakin') return (KM.mode === 'menu' ? 58 : 64) * (KM.danger && KM.mode !== 'menu' ? 1.18 : 1); if (KM.track === 'ref') return 99.3; if (KM.track === 'cosmos') return 112.35; return (KM.mode === 'menu' ? (p ? 108 : o ? 90 : h ? 100 : 88) : (p ? 124 : o ? 100 : h ? 128 : 97)) * (KM.pack === 'ufuk' ? 0.92 : 1) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); }
