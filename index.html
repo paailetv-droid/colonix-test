@@ -394,6 +394,8 @@
     </div>
   </div>
 
+  <script>/* TEST: ?sifir=1 → bu cihazdaki kayıtlar silinir, oyun sıfırdan başlar (yalnız test sitesi / localhost) */
+  (function(){try{if(/[?&]sifir=1\b/.test(location.search)&&/(github\.io|^localhost$|^127\.0\.0\.1$)/.test(location.hostname)&&!window.Capacitor){localStorage.clear();sessionStorage.clear();location.replace(location.pathname+location.search.replace(/([?&])sifir=1&?/,'$1').replace(/[?&]$/,''));}}catch(e){}})();</script>
   <script src="js/00-zorluk.js"></script>
   <script src="js/01-temel.js"></script>
   <script src="js/02-muzik-motoru.js"></script>
