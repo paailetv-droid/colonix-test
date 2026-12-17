@@ -37,7 +37,7 @@
     if (!IP[id] || !aktifMi() || !gorulmedi(id) || kuyruk.includes(id) || suanki === id) return false;
     v3.mek = v3.mek || {}; v3.mek[id] = 1; try { v3Yaz(); } catch (e) { hataKaydi(e, 'ipucu-yaz'); }
     if (window.analitik) analitik('mekanik_ipucu', { id, bolum: oyunDurumu.bolumNo });
-    if (window.buyukUyari && ['yabanci', 'sera', 'ruzgar', 'sis', 'tas'].includes(id)) { nabiz(IP[id].btn); return window.buyukUyari(id); }
+    if (window.buyukUyari && ['yabanci', 'sera', 'ruzgar', 'sis', 'tas', 'karaDelik'].includes(id)) { nabiz(IP[id].btn); return window.buyukUyari(id); }
     kuyruk.push(id); sirada(); return true;
   }
   window.ipucuGoster = id => { if (id === 'meteor') { if (!(oyunDurumu.kalkanHak > 0 && !oyunDurumu.kalkanAktif) || !aktifMi() || !kademeAcik('meteor', oyunDurumu.bolumNo)) return; if (window.buyukUyari) { v3.mek = v3.mek || {}; v3.mek.meteor = 1; return window.buyukUyari('meteor'); } } return goster(id); };

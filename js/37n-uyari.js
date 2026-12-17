@@ -93,10 +93,10 @@
   }
 
   /* =================== BÜYÜK UYARI + SİMÜLASYON =================== */
-  const RENK = { tavan: '#a78bfa', meteor: '#fbbf24', yabanci: '#fb923c', sera: '#f87171', seraKalkan: '#f87171', ruzgar: '#67e8f9', sis: '#cbd5e1', tas: '#d6d3d1' };
-  const MET = { tavan: ['TAVAN YAKLAŞIYOR!', 'Kara Delik’e bas, yığına bırak'], meteor: ['METEOR GELİYOR!', 'Kalkan’a bas'], yabanci: ['YABANCI ELEMENT!', 'Fırlat’a bas'], sera: ['SERA BOZULUYOR!', 'Yabancıyı Fırlat’la at'], seraKalkan: ['SERA ÇÖKÜYOR!', 'Kalkan’a bas'], ruzgar: ['RÜZGÂR ESİYOR!', 'Parça yana kayar, düzelt'], sis: ['SİS ÇÖKTÜ!', 'Sıradaki parça gizli'], tas: ['TAŞ GELDİ!', 'Satırı doldur, taş kırılır'] };
-  const ONEM = { meteor: 3, tavan: 2, yabanci: 1, sera: 1, seraKalkan: 1, ruzgar: 1, sis: 1, tas: 1 };
-  const SUREDEMO = { tavan: 5.4, meteor: 4.0, yabanci: 4.2, sera: 4.6, seraKalkan: 4.4, ruzgar: 4.4, sis: 4.2, tas: 4.6 };
+  const RENK = { tavan: '#a78bfa', meteor: '#fbbf24', yabanci: '#fb923c', sera: '#f87171', seraKalkan: '#f87171', ruzgar: '#67e8f9', sis: '#cbd5e1', tas: '#d6d3d1', karaDelik: '#a78bfa' };
+  const MET = { tavan: ['TAVAN YAKLAŞIYOR!', 'Kara Delik’e bas, yığına bırak'], meteor: ['METEOR GELİYOR!', 'Kalkan’a bas'], yabanci: ['YABANCI ELEMENT!', 'Fırlat’a bas'], sera: ['SERA BOZULUYOR!', 'Yabancıyı Fırlat’la at'], seraKalkan: ['SERA ÇÖKÜYOR!', 'Kalkan’a bas'], ruzgar: ['RÜZGÂR ESİYOR!', 'Parça yana kayar, düzelt'], sis: ['SİS ÇÖKTÜ!', 'Sıradaki parça gizli'], tas: ['TAŞ GELDİ!', 'Satırı doldur, taş kırılır'], karaDelik: ['KARA DELİK AÇILDI!', 'Düğmeye bas, yığına bırak'] };
+  const ONEM = { meteor: 3, tavan: 2, yabanci: 1, sera: 1, seraKalkan: 1, ruzgar: 1, sis: 1, tas: 1, karaDelik: 1 };
+  const SUREDEMO = { tavan: 5.4, meteor: 4.0, yabanci: 4.2, sera: 4.6, seraKalkan: 4.4, ruzgar: 4.4, sis: 4.2, tas: 4.6, karaDelik: 5.4 };
   const st = document.createElement('style');
   st.textContent = '#uyariKart{position:absolute;left:6%;right:6%;top:26%;z-index:45;border-radius:20px;padding:12px 12px 10px;text-align:center;background:rgba(8,6,26,.9);border:3px solid var(--uc,#fbbf24);box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 30px var(--uc,#fbbf24);pointer-events:none;transition:opacity .3s,transform .3s;animation:uyariNb .7s ease-in-out infinite alternate}' +
     '#uyariKart .ub{font:900 28px/1.05 Figtree,Unbounded,sans-serif;color:var(--uc,#fbbf24);letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.6)}' +
@@ -285,7 +285,7 @@
     x.fillStyle = '#e7e5e4'; x.font = '800 15px Figtree,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(kir > 0 ? 'Taş kırıldı!' : 'Taş', 150, 60);
     if (t < 1.0) { x.strokeStyle = '#e7e5e4'; x.lineWidth = 2; x.beginPath(); x.moveTo(150, 68); x.lineTo(TBX + 3 * CSZ + CSZ, yS - 4); x.stroke(); }
   }
-  const DEMO = { tavan: demoTavan, meteor: demoMeteor, yabanci: demoYabanci, sera: demoSera, seraKalkan: demoSeraKalkan, ruzgar: demoRuzgar, sis: demoSis, tas: demoTas };
+  const DEMO = { tavan: demoTavan, meteor: demoMeteor, yabanci: demoYabanci, sera: demoSera, seraKalkan: demoSeraKalkan, ruzgar: demoRuzgar, sis: demoSis, tas: demoTas, karaDelik: demoTavan };
 
   let kart = null, raf = 0, zam = 0;
   function kapat() { cancelAnimationFrame(raf); raf = 0; clearTimeout(zam); const k = kart; kart = null; if (k) { k.style.opacity = 0; k.style.transform = 'scale(.94)'; setTimeout(() => k.remove(), 320); } }
