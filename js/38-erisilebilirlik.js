@@ -32,12 +32,13 @@ html.buyuk-yazi .pill{font-size:16px}html.buyuk-yazi .kartYan button{font-size:1
   window.__erisimSpriteTemizle = () => onbellek.clear();
   kristalTasCiz = function (ctx, x, y, boyut, el, alfa = 1) {
     if (!durum.renkKor || !DESEN[el] || boyut < 14 || boyut > 120) return _onceki.apply(this, arguments);
-    const k = el + '|' + boyut.toFixed(1);
+    let sc = 1; try { sc = Math.round(Math.min(3, Math.max(1, ctx.getTransform().a)) * 2) / 2; } catch (e) { sc = 1; }
+    const k = el + '|' + boyut.toFixed(1) + '|' + sc;
     let sp = onbellek.get(k);
     if (!sp) {
       if (onbellek.size > 200) onbellek.clear();
-      const w = Math.ceil(boyut) + 2; sp = document.createElement('canvas'); sp.width = sp.height = w;
-      const c = sp.getContext('2d'); _onceki(c, 0, 0, boyut, el, 1);
+      const w = Math.ceil(boyut) + 2; sp = document.createElement('canvas'); sp.width = sp.height = Math.ceil(w * sc); sp.__w = w;
+      const c = sp.getContext('2d'); c.scale(sc, sc); _onceki(c, 0, 0, boyut, el, 1);
       const pay = 1.6, bs = boyut - pay * 2, def = ELEMENTLER[el];
       c.save(); c.beginPath(); c.roundRect(pay, pay, bs, bs, 7); c.clip(); c.translate(pay, pay);
       c.fillStyle = c.strokeStyle = 'rgba(255,255,255,.34)'; DESEN[el](c, bs);
@@ -48,7 +49,7 @@ html.buyuk-yazi .pill{font-size:16px}html.buyuk-yazi .kartYan button{font-size:1
       c.fillStyle = def.yazi; c.fillText(def.simge, pay + bs / 2, pay + bs / 2 + 1); c.restore();
       onbellek.set(k, sp);
     }
-    ctx.save(); ctx.globalAlpha = alfa; ctx.drawImage(sp, Math.round(x), Math.round(y)); ctx.restore();
+    ctx.save(); ctx.globalAlpha = alfa; if (sc > 1) ctx.drawImage(sp, Math.round(x * sc) / sc, Math.round(y * sc) / sc, sp.__w, sp.__w); else ctx.drawImage(sp, Math.round(x), Math.round(y)); ctx.restore();
   };
   try { document.fonts && document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => onbellek.clear()); } catch (e) { hataKaydi(e, 'erisim-font'); }
 

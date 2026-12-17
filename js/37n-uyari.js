@@ -307,6 +307,7 @@
       return true;
     } catch (e) { if (window.hataKaydi) hataKaydi(e); return false; }
   }
+  window.karaDelikAnaMenu = function () { try { muzikMotoru.kilidiAcVeCal(); showScreen('splash'); } catch (e) { if (window.hataKaydi) hataKaydi(e); } };
   window.buyukUyari = buyukUyari; window.buyukUyariKapat = kapat;
   window.__uyariTest = { kart: () => kart, demoTavan, demoMeteor, demoYabanci, demoSera, demoSeraKalkan, demoRuzgar, demoSis, demoTas };
   // ekran değişince / yeni oyunda kapat

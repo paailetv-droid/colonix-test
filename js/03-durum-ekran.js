@@ -51,6 +51,20 @@
     const tahtaCtx = tahtaKanvas.getContext('2d');
     const siradakiTuval = document.getElementById('siradakiTuval');
     const siradakiCtx = siradakiTuval.getContext('2d');
+    /* Yüksek çözünürlük (retina): tuvalin gerçek piksel boyutu = mantıksal boyut × HK, çizim ölçeği HK. width/height okumaları MANTIKSAL (CSS px) kalır;
+       böylece tüm oyun kodu (dokunma eşlemesi, parçacıklar, kaplamalar) değişmeden çalışır. Sprite'lar js/34'te HK çözünürlükte üretilir. */
+    window.__HK = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+    function hdTuval(cv, cx) {
+      try {
+        const dW = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'width'), dH = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'height'), HK = window.__HK;
+        let LW = cv.width, LH = cv.height;
+        const uygula = () => { cx.setTransform(HK, 0, 0, HK, 0, 0); };
+        Object.defineProperty(cv, 'width', { configurable: true, get() { return LW; }, set(v) { LW = Math.max(0, Math.floor(v)); dW.set.call(cv, Math.round(LW * HK)); uygula(); } });
+        Object.defineProperty(cv, 'height', { configurable: true, get() { return LH; }, set(v) { LH = Math.max(0, Math.floor(v)); dH.set.call(cv, Math.round(LH * HK)); uygula(); } });
+        cv.width = LW; cv.height = LH;
+      } catch (e) { hataKaydi(e); }
+    }
+    if (window.__HK > 1) { hdTuval(tahtaKanvas, tahtaCtx); hdTuval(siradakiTuval, siradakiCtx); }
     const karaDelikTuval = document.getElementById('karaDelikTuval');
     const karaDelikCtx = karaDelikTuval.getContext('2d');
     const yasamTuval = document.getElementById('yasamTuval');

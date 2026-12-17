@@ -55,12 +55,13 @@
   window.__spriteTemizle = temizle;
   kristalTasCiz = function (ctx, x, y, boyut, el, alfa = 1) {
     if (alfa !== 1 || boyut < 8 || boyut > 120) return _kt.apply(this, arguments);
-    const def = ELEMENTLER[el] || ELEMENTLER.O, anahtar = el + '|' + boyut.toFixed(1) + '|' + def.ust + def.alt + def.yazi + def.simge;
+    let sc = 1; try { sc = Math.min(3, Math.max(1, ctx.getTransform().a)); } catch (e) { sc = 1; } sc = Math.round(sc * 2) / 2; // yüksek çözünürlüklü tuvalde sprite de o çözünürlükte
+    const def = ELEMENTLER[el] || ELEMENTLER.O, anahtar = el + '|' + boyut.toFixed(1) + '|' + sc + '|' + def.ust + def.alt + def.yazi + def.simge;
     let sp = onbellek.get(anahtar);
     if (!sp) {
       if (onbellek.size > 400) onbellek.clear();
-      sp = document.createElement('canvas'); const w = Math.ceil(boyut) + 2; sp.width = sp.height = w; _kt(sp.getContext('2d'), 0, 0, boyut, el, 1); onbellek.set(anahtar, sp);
+      const w = Math.ceil(boyut) + 2; sp = document.createElement('canvas'); sp.width = sp.height = Math.ceil(w * sc); sp.__w = w; const sx = sp.getContext('2d'); sx.scale(sc, sc); _kt(sx, 0, 0, boyut, el, 1); onbellek.set(anahtar, sp);
     }
-    sayac++; ctx.drawImage(sp, Math.round(x), Math.round(y));
+    sayac++; if (sc > 1) ctx.drawImage(sp, Math.round(x * sc) / sc, Math.round(y * sc) / sc, sp.__w, sp.__w); else ctx.drawImage(sp, Math.round(x), Math.round(y));
   };
 })();

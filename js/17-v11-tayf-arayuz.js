@@ -17,33 +17,43 @@
      Sprite önbelleğinden (js/34) geçtiği için her kare yeniden çizilmez. */
   const hx = h => { h = String(h || '#888888').replace('#', ''); if (h.length === 3) h = h.replace(/./g, c => c + c); return [parseInt(h.slice(0, 2), 16) || 0, parseInt(h.slice(2, 4), 16) || 0, parseInt(h.slice(4, 6), 16) || 0]; };
   const kar = (a, b, t) => 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(',') + ')';
-  kristalTasCiz = function (ctx, x, y, boyut, el, alfa = 1) {
-    const def = ELEMENTLER[el] || ELEMENTLER.O, p = 1.4, bx = x + p, by = y + p, bs = Math.max(4, boyut - p * 2), r = Math.max(3, bs * .2);
-    const c0 = hx(def.ust), acik = kar(c0, [255, 255, 255], .45), orta = kar(c0, [255, 255, 255], .08), koyu = kar(c0, [20, 24, 48], .34), cok = kar(c0, [10, 12, 30], .6);
+  kristalTasCiz = function (ctx, x, y, boyut, el, alfa = 1) { // v3 "kesme mücevher": eğimli çerçeve (bevel) + ışıklı plaka + cam parlaması + kıvılcım
+    const def = ELEMENTLER[el] || ELEMENTLER.O, p = 1.3, bx = x + p, by = y + p, bs = Math.max(4, boyut - p * 2), r = Math.max(3, bs * .2);
+    const c0 = hx(def.ust), acik = kar(c0, [255, 255, 255], .55), orta = kar(c0, [255, 255, 255], .12), koyu = kar(c0, [14, 18, 46], .42), cok = kar(c0, [8, 10, 28], .72), derin = kar(c0, [12, 14, 40], .22);
     ctx.save(); ctx.globalAlpha = alfa;
-    // alt gölge (sert, sprite içinde)
-    ctx.fillStyle = 'rgba(6,8,22,.38)'; ctx.beginPath(); ctx.roundRect(bx + .5, by + Math.max(1.2, bs * .06), bs, bs, r); ctx.fill();
-    // gövde: üstten alta degrade
-    const g = ctx.createLinearGradient(0, by, 0, by + bs); g.addColorStop(0, acik); g.addColorStop(.38, orta); g.addColorStop(1, koyu);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(bx, by, bs, bs, r); ctx.fill();
-    // dış ince çerçeve
-    ctx.strokeStyle = cok; ctx.globalAlpha = alfa * .55; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(bx + .5, by + .5, bs - 1, bs - 1, r); ctx.stroke(); ctx.globalAlpha = alfa;
-    if (bs < 14) { ctx.restore(); return; }
-    // içe oyuk plaka (periyodik tablo hücresi gibi)
-    const ip = bs * .11, pw = bs - ip * 2;
-    const g2 = ctx.createLinearGradient(0, by + ip, 0, by + ip + pw); g2.addColorStop(0, 'rgba(255,255,255,.34)'); g2.addColorStop(1, 'rgba(255,255,255,.08)');
-    ctx.fillStyle = g2; ctx.beginPath(); ctx.roundRect(bx + ip, by + ip, pw, pw, r * .62); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(bx + ip + .5, by + ip + .5, pw - 1, pw - 1, r * .62); ctx.stroke();
-    // cam parlaması: üst yarıda yumuşak şerit + sol üst nokta
-    const g3 = ctx.createLinearGradient(0, by, 0, by + bs * .5); g3.addColorStop(0, 'rgba(255,255,255,.5)'); g3.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g3; ctx.beginPath(); ctx.roundRect(bx + bs * .06, by + bs * .04, bs * .88, bs * .42, [r, r, bs * .35, bs * .35]); ctx.fill();
-    // simge: hafif açık gölge + koyu yazı
+    const yol = (a, b, w, h, rr) => { ctx.beginPath(); ctx.roundRect(a, b, w, h, rr); };
+    ctx.fillStyle = 'rgba(4,6,20,.42)'; yol(bx + .4, by + Math.max(1.3, bs * .07), bs, bs, r); ctx.fill();          // zemin gölgesi
+    const g = ctx.createLinearGradient(bx, by, bx + bs * .35, by + bs); g.addColorStop(0, acik); g.addColorStop(.45, orta); g.addColorStop(1, koyu);
+    ctx.fillStyle = g; yol(bx, by, bs, bs, r); ctx.fill();                                                           // gövde
+    if (bs < 14) { ctx.strokeStyle = cok; ctx.lineWidth = 1; yol(bx + .5, by + .5, bs - 1, bs - 1, r); ctx.stroke(); ctx.restore(); return; }
+    ctx.save(); yol(bx, by, bs, bs, r); ctx.clip();
+    const b = bs * .14, poly = (pts, fs) => { ctx.fillStyle = fs; ctx.beginPath(); ctx.moveTo(bx + pts[0], by + pts[1]); for (let k = 2; k < pts.length; k += 2) ctx.lineTo(bx + pts[k], by + pts[k + 1]); ctx.closePath(); ctx.fill(); };
+    poly([0, 0, bs, 0, bs - b, b, b, b], 'rgba(255,255,255,.62)');                                                    // üst eğim: parlak
+    poly([0, 0, b, b, b, bs - b, 0, bs], 'rgba(255,255,255,.30)');                                                    // sol eğim
+    poly([bs, 0, bs, bs, bs - b, bs - b, bs - b, b], 'rgba(10,12,40,.20)');                                           // sağ eğim: gölge
+    poly([0, bs, b, bs - b, bs - b, bs - b, bs, bs], 'rgba(10,12,40,.38)');                                           // alt eğim: koyu
+    ctx.restore();
+    // ışıklı plaka (periyodik tablo hücresi): merkezde aydınlık, kenarda yoğun renk
+    const pw = bs - b * 2, pr = Math.max(2, r * .55), px0 = bx + b, py0 = by + b;
+    const gp = ctx.createRadialGradient(px0 + pw * .36, py0 + pw * .3, pw * .05, px0 + pw * .5, py0 + pw * .55, pw * .78); gp.addColorStop(0, kar(c0, [255, 255, 255], .62)); gp.addColorStop(.55, kar(c0, [255, 255, 255], .18)); gp.addColorStop(1, kar(c0, [20, 24, 60], .16));
+    ctx.fillStyle = gp; yol(px0, py0, pw, pw, pr); ctx.fill();
+    const gk = ctx.createLinearGradient(0, py0, 0, py0 + pw); gk.addColorStop(0, 'rgba(10,12,40,.38)'); gk.addColorStop(.5, 'rgba(10,12,40,.08)'); gk.addColorStop(1, 'rgba(255,255,255,.65)');
+    ctx.strokeStyle = gk; ctx.lineWidth = Math.max(1, bs * .035); yol(px0 + .5, py0 + .5, pw - 1, pw - 1, pr); ctx.stroke();           // içe oyuk kenar
+    // cam parlaması: plakanın üst yarısında kavisli şerit
+    ctx.save(); yol(px0, py0, pw, pw, pr); ctx.clip();
+    const gc = ctx.createLinearGradient(0, py0, 0, py0 + pw * .55); gc.addColorStop(0, 'rgba(255,255,255,.62)'); gc.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = gc; ctx.beginPath(); ctx.moveTo(px0, py0); ctx.lineTo(px0 + pw, py0); ctx.lineTo(px0 + pw, py0 + pw * .26); ctx.quadraticCurveTo(px0 + pw * .5, py0 + pw * .62, px0, py0 + pw * .26); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = cok; ctx.globalAlpha = alfa * .75; ctx.lineWidth = 1.1; yol(bx + .55, by + .55, bs - 1.1, bs - 1.1, r); ctx.stroke(); ctx.globalAlpha = alfa;   // ince koyu dış çizgi
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = .8; yol(bx + 1.5, by + 1.5, bs - 3, bs - 3, Math.max(2, r - 1)); ctx.stroke();                          // ince iç ışık çizgisi
+    // simge: beyaz halo + koyu yazı
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const fs = Math.max(10, Math.floor(bs * (def.simge.length > 1 ? .4 : .48))); ctx.font = `700 ${fs}px Unbounded, sans-serif`;
     const tx = bx + bs / 2, ty = by + bs / 2 + bs * .08;
-    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText(def.simge, tx, ty + Math.max(.8, bs * .03));
+    ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, bs * .075); ctx.strokeStyle = 'rgba(255,255,255,.72)'; ctx.strokeText(def.simge, tx, ty);
     ctx.fillStyle = def.alt; ctx.fillText(def.simge, tx, ty);
-    if (bs >= 26) { ctx.globalAlpha = alfa * .85; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.font = `700 ${Math.max(7, Math.floor(bs * .19))}px Figtree, sans-serif`; ctx.fillStyle = def.alt; ctx.fillText(String(atomNo(el)), bx + bs * .17, by + bs * .15); }
+    if (bs >= 26) { ctx.globalAlpha = alfa * .9; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.font = `700 ${Math.max(7, Math.floor(bs * .19))}px Figtree, sans-serif`; ctx.fillStyle = def.alt; ctx.fillText(String(atomNo(el)), bx + bs * .2, by + bs * .17); ctx.globalAlpha = alfa; }
+    if (bs >= 22) { const sx = bx + bs * .78, sy = by + bs * .2, u = bs * .085; ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.beginPath(); ctx.moveTo(sx, sy - u * 1.7); ctx.quadraticCurveTo(sx, sy, sx + u * 1.7, sy); ctx.quadraticCurveTo(sx, sy, sx, sy + u * 1.7); ctx.quadraticCurveTo(sx, sy, sx - u * 1.7, sy); ctx.quadraticCurveTo(sx, sy, sx, sy - u * 1.7); ctx.fill(); } // kıvılcım
     ctx.restore();
   };
   karanlikMaddeIziCiz = function (ctx, x, y, boyut) {
