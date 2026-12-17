@@ -93,10 +93,10 @@
   }
 
   /* =================== BÜYÜK UYARI + SİMÜLASYON =================== */
-  const RENK = { tavan: '#a78bfa', meteor: '#fbbf24', yabanci: '#fb923c', sera: '#f87171', seraKalkan: '#f87171' };
-  const MET = { tavan: ['TAVAN YAKLAŞIYOR!', 'Kara Delik’e bas, yığına bırak'], meteor: ['METEOR GELİYOR!', 'Kalkan’a bas'], yabanci: ['YABANCI ELEMENT!', 'Fırlat’a bas'], sera: ['SERA BOZULUYOR!', 'Yabancıyı Fırlat’la at'], seraKalkan: ['SERA ÇÖKÜYOR!', 'Kalkan’a bas'] };
-  const ONEM = { meteor: 3, tavan: 2, yabanci: 1, sera: 1, seraKalkan: 1 };
-  const SUREDEMO = { tavan: 5.4, meteor: 4.0, yabanci: 4.2, sera: 4.6, seraKalkan: 4.4 };
+  const RENK = { tavan: '#a78bfa', meteor: '#fbbf24', yabanci: '#fb923c', sera: '#f87171', seraKalkan: '#f87171', ruzgar: '#67e8f9', sis: '#cbd5e1', tas: '#d6d3d1' };
+  const MET = { tavan: ['TAVAN YAKLAŞIYOR!', 'Kara Delik’e bas, yığına bırak'], meteor: ['METEOR GELİYOR!', 'Kalkan’a bas'], yabanci: ['YABANCI ELEMENT!', 'Fırlat’a bas'], sera: ['SERA BOZULUYOR!', 'Yabancıyı Fırlat’la at'], seraKalkan: ['SERA ÇÖKÜYOR!', 'Kalkan’a bas'], ruzgar: ['RÜZGÂR ESİYOR!', 'Parça yana kayar, düzelt'], sis: ['SİS ÇÖKTÜ!', 'Sıradaki parça gizli'], tas: ['TAŞ GELDİ!', 'Satırı doldur, taş kırılır'] };
+  const ONEM = { meteor: 3, tavan: 2, yabanci: 1, sera: 1, seraKalkan: 1, ruzgar: 1, sis: 1, tas: 1 };
+  const SUREDEMO = { tavan: 5.4, meteor: 4.0, yabanci: 4.2, sera: 4.6, seraKalkan: 4.4, ruzgar: 4.4, sis: 4.2, tas: 4.6 };
   const st = document.createElement('style');
   st.textContent = '#uyariKart{position:absolute;left:6%;right:6%;top:26%;z-index:45;border-radius:20px;padding:12px 12px 10px;text-align:center;background:rgba(8,6,26,.9);border:3px solid var(--uc,#fbbf24);box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 30px var(--uc,#fbbf24);pointer-events:none;transition:opacity .3s,transform .3s;animation:uyariNb .7s ease-in-out infinite alternate}' +
     '#uyariKart .ub{font:900 28px/1.05 Figtree,Unbounded,sans-serif;color:var(--uc,#fbbf24);letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.6)}' +
@@ -245,7 +245,47 @@
     if (t > .8 && t < 3.2) parmak(x, fx, fy, b);
     if (t > 3.0) { x.fillStyle = '#7dd3fc'; x.font = '900 18px Figtree,sans-serif'; x.textAlign = 'center'; x.fillText('Korunuyor', 222, 150 - 40); }
   }
-  const DEMO = { tavan: demoTavan, meteor: demoMeteor, yabanci: demoYabanci, sera: demoSera, seraKalkan: demoSeraKalkan };
+  function okDugme(x, X, Y, sag, bas) { x.save(); x.translate(X, Y); x.scale(1 - bas * .08, 1 - bas * .08); x.fillStyle = '#1e1b4b'; x.strokeStyle = '#c7d2fe'; x.lineWidth = 2.5; x.beginPath(); x.roundRect(-24, -20, 48, 40, 12); x.fill(); x.stroke(); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(sag ? 9 : -9, 0); x.lineTo(sag ? -7 : 7, -10); x.lineTo(sag ? -7 : 7, 10); x.closePath(); x.fill(); x.restore(); }
+  function demoRuzgar(x, t) { // parça düşerken rüzgâr sağa iter · parmak Sol'a basıp düzeltir
+    x.clearRect(0, 0, 290, 176); tahta(x, [2, 2, 2, 2, 2, 2, 2], 0);
+    const dus = seg(t, 0, 3.2), itme = seg(t, .3, 1.4) * 3 - seg(t, 2.0, 2.6) * 2.2; // hücre kayması
+    const px = TBX + (2 + itme) * CSZ, py = TBY + 4 + dus * (TM * CSZ - 6 * CSZ);
+    for (let k = 0; k < 5; k++) { const yy = 30 + k * 28, a = ((t * 1.6 + k * .37) % 1); x.strokeStyle = 'rgba(103,232,249,' + (.7 * Math.sin(a * 3.14)) + ')'; x.lineWidth = 3; x.lineCap = 'round'; x.beginPath(); x.moveTo(TBX + 6 + a * 80, yy); x.quadraticCurveTo(TBX + 30 + a * 80, yy - 8, TBX + 46 + a * 80, yy); x.stroke(); }
+    [0, 1].forEach(i => kristalTasCiz(x, px + i * CSZ, py, CSZ, EL[i + 1], 1));
+    x.fillStyle = '#a5f3fc'; x.font = '900 15px Figtree,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; if (t < 1.8) x.fillText('➜ rüzgâr', 150, 70 + 0);
+    const bas = seg(t, 1.9, 2.05) * (1 - seg(t, 2.05, 2.3)); okDugme(x, 188, 140, false, bas); okDugme(x, 244, 140, true, 0);
+    let fx, fy, b = 0; if (t < 1.0) { fx = 270; fy = 172; } else if (t < 1.8) { const q = seg(t, 1.0, 1.8); fx = 270 + (196 - 270) * q; fy = 172 + (144 - 172) * q; } else { fx = 196; fy = 144; b = Math.min(1, (t - 1.9) / .6); }
+    if (t > .9 && t < 3.0) parmak(x, fx, fy, b);
+  }
+  function demoSis(x, t) { // "Sıradaki" kutusu sisle kapanır, ? görünür; parça yine de düşer
+    x.clearRect(0, 0, 290, 176); tahta(x, hs0, 0);
+    const sis = seg(t, .3, 1.2), BXs = 168, BYs = 26, BW = 100, BH = 66;
+    x.fillStyle = '#e5e7eb'; x.font = '800 13px Figtree,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'bottom'; x.fillText('Sıradaki', BXs, BYs - 4);
+    x.fillStyle = 'rgba(255,255,255,.08)'; x.beginPath(); x.roundRect(BXs, BYs, BW, BH, 12); x.fill(); x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 2; x.stroke();
+    x.save(); x.globalAlpha = 1 - sis; [0, 1, 2].forEach(i => kristalTasCiz(x, BXs + 22 + i * 20, BYs + 24, 20, EL[i], 1)); x.restore();
+    for (let k = 0; k < 7; k++) { const a = sis * (.55 + .25 * Math.sin(t * 2 + k)); x.fillStyle = 'rgba(203,213,225,' + a + ')'; x.beginPath(); x.arc(BXs + 14 + ((k * 31 + t * 12) % (BW - 18)), BYs + 12 + (k * 17) % (BH - 20), 18, 0, 7); x.fill(); }
+    x.fillStyle = 'rgba(255,255,255,' + sis + ')'; x.font = '900 34px Figtree,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', BXs + BW / 2, BYs + BH / 2 + 2);
+    const dus = (t % 2.6) / 2.6; kristalTasCiz(x, TBX + 3 * CSZ, TBY + 4 + dus * (TM * CSZ - 7 * CSZ), CSZ, 'O', 1);
+    x.fillStyle = '#e2e8f0'; x.font = '800 15px Figtree,sans-serif'; x.textAlign = 'center'; if (t > 1.6) x.fillText('Eldekine bak, planla', 222, 122);
+  }
+  function demoTas(x, t) { // alt satırda taş var · eksik hücreler doldurulur · satır silinir, taş kırılır
+    x.clearRect(0, 0, 290, 176); const rows = TM * CSZ, yS = TBY + rows - CSZ;
+    x.fillStyle = 'rgba(10,8,30,.9)'; x.fillRect(TBX, TBY, TN * CSZ, rows); x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 1.5; x.strokeRect(TBX, TBY, TN * CSZ, rows);
+    const dol = seg(t, 1.0, 2.2), kir = seg(t, 2.6, 3.4);
+    for (let c = 0; c < TN; c++) {
+      const taş = c === 3, dolu = c !== 3 && (c < 2 || c > 4 || dol > .5), gel = (c === 2 || c === 4) ? seg(t, 1.0 + (c - 2) * .5, 1.9 + (c - 2) * .3) : 1;
+      if (kir > 0 && kir < 1) { x.save(); x.globalAlpha = 1 - kir; x.translate(0, -kir * 10); }
+      if (kir >= 1) continue;
+      if (taş) { try { tasEngelCiz(x, TBX + c * CSZ, yS, CSZ); } catch (e) { x.fillStyle = '#78716c'; x.fillRect(TBX + c * CSZ, yS, CSZ, CSZ); } }
+      else if (c === 2 || c === 4) { if (gel > 0) kristalTasCiz(x, TBX + c * CSZ, yS - (1 - gel) * 60, CSZ, EL[c], gel); }
+      else kristalTasCiz(x, TBX + c * CSZ, yS, CSZ, EL[c % EL.length], 1);
+      if (kir > 0 && kir < 1) x.restore();
+    }
+    if (kir > 0 && kir < 1) for (let k = 0; k < 10; k++) { const a = k * .63 + 1, r = kir * 26; x.fillStyle = 'rgba(214,211,209,' + (1 - kir) + ')'; x.fillRect(TBX + 3 * CSZ + CSZ / 2 + Math.cos(a) * r - 2, yS + CSZ / 2 + Math.sin(a) * r - 2 - kir * 10, 4, 4); }
+    x.fillStyle = '#e7e5e4'; x.font = '800 15px Figtree,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(kir > 0 ? 'Taş kırıldı!' : 'Taş', 150, 60);
+    if (t < 1.0) { x.strokeStyle = '#e7e5e4'; x.lineWidth = 2; x.beginPath(); x.moveTo(150, 68); x.lineTo(TBX + 3 * CSZ + CSZ, yS - 4); x.stroke(); }
+  }
+  const DEMO = { tavan: demoTavan, meteor: demoMeteor, yabanci: demoYabanci, sera: demoSera, seraKalkan: demoSeraKalkan, ruzgar: demoRuzgar, sis: demoSis, tas: demoTas };
 
   let kart = null, raf = 0, zam = 0;
   function kapat() { cancelAnimationFrame(raf); raf = 0; clearTimeout(zam); const k = kart; kart = null; if (k) { k.style.opacity = 0; k.style.transform = 'scale(.94)'; setTimeout(() => k.remove(), 320); } }
@@ -268,7 +308,7 @@
     } catch (e) { if (window.hataKaydi) hataKaydi(e); return false; }
   }
   window.buyukUyari = buyukUyari; window.buyukUyariKapat = kapat;
-  window.__uyariTest = { kart: () => kart, demoTavan, demoMeteor, demoYabanci, demoSera, demoSeraKalkan };
+  window.__uyariTest = { kart: () => kart, demoTavan, demoMeteor, demoYabanci, demoSera, demoSeraKalkan, demoRuzgar, demoSis, demoTas };
   // ekran değişince / yeni oyunda kapat
   if (typeof baslatKanca === 'function') baslatKanca('uyari-kapat', ic => function () { kapat(); return ic.apply(this, arguments); });
   setInterval(() => { if (kart && (oyunDurumu.aktifEkran !== 'game' || oyunDurumu.duraklatildi)) kapat(); }, 400);
