@@ -123,16 +123,21 @@
 
   /* ---------- 3) REKLAM: gerçek AdMob (Capacitor) varsa onu, yoksa test reklamını kullanır ---------- */
   window.KOZMOS_ADS = { test: true, odul: 'ca-app-pub-3940256099942544/5224354917', ara: 'ca-app-pub-3940256099942544/1033173712' };
-  async function nativeAd(A, tur) {
+  async function nativeAd(A, tur) { // gerçek AdMob: eklenti v8 olay adları ('interstitialAdDismissed'…) ve eski adlar ('onInterstitialAdDismissed'…) ikisi de dinlenir
+    if (window.KOZMOS_ENTEG_HAZIR && !(await window.KOZMOS_ENTEG_HAZIR())) throw new Error('reklam-hazir-degil'); // onay/izin/başlatma
     return new Promise(async (res, rej) => {
-      let got = tur === 'ara'; const hs = [], L = async (n, f) => hs.push(await A.addListener(n, f)), off = () => hs.forEach(h => h.remove && h.remove()), C = window.KOZMOS_ADS;
+      let got = tur === 'ara', bitti = false, gosterildi = false; const hs = [], C = window.KOZMOS_ADS, odul = tur === 'odul';
+      const off = () => { hs.forEach(h => h && h.remove && h.remove()); clearTimeout(zm); }, son = (ok, hata) => { if (bitti) return; bitti = true; off(); ok ? res(got) : rej(hata || new Error('nofill')); };
+      const L = async (adlar, f) => { for (const n of adlar) { try { hs.push(await A.addListener(n, f)); } catch (e) { /* bu olay adı yok */ } } };
+      const zm = setTimeout(() => { if (!gosterildi) son(false, new Error('zaman-asimi')); }, 25000); // yüklenemez/gösterilemezse arayüz asılı kalmasın
       try {
-        if (tur === 'odul') await L('onRewardedVideoAdReward', () => { got = true; });
-        await L(tur === 'odul' ? 'onRewardedVideoAdDismissed' : 'onInterstitialAdDismissed', () => { off(); res(got); });
-        await L(tur === 'odul' ? 'onRewardedVideoAdFailedToLoad' : 'onInterstitialAdFailedToLoad', () => { off(); rej(new Error('nofill')); });
-        if (tur === 'odul') { await A.prepareRewardVideoAd({ adId: C.odul, isTesting: C.test }); await A.showRewardVideoAd(); }
+        if (odul) await L(['onRewardedVideoAdReward'], () => { got = true; });
+        await L(odul ? ['onRewardedVideoAdShowed'] : ['interstitialAdShowed', 'onInterstitialAdShowed'], () => { gosterildi = true; clearTimeout(zm); });
+        await L(odul ? ['onRewardedVideoAdDismissed'] : ['interstitialAdDismissed', 'onInterstitialAdDismissed'], () => son(true));
+        await L(odul ? ['onRewardedVideoAdFailedToLoad', 'onRewardedVideoAdFailedToShow'] : ['interstitialAdFailedToLoad', 'interstitialAdFailedToShow', 'onInterstitialAdFailedToLoad', 'onInterstitialAdFailedToShow'], () => son(false));
+        if (odul) { await A.prepareRewardVideoAd({ adId: C.odul, isTesting: C.test }); await A.showRewardVideoAd(); } // ödül YALNIZ 'onRewardedVideoAdReward' olayıyla verilir (dönüş değerine güvenilmez)
         else { await A.prepareInterstitial({ adId: C.ara, isTesting: C.test }); await A.showInterstitial(); }
-      } catch (e) { off(); rej(e); }
+      } catch (e) { son(false, e); }
     });
   }
   /* ---- Reklam hattı ----

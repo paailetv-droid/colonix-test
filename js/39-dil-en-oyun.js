@@ -63,3 +63,9 @@ Object.assign(DIL_EN.tam, {
   'Meteor geliyor! Kalkana dokun.': 'Meteor incoming! Tap the shield.', 'Kara delik: 4×4 alanı yutar.': 'Black hole: swallows a 4×4 area.',
   'Rüzgâr: parça yana itilir.': 'Wind: pieces drift sideways.', 'Sis: sıradaki parça gizli.': 'Fog: the next piece is hidden.', 'Taş: satırı tamamla, kırılır.': 'Stone: complete the row to break it.'
 });
+Object.assign(DIL_EN.tam, {
+  'Satın alma yalnızca mobil uygulamada': 'Purchases work in the mobile app only', 'Mağaza şu an hazır değil': 'The store is not ready right now', 'Ürün bulunamadı': 'Product not found',
+  'Satın alma tamamlanamadı': 'Purchase could not be completed', 'Satın alımların geri yüklendi': 'Your purchases were restored', 'Geri yüklenecek satın alım bulunamadı': 'No purchases to restore',
+  'Geri yükleme başarısız': 'Restore failed', 'Yalnızca mobil uygulamada': 'Mobile app only', 'Gizlilik seçenekleri açılamadı': 'Could not open privacy options',
+  'Mağaza ve gizlilik': 'Store and privacy', 'Satın alımları geri yükle': 'Restore purchases', 'Reklam / gizlilik seçenekleri': 'Ads / privacy options', 'Önce kurduklarını yükselt': 'Upgrade what you built first'
+});

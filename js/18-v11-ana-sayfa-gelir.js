@@ -125,6 +125,7 @@
 
   /* ---------- Başlangıç paketi / Reklamsız / ödeme taslağı ---------- */
   const URUN = { starter: ['Başlangıç paketi', '₺39,99', '1.500 altın • 3 Kalkan • 3 Kara delik • Neon blok teması'], noads: ['Reklamsız paket', '₺79,99', 'Reklam aralarını kaldırır. İstediğin ödüllü reklamlar açık kalır.'] };
+  window.__URUN = URUN; // yerel fiyatlar için (js/31b)
   window.v11Odeme = function (id) {
     const u = URUN[id], el = $id('odemeSheet');
     el.innerHTML = `<div class="card" style="border-radius:20px 20px 0 0;margin:0;padding:20px;text-align:center"><div class="h1" style="font-size:20px">${u[0]}</div><div class="h1" style="color:var(--sun);margin:8px 0">${u[1]}</div><div class="sub" style="margin-bottom:6px">${u[2]}</div>${window.KOZMOS_YAYIN.surum === 'uretim' ? '' : '<div class="sub" style="margin-bottom:14px;font-size:12px">Geliştirme modu: gerçek ödeme alınmaz.</div>'}<button class="btn-pri" onclick="v11SatinBas('${id}')">${window.KOZMOS_YAYIN.surum === 'uretim' ? 'Satın al' : 'Satın al (test)'}</button><button class="btn-sec" style="margin-top:10px;width:100%;border-color:var(--line);color:var(--mute)" onclick="odemeKapat()">Vazgeç</button></div>`;
@@ -175,7 +176,7 @@
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px">
-      ${starter ? `<button style="align-self:center;border:1px solid var(--sun);background:var(--panel);color:var(--sun);border-radius:999px;height:36px;padding:0 14px;display:flex;align-items:center;gap:8px;font:700 13px Figtree;cursor:pointer" onclick="v11Odeme('starter')">${ik('gift', 16)} Başlangıç paketi ₺39,99 <span class="tabular-nums" id="v11Sure" style="color:var(--mute)">48:00:00</span></button>` : ''}
+      ${starter ? `<button style="align-self:center;border:1px solid var(--sun);background:var(--panel);color:var(--sun);border-radius:999px;height:36px;padding:0 14px;display:flex;align-items:center;gap:8px;font:700 13px Figtree;cursor:pointer" onclick="v11Odeme('starter')">${ik('gift', 16)} Başlangıç paketi ${URUN.starter[1]} <span class="tabular-nums" id="v11Sure" style="color:var(--mute)">48:00:00</span></button>` : ''}
       <button class="btn-pri" style="height:64px;font-size:22px" onclick="oynaBasla()">${ik('play', 24)} Oyna</button>
       <div style="display:flex;justify-content:center;gap:2px"><button class="chip" style="height:40px;background:transparent;border-color:transparent;color:var(--mute)" onclick="istatAc()">${ik('chart', 16)} İstatistikler</button><button class="chip" style="height:40px;background:transparent;border-color:transparent;color:var(--mute)" onclick="showScreen('rules')">${ik('info', 16)} Kurallar</button><button class="chip" style="height:40px;background:transparent;border-color:transparent;color:var(--sun)" onclick="duelAc()">${ik('bolt', 16)} Düello</button></div>
     </div>
@@ -218,7 +219,7 @@
       html = html.replace('Kilitli bir elementi açar', 'Kilitli elementlerden birini eşit şansla açar');
       const ekstra = `<div class="h2">Özel teklifler</div>` +
         (!v.sb && Date.now() < v.st + 48 * 36e5 ? `<div class="card" style="border-color:var(--sun)"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Başlangıç paketi</b><div class="sub">1.500 altın • 3 kalkan • 3 kara delik • Neon blok teması</div></div><button class="btn-sec" onclick="v11Odeme('starter')">₺39,99</button></div></div>` : '') +
-        `<div class="card"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Reklamsız paket</b><div class="sub">${v.na ? 'Aktif. Ödüllü reklamlar istersen açık.' : 'Reklam aralarını kaldırır, ödüllü reklamlar açık kalır'}</div></div>${v.na ? `<span class="sub" style="color:var(--ion)">Aktif</span>` : `<button class="btn-sec" onclick="v11Odeme('noads')">₺79,99</button>`}</div></div>` +
+        `<div class="card"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Reklamsız paket</b><div class="sub">${v.na ? 'Aktif. Ödüllü reklamlar istersen açık.' : 'Reklam aralarını kaldırır, ödüllü reklamlar açık kalır'}</div></div>${v.na ? `<span class="sub" style="color:var(--ion)">Aktif</span>` : `<button class="btn-sec" onclick="v11Odeme('noads')">${URUN.noads[1]}</button>`}</div></div>` +
         `<div class="card"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Seri koruma</b><div class="sub">Bir gün kaçırırsan serini korur • Sende: ${v.freeze}/2</div></div><button class="btn-sec" onclick="seriKoruAl()">${ik('coin')} 60</button></div></div>`;
       const i = html.search(/<div class="font-display"[^>]*>[^<]*(<svg[\s\S]*?<\/svg>)?\s*Altın Paketleri/);
       html = i > 0 ? html.slice(0, i) + ekstra + html.slice(i) : html + ekstra;
