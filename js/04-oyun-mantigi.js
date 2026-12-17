@@ -17,9 +17,9 @@
         kasaEl.classList.remove('kirmizi-alarm-ekran');
 
         oyunDurumu.kalanSure = gezegen.sure;
-        oyunDurumu.kalkanHak = 1;
+        oyunDurumu.kalkanHak = ZORLUK.baslangic.kalkan; // her bölüme sabit başlangıç hakkı (js/00-zorluk.js); fazlası envanterden / altınla / reklamla
         oyunDurumu.kalkanAktif = false;
-        oyunDurumu.karaDelikHak = 1;
+        oyunDurumu.karaDelikHak = ZORLUK.baslangic.kara;
         oyunDurumu.meteorUyari = null;
         oyunDurumu.parcaciklar = [];
         oyunDurumu.firlatIzleri = [];
@@ -471,6 +471,7 @@
       rekKutusu.classList.remove('katman-acik');
       rekKutusu.classList.add('katman-kapali');
 
+      const env = document.getElementById('btnEnvanterHak'), ek = v3.ek[tur === 'kalkan' ? 'kalkan' : 'kara'] || 0; if (env) { env.style.display = ek > 0 ? '' : 'none'; env.textContent = '🎒 Envanterden kullan (' + ek + ')'; }
       const pencere = document.getElementById('hakYenilePencere');
       pencere.classList.remove('katman-kapali');
       pencere.classList.add('katman-acik');
@@ -502,6 +503,13 @@
           toastGoster('+1 Yeni Hak Eklendi!', 'emerald');
         }
       }, 220);
+    }
+
+    function envanterdenHakAl() {
+      const k = oyunDurumu.yenilemeTuru === 'karadelik' ? 'kara' : 'kalkan';
+      if (!(v3.ek[k] > 0)) return;
+      v3.ek[k]--; if (k === 'kalkan') oyunDurumu.kalkanHak += 1; else oyunDurumu.karaDelikHak += 1;
+      v3Yaz(); hakYenileKapat(); hudYenile(); toastGoster('🎒 Envanterden +1 hak', 'emerald');
     }
 
     function altinlaHakAl() {

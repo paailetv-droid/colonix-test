@@ -15,7 +15,7 @@
     kule: { ad: 'Su kulesi', kat: 'su', taban: 12, ipucu: 'Hidrojen ve Oksijen topla', grup: 'sure', perk: n => `+${5 * n} saniye her bölüm` },
     bahce: { ad: 'Meyve bahçesi', kat: 'bitki', taban: 10, ipucu: 'Karbon, Azot, Kalsiyum topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu` },
     sera: { ad: 'Sera', kat: 'bitki', taban: 12, ipucu: 'Karbon, Azot, Kalsiyum topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu` },
-    ev: { ad: 'Ev', kat: 'metal', taban: 12, ipucu: 'Demir, Bakır gibi metaller topla', grup: 'kalkan', perk: n => `+${Math.min(3, n)} kalkan her bölüm` },
+    ev: { ad: 'Ev', kat: 'metal', taban: 12, ipucu: 'Demir, Bakır gibi metaller topla', grup: 'kalkan', perk: n => `+${5 * Math.min(3, n)} sn her bölüm` },
     panel: { ad: 'Güneş paneli', kat: 'kristal', taban: 10, ipucu: 'Silisyum, Sodyum, Klor topla', grup: 'kara', perk: n => `+${Math.min(2, n)} kara delik hakkı` }
   };
   const SIRA = ['gol', 'bahce', 'ev', 'panel', 'sera', 'kule'];
@@ -468,7 +468,7 @@
   baslatKanca('koloni-bonuslari', _oh => function () {
     const r = _oh.apply(this, arguments), d = oyunDurumu; const b = G('kolBanner'); if (b) b.style.display = 'none';
     if (d.aktifEkran === 'game' && !window.__duel) {
-      d.kalanSure += Math.min(60, 5 * grupSayi('sure')) + (S().avatar === 0 ? 4 : 0); d.kalkanHak += Math.min(3, grupSayi('kalkan')); d.karaDelikHak += Math.min(2, grupSayi('kara'));
+      d.kalanSure += Math.min(60, 5 * grupSayi('sure')) + 5 * Math.min(3, grupSayi('kalkan')) + (S().avatar === 0 ? 4 : 0); // Ev: Kalkan yerine süre (Kalkan başlangıç hakkı sabit)
       try { hudYenile(); } catch (e) { hataKaydi(e); }
     }
     return r;
