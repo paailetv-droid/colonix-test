@@ -99,8 +99,8 @@
   const SUREDEMO = { tavan: 5.4, meteor: 4.0, yabanci: 4.2, sera: 4.6, seraKalkan: 4.4, ruzgar: 4.4, sis: 4.2, tas: 4.6, karaDelik: 5.4 };
   const st = document.createElement('style');
   st.textContent = '#uyariKart{position:absolute;left:6%;right:6%;top:26%;z-index:45;border-radius:20px;padding:12px 12px 10px;text-align:center;background:rgba(8,6,26,.9);border:3px solid var(--uc,#fbbf24);box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 30px var(--uc,#fbbf24);pointer-events:none;transition:opacity .3s,transform .3s;animation:uyariNb .7s ease-in-out infinite alternate}' +
-    '#uyariKart .ub{font:900 28px/1.05 Figtree,Unbounded,sans-serif;color:var(--uc,#fbbf24);letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.6)}' +
-    '#uyariKart .ua{font:800 19px/1.2 Figtree,sans-serif;color:#fff;margin-top:5px;text-shadow:0 2px 0 rgba(0,0,0,.6)}' +
+    '#uyariKart .ub{font:900 clamp(20px,6.6vw,28px)/1.05 Figtree,Unbounded,sans-serif;color:var(--uc,#fbbf24);letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.6)}' +
+    '#uyariKart .ua{font:800 clamp(14px,4.8vw,19px)/1.2 Figtree,sans-serif;color:#fff;margin-top:5px;text-shadow:0 2px 0 rgba(0,0,0,.6)}' +
     '#uyariKart canvas{display:block;margin:8px auto 0;width:100%;max-width:290px;height:auto;border-radius:12px;background:rgba(255,255,255,.04)}' +
     '@keyframes uyariNb{from{transform:scale(1)}to{transform:scale(1.025)}}@media (prefers-reduced-motion:reduce){#uyariKart{animation:none}}';
   document.head.appendChild(st);
@@ -312,5 +312,5 @@
   window.__uyariTest = { kart: () => kart, demoTavan, demoMeteor, demoYabanci, demoSera, demoSeraKalkan, demoRuzgar, demoSis, demoTas };
   // ekran değişince / yeni oyunda kapat
   if (typeof baslatKanca === 'function') baslatKanca('uyari-kapat', ic => function () { kapat(); return ic.apply(this, arguments); });
-  setInterval(() => { if (kart && (oyunDurumu.aktifEkran !== 'game' || oyunDurumu.duraklatildi)) kapat(); }, 400);
+  setInterval(() => { if (kart && !window.__uyariDonuk && (oyunDurumu.aktifEkran !== 'game' || oyunDurumu.duraklatildi)) kapat(); }, 400);
 })();

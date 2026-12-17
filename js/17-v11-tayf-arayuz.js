@@ -21,7 +21,7 @@
   const tonu = rgb => { const [r, g, b] = rgb.map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return 220; let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; return h < 0 ? h + 360 : h; };
   kristalTasCiz = function (ctx, x, y, boyut, el, alfa = 1) { // v4 "tok mücevher": doygun koyu renk + eğimli çerçeve + ışıklı plaka + beyaz simge
     const def = ELEMENTLER[el] || ELEMENTLER.O, p = 1.3, bx = x + p, by = y + p, bs = Math.max(4, boyut - p * 2), r = Math.max(3, bs * .2);
-    const H = tonu(hx(def.ust)), sari = H > 38 && H < 125, L = sari ? .36 : (H > 160 && H < 205) ? .38 : .43, SA = .78;     // sarı/yeşil/turkuaz daha koyu: beyaz yazı okunur kalsın
+    const H = tonu(hx(def.ust)), altin = H > 38 && H < 72, L = altin ? .47 : (H >= 72 && H < 125) ? .36 : (H > 160 && H < 205) ? .38 : .43, SA = altin ? .92 : .78;   // sarı: koyu çamur değil, altın tonu; yeşil/turkuaz biraz koyu: beyaz yazı okunur     // sarı/yeşil/turkuaz daha koyu: beyaz yazı okunur kalsın
     const ust = hsl(H, SA, L + .17), orta = hsl(H, SA, L), alt = hsl(H, SA + .05, L - .16), cok = hsl(H, .7, L - .3, .95);
     ctx.save(); ctx.globalAlpha = alfa;
     const yol = (a, b, w, h, rr) => { ctx.beginPath(); ctx.roundRect(a, b, w, h, rr); };
