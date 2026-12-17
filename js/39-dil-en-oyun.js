@@ -59,6 +59,7 @@ Object.assign(DIL_EN.tam, {
 });
 Object.assign(DIL_EN.parca, {});
 Object.assign(DIL_EN.tam, {
+  'TAVAN YAKLAŞIYOR!': 'CEILING NEAR!', 'Kara Delik’e bas, yığına bırak': 'Tap Black Hole, drop on the stack', 'METEOR GELİYOR!': 'METEOR INCOMING!', 'Kalkan’a bas': 'Tap Shield', 'Kalkan hazır': 'Shield ready', 'Sütun alçak: güvenli': 'Low column: safe', 'Alçalt, Kalkan ya da Kara Delik!': 'Lower it, Shield or Black Hole!',
   'Yabancı element! Fırlat’a bas.': 'Foreign element! Tap Launch.', 'Yabancı yığılırsa sera bozulur. Fırlat!': 'Piled-up foreign blocks hurt the greenhouse. Launch!',
   'Meteor geliyor! Kalkana dokun.': 'Meteor incoming! Tap the shield.', 'Kara delik: 4×4 alanı yutar.': 'Black hole: swallows a 4×4 area.',
   'Rüzgâr: parça yana itilir.': 'Wind: pieces drift sideways.', 'Sis: sıradaki parça gizli.': 'Fog: the next piece is hidden.', 'Taş: satırı tamamla, kırılır.': 'Stone: complete the row to break it.'

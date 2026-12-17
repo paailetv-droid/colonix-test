@@ -247,10 +247,10 @@
     const d = oyunDurumu, mw = d.meteorUyari, bn = G('meteorUyariBanner'); if (!mw || !bn) return;
     const h = yukseklik(mw.sutun), ok = h <= GUVENLI;
     bn.style.background = ok ? 'rgba(22,163,74,.95)' : 'rgba(220,38,38,.95)';
-    bn.style.padding = '4px 8px'; bn.style.top = '4px';
+    bn.style.padding = '8px 10px'; bn.style.top = '4px';
     const bs = G('mtBaslik'), al = G('mtAlt');
-    if (bs) bs.textContent = '☄️ METEOR • ' + (mw.sutun + 1) + '. sütun';
-    if (al) al.textContent = d.kalkanAktif ? 'Kalkanın var: çarpmayı durdurur' : ok ? 'Sütun alçak: temiz iner, ödül verir' : 'Sütun yüksek: çarpacak! Alçalt ya da kara delikle yut';
+    if (bs) { bs.textContent = 'METEOR! ' + (mw.sutun + 1) + '. SÜTUN'; bs.style.fontSize = '24px'; bs.style.lineHeight = '1.05'; }
+    if (al) { al.textContent = d.kalkanAktif ? 'Kalkan hazır' : ok ? 'Sütun alçak: güvenli' : 'Alçalt, Kalkan ya da Kara Delik!'; al.style.fontSize = '16px'; al.style.fontWeight = '900'; al.style.lineHeight = '1.15'; }
     mw.guvenli = ok;
   }
 

@@ -13,16 +13,37 @@
   const atomNo = s => Math.max(1, TUM_EL.indexOf(s) + 1);
   try { document.fonts.load('700 20px Unbounded'); document.fonts.load('500 12px Figtree'); } catch (e) { hataKaydi(e); }
 
+  /* Blok tasarımı (v2, "mücevher plaka"): degrade gövde + ince çerçeve + cam parlaması + içe oyuk plaka + gölgeli simge.
+     Sprite önbelleğinden (js/34) geçtiği için her kare yeniden çizilmez. */
+  const hx = h => { h = String(h || '#888888').replace('#', ''); if (h.length === 3) h = h.replace(/./g, c => c + c); return [parseInt(h.slice(0, 2), 16) || 0, parseInt(h.slice(2, 4), 16) || 0, parseInt(h.slice(4, 6), 16) || 0]; };
+  const kar = (a, b, t) => 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(',') + ')';
   kristalTasCiz = function (ctx, x, y, boyut, el, alfa = 1) {
-    const def = ELEMENTLER[el] || ELEMENTLER.O, p = 1.6, bx = x + p, by = y + p, bs = Math.max(4, boyut - p * 2);
+    const def = ELEMENTLER[el] || ELEMENTLER.O, p = 1.4, bx = x + p, by = y + p, bs = Math.max(4, boyut - p * 2), r = Math.max(3, bs * .2);
+    const c0 = hx(def.ust), acik = kar(c0, [255, 255, 255], .45), orta = kar(c0, [255, 255, 255], .08), koyu = kar(c0, [20, 24, 48], .34), cok = kar(c0, [10, 12, 30], .6);
     ctx.save(); ctx.globalAlpha = alfa;
-    ctx.fillStyle = def.ust; ctx.beginPath(); ctx.roundRect(bx, by, bs, bs, Math.max(3, bs * .14)); ctx.fill();
-    ctx.strokeStyle = 'rgba(13,18,32,.28)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(bx + .5, by + .5, bs - 1, bs - 1, Math.max(3, bs * .14)); ctx.stroke();
+    // alt gölge (sert, sprite içinde)
+    ctx.fillStyle = 'rgba(6,8,22,.38)'; ctx.beginPath(); ctx.roundRect(bx + .5, by + Math.max(1.2, bs * .06), bs, bs, r); ctx.fill();
+    // gövde: üstten alta degrade
+    const g = ctx.createLinearGradient(0, by, 0, by + bs); g.addColorStop(0, acik); g.addColorStop(.38, orta); g.addColorStop(1, koyu);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(bx, by, bs, bs, r); ctx.fill();
+    // dış ince çerçeve
+    ctx.strokeStyle = cok; ctx.globalAlpha = alfa * .55; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(bx + .5, by + .5, bs - 1, bs - 1, r); ctx.stroke(); ctx.globalAlpha = alfa;
     if (bs < 14) { ctx.restore(); return; }
-    ctx.fillStyle = def.alt; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = `700 ${Math.max(10, Math.floor(bs * (def.simge.length > 1 ? .4 : .48)))}px Unbounded, sans-serif`;
-    ctx.fillText(def.simge, bx + bs / 2, by + bs / 2 + bs * .07);
-    if (bs >= 26) { ctx.globalAlpha = alfa * .8; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.font = `600 ${Math.max(7, Math.floor(bs * .2))}px Figtree, sans-serif`; ctx.fillText(String(atomNo(el)), bx + bs * .12, by + bs * .09); }
+    // içe oyuk plaka (periyodik tablo hücresi gibi)
+    const ip = bs * .11, pw = bs - ip * 2;
+    const g2 = ctx.createLinearGradient(0, by + ip, 0, by + ip + pw); g2.addColorStop(0, 'rgba(255,255,255,.34)'); g2.addColorStop(1, 'rgba(255,255,255,.08)');
+    ctx.fillStyle = g2; ctx.beginPath(); ctx.roundRect(bx + ip, by + ip, pw, pw, r * .62); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(bx + ip + .5, by + ip + .5, pw - 1, pw - 1, r * .62); ctx.stroke();
+    // cam parlaması: üst yarıda yumuşak şerit + sol üst nokta
+    const g3 = ctx.createLinearGradient(0, by, 0, by + bs * .5); g3.addColorStop(0, 'rgba(255,255,255,.5)'); g3.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g3; ctx.beginPath(); ctx.roundRect(bx + bs * .06, by + bs * .04, bs * .88, bs * .42, [r, r, bs * .35, bs * .35]); ctx.fill();
+    // simge: hafif açık gölge + koyu yazı
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const fs = Math.max(10, Math.floor(bs * (def.simge.length > 1 ? .4 : .48))); ctx.font = `700 ${fs}px Unbounded, sans-serif`;
+    const tx = bx + bs / 2, ty = by + bs / 2 + bs * .08;
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText(def.simge, tx, ty + Math.max(.8, bs * .03));
+    ctx.fillStyle = def.alt; ctx.fillText(def.simge, tx, ty);
+    if (bs >= 26) { ctx.globalAlpha = alfa * .85; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.font = `700 ${Math.max(7, Math.floor(bs * .19))}px Figtree, sans-serif`; ctx.fillStyle = def.alt; ctx.fillText(String(atomNo(el)), bx + bs * .17, by + bs * .15); }
     ctx.restore();
   };
   karanlikMaddeIziCiz = function (ctx, x, y, boyut) {
