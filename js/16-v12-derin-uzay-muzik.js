@@ -7,19 +7,6 @@
   const midiHz = n => 440 * Math.pow(2, (n - 69) / 12);
 
   /* ---- Parça verisi ---- */
-  // Akorlar: [bas notası, [pad/arp notaları]]
-  const EM = [40, [52, 55, 59]], CM = [36, [52, 55, 60]], GM = [43, [50, 55, 59]], DM = [38, [50, 54, 57]], B7 = [35, [47, 51, 54, 57]];
-  const PROG = [EM, EM, EM, CM, GM, DM, EM, CM, DM, EM, CM, DM, EM, EM, CM, B7];
-  // Ana motif (ölçü başına 4 nota: [adım, nota, uzunluk]) — yavaş, geniş, akılda kalan
-  const MOT = [
-    [[0, 83, 6], [6, 86, 4], [10, 83, 3], [13, 79, 3]],   // Em
-    [[0, 84, 6], [6, 83, 4], [10, 79, 3], [13, 76, 3]],   // C
-    [[0, 79, 6], [6, 83, 4], [10, 86, 6]],                // G
-    [[0, 86, 6], [6, 83, 4], [10, 81, 3], [13, 78, 3]]    // D
-  ];
-  const MOT2 = [[[0, 88, 6], [6, 86, 4], [10, 83, 6]], [[0, 88, 4], [4, 91, 6], [10, 88, 6]], [[0, 90, 6], [6, 86, 4], [10, 83, 6]], [[0, 86, 8], [8, 83, 8]]];
-  const ARP = [0, 2, 1, 2, 0, 2, 1, 2];
-  const HOOK_A = MOT, HOOK_B = MOT2, BRIDGE = MOT;
   const KM = {
     ctx: null, started: false, mode: 'menu', pack: '', danger: false, paused: false, muted: false, vol: 1,
     bar: 0, nextBarTime: 0, timer: null, nodes: null, bus: null, stepDur: 0.12, tempoMul: 1, comboEnergy: 0
@@ -177,276 +164,6 @@
   }
 
   /* ---- Bir ölçüyü planla ---- */
-  function scheduleBar(g, bar, t0, sd, mode, danger, pack) {
-    const idx = bar % 16, ch = PROG[idx], menu = mode === 'menu', shift = pack === 'ufuk' ? -5 : 0, N = n => n + shift;
-    const barLen = sd * 16, beat = sd * 4;
-    const sec = idx < 2 ? 0 : idx < 10 ? 1 : idx < 14 ? 2 : 3;      // 0 giriş, 1 ana, 2 yükseliş, 3 geçiş
-    const energy = KM.comboEnergy;
-    // pad + drone
-    pad(g, t0, ch[1].map(N), barLen, menu ? 0.055 : 0.045);
-    if (sec === 0 || sec === 3) drone(g, t0, N(ch[0]) + 0, barLen, sec === 0 ? 0.16 : 0.12);
-    else drone(g, t0, N(ch[0]), barLen, 0.07);
-    // giriş: her vuruşta derin darbe + sonda riser
-    if (sec === 0) {
-      for (let b = 0; b < 4; b++) impact(g, t0 + b * beat, idx === 0 && b === 0 ? 0.9 : 0.62 + b * 0.04);
-      if (idx === 1) riser(g, t0 + beat * 2, beat * 2, 0.16);
-    }
-    if (idx === 15) { riser(g, t0, barLen * 0.9, 0.12); }
-    // ana bölümlerde ölçü başı büyük darbe
-    if (sec === 1 || sec === 2) impact(g, t0, idx === 2 || idx === 10 ? 0.95 : 0.55);
-    // bas: ofbeat 8'likler
-    if (sec === 1 || sec === 2) {
-      if (menu) bass(g, t0, N(ch[0]) + 12, barLen * 0.95, 0.2, 360);
-      else for (let s = 0; s < 16; s += 2) bass(g, t0 + s * sd, N(ch[0]) + (s % 8 === 6 ? 12 : 0), sd * 1.6, s % 8 === 0 ? 0.3 : 0.2, 420 + sec * 90);
-    }
-    // davul / vurgu (yalnızca oyun)
-    if (!menu && (sec === 1 || sec === 2)) {
-      for (let s = 0; s < 16; s++) {
-        if (s % 8 === 0 || (sec === 2 && s % 4 === 0)) kick(g, t0 + s * sd, 0.8);
-        if (sec === 2 && (s === 4 || s === 12)) clap(g, t0 + s * sd, 0.3);
-        if (s % 2 === 1) hat(g, t0 + s * sd, danger ? 0.1 : 0.06, false);
-        else if (danger && s % 4 !== 0) hat(g, t0 + s * sd, 0.08, false);
-      }
-    }
-    // parlak arp / kıvılcım (8'likler)
-    if (sec === 1 || sec === 2 || (sec === 3 && idx === 14)) {
-      const tones = [ch[1][0] + 24, ch[1][1] + 24, ch[1][2] + 24, ch[1][0] + 36];
-      for (let s = 0; s < 16; s += 2) {
-        if (menu && s % 4) continue;
-        pluck(g, t0 + s * sd, N(tones[ARP[(s / 2) % 8] % 4]), sd * 3, (menu ? 0.045 : 0.06) * (s % 8 === 0 ? 1.2 : 1), 3600 + (sec === 2 ? 1500 : 0) + (danger ? 900 : 0));
-      }
-    }
-    // lead
-    const lv = menu ? 0.12 : 0.13;
-    if (sec === 1) {
-      const m = MOT[(idx - 2) % 4];
-      m.forEach(([s, n, l]) => { lead(g, t0 + s * sd, N(n), l * sd * 0.98, lv, 'bell'); if (!menu && idx >= 6) lead(g, t0 + s * sd, N(n), l * sd * 0.9, lv * 0.35, 'saw'); });
-    }
-    if (sec === 2) {
-      const m = MOT2[(idx - 10) % 4];
-      m.forEach(([s, n, l]) => { lead(g, t0 + s * sd, N(n), l * sd * 0.98, lv * 0.95, menu ? 'bell' : 'saw'); lead(g, t0 + s * sd, N(n - 12), l * sd * 0.98, lv * 0.45, 'bell'); });
-    }
-    if (sec === 3 && idx === 14) lead(g, t0 + 8 * sd, N(83), 8 * sd, lv * 0.8, 'bell');
-    if (sec === 3 && idx === 15) { lead(g, t0, N(87), 8 * sd, lv * 0.8, 'bell'); lead(g, t0 + 8 * sd, N(90), 6 * sd, lv * 0.7, 'bell'); }
-    // tehlike: yüksek tremolo
-    if (danger && !menu && sec >= 1) for (let s = 0; s < 16; s += 2) pluck(g, t0 + s * sd, N(ch[1][2] + 36), sd * 1.4, 0.04, 5200);
-  }
-
-
-  /* ---- 2. parça: "Pulsar" (la minör, 124 BPM, dört vuruş, testere arpejler) ---- */
-  const PP = [[45,[57,60,64]],[41,[53,57,60]],[48,[55,60,64]],[43,[55,59,62]]];
-  const PM = [
-    [[0,81,3],[3,84,1],[4,88,4],[10,84,2],[12,81,4]],
-    [[0,81,3],[3,84,1],[4,89,4],[10,88,2],[12,84,4]],
-    [[0,79,3],[3,84,1],[4,88,4],[10,84,2],[12,79,4]],
-    [[0,79,3],[3,83,1],[4,86,4],[10,83,2],[12,79,2],[14,83,2]]
-  ];
-  const PAR = [0,1,2,1,2,1,2,3, 0,1,2,3,2,1,2,1];
-  function scheduleBar2(g, bar, t0, sd, mode, danger, pack) {
-    const idx = bar % 16, ci = idx % 4, ch = PP[ci], menu = mode === 'menu', shift = pack === 'ufuk' ? -5 : 0, N = n => n + shift;
-    const barLen = sd * 16, beat = sd * 4;
-    const sec = idx < 2 ? 0 : idx < 10 ? 1 : idx < 14 ? 2 : 3;
-    pad(g, t0, ch[1].map(N), barLen, menu ? 0.06 : 0.05);
-    drone(g, t0, N(ch[0] + 12), barLen, 0.05);
-    if (sec === 0 && idx === 1) riser(g, t0 + beat * 2, beat * 2, 0.16);
-    if (idx === 15) riser(g, t0, barLen * 0.9, 0.12);
-    if (idx === 0 || idx === 2 || idx === 10) impact(g, t0, 0.8);
-    // arpej: 16'lıklar, her ölçü akor sesleriyle
-    if (sec >= 1 || idx === 1) {
-      const tn = [ch[1][0] + 12, ch[1][1] + 12, ch[1][2] + 12, ch[1][0] + 24];
-      for (let s = 0; s < 16; s++) {
-        if (menu && s % 2) continue;
-        if (sec === 3 && s % 4) continue;
-        pluck(g, t0 + s * sd, N(tn[PAR[s] % 4] + (sec === 2 && s % 8 > 3 ? 12 : 0)), sd * 2.2, (menu ? 0.04 : 0.05) * (s % 4 === 0 ? 1.3 : 1), 2400 + (sec === 2 ? 2200 : 0) + (s % 8) * 200 + (danger ? 900 : 0));
-      }
-    }
-    // bas: vuruş arası 8'likler
-    if (sec === 1 || sec === 2) {
-      for (let s = 2; s < 16; s += 4) bass(g, t0 + s * sd, N(ch[0]) + (s === 14 ? 12 : 0), sd * 1.8, 0.28, 380 + sec * 100);
-      if (menu) bass(g, t0, N(ch[0]), barLen * 0.9, 0.18, 300);
-    }
-    // davul (yalnızca oyun)
-    if (!menu && (sec === 1 || sec === 2 || (sec === 0 && idx === 1))) {
-      for (let s = 0; s < 16; s++) {
-        if (s % 4 === 0) kick(g, t0 + s * sd, 0.8);
-        if (sec === 2 && (s === 4 || s === 12)) clap(g, t0 + s * sd, 0.3);
-        if (s % 4 === 2) hat(g, t0 + s * sd, danger ? 0.1 : 0.07, true);
-        else if (sec === 2 && s % 2) hat(g, t0 + s * sd, 0.05, false);
-      }
-    }
-    // ezgi
-    const lv = menu ? 0.11 : 0.12;
-    if (sec === 1 || sec === 2) {
-      PM[ci].forEach(([s, n, l]) => { lead(g, t0 + s * sd, N(n), l * sd * 0.98, lv, menu ? 'bell' : 'saw'); if (sec === 2) lead(g, t0 + s * sd, N(n - 12), l * sd * 0.98, lv * 0.45, 'bell'); });
-    }
-    if (sec === 3 && idx === 15) lead(g, t0, N(93), 12 * sd, lv * 0.7, 'bell');
-    if (danger && !menu && sec >= 1) for (let s = 1; s < 16; s += 2) pluck(g, t0 + s * sd, N(ch[1][2] + 36), sd * 1.2, 0.035, 5200);
-  }
-
-  /* ---- 3. parça: "Olay Ufku" (mi minör, 100 BPM, sinematik elektronik, 32 ölçülük form) ---- */
-  const OC = [[40,[52,55,59]],[36,[48,52,55]],[43,[55,59,62]],[38,[50,54,57]]];
-  const OH = [
-    [[0,76,3],[3,79,1],[4,83,4],[10,79,2],[12,78,2],[14,76,2]],
-    [[0,76,3],[3,79,1],[4,84,4],[10,79,2],[12,76,4]],
-    [[0,74,3],[3,79,1],[4,83,4],[10,79,2],[12,74,4]],
-    [[0,74,3],[3,78,1],[4,81,4],[10,78,2],[12,74,2],[14,78,2]]
-  ];
-  const OA = [0,2,1,2, 0,2,1,3, 0,2,1,2, 3,2,1,2];
-  function scheduleBar3(g, bar, t0, sd, mode, danger, pack) {
-    const idx = bar % 32, ci = idx % 4, ch = OC[ci], menu = mode === 'menu', shift = pack === 'ufuk' ? -5 : 0, N = n => n + shift;
-    const barLen = sd * 16, beat = sd * 4;
-    // 0-1 giriş, 2-9 ana, 10-13 yükseliş, 14-15 geçiş, 16-23 ana (tam), 24-29 doruk, 30-31 geçiş
-    const sec = idx < 2 ? 0 : idx < 10 ? 1 : idx < 14 ? 2 : idx < 16 ? 3 : idx < 24 ? 4 : idx < 30 ? 5 : 3;
-    const full = sec >= 4, hi = sec === 2 || sec === 5;
-    pad(g, t0, ch[1].map(N), barLen, menu ? 0.06 : 0.048);
-    pad(g, t0, ch[1].map(x => N(x + 12)), barLen, 0.02);
-    drone(g, t0, N(ch[0]), barLen, sec === 0 || sec === 3 ? 0.13 : 0.06);
-    // giriş: iki darbe + yükselen riser
-    if (sec === 0) { impact(g, t0, idx === 0 ? 0.9 : 0.6); impact(g, t0 + beat * 2, 0.6); if (idx === 1) { impact(g, t0 + beat * 3, 0.5); riser(g, t0, beat * 4, 0.16); } }
-    if (idx === 15 || idx === 31) riser(g, t0, barLen * 0.95, 0.14);
-    if (sec === 1 || sec === 2 || sec >= 4) { if (idx % 4 === 0 || idx === 2) impact(g, t0, idx === 2 || idx === 16 || idx === 24 ? 1 : 0.55); }
-    // sub bas: tema ile atan 8'likler, kick ile birlikte sıkışır
-    if (sec === 1 || sec === 2 || sec >= 4) {
-      if (menu) bass(g, t0, N(ch[0]) + 12, barLen * 0.95, 0.2, 340);
-      else for (let s = 0; s < 16; s += 2) bass(g, t0 + s * sd, N(ch[0]) + (s % 8 === 6 ? 12 : s % 8 === 4 ? 7 : 0), sd * 1.7, s % 8 === 0 ? 0.32 : 0.21, 360 + (hi ? 160 : 0) + (full ? 80 : 0));
-    }
-    // davul
-    if (!menu && (sec === 1 || sec === 2 || sec >= 4)) {
-      for (let s = 0; s < 16; s++) {
-        if (s === 0 || s === 8 || (hi && s % 4 === 0) || (s === 11 && sec >= 4)) kick(g, t0 + s * sd, s === 0 ? 0.9 : 0.75);
-        if (s === 4 || s === 12) clap(g, t0 + s * sd, hi ? 0.34 : 0.22);
-        if (s % 2 === 1) hat(g, t0 + s * sd, danger ? 0.1 : 0.06, false);
-        else if (s % 4 === 2) hat(g, t0 + s * sd, 0.05, true);
-      }
-      if (idx === 13 || idx === 29) for (let s = 8; s < 16; s++) clap(g, t0 + s * sd, 0.08 + (s - 8) * 0.04);   // gerilim: artan clap
-    }
-    // arpej: süzgeç ana bölüm boyunca açılır
-    if (sec === 1 || sec === 2 || sec >= 4 || idx === 1) {
-      const tn = [ch[1][0] + 12, ch[1][1] + 12, ch[1][2] + 12, ch[1][0] + 24];
-      const open = 1800 + ((idx % 8) * 380) + (hi ? 1800 : 0) + (danger ? 900 : 0);
-      for (let s = 0; s < 16; s++) {
-        if (menu && s % 2) continue;
-        pluck(g, t0 + s * sd, N(tn[OA[s] % 4] + (hi && s % 8 > 3 ? 12 : 0)), sd * 2.4, (menu ? 0.04 : 0.052) * (s % 4 === 0 ? 1.35 : 1), open);
-      }
-    }
-    // ezgi: ana bölümde çan, tekrarda testere ile katman, dorukta oktav
-    const lv = menu ? 0.12 : 0.13;
-    if (sec === 1 || sec === 2 || sec >= 4) {
-      const m = OH[ci], saw = !menu && (sec >= 4 || idx >= 6);
-      m.forEach(([st, n, l]) => {
-        lead(g, t0 + st * sd, N(n), l * sd * 0.98, lv, 'bell');
-        if (saw) lead(g, t0 + st * sd, N(n), l * sd * 0.92, lv * (sec === 5 ? 0.6 : 0.35), 'saw');
-        if (hi) lead(g, t0 + st * sd, N(n + 12), l * sd * 0.9, lv * 0.3, 'bell');
-      });
-    }
-    if (sec === 3 && idx % 16 === 14) lead(g, t0 + 8 * sd, N(83), 8 * sd, lv * 0.8, 'bell');
-    if (sec === 3 && idx % 16 === 15) { lead(g, t0, N(88), 8 * sd, lv * 0.8, 'bell'); lead(g, t0 + 8 * sd, N(91), 6 * sd, lv * 0.7, 'bell'); }
-    if (danger && !menu && sec !== 0 && sec !== 3) for (let s = 1; s < 16; s += 2) pluck(g, t0 + s * sd, N(ch[1][2] + 36), sd * 1.3, 0.035, 5200);
-  }
-
-
-  /* ---- 4. parça: "Hiperuzay" (re minör, 128 BPM, trance/synthwave; çan yok, yalnız testere ezgi) ---- */
-  const HC = [[38,[50,53,57]],[34,[46,50,53]],[41,[53,57,60]],[36,[48,52,55]]];
-  const HM = [
-    [[0,74,2],[2,77,2],[4,81,3],[8,79,2],[10,77,2],[12,74,4]],
-    [[0,74,2],[2,77,2],[4,82,3],[8,81,2],[10,77,2],[12,74,4]],
-    [[0,77,2],[2,81,2],[4,84,3],[8,81,2],[10,77,2],[12,72,4]],
-    [[0,76,2],[2,79,2],[4,84,3],[8,83,2],[10,79,2],[12,76,4]]
-  ];
-  const HA = [0,1,2,3, 2,1,2,3, 0,1,2,3, 2,3,2,1];
-  function scheduleBar4(g, bar, t0, sd, mode, danger, pack) {
-    const idx = bar % 32, ci = idx % 4, ch = HC[ci], menu = mode === 'menu', shift = pack === 'ufuk' ? -5 : 0, N = n => n + shift;
-    const barLen = sd * 16, beat = sd * 4;
-    const sec = idx < 2 ? 0 : idx < 10 ? 1 : idx < 14 ? 2 : idx < 16 ? 3 : idx < 24 ? 4 : idx < 30 ? 5 : 3;
-    const hi = sec === 2 || sec === 5, play = sec === 1 || sec === 2 || sec >= 4;
-    pad(g, t0, ch[1].map(N), barLen, menu ? 0.06 : 0.05);
-    pad(g, t0, ch[1].map(x => N(x + 12)), barLen, 0.022);
-    drone(g, t0, N(ch[0]), barLen, sec === 0 || sec === 3 ? 0.12 : 0.05);
-    if (sec === 0) { impact(g, t0, idx === 0 ? 0.9 : 0.6); if (idx === 1) { impact(g, t0 + beat * 2, 0.6); riser(g, t0, beat * 4, 0.16); } }
-    if (idx === 15 || idx === 31) riser(g, t0, barLen * 0.95, 0.14);
-    if (play && (idx % 8 === 2 || idx === 16 || idx === 24)) impact(g, t0, 0.8);
-    if (play || idx === 1) {
-      const tn = [ch[1][0] + 12, ch[1][1] + 12, ch[1][2] + 12, ch[1][0] + 24];
-      const open = 1600 + (idx % 8) * 420 + (hi ? 1900 : 0) + (danger ? 900 : 0);
-      for (let s = 0; s < 16; s++) {
-        if (menu && s % 2) continue;
-        pluck(g, t0 + s * sd, N(tn[HA[s] % 4]), sd * 2.1, (menu ? 0.04 : 0.05) * (s % 4 === 0 ? 1.3 : 1), open);
-      }
-    }
-    if (play) {
-      if (menu) bass(g, t0, N(ch[0]) + 12, barLen * 0.95, 0.2, 340);
-      else for (let s = 0; s < 16; s++) { if (s % 4 === 0) continue; bass(g, t0 + s * sd, N(ch[0]) + (s % 8 === 7 ? 12 : 0), sd * 0.9, s % 4 === 2 ? 0.3 : 0.17, 420 + (hi ? 160 : 0)); }
-    }
-    if (!menu && (play || idx === 1)) {
-      for (let s = 0; s < 16; s++) {
-        if (s % 4 === 0) kick(g, t0 + s * sd, 0.85);
-        if (play && (s === 4 || s === 12)) clap(g, t0 + s * sd, hi ? 0.36 : 0.26);
-        if (s % 4 === 2) hat(g, t0 + s * sd, danger ? 0.11 : 0.08, true);
-        else if (hi && s % 2) hat(g, t0 + s * sd, 0.05, false);
-      }
-      if (idx === 13 || idx === 29) for (let s = 8; s < 16; s++) clap(g, t0 + s * sd, 0.08 + (s - 8) * 0.04);
-    }
-    const lv = menu ? 0.1 : 0.115;
-    if (play) HM[ci].forEach(([st, n, l]) => {
-      lead(g, t0 + st * sd, N(n), l * sd * 0.95, lv * (sec === 1 && idx < 6 ? 0.8 : 1), 'saw');
-      if (hi) lead(g, t0 + st * sd, N(n + 12), l * sd * 0.9, lv * 0.35, 'saw');
-    });
-    if (sec === 3 && idx % 16 === 15) { lead(g, t0, N(86), 10 * sd, lv * 0.7, 'saw'); }
-    if (danger && !menu && play) for (let s = 1; s < 16; s += 2) pluck(g, t0 + s * sd, N(ch[1][2] + 36), sd * 1.2, 0.035, 5200);
-  }
-
-
-  /* ---- 5. parça: "Kozmos Teması" — referans kaydın analizinden (99 BPM, re majör/mi dorian, 16'lık pluck ezgi, 4/4 kick, oktav zıplayan bas) ---- */
-  const RR = {D:38,G:43,B:47,E:40,A:45};
-  const RTRI = {D:[62,66,69],G:[67,71,74],B:[59,62,66],E:[64,67,71],A:[57,61,64]};
-  const RB = [
-    { r: ['D','G','D','B'], m: [62,64,62,67, 67,67,67,69, 71,71,69,66, 66,66,66,69] },
-    { r: ['B','E','E','D'], m: [71,71,69,67, 67,67,67,67, 71,69,69,69, 66,66,62,66] },
-    { r: ['D','G','G','A'], m: [69,71,71,69, 67,67,67,67, 69,71,67,69, 66,66,66,66] },
-    { r: ['A','E','E','D'], m: [69,71,71,69, 67,67,67,67, 71,69,64,69, 66,66,66,66] }
-  ];
-  const RI = [[66,66,67,62,64,64,64,64,64,64,64,64,64,64,64,64],[64,64,66,66,62,62,62,62,62,62,62,62,62,62,62,62]];
-  function scheduleBar5(g, bar, t0, sd, mode, danger, pack) {
-    const idx = bar % 16, menu = mode === 'menu', shift = pack === 'ufuk' ? -5 : 0, N = n => n + shift;
-    const barLen = sd * 16, beat = sd * 4, intro = idx < 2, brk = idx >= 14, loop = !intro && !brk, rep = loop ? Math.floor((idx - 2) / 4) : 0;
-    const B = loop ? RB[(idx - 2) % 4] : null;
-    // ped ve fon
-    const roots = B ? B.r : ['D','D','D','D'];
-    [0, 2].forEach(h => pad(g, t0 + h * beat, RTRI[roots[h]].map(N), beat * 2, menu ? 0.06 : 0.05));
-    drone(g, t0, N(38), barLen, intro || brk ? 0.12 : 0.05);
-    if (idx === 0) impact(g, t0, 0.9);
-    if (idx === 2 || idx === 6 || idx === 10) impact(g, t0, 0.95);
-    if (idx === 1 || idx === 15) riser(g, t0, barLen * 0.95, 0.15);
-    if (intro) {
-      // giriş: sekizlik tıkırtılar, her iki vuruşta bir vurgu
-      for (let s = 0; s < 16; s += 2) { pluck(g, t0 + s * sd, N(RI[idx][s]), sd * 1.6, 0.045 * (s % 8 === 0 ? 1.4 : 1), 3000); hat(g, t0 + s * sd, 0.035, false); }
-      for (let s = 0; s < 16; s += 8) { hat(g, t0 + s * sd, 0.09, true); bass(g, t0 + s * sd, N(RR.D), beat * 1.6, 0.2, 300); }
-      return;
-    }
-    if (brk) {
-      for (let s = 0; s < 16; s += 4) pluck(g, t0 + s * sd, N(RTRI.D[(s / 4) % 3] + 12), sd * 4, 0.04, 2600);
-      return;
-    }
-    // bas: kök, oktav zıplayan sekizlikler
-    if (menu) { for (let h = 0; h < 4; h++) bass(g, t0 + h * beat, N(RR[roots[h]]), beat * 0.95, 0.2, 320); }
-    else for (let s = 0; s < 8; s++) bass(g, t0 + s * sd * 2, N(RR[roots[s >> 1]]) + (s & 1 ? 12 : 0), sd * 1.8, s & 1 ? 0.2 : 0.3, 420);
-    // 16'lık pluck ezgi
-    B.m.forEach((n, s) => {
-      const acc = s % 4 === 0 ? 1.25 : s % 2 ? 0.8 : 1;
-      if (menu && s % 2) return;
-      pluck(g, t0 + s * sd, N(n), sd * 1.9, (menu ? 0.05 : 0.06) * acc, 3300 + (rep * 500) + (danger ? 900 : 0));
-      pluck(g, t0 + s * sd, N(n - 12), sd * 1.9, 0.03 * acc, 1800);
-    });
-    if (!menu && rep >= 1 && idx % 2 === 0) B.m.forEach((n, s) => { if (s % 4 === 0) lead(g, t0 + s * sd, N(n + 12), sd * 3.6, 0.07, 'saw'); });
-    // davul: dört vuruş kick, şapka 16'lık
-    if (!menu) for (let s = 0; s < 16; s++) {
-      if (s % 4 === 0) kick(g, t0 + s * sd, 0.85);
-      hat(g, t0 + s * sd, s % 4 === 2 ? (danger ? 0.1 : 0.07) : 0.035, s % 4 === 2);
-      if (rep >= 2 && (s === 4 || s === 12)) clap(g, t0 + s * sd, 0.26);
-    }
-  }
-
-
   /* ---- 6. parça: "Cosmos" — iki referans kayıt analizi: 112,35 BPM, si bemol minör, 16'lık akan bas, 8 ölçülük döngü (Bbm x4 · Ab x2 · Gb · Ab) ---- */
   const CR = [34, 34, 34, 34, 32, 32, 30, 32];           // Bb1 Bb1 Bb1 Bb1 Ab1 Ab1 Gb1 Ab1
   const CT = { 34: [58, 61, 65], 32: [56, 60, 63], 30: [54, 58, 61] };
@@ -479,31 +196,6 @@
       if (rep && (s === 4 || s === 12)) clap(g, t0 + s * sd, 0.22);
     }
     if (fill) for (let s = 12; s < 16; s++) hat(g, t0 + s * sd + sd * .5, 0.05, false);
-  }
-
-  /* ---- "Sakin Uzay" (müzik-a): davulsuz, yavaş, ambiyans. La minör renkli akorlar (Am9 → Fmaj7 → Cmaj7 → Gsus), uzun yumuşak pad,
-     derin drone, seyrek çan notaları, havadar gecikmeli arpej. Menüde daha da sade; tehlikede biraz hızlanır + kalp atışı gibi alçak vuruş. ---- */
-  function soft(g, t, notes, len, v) { // yumuşak pad: sinüs + hafif detune üçgen, yavaş giriş/çıkış
-    const ctx = KM.ctx;
-    notes.forEach((n, i) => [[0, 'sine'], [i % 2 ? 6 : -6, 'triangle']].forEach(([det, ty]) => {
-      const o = ctx.createOscillator(), fl = ctx.createBiquadFilter(), a = ctx.createGain();
-      o.type = ty; o.frequency.value = midiHz(n); o.detune.value = det; fl.type = 'lowpass'; fl.frequency.setValueAtTime(600, t); fl.frequency.linearRampToValueAtTime(1500, t + len * 0.5); fl.frequency.linearRampToValueAtTime(700, t + len);
-      a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(v * (ty === 'sine' ? 1 : 0.5), t + len * 0.4); a.gain.linearRampToValueAtTime(0.0001, t + len + 0.6);
-      o.connect(fl); fl.connect(a); a.connect(g.duck); a.connect(g.verbIn); o.start(t); o.stop(t + len + 0.65);
-    }));
-  }
-  const SK = [[45, [57, 60, 64, 67, 71]], [41, [53, 57, 60, 64, 67]], [48, [55, 59, 62, 64, 67]], [43, [50, 55, 57, 62, 67]]]; // [kök, akor notaları]
-  function scheduleBar7(g, bar, t0, sd, mode, danger, pack) {
-    const idx = bar % 16, ak = Math.floor(idx / 2) % 4, [kok, notlar] = SK[ak], menu = mode === 'menu', barLen = sd * 16, beat = sd * 4, shift = pack === 'ufuk' ? -5 : 0, N = n => n + shift, ilk = idx % 2 === 0;
-    if (ilk) { soft(g, t0, notlar.map(N), barLen * 2, menu ? 0.034 : 0.03); drone(g, t0, N(kok - 12), barLen * 2, menu ? 0.05 : 0.04); }
-    if (idx % 8 === 7) riser(g, t0 + barLen * 0.2, barLen * 0.8, menu ? 0.05 : 0.07); // 8 ölçüde bir nefes alan yükseliş
-    // seyrek çanlar: ölçü başına 1-3 nota, pentatonik üst oktav
-    const P = [[0, 4], [6, 2], [10, 3], [13, 1]], say = menu ? 1 : (idx % 4 === 3 ? 3 : 2);
-    for (let k = 0; k < say; k++) { const [s0, ni] = P[(idx + k * 2) % P.length]; lead(g, t0 + s0 * sd, N(notlar[ni % notlar.length] + 12), sd * 6, menu ? 0.03 : 0.036, 'bell'); }
-    // havadar arpej (gecikmeye gönderilen yumuşak pluck): menüde yalnız ilk yarı
-    if (!menu || ilk) [2, 5, 8, 11, 14].forEach((s, i) => { if (danger ? false : (idx + i) % 3 === 0) return; pluck(g, t0 + s * sd, N(notlar[(i + idx) % notlar.length] + 12), sd * 2.4, menu ? 0.016 : 0.02, 1600); });
-    // tehlike: kalp atışı gibi alçak vuruş + hızlanan arpej
-    if (danger && !menu) { for (let b = 0; b < 4; b++) bass(g, t0 + b * beat, N(kok - 12), beat * 0.7, 0.11, 220); [1, 3, 6, 9, 12, 15].forEach((s, i) => pluck(g, t0 + s * sd, N(notlar[i % notlar.length] + 12), sd * 1.5, 0.022, 2200)); }
   }
 
   /* ---- "Yıldızlar Arası" (müzik-b): kilise orgu tınısı + akan arpej + derin pedal; yavaş, sinematik, minimalist.
@@ -558,19 +250,18 @@
   }
 
   KM.yaBar = scheduleBar8;
-  KM.sakinBar = scheduleBar7;
   KM.track = 'yildiz';
   KM.setTrack = t => { KM.track = t === 'cosmos' ? 'cosmos' : 'yildiz'; /* yalnız iki parça kaldı: Yıldızlar Arası (varsayılan) ve Cosmos */ KM.bar = 0; try { localStorage.setItem('cosmos_track', KM.track); } catch (e) { hataKaydi(e); } };
   try { const sv = localStorage.getItem('cosmos_track'); if (sv === 'cosmos') KM.track = 'cosmos'; /* eski kayıtlı diğer parçalar → Yıldızlar Arası */ } catch (e) { hataKaydi(e); }
 
   /* ---- Zamanlayıcı ---- */
-  function bpmNow() { const p = KM.track === 'pulsar', o = KM.track === 'olay', h = KM.track === 'hiper'; if (KM.track === 'yildiz') return (KM.mode === 'menu' ? 66 : 88) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); if (KM.track === 'sakin') return (KM.mode === 'menu' ? 58 : 64) * (KM.danger && KM.mode !== 'menu' ? 1.18 : 1); if (KM.track === 'ref') return 99.3; if (KM.track === 'cosmos') return 112.35; return (KM.mode === 'menu' ? (p ? 108 : o ? 90 : h ? 100 : 88) : (p ? 124 : o ? 100 : h ? 128 : 97)) * (KM.pack === 'ufuk' ? 0.92 : 1) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); }
+  function bpmNow() { if (KM.track === 'yildiz') return (KM.mode === 'menu' ? 66 : 88) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); return 112.35; }
   function pump() {
     const ctx = KM.ctx; if (!ctx || !KM.started) return;
     while (KM.nextBarTime < ctx.currentTime + 0.45) {
       const sd = 60 / bpmNow() / stepsPerBeat;
       KM.stepDur = sd;
-      try { (KM.track === 'yildiz' ? scheduleBar8 : KM.track === 'sakin' ? scheduleBar7 : KM.track === 'pulsar' ? scheduleBar2 : KM.track === 'olay' ? scheduleBar3 : KM.track === 'hiper' ? scheduleBar4 : KM.track === 'ref' ? scheduleBar5 : KM.track === 'cosmos' ? scheduleBar6 : scheduleBar)(KM.bus, KM.bar, KM.nextBarTime, sd, KM.mode, KM.danger, KM.pack); } catch (e) { /* tek ölçü hatası müziği durdurmasın */ }
+      try { (KM.track === 'yildiz' ? scheduleBar8 : scheduleBar6)(KM.bus, KM.bar, KM.nextBarTime, sd, KM.mode, KM.danger, KM.pack); } catch (e) { /* tek ölçü hatası müziği durdurmasın */ }
       KM.nextBarTime += sd * 16; KM.bar++;
       if (KM.comboEnergy > 0) KM.comboEnergy = Math.max(0, KM.comboEnergy - 1);
     }
@@ -626,5 +317,5 @@
     KM.comboEnergy = 2;
   };
   window.KM = KM;
-  KM._internals = { buildGraph, scheduleBar, scheduleBar2, scheduleBar3, scheduleBar4, scheduleBar5, scheduleBar6, PROG, HOOK_A, HOOK_B, BRIDGE };
+  KM._internals = { buildGraph, scheduleBar6, scheduleBar8 };
 })();
