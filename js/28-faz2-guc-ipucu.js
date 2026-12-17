@@ -35,7 +35,7 @@
     const d = oyunDurumu, k = karar(d), a = kDugme(), b = kdDugme(); if (!a || !b) return k;
     a.classList.toggle('ip', !!k.kalkan); b.classList.toggle('ip', !!k.kara);
     d.__ipucuGoster = d.__ipucuGoster || {};
-    [['kalkan', k.kalkan], ['kara', k.kara]].forEach(([g, neden]) => { if (neden && !d.__ipucuGoster[g] && performance.now() - (d.__sonIpucuMs || -1e9) > 4000) { d.__ipucuGoster[g] = 1; d.__sonIpucuMs = performance.now(); if (neden === 'tavan' && window.buyukUyari) window.buyukUyari('tavan'); else if (neden === 'meteor' && window.buyukUyari) { /* meteor büyük uyarısı js/27'de başlar */ toastGoster(MESAJ[neden][0], MESAJ[neden][1]); } else toastGoster(MESAJ[neden][0], MESAJ[neden][1]); } });
+    [['kalkan', k.kalkan], ['kara', k.kara]].forEach(([g, neden]) => { if (neden && !d.__ipucuGoster[g] && performance.now() - (d.__sonIpucuMs || -1e9) > 4000) { d.__ipucuGoster[g] = 1; d.__sonIpucuMs = performance.now(); if (neden === 'tavan' && window.buyukUyari) window.buyukUyari('tavan'); else if (neden === 'sera' && window.buyukUyari) window.buyukUyari('seraKalkan'); else toastGoster(MESAJ[neden][0], MESAJ[neden][1]); } });
     return k;
   }
   window.__gucIpucu = { karar: () => karar(oyunDurumu), guncelle };

@@ -93,8 +93,10 @@
   }
 
   /* =================== BÜYÜK UYARI + SİMÜLASYON =================== */
-  const RENK = { tavan: '#a78bfa', meteor: '#fbbf24' };
-  const MET = { tavan: ['TAVAN YAKLAŞIYOR!', 'Kara Delik’e bas, yığına bırak'], meteor: ['METEOR GELİYOR!', 'Kalkan’a bas'] };
+  const RENK = { tavan: '#a78bfa', meteor: '#fbbf24', yabanci: '#fb923c', sera: '#f87171', seraKalkan: '#f87171' };
+  const MET = { tavan: ['TAVAN YAKLAŞIYOR!', 'Kara Delik’e bas, yığına bırak'], meteor: ['METEOR GELİYOR!', 'Kalkan’a bas'], yabanci: ['YABANCI ELEMENT!', 'Fırlat’a bas'], sera: ['SERA BOZULUYOR!', 'Yabancıyı Fırlat’la at'], seraKalkan: ['SERA ÇÖKÜYOR!', 'Kalkan’a bas'] };
+  const ONEM = { meteor: 3, tavan: 2, yabanci: 1, sera: 1, seraKalkan: 1 };
+  const SUREDEMO = { tavan: 5.4, meteor: 4.0, yabanci: 4.2, sera: 4.6, seraKalkan: 4.4 };
   const st = document.createElement('style');
   st.textContent = '#uyariKart{position:absolute;left:6%;right:6%;top:26%;z-index:45;border-radius:20px;padding:12px 12px 10px;text-align:center;background:rgba(8,6,26,.9);border:3px solid var(--uc,#fbbf24);box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 30px var(--uc,#fbbf24);pointer-events:none;transition:opacity .3s,transform .3s;animation:uyariNb .7s ease-in-out infinite alternate}' +
     '#uyariKart .ub{font:900 28px/1.05 Figtree,Unbounded,sans-serif;color:var(--uc,#fbbf24);letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.6)}' +
@@ -187,28 +189,86 @@
     if (t < 0.8) { fx = 250; fy = 170; } else if (t < 1.6) { const p = seg(t, .8, 1.6); fx = 250 + (dx + dw * .7 - 250) * p; fy = 170 + (dy + dh * .6 - 170) * p; } else { fx = dx + dw * .7; fy = dy + dh * .6; b = Math.min(1, (t - 1.6) / .7); }
     if (t > 0.6 && t < 3.2) parmak(x, fx, fy, b);
   }
+
+  /* ---- ortak parçalar: küçük tahta, düğme, sera çubuğu ---- */
+  const CSZ = 17, TBX = 12, TBY = 8, TN = 7, TM = 9;
+  function tahta(x, hs, hedefSut) {
+    x.fillStyle = 'rgba(10,8,30,.9)'; x.fillRect(TBX, TBY, TN * CSZ, TM * CSZ); x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 1.5; x.strokeRect(TBX, TBY, TN * CSZ, TM * CSZ);
+    for (let c = 0; c < TN; c++) for (let r = 0; r < hs[c]; r++) kristalTasCiz(x, TBX + c * CSZ, TBY + TM * CSZ - (r + 1) * CSZ, CSZ, EL[(c * 2 + r) % EL.length], 1);
+  }
+  function dugme(x, X, Y, W, H, renk, kenar, yazi, bas, ikon) {
+    x.save(); x.translate(X + W / 2, Y + H / 2); x.scale(1 - bas * .06, 1 - bas * .06); x.fillStyle = renk; x.strokeStyle = kenar; x.lineWidth = 2.5; x.beginPath(); x.roundRect(-W / 2, -H / 2, W, H, 13); x.fill(); x.stroke();
+    x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineWidth = 2.5;
+    if (ikon === 'roket') { x.beginPath(); x.moveTo(-W / 2 + 22, -12); x.lineTo(-W / 2 + 29, 2); x.lineTo(-W / 2 + 22, 0); x.lineTo(-W / 2 + 15, 2); x.closePath(); x.fill(); x.beginPath(); x.moveTo(-W / 2 + 22, 3); x.lineTo(-W / 2 + 22, 11); x.stroke(); }
+    else if (ikon === 'kalkan') { x.beginPath(); x.moveTo(-W / 2 + 12, -9); x.lineTo(-W / 2 + 24, -13); x.lineTo(-W / 2 + 36, -9); x.lineTo(-W / 2 + 34, 6); x.quadraticCurveTo(-W / 2 + 24, 15, -W / 2 + 14, 6); x.closePath(); x.stroke(); }
+    x.font = '800 16px Figtree,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(yazi, -W / 2 + (ikon ? 42 : 14), 1); x.restore();
+  }
+  function seraCubuk(x, v, yan) { // yatay çubuk: yeşil → kırmızı
+    const X = 156, Y = 26, W = 120, H = 16; x.fillStyle = '#e5e7eb'; x.font = '800 13px Figtree,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'bottom'; x.fillText('Sera', X, Y - 3);
+    x.fillStyle = 'rgba(255,255,255,.14)'; x.beginPath(); x.roundRect(X, Y, W, H, 8); x.fill();
+    const g = x.createLinearGradient(X, 0, X + W, 0); g.addColorStop(0, '#22c55e'); g.addColorStop(.55, '#facc15'); g.addColorStop(1, '#ef4444'); x.save(); x.beginPath(); x.roundRect(X, Y, W * Math.max(.04, v), H, 8); x.clip(); x.fillStyle = g; x.fillRect(X, Y, W, H); x.restore();
+    x.strokeStyle = v > .75 ? '#fecaca' : 'rgba(255,255,255,.35)'; x.lineWidth = v > .75 ? 2.5 : 1.5; x.beginPath(); x.roundRect(X, Y, W, H, 8); x.stroke();
+  }
+  function yabanciParca(x, px, py, vur) { // kırmızı kesikli çerçeveli yabancı blok + "!" rozeti
+    kristalTasCiz(x, px, py, CSZ + 2, 'Md', 1); x.strokeStyle = '#ef4444'; x.lineWidth = 2; x.setLineDash([4, 3]); x.beginPath(); x.roundRect(px - 1, py - 1, CSZ + 4, CSZ + 4, 5); x.stroke(); x.setLineDash([]);
+    x.fillStyle = '#ef4444'; x.beginPath(); x.arc(px + CSZ + 3, py - 1, 7, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '900 11px Figtree,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('!', px + CSZ + 3, py);
+  }
+  const hs0 = [3, 4, 3, 4, 3, 3, 4];
+  function demoYabanci(x, t) { // 0-1.5 yabancı parça düşer · 1.0-1.8 parmak Fırlat'a · 1.8-2.0 basış · 2.0-2.9 parça yukarı fırlar
+    x.clearRect(0, 0, 290, 176); tahta(x, hs0, 3);
+    const bas = seg(t, 1.8, 1.95) * (1 - seg(t, 1.95, 2.2)), dx = 168, dy = 120;
+    const dus = seg(t, 0, 1.5), fir = seg(t, 2.0, 2.9), px = TBX + 3 * CSZ, py = TBY + 6 + (TBY + TM * CSZ - 4 * CSZ - 10) * dus * .9 - (fir * (TM * CSZ + 20));
+    if (fir < 1) { if (fir > 0) { x.strokeStyle = 'rgba(251,146,60,.6)'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(px + CSZ / 2, py + CSZ + 24 * fir); x.lineTo(px + CSZ / 2, py + CSZ + 4); x.stroke(); } yabanciParca(x, px, py); }
+    x.fillStyle = '#fed7aa'; x.font = '800 13px Figtree,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; if (t < 2.0) x.fillText('Hedef dışı', px + CSZ + 14, py + 8);
+    dugme(x, dx, dy, 108, 44, fir > 0 || (t > 1.2 && t < 2.2) ? '#ea580c' : '#9a3412', '#fed7aa', 'Fırlat', bas, 'roket');
+    let fx, fy, b = 0; if (t < 1.0) { fx = 250; fy = 170; } else if (t < 1.8) { const q = seg(t, 1.0, 1.8); fx = 250 + (dx + 76 - 250) * q; fy = 170 + (dy + 26 - 170) * q; } else { fx = dx + 76; fy = dy + 26; b = Math.min(1, (t - 1.8) / .7); }
+    if (t > .8 && t < 3.0) parmak(x, fx, fy, b);
+    if (t > 2.9) { x.fillStyle = '#86efac'; x.font = '900 20px Figtree,sans-serif'; x.textAlign = 'center'; x.fillText('Temiz!', TBX + TN * CSZ / 2, TBY + 40); }
+  }
+  function demoSera(x, t) { // yabancı bloklar yığılır, çubuk kırmızıya yürür; Fırlat'la atılınca çubuk düşer
+    x.clearRect(0, 0, 290, 176); const hs = hs0.map((h, i) => h + (i === 2 || i === 4 ? Math.round(seg(t, 0, 1.4) * 2) : 0)); tahta(x, hs, 2);
+    const yab = [2, 4]; const at = seg(t, 2.1, 3.0);
+    yab.forEach(c => { if (at < 1) { const y0 = TBY + TM * CSZ - hs[c] * CSZ; yabanciParca(x, TBX + c * CSZ, y0 - at * 130, 0); } });
+    const v = t < 1.4 ? .3 + seg(t, 0, 1.4) * .55 : t < 2.1 ? .85 : .85 - at * .55; seraCubuk(x, v);
+    const bas = seg(t, 1.9, 2.05) * (1 - seg(t, 2.05, 2.3)), dx = 168, dy = 120; dugme(x, dx, dy, 108, 44, t > 1.3 && t < 3 ? '#ea580c' : '#9a3412', '#fed7aa', 'Fırlat', bas, 'roket');
+    let fx, fy, b = 0; if (t < 1.2) { fx = 250; fy = 170; } else if (t < 1.9) { const q = seg(t, 1.2, 1.9); fx = 250 + (dx + 76 - 250) * q; fy = 170 + (dy + 26 - 170) * q; } else { fx = dx + 76; fy = dy + 26; b = Math.min(1, (t - 1.9) / .7); }
+    if (t > 1.0 && t < 3.2) parmak(x, fx, fy, b);
+  }
+  function demoSeraKalkan(x, t) { // çubuk kırmızıda, Kalkan'a basınca sera kubbeyle korunur
+    x.clearRect(0, 0, 290, 176); tahta(x, hs0.map(h => h + 2), 0);
+    const v = Math.min(.96, .6 + seg(t, 0, 1.6) * .36) + (seg(t, 2.2, 3.0) > 0 ? 0 : 0); seraCubuk(x, v);
+    const kal = seg(t, 2.0, 2.5); // sera simgesi
+    x.save(); x.translate(222, 86); x.fillStyle = '#14532d'; x.fillRect(-26, 8, 52, 10); x.fillStyle = 'rgba(134,239,172,.9)'; for (let k = 0; k < 4; k++) { x.beginPath(); x.arc(-18 + k * 12, 6, 5, 0, 7); x.fill(); }
+    x.strokeStyle = kal > 0 ? '#7dd3fc' : 'rgba(255,255,255,.25)'; x.lineWidth = kal > 0 ? 3 : 1.5; x.beginPath(); x.arc(0, 8, 30, Math.PI, 0); x.stroke(); if (kal > 0) { x.globalAlpha = kal * .35; x.fillStyle = '#38bdf8'; x.fill(); } x.restore();
+    const bas = seg(t, 1.8, 1.95) * (1 - seg(t, 1.95, 2.2)), dx = 168, dy = 120; dugme(x, dx, dy, 108, 44, t > 1.2 ? '#0284c7' : '#075985', '#bae6fd', 'Kalkan', bas, 'kalkan');
+    let fx, fy, b = 0; if (t < 1.0) { fx = 250; fy = 170; } else if (t < 1.8) { const q = seg(t, 1.0, 1.8); fx = 250 + (dx + 76 - 250) * q; fy = 170 + (dy + 26 - 170) * q; } else { fx = dx + 76; fy = dy + 26; b = Math.min(1, (t - 1.8) / .7); }
+    if (t > .8 && t < 3.2) parmak(x, fx, fy, b);
+    if (t > 3.0) { x.fillStyle = '#7dd3fc'; x.font = '900 18px Figtree,sans-serif'; x.textAlign = 'center'; x.fillText('Korunuyor', 222, 150 - 40); }
+  }
+  const DEMO = { tavan: demoTavan, meteor: demoMeteor, yabanci: demoYabanci, sera: demoSera, seraKalkan: demoSeraKalkan };
+
   let kart = null, raf = 0, zam = 0;
   function kapat() { cancelAnimationFrame(raf); raf = 0; clearTimeout(zam); const k = kart; kart = null; if (k) { k.style.opacity = 0; k.style.transform = 'scale(.94)'; setTimeout(() => k.remove(), 320); } }
   function buyukUyari(id) {
     try {
       const d = oyunDurumu; if (!d || d.aktifEkran !== 'game' || window.__duel || (window.__ogr && window.__ogr.on)) return false;
-      if (kart) { if (kart.__id === id) return false; kapat(); }
+      if (kart) { if (kart.__id === id || (ONEM[kart.__id] || 0) > (ONEM[id] || 0)) return false; kapat(); } // önemli uyarı (meteor > tavan > diğerleri) küçüğüyle değiştirilmez
       v3.uyd = v3.uyd || {}; const n = v3.uyd[id] || 0; v3.uyd[id] = n + 1; try { v3Yaz(); } catch (e) { if (window.hataKaydi) hataKaydi(e); }
       const demo = n < 3, M = MET[id], el = document.createElement('div'); el.id = 'uyariKart'; el.__id = id; el.setAttribute('role', 'alert'); el.setAttribute('data-noemoji', '1'); el.style.setProperty('--uc', RENK[id]);
       el.innerHTML = '<div class="ub">' + T(M[0]) + '</div><div class="ua">' + T(M[1]) + '</div>' + (demo ? '<canvas width="580" height="352"></canvas>' : '');
       (typeof tahtaCerceve !== 'undefined' ? tahtaCerceve : document.body).appendChild(el); kart = el;
       try { muzikMotoru.titret([30, 40, 30]); } catch (e) { if (window.hataKaydi) hataKaydi(e); }
       if (demo) {
-        const cv = el.querySelector('canvas'), x = cv.getContext('2d'); x.scale(2, 2); const t0 = performance.now(), fn = id === 'tavan' ? demoTavan : demoMeteor, SURE = id === 'tavan' ? 5.4 : 4.0;
+        const cv = el.querySelector('canvas'), x = cv.getContext('2d'); x.scale(2, 2); const t0 = performance.now(), fn = DEMO[id], SURE = SUREDEMO[id];
         const kare = () => { if (kart !== el) return; const t = ((performance.now() - t0) / 1000) % SURE; try { fn(x, t); } catch (e) { if (window.hataKaydi) hataKaydi(e); } raf = requestAnimationFrame(kare); };
         raf = requestAnimationFrame(kare);
       }
-      clearTimeout(zam); zam = setTimeout(kapat, demo ? (id === 'tavan' ? 5600 : 4400) : 2600);
+      clearTimeout(zam); zam = setTimeout(kapat, demo ? Math.round(SUREDEMO[id] * 1000 + 200) : 2600);
       return true;
     } catch (e) { if (window.hataKaydi) hataKaydi(e); return false; }
   }
   window.buyukUyari = buyukUyari; window.buyukUyariKapat = kapat;
-  window.__uyariTest = { kart: () => kart, demoTavan, demoMeteor };
+  window.__uyariTest = { kart: () => kart, demoTavan, demoMeteor, demoYabanci, demoSera, demoSeraKalkan };
   // ekran değişince / yeni oyunda kapat
   if (typeof baslatKanca === 'function') baslatKanca('uyari-kapat', ic => function () { kapat(); return ic.apply(this, arguments); });
   setInterval(() => { if (kart && (oyunDurumu.aktifEkran !== 'game' || oyunDurumu.duraklatildi)) kapat(); }, 400);
