@@ -226,9 +226,22 @@
 
       titret(kalip) {
         if (!this.ayarlar.titresim) return;
-        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-          try { navigator.vibrate(kalip); } catch (e) { hataKaydi(e); }
+        try {
+          const H = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Haptics; // yerel uygulama (iOS/Android)
+          if (H && H.vibrate) { H.vibrate({ duration: Array.isArray(kalip) ? kalip[0] : kalip }); return; }
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') { navigator.vibrate(kalip); return; }
+          this.iosDokun(kalip); // iPhone/iPad Safari: navigator.vibrate yok → gizli "switch" kutusuyla dokunsal vuruş (iOS 17.4+)
+        } catch (e) { hataKaydi(e); }
+      }
+      titresimVarMi() { return !!((window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Haptics) || (typeof navigator !== 'undefined' && navigator.vibrate) || /iPhone|iPad|iPod/.test(navigator.userAgent)); }
+      iosDokun(kalip) {
+        if (!/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+        if (!this._hl) {
+          const l = document.createElement('label'); l.setAttribute('aria-hidden', 'true'); l.style.cssText = 'position:fixed;left:-60px;top:0;width:40px;height:40px;opacity:0;pointer-events:none;overflow:hidden';
+          const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); l.appendChild(i); document.body.appendChild(l); this._hl = l;
         }
+        const vur = () => { try { this._hl.click(); } catch (e) { } };
+        if (Array.isArray(kalip)) { let t = 0; kalip.forEach((ms, k) => { if (k % 2 === 0) setTimeout(vur, t); t += ms; }); } else vur();
       }
     }
 

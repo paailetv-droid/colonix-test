@@ -89,6 +89,8 @@
     function titresimAcKapat() {
       muzikMotoru.ayarDegistir('titresim', !muzikMotoru.ayarlar.titresim);
       ayarDugmeleriniGuncelle();
+      if (muzikMotoru.ayarlar.titresim) { muzikMotoru.titret(40); toastGoster(muzikMotoru.titresimVarMi() ? 'Titreşim açık' : 'Bu cihaz titreşimi desteklemiyor', muzikMotoru.titresimVarMi() ? 'emerald' : 'amber'); }
+      else toastGoster('Titreşim kapalı', 'amber');
     }
 
     function rahatAkisAcKapat() {
