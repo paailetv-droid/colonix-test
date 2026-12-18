@@ -124,7 +124,7 @@
   }
 
   /* ---------- Başlangıç paketi / Reklamsız / ödeme taslağı ---------- */
-  const URUN = { starter: ['Başlangıç paketi', '₺39,99', '1.500 altın • 3 Kalkan • 3 Kara delik • Neon blok teması'], noads: ['Reklamsız paket', '₺79,99', 'Reklam aralarını kaldırır. İstediğin ödüllü reklamlar açık kalır.'] };
+  const URUN = { starter: ['Başlangıç paketi', '₺79,99', '1.500 altın • 3 Kalkan • 3 Kara delik • Neon blok teması'], noads: ['Reklamsız paket', '₺149,99', 'Reklam aralarını kaldırır. İstediğin ödüllü reklamlar açık kalır.'] };
   window.__URUN = URUN; // yerel fiyatlar için (js/31b)
   window.v11Odeme = function (id) {
     const u = URUN[id], el = $id('odemeSheet');
@@ -218,7 +218,7 @@
       let html = p.innerHTML; const v = V();
       html = html.replace('Kilitli bir elementi açar', 'Kilitli elementlerden birini eşit şansla açar');
       const ekstra = `<div class="h2">Özel teklifler</div>` +
-        (!v.sb && Date.now() < v.st + 48 * 36e5 ? `<div class="card" style="border-color:var(--sun)"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Başlangıç paketi</b><div class="sub">1.500 altın • 3 kalkan • 3 kara delik • Neon blok teması</div></div><button class="btn-sec" onclick="v11Odeme('starter')">₺39,99</button></div></div>` : '') +
+        (!v.sb && Date.now() < v.st + 48 * 36e5 ? `<div class="card" style="border-color:var(--sun)"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Başlangıç paketi</b><div class="sub">1.500 altın • 3 kalkan • 3 kara delik • Neon blok teması</div></div><button class="btn-sec" onclick="v11Odeme('starter')">₺79,99</button></div></div>` : '') +
         `<div class="card"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Reklamsız paket</b><div class="sub">${v.na ? 'Aktif. Ödüllü reklamlar istersen açık.' : 'Reklam aralarını kaldırır, ödüllü reklamlar açık kalır'}</div></div>${v.na ? `<span class="sub" style="color:var(--ion)">Aktif</span>` : `<button class="btn-sec" onclick="v11Odeme('noads')">${URUN.noads[1]}</button>`}</div></div>` +
         `<div class="card"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Seri koruma</b><div class="sub">Bir gün kaçırırsan serini korur • Sende: ${v.freeze}/2</div></div><button class="btn-sec" onclick="seriKoruAl()">${ik('coin')} 60</button></div></div>`;
       const i = html.search(/<div class="font-display"[^>]*>[^<]*(<svg[\s\S]*?<\/svg>)?\s*Altın Paketleri/);
