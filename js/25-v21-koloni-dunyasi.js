@@ -462,8 +462,22 @@
     const sn = siradakiYapi(); if (sn) return `Sıradaki yapı: ${YAPI[sn[0]].ad}, Bölüm ${sn[1]} bitince açılır. Keşif: ${ks}/5.`;
     return `Kaynak toplamak için bölüm oyna. Keşif noktaları: ${ks}/5.`;
   }
-  function dincHtml() { // enerji/tokluk → bölüm süre bonusu bağlantısı
-    try { if (!window.__evDurum) return ''; const e = __evDurum().ev, b = (e.enerji >= 40 ? 8 : 0) + (e.tokluk >= 40 ? 8 : 0); return `<div class="card" style="margin:0 0 8px;padding:8px 12px"><div class="rowx" style="justify-content:space-between"><b>Dinçlik</b><b style="color:${b ? '#86efac' : '#fca5a5'}">${b ? '+' + b + ' sn / bölüm' : 'Bonus yok'}</b></div><div class="sub">Enerji ${Math.round(e.enerji)} • Tokluk ${Math.round(e.tokluk)} • Her biri 40 ve üzerinde +8 sn verir. Evde dinlen ve ye.</div></div>`; } catch (er) { hataKaydi(er, 'dinc'); return ''; }
+  /* ---------- Karşılıklı bağ: koloninin Tetris'ten beklediği malzeme (bölümde +%50) ---------- */
+  function ihtiyac() {
+    const st = S(), g = GZ(st.cur); let en = null;
+    const aday = (kat, mal, ad) => { const ek = mal - st.depo[kat]; if (ek > 0 && (!en || ek < en.eksik)) en = { kat, eksik: ek, ad, katAd: KAT[kat].ad, ornek: kat === 'metal' ? 'Fe, Cu, Zn' : KAT[kat].el.slice(0, 3).join(', ') }; };
+    SIRA.forEach(t => { if (KA('yapi_' + t) && !turDolu(t) && bosVar()) aday(YAPI[t].kat, maliyet(t, sayi(t)), YAPI[t].ad); });
+    g.plots.forEach(p => { if (p && p.born && !p.bitis && !p.hasar && lvOf(p) < 5) { const y = YAPI[p.t]; aday(y.kat, yukMal(p.t, lvOf(p)), y.ad + ' yükseltmesi'); } });
+    return en;
+  }
+  window.__kolIhtiyac = ihtiyac;
+  function bagHtml() { // çekmece: koloni Tetris'e muhtaç, Tetris koloniye muhtaç
+    try { const ih = ihtiyac(), z = window.__zindelikSn ? __zindelikSn() : 0;
+      const t1 = ih ? `<b>Tetris'ten bekleniyor</b><div class="sub">${ih.ad} için ${ih.eksik} ${ih.katAd} eksik. Bölümde <b>${ih.ornek}</b> topla: bu kategoriye <b>+%50</b> gelir.</div>` : `<b>Tetris'ten bekleniyor</b><div class="sub">Her bölüm elementleri koloniye gönderir, inşaatları kısaltır, altın kazandırır.</div>`;
+      return `<div class="card" style="margin:0 0 8px;padding:8px 12px;border-color:#5eead4"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0">${t1}</div><button class="btn-pri" style="flex:none;height:42px;padding:0 14px" onclick="kolonKapat();oyunuHemenBaslat()">Oyna</button></div></div>`; } catch (er) { hataKaydi(er, 'bag'); return ''; }
+  }
+  function dincHtml() { // enerji/tokluk → bölüm süre bonusu/cezası bağlantısı
+    try { if (!window.__evDurum) return ''; const e = __evDurum().ev, b = window.__zindelikSn ? __zindelikSn() : 0; return bagHtml() + `<div class="card" style="margin:0 0 8px;padding:8px 12px"><div class="rowx" style="justify-content:space-between"><b>Dinçlik</b><b style="color:${b > 0 ? '#86efac' : b < 0 ? '#fca5a5' : '#e5e7eb'}">${b > 0 ? '+' + b + ' sn / bölüm' : b < 0 ? b + ' sn / bölüm' : 'Etki yok'}</b></div><div class="sub">Enerji ${Math.round(e.enerji)} • Tokluk ${Math.round(e.tokluk)} • Her biri 40 ve üzerinde +8 sn, 20'nin altında −8 sn. Evde dinlen ve ye.</div></div>`; } catch (er) { hataKaydi(er, 'dinc'); return ''; }
   }
   function listeHtml() {
     const st = S(), onar = onarHtml();
@@ -603,12 +617,13 @@
     const st = S(), alt = Math.round(Math.min(150, 10 * grupSayi('altin')) * (S().avatar === 2 ? 1.2 : 1)); if (alt) d.altin += alt; const sfk = SEF(); const yk0 = sfk.yakit; sfk.yakit = Math.min(3, sfk.yakit + 1); const yakitEk = sfk.yakit > yk0;
     const gelen = { su: 0, bitki: 0, metal: 0, kristal: 0 }, det = {};
     Object.entries(d.ilerleme || {}).forEach(([s, n]) => { if (n > 0 && ELEMENTLER[s]) { gelen[katBul(s)] += n; (det[katBul(s)] = det[katBul(s)] || []).push(`${s} ×${n}`); } });
+    const ih0 = ihtiyac(); let ihEk = 0; if (ih0 && gelen[ih0.kat] > 0) { ihEk = Math.ceil(gelen[ih0.kat] * .5); gelen[ih0.kat] += ihEk; } // koloninin beklediği malzeme +%50
     Object.keys(gelen).forEach(k => st.depo[k] += gelen[k]); v3Yaz();
     const satirlar = Object.keys(gelen).filter(k => gelen[k] > 0).map(k => `<div class="kol-gel"><span>${det[k].join(' + ')}</span><b style="color:${KAT[k].renk}">→ ${KAT[k].ad} +${gelen[k]}</b></div>`).join('');
     let b = G('kolBanner'); if (!b) { kasaEl.insertAdjacentHTML('beforeend', '<div id="kolBanner" class="card"></div>'); b = G('kolBanner'); }
     const topEl = Object.values(gelen).reduce((a, c) => a + c, 0), insDk = insaatGucu(topEl);
     const yeni = yapilabilir().length > 0;
-    b.innerHTML = `<div class="h2" style="margin:0 0 6px;font-size:16px">Elementlerin koloniye gönderildi</div>${satirlar || '<div class="sub">Bu bölümde kaynak toplanmadı.</div>'}${alt ? `<div class="kol-gel"><span>Meyve bahçesi ve sera</span><b style="color:var(--sun)">+${alt} altın</b></div>` : ''}${yakitEk ? '<div class="kol-gel"><span>Keşif seferi için</span><b style="color:#5eead4">+1 yakıt</b></div>' : ''}${insDk ? `<div class="kol-gel"><span>🔨 İnşaat ekibi çalıştı</span><b style="color:#fbbf24">−${insDk} dk</b></div>` : ''}<button class="btn-pri" style="width:100%;margin-top:8px;height:46px" onclick="kolonAc()">${yeni ? 'Koloniye git: yeni yapı kurabilirsin' : 'Koloniye git'}</button>`;
+    b.innerHTML = `<div class="h2" style="margin:0 0 6px;font-size:16px">Elementlerin koloniye gönderildi</div>${satirlar || '<div class="sub">Bu bölümde kaynak toplanmadı.</div>'}${ihEk ? `<div class="kol-gel"><span>Koloninin talebi (${ih0.ad})</span><b style="color:#5eead4">+${ihEk} ${ih0.katAd}</b></div>` : ''}${alt ? `<div class="kol-gel"><span>Meyve bahçesi ve sera</span><b style="color:var(--sun)">+${alt} altın</b></div>` : ''}${yakitEk ? '<div class="kol-gel"><span>Keşif seferi için</span><b style="color:#5eead4">+1 yakıt</b></div>' : ''}${insDk ? `<div class="kol-gel"><span>🔨 İnşaat ekibi çalıştı</span><b style="color:#fbbf24">−${insDk} dk</b></div>` : ''}<button class="btn-pri" style="width:100%;margin-top:8px;height:46px" onclick="kolonAc()">${yeni ? 'Koloniye git: yeni yapı kurabilirsin' : 'Koloniye git'}</button>`;
     b.style.display = 'block';
   });
   ekranKanca('koloni-banner', _sg => function (h) { if (h !== 'life') { const b = G('kolBanner'); if (b) b.style.display = 'none'; } return _sg.apply(this, arguments); });

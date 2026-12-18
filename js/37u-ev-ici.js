@@ -40,9 +40,15 @@
     try { const e = E(); zamanDus(); Object.entries(d.ilerleme || {}).forEach(([s, n]) => { if (n > 0 && ELEMENTLER[s]) e.dolap[s] = (e.dolap[s] || 0) + n; });
       e.tokluk = cl(e.tokluk - 6, 0, 100); e.enerji = cl(e.enerji - 8, 0, 100); saatEkle(45); senk(); e.kutu.forEach(k => { if (k) ilerlet(k, Math.max(2, k.gerek * C.bolumKesinti)); }); v3Yaz(); } catch (er) { hataKaydi(er, 'ev-dolap'); }
   });
+  const ZD = v => v >= 40 ? 8 : v < 20 ? -8 : 0;   // dinçlik: ≥40 +8 sn, <20 −8 sn (koloni, Tetris'e karşılıklı muhtaç)
+  window.__zindelikSn = () => { const e = E(); return ZD(e.tokluk) + ZD(e.enerji); };
   baslatKanca('ev-zindelik', _ob => function () {
-    _ob(); try { const e = E(); zamanDus(); const b = (e.tokluk >= 40 ? 8 : 0) + (e.enerji >= 40 ? 8 : 0); if (b > 0 && !window.__duel) { oyunDurumu.kalanSure += b; oyunDurumu.evBonus = b; } else oyunDurumu.evBonus = 0;
-      if (!window.__duel && !window.__ogr && (oyunDurumu.bolumNo || 1) >= 2 && !window.__testSessiz) { const dinc = e.enerji >= 40, tok = e.tokluk >= 40, msg = dinc && tok ? `Dinç ve tok: +${b} sn` : dinc ? 'Dinçsin: +8 sn (tokluk düşük)' : tok ? 'Tok: +8 sn (enerji düşük)' : 'Yorgun ve açsın: süre bonusu yok. Koloniye dönüp uyu, ye.'; setTimeout(() => { try { toastGoster(msg, b > 0 ? 'emerald' : 'amber'); } catch (x) { hataKaydi(x, 'ev-bonus-toast'); } }, 700); } } catch (er) { hataKaydi(er, 'ev-bonus'); }
+    _ob(); try { const e = E(); zamanDus(); const b = ZD(e.tokluk) + ZD(e.enerji); if (b !== 0 && !window.__duel) { oyunDurumu.kalanSure = Math.max(30, oyunDurumu.kalanSure + b); oyunDurumu.evBonus = b; } else oyunDurumu.evBonus = 0;
+      if (!window.__duel && !window.__ogr && (oyunDurumu.bolumNo || 1) >= 2 && !window.__testSessiz) {
+        const pr = [ZD(e.enerji) > 0 ? 'Dinçsin +8 sn' : ZD(e.enerji) < 0 ? 'Yorgunsun −8 sn' : '', ZD(e.tokluk) > 0 ? 'Toksun +8 sn' : ZD(e.tokluk) < 0 ? 'Açsın −8 sn' : ''].filter(Boolean), msg = (pr.join(' • ') || 'Enerji ve tokluk orta: süre bonusu yok') + (b < 0 ? ' — koloniye dön: uyu, ye.' : '');
+        setTimeout(() => { try { toastGoster(msg, b > 0 ? 'emerald' : 'amber'); } catch (x) { hataKaydi(x, 'ev-bonus-toast'); } }, 700);
+        setTimeout(() => { try { const ih = window.__kolIhtiyac && __kolIhtiyac(); if (ih && oyunDurumu.aktifEkran === 'game') toastGoster(`Koloni ${ih.katAd} bekliyor (${ih.ad}): ${ih.ornek} topla, bu bölüm +%50`, 'sky'); } catch (x) { hataKaydi(x, 'kol-ihtiyac-toast'); } }, 3600);
+      } } catch (er) { hataKaydi(er, 'ev-bonus'); }
   });
 
   /* ---------- arayüz ---------- */
