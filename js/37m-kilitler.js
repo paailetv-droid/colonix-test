@@ -48,7 +48,7 @@
 
   /* ---- ana ekran ---- */
   function menu() {
-    const el = $('v11Ana'); if (!el || $('kilitSatir')) return; const kk = $('kolKart'), oy = el.querySelector('.btn-pri'); if (!oy) return;
+    const el = $('v11Ana'); if (!el || $('kilitSatir')) return; const kk = $('kolKart'), oy = (el.querySelector('.btn-pri') || {}).parentElement; if (!oy) return;
     if (!acik('koloni') && kk) {
       kk.onclick = () => toastGoster(t(`Koloni: Bölüm ${ZORLUK.kilit.koloni} bitince açılır`, `Colony opens after Level ${ZORLUK.kilit.koloni}`), 'amber'); kk.setAttribute('onclick', ''); kk.onclick = () => toastGoster(t(`Koloni: Bölüm ${ZORLUK.kilit.koloni} bitince açılır`, `Colony opens after Level ${ZORLUK.kilit.koloni}`), 'amber');
       kk.setAttribute('data-noemoji', '1'); kk.style.opacity = '.7';

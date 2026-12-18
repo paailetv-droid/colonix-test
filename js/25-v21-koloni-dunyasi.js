@@ -499,7 +499,7 @@
 
   /* ---------- Ana ekran kartı ---------- */
   function anaKart() {
-    const el = G('v11Ana'); if (!el || G('kolKart')) return; const oy = el.querySelector('.btn-pri'); if (!oy) return;
+    const el = G('v11Ana'); if (!el || G('kolKart')) return; const oy = (el.querySelector('.btn-pri') || {}).parentElement; if (!oy) return;
     const st = S(), yb = ekipMesgul() ? 0 : yapilabilir().length, n = GZ(st.cur).plots.filter(p => p && p.born).length;
     const sfx = SEF(), sefHazir = sfx.aktif && sfx.aktif.bitis <= Date.now(), zvh = zvBekle();
     const insN = aktifInsaat(), insKalan = (() => { let m = 1e15; Object.values(S().gez).forEach(g => g.plots.forEach(p => { if (p && p.bitis && p.bitis > Date.now()) m = Math.min(m, p.bitis - Date.now()); })); return m; })();

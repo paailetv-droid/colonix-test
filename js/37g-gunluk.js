@@ -23,7 +23,7 @@
   /* ======================= 1) GÜNÜN MEYDAN OKUMASI ======================= */
   function bugunOynandi() { return GK().gun === gunNo(); }
   function gkKart() {
-    const el = $('v11Ana'); if (!el || $('gkKart') || !v3.egitim) return; const oy = el.querySelector('.btn-pri'); if (!oy) return;
+    const el = $('v11Ana'); if (!el || $('gkKart') || !v3.egitim) return; const oy = (el.querySelector('.btn-pri') || {}).parentElement; if (!oy) return;
     if (!kilitAcik('gunluk')) return; // kilitli teaser: js/37m-kilitler.js
     const g = GK(), oyn = bugunOynandi(), yeni = !oyn;
     const alt = oyn ? t(`Bugünün en iyisi: ${g.puan} • Seri: ${g.seri} gün`, `Today's best: ${g.puan} • Streak: ${g.seri} days`) : t('Herkes aynı parçalarla oynar • 90 sn' + (g.seri ? ` • Serin: ${g.seri} gün` : ''), 'Everyone plays the same pieces • 90 s' + (g.seri ? ` • Streak: ${g.seri} days` : ''));
