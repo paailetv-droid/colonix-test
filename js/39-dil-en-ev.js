@@ -38,3 +38,10 @@ Object.assign(DIL_EN.tam, {
   'Enerji ve tokluk 40 ve üzerindeyse her biri +8 sn verir.': 'Each of energy and fullness at 40 or above gives +8 s.'
 });
 DIL_EN.kalip.push([/^Hasarlı yapı: (\d+)\. Durum panelinden onarım yap\.$/, 'Damaged structures: $1. Repair them from the status panel.'], [/^Sıradaki yapı: (.+), Bölüm (\d+) bitince açılır\. Keşif: (\d+)\/5\.$/, 'Next structure: $1, unlocks after Level $2. Exploration: $3/5.'], [/^Kaynak toplamak için bölüm oyna\. Keşif noktaları: (\d+)\/5\.$/, 'Play levels to gather resources. Discovery points: $1/5.'], [/^\+(\d+) sn \/ bölüm$/, '+$1 s / level'], [/^Enerji (\d+) • Tokluk (\d+) • Her biri 40 ve üzerinde \+8 sn verir\. Evde dinlen ve ye\.$/, 'Energy $1 • Fullness $2 • Each at 40 or above gives +8 s. Rest and eat at home.']);
+/* EN: 3 sabit tohum tarifi */
+Object.assign(DIL_EN.tam, {
+  'Filiz tohumu': 'Sprout seed', 'Gölet Otu tohumu': 'Pond Weed seed', 'Işık Bitkisi tohumu': 'Glow Plant seed', 'Filiz': 'Sprout', 'Gölet Otu': 'Pond Weed', 'Işık Bitkisi': 'Glow Plant', 'Üret': 'Make',
+  'Karbon ve oksijen: ilk yeşil sürgün.': 'Carbon and oxygen: the first green shoot.', 'Hidrojen ve azot: sulak yerde büyüyen ot.': 'Hydrogen and nitrogen: a weed of wet ground.', 'Fosfor ve potasyum: karanlıkta hafif parlar.': 'Phosphorus and potassium: glows faintly in the dark.',
+  'Henüz tohum yok.': 'No seeds yet.', 'Tohumların': 'Your seeds'
+});
+DIL_EN.kalip.push([/^Tetris'te (.+)$/, (m, a) => "In Tetris " + a], [/^Elementler bölümlerde Tetris'ten gelir\. Tarif sabit: (\d+) \+ (\d+) element → 2 tohum\.$/, 'Elements come from Tetris levels. Fixed recipe: $1 + $2 elements → 2 seeds.'], [/^Üç sabit tarif\. Her biri iki elementten (\d+)'şer alır, 2 tohum verir\. Üretmek için laboratuvar tezgâhına git\.$/, 'Three fixed recipes. Each takes $1 of two elements and gives 2 seeds. Go to the lab bench to make them.'], [/^(.+) tohumu ×2 elde edildi$/, '$1 seed ×2 obtained']);

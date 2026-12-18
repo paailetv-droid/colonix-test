@@ -24,7 +24,7 @@ const ZORLUK_VARSAYILAN = {
     uykuDk: 0.5, uykuEsik: 90,                    // uyku: geri gelen her enerji puanı için 0,5 dk atlatır; enerji ≥90 iken uyunmaz
     sulamaOran: 0.1, sulamaEng: 2, suMal: 4,      // sula: süre %10 kısalır, bitki başına ≤2, 4 su
     kutuCarpan: 0.7, seraLv: [1, 1, 1.15, 1.3, 1.5], // hasat altını: deneme kutusu ×0,7; sera seviyesine göre ×1…1,5
-    bitki: { yaprak: { dk: 30, altin: 4 }, temel: { dk: 60, altin: 7 }, domates: { dk: 120, altin: 12 }, biber: { dk: 240, altin: 20 }, havuc: { dk: 480, altin: 30 } } // süre (dk) ve hasat altını
+    bitki: { filiz: { dk: 30, altin: 4 }, golet: { dk: 120, altin: 12 }, isik: { dk: 480, altin: 30 } }, // süre (dk) ve hasat altını
   },
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
     insaatDk: [4, 8, 15, 30, 55, 90, 150, 240], // n. yapının inşaat süresi (dk)
