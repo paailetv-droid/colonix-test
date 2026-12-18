@@ -7,7 +7,7 @@
   zorlukYukle();
   const ALANLAR = [ // [başlık, yol, adım]
     ['Hedef eşiği', [['taban', 'hedef.taban', 1], ['artış/bölüm', 'hedef.artis', 0.1], ['üst', 'hedef.ust', 1]]],
-    ['Süre', [['K üst', 'sure.carpanUst', 0.05], ['K artış', 'sure.carpanArtis', 0.01], ['parça sn başlangıç', 'sure.tppBas', 0.1], ['parça sn düşüş', 'sure.tppDusus', 0.01], ['parça sn taban', 'sure.tppTaban', 0.1], ['pay başlangıç', 'sure.payBas', 0.05], ['pay düşüş', 'sure.payDusus', 0.01], ['pay taban', 'sure.payTaban', 0.05], ['üst sınır', 'sure.ust', 5], ['alt (bölüm≤3)', 'sure.altIlk3', 5], ['alt', 'sure.alt', 5]]],
+    ['Süre', [['başlangıç sn', 'sure.bas', 5], ['artış sn/bölüm', 'sure.artis', 0.5], ['tavan sn', 'sure.tavan', 5], ['K üst', 'sure.carpanUst', 0.05], ['K artış', 'sure.carpanArtis', 0.01], ['parça sn başlangıç', 'sure.tppBas', 0.1], ['parça sn düşüş', 'sure.tppDusus', 0.01], ['parça sn taban', 'sure.tppTaban', 0.1], ['pay başlangıç', 'sure.payBas', 0.05], ['pay düşüş', 'sure.payDusus', 0.01], ['pay taban', 'sure.payTaban', 0.05], ['üst sınır', 'sure.ust', 5], ['alt (bölüm≤3)', 'sure.altIlk3', 5], ['alt', 'sure.alt', 5]]],
     ['Düşme hızı (ms/satır)', [['bölüm 1-2', 'dusme.ilk2', 10], ['sonra', 'dusme.sonra', 10], ['düşüş/bölüm', 'dusme.dusus', 1], ['taban', 'dusme.taban', 10], ['rahat kip ×', 'dusme.rahatCarpan', 0.05]]],
     ['Sera', [['yabancı başına', 'sera.yabanciBasina', 0.5]]],
     ['Özel bölüm (rüzgâr/sis)', [['periyot', 'ozel.periyot', 1], ['rüzgâr uyarı sn', 'ozel.ruzgarUyariSn', 0.1], ['sık rüzgâr k ≥', 'ozel.ruzgarSikK', 1]]],

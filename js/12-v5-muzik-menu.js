@@ -80,7 +80,7 @@ baslatKanca('ilk-kural-ekrani', _ob => function () {
   if (oyunDurumu.bolumNo === 1 && !kuralGosterildi) { kuralGosterildi = true; showScreen('rules'); return; }
   _ob();
 });
-oynaBasla = function () { muzikMotoru.kilidiAcVeCal(); document.getElementById('panelEkran').classList.replace('katman-acik', 'katman-kapali'); oyunuHemenBaslat(); };
+oynaBasla = function () { window.__duel = null; muzikMotoru.kilidiAcVeCal(); document.getElementById('panelEkran').classList.replace('katman-acik', 'katman-kapali'); oyunuHemenBaslat(); };
 k2Dongu = function (ts) {
   if (!ks.on) return;
   ks.t += Math.min(0.1, (ts - (ks.son || ts)) / 1000); ks.son = ts;

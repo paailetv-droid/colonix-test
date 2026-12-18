@@ -42,14 +42,14 @@
   const periyot = z => z <= 2 ? 1 : z <= 10 ? 2 : z <= 18 ? 3 : z <= 36 ? 4 : z <= 54 ? 5 : z <= 86 ? 6 : 7;
   const GAZ = dizi(1, 2, 7, 8, 9, 10, 17, 18, 36, 54, 86), SIVI = dizi(35, 80);
   const hal = z => GAZ.has(z) ? 'Gaz' : SIVI.has(z) ? 'Sıvı' : (z <= 84 || (z >= 88 && z <= 103)) ? 'Katı' : 'Bilinmiyor';
-  window.kartAc = function (s) {
+  window.elementKartiAc = function (s) {
     const e = ELEMENTLER[s], z = TUM_EL.indexOf(s) + 1, ok = v3.kesif.includes(s);
     const sat = (a, b) => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span class="sub">${a}</span><b>${b}</b></div>`;
     kutu('kartKutu', `<div class="card" style="width:100%;max-width:340px;margin:0;text-align:center"><div style="display:flex;justify-content:center;margin-bottom:10px">${tile(s, 92, !ok)}</div><div class="h2" style="margin:0 0 4px">${ok ? e.ad : 'Henüz keşfedilmedi'}</div>${sat('Atom numarası', z)}${sat('Aile', aile(z))}${sat('Periyot', periyot(z))}${ok ? sat('Oda sıcaklığında', hal(z)) : ''}<div style="margin:12px 0;color:var(--star);line-height:1.45;font-size:14px">${ok ? (OZ[s] || 'Bu elementin hikâyesi yakında eklenecek.') : 'Bu elementi oynarken bulduğunda kartı açılır.'}</div><button class="btn-sec" style="width:100%" onclick="document.getElementById('kartKutu').remove()">Kapat</button></div>`);
   };
   function elementPaneli() {
     const n = v3.kesif.length;
-    return `<div class="h2" style="text-align:center">Element koleksiyonu ${n}/118</div><div class="sub" style="text-align:center;margin-bottom:10px">Bir elemente dokunarak kartını aç.</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${TUM_EL.map(s => { const ok = v3.kesif.includes(s); return `<button type="button" onclick="kartAc('${s}')" style="padding:0;border:0;background:none;cursor:pointer;aspect-ratio:1;display:block">${tile(s, 48, !ok).replace('width:48px;height:48px', 'width:100%;height:100%')}</button>`; }).join('')}</div>` + (window.__bilesikHtml ? window.__bilesikHtml() : '');
+    return `<div class="h2" style="text-align:center">Element koleksiyonu ${n}/118</div><div class="sub" style="text-align:center;margin-bottom:10px">Bir elemente dokunarak kartını aç.</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${TUM_EL.map(s => { const ok = v3.kesif.includes(s); return `<button type="button" onclick="elementKartiAc('${s}')" style="padding:0;border:0;background:none;cursor:pointer;aspect-ratio:1;display:block">${tile(s, 48, !ok).replace('width:48px;height:48px', 'width:100%;height:100%')}</button>`; }).join('')}</div>` + (window.__bilesikHtml ? window.__bilesikHtml() : '');
   }
 
   /* ---------- 7) ARKADAŞ DÜELLOSU ---------- */
@@ -111,7 +111,7 @@
     kutu('duelKutu', `<div class="card" style="width:100%;max-width:340px;margin:0"><div class="h2" style="margin:0 0 4px;text-align:center">Arkadaş düellosu</div><div class="sub" style="text-align:center;margin-bottom:12px">${DSN} saniye. İkiniz de aynı parçaları alırsınız, en çok puan yapan kazanır.</div><button class="btn-pri" style="width:100%" onclick="duelYeni()">Yeni düello başlat</button><div class="sub" style="margin:14px 0 6px;text-align:center">Ya da arkadaşının kodunu yapıştır</div><input id="duelGirdi" placeholder="KT-AB12CD-4820" autocomplete="off" style="width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--star);padding:0 12px;font:700 16px Figtree;box-sizing:border-box;text-transform:uppercase"><button class="btn-sec" style="width:100%;margin-top:8px" onclick="duelKodGir()">Koda katıl</button><button class="btn-sec" style="width:100%;margin-top:8px;opacity:.8" onclick="document.getElementById('duelKutu').remove()">Kapat</button></div>`);
   };
   // düello bittiyse ana ekrana dönerken durumu temizle
-  ekranKanca('duello-bitis', _sh => function (h) { if (h === 'splash' && window.__duel && window.__duel.bitti) window.__duel = null; return _sh.apply(this, arguments); });
+  ekranKanca('duello-bitis', _sh => function (h) { if (h === 'splash' && window.__duel) window.__duel = null; /* düello bitti ya da yarıda bırakıldı: normal oyuna dön */ return _sh.apply(this, arguments); });
 
   /* ---------- Sekme bağlantıları ---------- */
   navRota(['gezegen', 'element'], function (k) { // v14 harita ve element paneli (26-v22 'gezegen'i galaksi haritasıyla değiştirir)

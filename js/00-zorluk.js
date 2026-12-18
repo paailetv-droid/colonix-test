@@ -12,6 +12,7 @@ const ZORLUK_VARSAYILAN = {
     carpanUst: 1.5, carpanArtis: 0.1,                   //   K = min(carpanUst, 1 + carpanArtis·(b-1))  (çoğunluk kuralını dengeler)
     tppBas: 4.5, tppDusus: 0.05, tppTaban: 2.8,         //   (12 sütunda yatay yol uzun: +%7 pay) parça başına saniye: max(tppTaban, tppBas - tppDusus·(b-1))
     payBas: 1.8, payDusus: 0.02, payTaban: 1.25,        //   güvenlik payı: max(payTaban, payBas - payDusus·(b-1))
+    bas: 200, artis: 4, tavan: 300,                     //   GÜNCEL SÜRE: min(tavan, bas + artis·(b−1)) sn, 5'e yuvarlanır (1. bölüm 3:20 → 15. bölüm ≈4:15 → 25. bölüm 5:00 tavan). Aşağıdaki eski alanlar yalnız eski eğri için kaldı
     ust: 260, altIlk3: 150, alt: 100                    //   sınırlar (K ile çarpılır); altIlk3: bölüm ≤3 için alt sınır
   },
   dusme: { ilk2: 680, sonra: 560, dusus: 8, taban: 210, duello: 490, rahatCarpan: 1.3 }, // 12×16 için: 9×14'e göre ×0,875 (14/16) → parçanın dibe inme süresi aynı kalır // ms/satır: max(taban, (b≤2 ? ilk2 : sonra) - dusus·(b-1)); rahat kip ×rahatCarpan

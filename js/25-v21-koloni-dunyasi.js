@@ -550,7 +550,7 @@
   }, 20);
 
   /* ---------- Süre dengesi: ilk bölümler rahat, ileride sıkı ---------- */
-  hedefKanca('koloni-sure', _ak => function () { const r = _ak.apply(this, arguments), b = oyunDurumu.bolumNo; if (!window.__duel) r.gezegen.sure = Math.round(b <= 3 ? r.gezegen.sure * 1.25 : b >= 12 ? r.gezegen.sure * .95 : r.gezegen.sure); return r; });
+  /* (koloni-sure kancası kaldırıldı: süre artık tek, düzenli eğriden gelir — js/19 sureHesapla) */
 
   /* ===== v25: seviyeler, inşaat süreleri, seferler, hikâye (119 Dizisi), Vael ===== */
   const kolAcik = () => { const e = G('kolEkran'); return !!e && e.style.display !== 'none'; };

@@ -10,6 +10,7 @@
   window.zorlukAd = b => b <= 2 ? 'Kolay' : b <= 5 ? 'Rahat' : b <= 10 ? 'Orta' : b <= 20 ? 'Zor' : 'Uzman';
   // süre: tahmini parça sayısı x parça başına saniye x pay (v23: kısa ama adil)
   const sureHesapla = b => {
+    if (ZORLUK.sure.bas) return Math.round(Math.min(ZORLUK.sure.tavan, ZORLUK.sure.bas + ZORLUK.sure.artis * (b - 1)) / 5) * 5; // standart: düzenli, yavaş artan süre
     const Z = ZORLUK.sure, es = hedefEsigiHesapla(b), tpp = Math.max(Z.tppTaban, Z.tppBas - Z.tppDusus * (b - 1)), pay = Math.max(Z.payTaban, Z.payBas - Z.payDusus * (b - 1));
     // K: çoğunluk kuralı (yalnız çok olan element sayılır) satır başına ilerlemeyi düşürdüğü için süre bununla dengelenir (tests/sim.js ile ayarlanır)
     const K = window.__SURE_K || Math.min(Z.carpanUst, 1 + Z.carpanArtis * (b - 1));
