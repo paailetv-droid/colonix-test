@@ -49,7 +49,7 @@
   /* ---- Yeni özellikler için yerel analitik (kişisel veri yok) ---- */
   const izle = (ad, olay, veri) => { const f = window[ad]; if (typeof f !== 'function') return; window[ad] = function () { try { analitik(olay, typeof veri === 'function' ? veri.apply(null, arguments) : veri); } catch (e) { hataKaydi(e, 'eri-izle'); } return f.apply(this, arguments); }; };
   izle('gunlukBasla', 'gunluk_basla'); izle('sirBul', 'sir_bulundu'); izle('stilAl', 'stil_al', (tur, id) => ({ tur, id: String(id) })); izle('pasAl', 'pas_al', i => ({ basamak: i }));
-  izle('kolFoto', 'foto_modu'); izle('kimlikAc', 'kimlik_ac'); izle('telsizAc', 'telsiz_ac'); izle('eriAc', 'erisim_ac');
+  izle('kolFoto', 'foto_modu'); izle('kimlikAc', 'kimlik_ac'); izle('eriAc', 'erisim_ac');
   menuSonra('eri-uygula', uygula); uygula();
   window.__eriTest = { ER, uygula, ac };
 })();

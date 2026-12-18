@@ -356,7 +356,7 @@ ${K.ad.toUpperCase()}:`;
     const K = KIM[k], s = S().c[k], v = K.son[Math.floor(Math.random() * K.son.length)]; const b = { k: 'c', m: t(v[0], v[1]) }; s.gecmis.push(b); E.goster(b); kaydet();
     const sec = E.el.querySelector('#tlsSec'); sec.innerHTML = ''; E.el.querySelector('#tlsGon').disabled = true; E.tm = setTimeout(() => { kapat(); try { window.zyBitir && window.zyBitir(k); } catch (e) { hataKaydi(e, 'tls-veda'); } }, 1700);
   }
-  window.telsizAc = function () { if (E) return; const el = document.createElement('div'); el.id = 'tlsEkran'; sar(el); document.body.appendChild(el); E = { el, mod: 'liste', tm: 0 }; liste(); };
+  /* (telsiz kişi listesi girişi kaldırıldı: sohbet yalnız mekik ziyaretçileriyle, __tls.sohbetAc üzerinden) */
   window.__tls = { KIM, SIRA, portre, S, aiSifirla: () => { aiSag = null; }, sohbetAc: (k, ops) => { if (!E) { const el = document.createElement('div'); el.id = 'tlsEkran'; sar(el); document.body.appendChild(el); E = { el, mod: 'sohbet', tm: 0 }; } sohbet(k, ops); }, yerel, doldur, acik: () => !!E };
   window.__telsizDurum = () => ({ acik: !!E, mod: E && E.mod, durum: S(), yeni: window.telsizYeni(), gun: bugun() });
 })();

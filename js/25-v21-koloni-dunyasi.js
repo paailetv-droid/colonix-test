@@ -371,19 +371,19 @@
   const resHtml = () => Object.keys(KAT).map(k => `<div class="kol-res"><b>${S().depo[k]}</b><span style="color:${KAT[k].renk}">${KAT[k].ad}</span></div>`).join('');
   function mesaj() {
     const st = S(), gez = GZ(st.cur), say = gez.plots.filter(Boolean).length, ks = gez.kesif.filter(Boolean).length;
-    if (view !== st.cur) return 'Bu koloni tamamlandı. Gezegenini buradan izleyebilirsin.';
-    if (!st.ogr) return 'Hoş geldin! Topladığın elementler Su, Bitki, Metal ve Kristal olur. Arazideki ➕ işaretine dokun, bir yapı seç; karakterin gidip kurar. Ekrana dokunarak yürüyebilirsin.';
-    if (hasarlar().length) return `Hasarlı yapı var (${hasarlar().length}). Bonusu durdu: aşağıdan onar.`;
-    if (!bosVar()) return `Tüm arsalar dolu. Gezegenin gelişimi ${toplamLv(st.cur)}/${HEDEF_LV(st.cur)}: yapılarını yükselt, seferlere çık.`;
-    if (yapilabilir().length) return `Yeterli kaynağın var: bir ➕ işaretine dokunup yapı kurabilirsin. (${say}/${NP} yapı • keşif ${ks}/5)`;
-    return `Kaynak biriktirmek için bir bölüm oyna. Bu arada dolaş, keşif noktalarını bul (${ks}/5).`;
+    if (view !== st.cur) return 'Bu koloni tamamlandı.';
+    if (!st.ogr) return 'Arazideki ➕ işaretine dokun, yapı seç. Karakteri tutup sürükleyerek yürüt.';
+    if (hasarlar().length) return `Hasarlı yapı var (${hasarlar().length}). Aşağıdan onar.`;
+    if (!bosVar()) return `Arsalar dolu. Yapıları yükselt, sefere çık.`;
+    if (yapilabilir().length) return `Kaynağın yeter: ➕ işaretine dokun, yapı kur.`;
+    return `Kaynak için bölüm oyna. Dolaş, keşif noktalarını bul (${ks}/5).`;
   }
   function listeHtml() {
     const st = S(), onar = onarHtml();
     if (view !== st.cur) return onar + yapilarimHtml() + '<div class="sub" style="text-align:center;padding:16px">Yeni yapılar için güncel gezegene dön.</div>';
-    return (window.telKart ? window.telKart() : '') + (window.iaKart ? window.iaKart() : '') + (window.kilitKart ? window.kilitKart() : '') + onar + pasifHtml() + (window.zyKart ? window.zyKart() : '') + (window.evKart ? window.evKart() : '') + (window.gsKart ? window.gsKart() : '') + (window.khKart ? window.khKart() : '') + zvHtml() + ipucuHtml() + kisayolHtml();
+    return (window.telKart ? window.telKart() : '') + (window.iaKart ? window.iaKart() : '') + (window.kilitKart ? window.kilitKart() : '') + onar + pasifHtml() + (window.zyKart ? window.zyKart() : '') + (window.evKart ? window.evKart() : '') + (window.gsKart ? window.gsKart() : '') + (window.khKart ? window.khKart() : '') + zvHtml() + kisayolHtml();
   }
-  function dukkan() { return `<div class="card" style="margin-top:4px"><b>Malzeme dükkânı</b><div class="sub" style="margin:2px 0 8px">Eksik malzemeyi altınla al ya da reklam izle (bugün ${rekKalan()} reklam hakkın var).</div>${Object.keys(KAT).map(k => `<div class="rowx" style="justify-content:space-between;margin:6px 0;gap:6px"><b style="color:${KAT[k].renk};min-width:54px">${KAT[k].ad}</b><button class="btn-sec kol-mk" onclick="kolonAl('${k}',10,'altin')">${IC.coin} ${10 * FIYAT} • +10</button><button class="btn-ion kol-mk" onclick="kolonAl('${k}',${REKL},'reklam')">${IC.ad} +${REKL}</button></div>`).join('')}</div>`; }
+  function dukkan() { return `<div class="card" style="margin-top:4px"><b>Malzeme dükkânı</b><div class="sub" style="margin:2px 0 8px">Eksik malzemeyi altınla al ya da reklam izle (bugün ${rekKalan()} hak).</div>${Object.keys(KAT).map(k => `<div class="rowx" style="justify-content:space-between;margin:6px 0;gap:6px"><b style="color:${KAT[k].renk};min-width:54px">${KAT[k].ad}</b><button class="btn-sec kol-mk" onclick="kolonAl('${k}',10,'altin')">${IC.coin} ${10 * FIYAT} • +10</button><button class="btn-ion kol-mk" onclick="kolonAl('${k}',${REKL},'reklam')">${IC.ad} +${REKL}</button></div>`).join('')}</div>`; }
   function minikBir(c, x) { const pal = palOf(S().cur); const g = x.createLinearGradient(0, 0, 0, 112); g.addColorStop(0, rgb(mix(pal.gu, pal.ga, .5), .5)); g.addColorStop(1, rgb(pal.yer, .8)); x.fillStyle = g; x.fillRect(0, 0, 112, 112); const t = c.dataset.t, k = t === 'kule' ? .42 : t === 'bahce' ? .46 : .52; cizYapi(x, t, 56, 96, k, false, 1e9, pal); }
   function minik() { document.querySelectorAll('#kolListe canvas[data-t]').forEach(c => { const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 112, 112); minikBir(c, x); }); }
   window.__kolYenile = () => yenile();
@@ -406,14 +406,22 @@
         <button class="pill" onclick="avatarSec(true)" style="padding:4px 8px"><canvas id="kolAvKucuk" width="44" height="44" style="width:28px;height:28px;display:block"></canvas></button></div>
       <div style="position:relative;flex:none"><canvas id="kolCv" width="780" height="600" style="width:100%;aspect-ratio:13/10;display:block;touch-action:none"></canvas>
         <div style="position:absolute;left:8px;bottom:6px;font-size:11px;color:#fff;opacity:.75;pointer-events:none">Dokun: yürü</div>
-        <button id="kolGolBtn" class="btn-pri" data-g="0" style="display:none;position:absolute;left:50%;top:40%;transform:translateX(-50%);width:auto;min-width:0;height:36px;padding:0 16px;font-size:15px;z-index:5;white-space:nowrap" onclick="arsGolTikla()">🤿 Dal</button>
+        <button id="kolGolBtn" class="btn-pri" data-g="0" style="display:none;position:absolute;left:50%;top:40%;transform:translateX(-50%);width:auto;min-width:0;height:36px;padding:0 16px;font-size:15px;z-index:5;white-space:nowrap" onclick="arsGolTikla()">🤿 Dalış yap</button>
         <button id="kolTelBtn" class="btn-pri" data-g="0" style="display:none;position:absolute;left:50%;top:40%;transform:translateX(-50%);width:auto;min-width:0;height:36px;padding:0 16px;font-size:15px;z-index:5;white-space:nowrap" onclick="teleskopAc()">🔭 Uzaya bak</button>
         <div id="kolTam" style="display:none;position:absolute;inset:0;background:rgba(6,6,26,.82);align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;padding:16px"><div class="kt-ad h2" style="margin:0"></div><div class="sub">Gezegen yeterince gelişti. +150 altın kazandın.</div><button class="btn-pri" style="height:50px;padding:0 20px;font-size:16px" onclick="kolonGoc()">Yeni gezegene göç</button><button class="btn-sec" style="height:38px;font-size:13px" onclick="this.parentNode.style.display='none'">Gezegende kal</button><button class="btn-sec" style="height:38px;font-size:13px" onclick="this.parentNode.style.display='none';kolonKapat();ekranGecis('splash')">Ana menü</button></div></div>
       <div id="kolRes" class="rowx" style="gap:6px;padding:8px 10px;flex:none"></div>
       <div id="kolIp" class="card" style="margin:0 10px 8px;padding:10px 12px;font-weight:700;line-height:1.35;border-color:var(--sun);flex:none"></div>
       <div id="kolListe" style="flex:1;overflow-y:auto;padding:0 10px 18px"></div><div id="kolModal" style="display:none;position:absolute;inset:0;z-index:30;background:rgba(6,6,26,.88);align-items:center;justify-content:center;padding:16px"></div></div>`);
-    const cv = G('kolCv');
-    cv.addEventListener('pointerdown', e => {
+    const cv = G('kolCv'); cv.style.touchAction = 'none';
+    const surukle = e => { if (avDrag && avDrag.bek && e.pointerId === avDrag.id) { if (Math.hypot(e.clientX - avDrag.sx, e.clientY - avDrag.sy) < 7) return; avDrag.bek = false; try { cv.setPointerCapture(e.pointerId); } catch (er) { } } if (!avDrag || avDrag.bek || e.pointerId !== avDrag.id) return; const r = cv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * VW, vy = (e.clientY - r.top) / r.height * VH; av.tx = cl(vx + cam, 24, WW - 24); av.ty = cl(vy < YT ? YT : vy, YT, YB); av.hedefPlot = -1; av.ins = 0; e.preventDefault(); };
+    const birak = e => { if (avDrag && e.pointerId === avDrag.id) { const d = avDrag; avDrag = null; if (d.bek && e.type === 'pointerup') tap(d.e); } };
+    cv.addEventListener('pointermove', surukle); cv.addEventListener('pointerup', birak); cv.addEventListener('pointercancel', birak);
+    cv.addEventListener('pointerdown', e => { // karakterin üstüne basıp sürüklersen onu yürütür; kıpırdamadan bırakırsan normal dokunma
+      const r0 = cv.getBoundingClientRect(), x0 = (e.clientX - r0.left) / r0.width * VW + cam, y0 = (e.clientY - r0.top) / r0.height * VH;
+      if (view === S().cur && !avGizli && !tabelaUstunde(x0, y0) && Math.abs(x0 - av.x) < 38 && y0 > av.y - 100 * sc(av.y) && y0 < av.y + 14) { avDrag = { id: e.pointerId, bek: true, sx: e.clientX, sy: e.clientY, e }; return; }
+      tap(e);
+    });
+    const tap = e => {
       const r = cv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * VW, vy = (e.clientY - r.top) / r.height * VH, wx = vx + cam;
       if (view !== S().cur) return; const gez = GZ(view);
       if (anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy)) || tabelaTikla(wx, vy, e)) return;
@@ -425,7 +433,7 @@
       const ip = POS.findIndex((p, i) => gez.plots[i] && (gez.plots[i].born || gez.plots[i].bitis) && Math.abs(p.x - wx) < 42 * sc(p.y) && vy > p.y - 100 * sc(p.y) && vy < p.y + 12);
       if (ip >= 0) { yapiAc(ip); return; }
       av.tx = cl(wx, 24, WW - 24); av.ty = cl(vy < YT ? YT : vy, YT, YB); av.hedefPlot = -1; av.ins = 0;
-    });
+    };
   }
   function avKucuk() { const c = G('kolAvKucuk'); if (!c) return; const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 44, 44); cizAvatar(x, S().avatar, 22, 41, 1, 1, 0, 0, false); }
   window.kolonAc = function () {
@@ -697,7 +705,7 @@
   };
   function kisayolHtml() {
     const sef = seferHtml(), olay = olayHtml(), nokta = (k) => k ? '<i style="position:absolute;top:4px;right:6px;width:9px;height:9px;border-radius:50%;background:#f87171"></i>' : '';
-    const T = [['compass', 'Sefer', 'kartAc(\'sefer\')', /Sefer döndü/.test(sef)], ...(olay ? [['gift', 'Olay', 'kartAc(\'olay\')', true]] : []), ['heart', 'Köşe', 'kartAc(\'eylem\')', false], ['cart', 'Dükkân', 'kartAc(\'dukkan\')', false], ...(yapiSay() >= 1 && KA('telsiz') ? [['radio', 'Telsiz', 'telsizAc()', !!(window.telsizYeni && window.telsizYeni())]] : []), ['sign', 'Tabela', 'tabelaAc()', false], ['star', 'Teleskop', 'teleskopKisayol()', false], ['moon', 'Gökyüzü', 'gokAc()', false], ['note', 'Not', 'notAc()', false], ['scroll', 'Kayıt', 'kayitAc()', false]];
+    const T = [['compass', 'Sefer', 'kartAc(\'sefer\')', /Sefer döndü/.test(sef)], ...(olay ? [['gift', 'Olay', 'kartAc(\'olay\')', true]] : []), ['cart', 'Dükkân', 'kartAc(\'dukkan\')', false], ['heart', 'Hatıralar', 'hatiraAc()', !!(window.hatiraYeni && window.hatiraYeni())], ['star', 'Teleskop', 'teleskopKisayol()', false], ['sign', 'Tabela', 'tabelaAc()', false], ['scroll', 'Kayıt', 'kayitAc()', false]];
     return `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px">${T.map(([ik, ad, fn, nk]) => `<button class="btn-sec" style="position:relative;height:58px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px" onclick="${fn}"><span style="font-size:20px;line-height:1;display:flex">${window.svgIk ? svgIk(ik, 22) : ''}</span><span>${ad}</span>${nokta(nk)}</button>`).join('')}</div>`;
   }
   function ipucuHtml() { const st = S(), bos = GZ(st.cur).plots.filter(p => !p).length, yap = GZ(st.cur).plots.filter(p => p && p.born).length; return `<div class="sub" style="text-align:center;padding:10px 6px;line-height:1.5">➕ ${bos ? 'Boş arsaya dokun: yapı kur.' : 'Tüm arsalar dolu.'}${yap ? ' Yapıya dokun: yükselt.' : ''}</div>`; }
@@ -1256,6 +1264,7 @@
   }
 
   /* --- koloni tabelası --- */
+  let avDrag = null;
   const TBX0 = 410, TBY0 = 280; let tbSt = 0, tbAnim = -1e9, tbDrag = null;
   const tbP = tb => ({ x: tb && tb.x != null ? tb.x : TBX0, y: tb && tb.y != null ? tb.y : TBY0 });
   function tabelaCiz(x, tb, ts, gece) {
@@ -1277,6 +1286,7 @@
   function tabelaTikla(wx, vy, e) { // dokununca tabela penceresi; basılı tutup sürükleyince taşınır
     const st = S(), tb = GZ(view).tabela; if (!tb || view !== st.cur) return false; const P = tbP(tb), s = sc(P.y);
     if (Math.abs(wx - P.x) < 66 * s && vy > P.y - 96 * s && vy < P.y + 8) { tbDrag = { dx: P.x - wx, dy: P.y - vy, sx: e ? e.clientX : 0, sy: e ? e.clientY : 0, moved: false }; return true; } return false; }
+  function tabelaUstunde(wx, vy) { const tb = GZ(view).tabela; if (!tb) return false; const P = tbP(tb), s = sc(P.y); return Math.abs(wx - P.x) < 66 * s && vy > P.y - 96 * s && vy < P.y + 8; }
   function tabelaSurukle(e) {
     if (!tbDrag) return; const cv = G('kolCv'), tb = GZ(S().cur).tabela; if (!tb) { tbDrag = null; return; }
     if (!tbDrag.moved && Math.hypot(e.clientX - tbDrag.sx, e.clientY - tbDrag.sy) < 8) return;

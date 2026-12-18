@@ -9,7 +9,7 @@
   const IA = () => { const a = (v3.ia = v3.ia || {}); a.a = a.a || [0, 0, 0, 0]; return a; };
   const bilgi = () => { try { return window.__kolBilgi(); } catch (e) { return { yapi: 0 }; } };
   const ODUL = [30, 30, 40, 50], BITIS = 150;
-  const AC = ['koloni', 'gunluk', 'sir', 'telsiz']; // adımın açıldığı özellik (js/00 ZORLUK.kilit): adım yalnız açılınca listelenir
+  const AC = ['koloni', 'gunluk', 'sir', 'mekik']; // adımın açıldığı özellik (js/00 ZORLUK.kilit): adım yalnız açılınca listelenir
   const durum = () => {
     let bag = 0; try { const c = __tls.S().c; bag = Object.keys(c).reduce((a, k) => a + (c[k].bag || 0), 0); } catch (e) { /* telsiz henüz yok */ }
     return [bilgi().yapi >= 1, !!(v3.gk && v3.gk.tum >= 1), !!(v3.sir && v3.sir.defter && v3.sir.defter.length), bag >= 1];

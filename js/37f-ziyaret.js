@@ -7,7 +7,7 @@
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
   const SH = { x: 1005, y: 250 }, VP = { x: 1062, y: 270 }, GIR = { x: 1010, y: 274 };
-  const ZY = () => { v3.zy = v3.zy || {}; const z = v3.zy; if (z.need == null) z.need = 2; z.onc = z.onc || []; return z; };
+  const ZY = () => { v3.zy = v3.zy || {}; const z = v3.zy; if (z.need !== 3) z.need = 3; z.onc = z.onc || []; /* her 3 bölümde bir */ return z; };
   const bugun = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   let A = null; // canlı animasyon: { k, ph:'in'|'kapi'|'yuru'|'bekle'|'git'|'kalk', t0 }
   let karsila = false, hizli = false;
@@ -19,30 +19,30 @@
     if (!atla) { try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([30, 60, 30]); } catch (e) { hataKaydi(e, 'zy-ses'); } try { toastGoster(t('🛸 Gökyüzünden bir uzay mekiği iniyor!', '🛸 A spaceship shuttle is descending!'), 'sky'); } catch (e) { hataKaydi(e, 'zy-toast'); } }
     try { window.__kolYenile && window.__kolYenile(); } catch (e) { hataKaydi(e, 'zy-yenile'); }
   }
-  function sec() { const z = ZY(), K = Object.keys(api().KIM), ad = K.filter(k => !z.onc.includes(k)); return ad[Math.floor(Math.random() * ad.length)]; }
+  function sec() { const z = ZY(), K = Object.keys(api().KIM).filter(q => api().KIM[q].tip !== 'robot'), ad = K.filter(k => !z.onc.includes(k)); return ad[Math.floor(Math.random() * ad.length)]; }
   function kontrol() {
     if (!api() || !kilitAcik('mekik')) return; const z = ZY(), d = oyunDurumu, b = (window.__kolBilgi ? window.__kolBilgi() : { yapi: 0 });
     if (z.bek && z.bek.gun !== bugun()) { z.bek = null; A = null; v3Yaz(); } // ertesi güne bekleyen ziyaretçi kalmaz
     if (!kolAcik()) { return; }
     if (z.bek && !A) A = { k: z.bek.k, ph: 'bekle', t0: performance.now() }; // koloniye dönünce mekik hâlâ park halinde
     if (z.gun !== bugun()) { z.gun = bugun(); z.n = 0; }
-    if (!z.bek && !A) { if (z.son == null) z.son = Math.max(0, (d.bolumNo || 1) - 1); const hazir = (d.bolumNo || 1) - z.son >= z.need && (z.n || 0) < 2 && b.yapi >= 1; if (hazir && !document.getElementById('kolModal').style.display.includes('flex') && !document.getElementById('tlsEkran')) baslat(sec(), false); }
+    if (!z.bek && !A) { if (z.son == null) z.son = Math.max(0, (d.bolumNo || 1) - 1); const hazir = (d.bolumNo || 1) - z.son >= z.need && b.yapi >= 1; if (hazir && !document.getElementById('kolModal').style.display.includes('flex') && !document.getElementById('tlsEkran')) baslat(sec(), false); }
     if (A) { const now = performance.now(); if (hizli && A.ph !== 'bekle') { A.ph = A.ph === 'git' || A.ph === 'kalk' ? 'bitti' : 'bekle'; } const dur = SUR[A.ph]; if (dur && now - A.t0 > dur) { const sira = ['in', 'kapi', 'yuru']; const i = sira.indexOf(A.ph); if (i >= 0) { A.ph = sira[i + 1] || 'bekle'; A.t0 = now; if (A.ph === 'bekle') { try { window.__kolYenile && window.__kolYenile(); } catch (e) { hataKaydi(e, 'zy-y2'); } } } else if (A.ph === 'git') { A.ph = 'kalk'; A.t0 = now; } else if (A.ph === 'kalk') { A = null; try { window.__kolYenile && window.__kolYenile(); } catch (e) { hataKaydi(e, 'zy-y3'); } } } if (A && A.ph === 'bitti') { A = null; } }
+    if (A && A.ph === 'bekle' && !A.oto && kolAcik() && !document.getElementById('tlsEkran') && !document.getElementById('kolModal').style.display.includes('flex')) { A.oto = true; ac(); } // mekik inince sohbet kendiliğinden başlar (düğme yok)
     if (karsila && A && A.ph === 'bekle' && window.__kolAv) { const av = window.__kolAv(); if (Math.abs(av.x - GIR.x) < 40 && Math.abs(av.y - GIR.y) < 22) { karsila = false; ac(); } }
   }
   setInterval(() => { try { kontrol(); } catch (e) { hataKaydi(e, 'zy-kontrol'); } }, 500);
   function ac() { if (!A || A.ph !== 'bekle' || document.getElementById('tlsEkran')) return; api().sohbetAc(A.k, { ziyaret: true }); }
   window.zyKarsila = function () { if (!A || A.ph !== 'bekle') return; karsila = true; try { window.__kolGit(GIR.x, GIR.y); } catch (e) { hataKaydi(e, 'zy-git'); } if (hizli) ac(); };
   window.zyBitir = function (k) { // sohbet vedayla bitti: ödül, mekik kalkar
-    const z = ZY(), s = api().S().c[k]; s.bag = Math.min(10, s.bag + 1); s.zyGor = 0; oyunDurumu.altin += 25; z.son = oyunDurumu.bolumNo || 1; z.need = 2 + Math.floor(Math.random() * 3); z.n = (z.n || 0) + 1; z.onc = [k].concat(z.onc).slice(0, 2); z.bek = null; v3Yaz(); try { hudYenile(); } catch (e) { hataKaydi(e, 'zy-hud'); }
+    const z = ZY(), s = api().S().c[k]; s.bag = Math.min(10, s.bag + 1); s.zyGor = 0; oyunDurumu.altin += 25; z.son = oyunDurumu.bolumNo || 1; z.need = 3; z.n = (z.n || 0) + 1; z.onc = [k].concat(z.onc).slice(0, 2); z.bek = null; v3Yaz(); try { hudYenile(); } catch (e) { hataKaydi(e, 'zy-hud'); }
     try { toastGoster(t(`${api().KIM[k].ad} ayrıldı: +25 altın, bağ +1`, `${api().KIM[k].ad} left: +25 gold, bond +1`), 'emerald'); } catch (e) { hataKaydi(e, 'zy-t'); }
+    try { window.hatiraVer && window.hatiraVer(k); } catch (e) { hataKaydi(e, 'zy-hatira'); }
     if (A) { A.ph = hizli ? 'bitti' : 'git'; A.t0 = performance.now(); } try { window.__kolYenile && window.__kolYenile(); } catch (e) { hataKaydi(e, 'zy-y4'); }
   };
-  window.zyKart = function () {
-    if (!A || A.ph !== 'bekle') return ''; const K = api().KIM[A.k];
-    return `<div class="card" style="margin-top:6px;border-color:#5eead4"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="display:flex;gap:8px;align-items:center;min-width:0"><span style="flex:none;display:flex">${api().portre(A.k, 40)}</span><div style="min-width:0"><b>${K.ad}</b><div class="sub">${t('Mekikle geldi: ', 'Arrived by shuttle: ')}${t(K.gez.tr, K.gez.en)}${t(' • seninle konuşmak istiyor', ' • wants to talk with you')}</div></div></div><button class="btn-pri" style="width:auto;padding:0 14px;height:40px" onclick="zyKarsila()">${t('Karşıla', 'Meet')}</button></div></div>`;
-  };
-  window.zyTikla = function (wx, vy) { if (!A || A.ph !== 'bekle') return false; if (Math.abs(wx - VP.x) < 42 && vy > 140 && vy < 292) { window.zyKarsila(); return true; } return false; };
+  window.zyKart = () => ''; // karşılama düğmesi kaldırıldı: sohbet mekik inince kendiliğinden açılır; ziyaretçiye dokunarak yeniden açılır
+
+  window.zyTikla = function (wx, vy) { if (!A || A.ph !== 'bekle') return false; if (Math.abs(wx - VP.x) < 42 && vy > 140 && vy < 292) { ac(); return true; } return false; };
   /* ---- çizim ---- */
   const ez = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
   function mekikCiz(x, px, py, s, ts, rampa, isik) {
