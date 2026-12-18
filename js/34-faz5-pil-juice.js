@@ -56,7 +56,7 @@
   kristalTasCiz = function (ctx, x, y, boyut, el, alfa = 1) {
     if (alfa !== 1 || boyut < 8 || boyut > 120) return _kt.apply(this, arguments);
     let sc = 1; try { sc = Math.min(3, Math.max(1, ctx.getTransform().a)); } catch (e) { sc = 1; } sc = Math.round(sc * 2) / 2; // yüksek çözünürlüklü tuvalde sprite de o çözünürlükte
-    const def = ELEMENTLER[el] || ELEMENTLER.O, anahtar = el + '|' + boyut.toFixed(1) + '|' + sc + '|' + def.ust + def.alt + def.yazi + def.simge;
+    const def = ELEMENTLER[el] || ELEMENTLER.O, anahtar = ((window.v3 || (typeof v3 !== 'undefined' && v3) || {}).kuf || {}).tema + '|' + el + '|' + boyut.toFixed(1) + '|' + sc + '|' + def.ust + def.alt + def.yazi + def.simge;
     let sp = onbellek.get(anahtar);
     if (!sp) {
       if (onbellek.size > 400) onbellek.clear();

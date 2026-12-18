@@ -98,7 +98,7 @@ function esyaIslem(i) {
   v3.kuf[tur] = v3.kuf[tur] === v ? (tur === 'roket' ? '🚀' : '') : v; kuflariUygula(); kaydet(); navGit('magaza'); toastGoster(msg, 'emerald');
 }
 function kuflariUygula() {
-  tahtaKanvas.style.filter = v3.kuf.tema || '';
+  tahtaKanvas.style.filter = ''; // tema artık blok çiziminde (js/17 __temaParam)
   const u = v3.kuf.muzik === 'ufuk'; Object.assign(PROG, JSON.parse(JSON.stringify(u ? PROG_UFUK : PROG_ORJ)));
   ['menu', 'oyun'].forEach(k => { if (MA[k] && MA[k].s && MA[k].pk !== u) { if (MA[k].el) MA[k].el.pause(); if (MA[k].node) try { MA[k].node.stop(); } catch (e) { hataKaydi(e); } MA[k] = null; } });
   MA.pk = u; if (MA.acik) { maHazirla('menu'); maHazirla('oyun'); MA.menu.pk = MA.oyun.pk = u; maKilit(); }
@@ -116,7 +116,7 @@ navRota('magaza', function (k) { // Mağaza paneli (v11 'Özel teklifler' eklent
   const seriBugun = v3.seri.t === bugunStr();
   p.innerHTML = `<h2 class="font-display" style="font-size:26px;font-weight:900;text-align:center">🛒 Mağaza</h2><p style="text-align:center;color:#fcd34d;font-weight:900;font-size:18px">🪙 ${oyunDurumu.altin}${gecisAktif() ? ' • 🌌 Geçiş aktif' : ''}</p>` +
     baslik('🪙 Altın Paketleri' + (v3.ilk ? '' : ' • İLK ALIM x2!')) + PAKET.map((x, i) => sat(`${x[0]} Altın`, x[3] || 'Başlangıç paketi', bt(x[2], `odemeAc(${i})`, 'lingo-yesil'))).join('') +
-    sat('🌌 Kozmik Geçiş', 'Reklamsız • her ödül x2 • +100 altın', bt((window.fiyat ? fiyat('kozmik_gecis', '₺99,99') : '₺99,99') + '/hf', 'odemeAc(-1)', 'lingo-yesil')) +
+    sat('🌌 Kozmik Geçiş', 'Reklamsız • günlük ve reklam ödülü x2 • +100 altın', bt((window.fiyat ? fiyat('kozmik_gecis', '₺99,99') : '₺99,99') + '/hf', 'odemeAc(-1)', 'lingo-yesil')) +
     baslik('🆓 Altın Kazan') + sat(`🎁 Günlük Ödül (seri ${v3.seri.n})`, '7 günlük seri: 20 → 150 altın', bt(seriBugun ? '✓ Alındı' : 'AL', 'gunlukOdul()')) + sat('🎬 Reklam İzle', `+${gecisAktif() ? 100 : 50} altın • bugün ${v3.rek.t === bugunStr() ? v3.rek.n : 0}/5`, bt('İZLE', 'reklamIzle()')) +
     baslik('⚡ Güçlendiriciler') + GUC.map(([a, f, key, m, n]) => sat(a, `${n}${v3.ek[key] ? ' • Sende: ' + v3.ek[key] : ''}`, bt('🪙 ' + f, `satinAl('${key}',${f},${m})`))).join('') +
     baslik('🎨 Görünümler') + GOR.map((g, i) => { const sh = v3.sahip.includes(g[1]), ak = v3.kuf[g[0]] === g[3]; const ACK = ['Bloklar parlak neon renklere döner', 'Bloklar soğuk, buz mavisi tonlarda görünür', 'Bloklar daha canlı ve keskin renkte görünür', 'Sıralama yolunda roketin UFO olur', 'Sıralama yolunda roketin kuyruklu yıldız olur', 'Menü ve oyun müziği "Olay Ufku" bestesine geçer'][i] || ''; const onz = g[0] === 'tema' ? `<span style="display:inline-flex;gap:3px;filter:${g[3]}" data-noemoji="1">${['#ef4444', '#22c55e', '#3b82f6'].map(c => `<i style="width:16px;height:16px;border-radius:4px;background:${c};display:block"></i>`).join('')}</span>` : g[0] === 'roket' ? `<span style="font-size:20px" data-noemoji="1">${g[3]}</span>` : ''; return sat(g[1], (onz ? onz + ' ' : '') + ACK + (sh ? (ak ? ' • ✓ Kullanımda' : ' • Sende') : ''), bt(sh ? (ak ? 'ÇIKAR' : 'KULLAN') : '🪙 ' + g[2], `esyaIslem(${i})`)); }).join('') +

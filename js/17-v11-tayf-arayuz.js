@@ -19,9 +19,13 @@
   const kar = (a, b, t) => 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(',') + ')';
   const hsl = (h, sa, l, a) => 'hsla(' + Math.round(h) + ',' + Math.round(sa * 100) + '%,' + Math.round(Math.max(0, Math.min(1, l)) * 100) + '%,' + (a == null ? 1 : a) + ')';
   const tonu = rgb => { const [r, g, b] = rgb.map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return 220; let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; return h < 0 ? h + 360 : h; };
+  /* Görünüm (tema): blok renklerini DOĞRUDAN çizimde değiştirir (CSS filtre iPhone'da güvenilmez). Neon: canlı/parlak, Buz: soğuk mavi, Kristal: keskin doygun. */
+  window.__temaParam = function () { const t = (v3.kuf && v3.kuf.tema) || ''; if (!t) return null; if (t.indexOf('hue-rotate(70') === 0) return { dh: 70, sa: .2, l: .04 }; if (t.indexOf('hue-rotate(150') === 0) return { dh: 150, buz: 1, sa: .02, l: .08 }; return { dh: 0, sa: .22, l: -.03 }; };
   kristalTasCiz = function (ctx, x, y, boyut, el, alfa = 1) { // v4 "tok mücevher": doygun koyu renk + eğimli çerçeve + ışıklı plaka + beyaz simge
     const def = ELEMENTLER[el] || ELEMENTLER.O, p = 1.3, bx = x + p, by = y + p, bs = Math.max(4, boyut - p * 2), r = Math.max(3, bs * .2);
-    const H = tonu(hx(def.ust)), altin = H > 38 && H < 72, L = altin ? .47 : (H >= 72 && H < 125) ? .36 : (H > 160 && H < 205) ? .38 : .43, SA = altin ? .92 : .78;   // sarı: koyu çamur değil, altın tonu; yeşil/turkuaz biraz koyu: beyaz yazı okunur     // sarı/yeşil/turkuaz daha koyu: beyaz yazı okunur kalsın
+    const tm = window.__temaParam ? __temaParam() : null;
+    let SA2 = 0, L2 = 0; if (tm) { SA2 = tm.sa; L2 = tm.l; }
+    const H = tm && tm.buz ? 188 + tonu(hx(def.ust)) / 360 * 48 : (tonu(hx(def.ust)) + (tm ? tm.dh : 0) + 360) % 360, altin = H > 38 && H < 72, L = (altin ? .47 : (H >= 72 && H < 125) ? .36 : (H > 160 && H < 205) ? .38 : .43) + L2, SA = Math.min(1, (altin ? .92 : .78) + SA2);   // sarı: koyu çamur değil, altın tonu; yeşil/turkuaz biraz koyu: beyaz yazı okunur     // sarı/yeşil/turkuaz daha koyu: beyaz yazı okunur kalsın
     const ust = hsl(H, SA, L + .17), orta = hsl(H, SA, L), alt = hsl(H, SA + .05, L - .16), cok = hsl(H, .7, L - .3, .95);
     ctx.save(); ctx.globalAlpha = alfa;
     const yol = (a, b, w, h, rr) => { ctx.beginPath(); ctx.roundRect(a, b, w, h, rr); };
@@ -163,7 +167,7 @@
   if (_ayD) M.ayarDegistir = function (k, v) { const r = _ayD.apply(this, arguments); if (k === 'muzik') { if (v) { this.donguyuBaslat(); KM.setMuted(false); } else KM.setMuted(true); } return r; };
   document.addEventListener('visibilitychange', () => { try { KM.hidden(document.hidden); } catch (e) { hataKaydi(e); } });
   const _kfu = kuflariUygula;
-  kuflariUygula = function () { _kfu(); try { KM.setPack(v3.kuf.muzik === 'ufuk' ? 'ufuk' : ''); } catch (e) { hataKaydi(e); } };
+  kuflariUygula = function () { _kfu(); try { tahtaKanvas.style.filter = ''; try { __spriteTemizle(); } catch (x) { hataKaydi(x); } blokOnb.forEach(u => { try { URL.revokeObjectURL(u); } catch (x) { hataKaydi(x); } }); const ks = [...blokOnb.keys()]; blokOnb.clear(); ks.forEach(k => blokStil(k)); try { hudYenile(); } catch (x) { hataKaydi(x); } } catch (e) { hataKaydi(e, 'tema'); } try { KM.setPack(v3.kuf.muzik === 'ufuk' ? 'ufuk' : ''); } catch (e) { hataKaydi(e); } };
   try { KM.setPack(v3.kuf.muzik === 'ufuk' ? 'ufuk' : ''); } catch (e) { hataKaydi(e); }
   muzikMotoru.donguyuDurdur(); muzikMotoru.donguyuBaslat();
   ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (muzikMotoru.ayarlar.muzik) { try { KM.start(); } catch (e) { hataKaydi(e); } muzikMotoru.donguyuBaslat(); } }, { passive: true }));

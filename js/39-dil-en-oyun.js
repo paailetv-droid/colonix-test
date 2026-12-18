@@ -31,7 +31,7 @@ Object.assign(DIL_EN.tam, {
   'Sonraki bölümde': 'Next level', '📡 Element Radarı': '📡 Element Radar', 'Hedef elementler daha sık düşer': 'Target elements fall more often', '⚡ Çarpan Boost': '⚡ Multiplier Boost', 'Kuyruklu Yıldız': 'Comet', '☄ Kuyruklu Yıldız': '☄ Comet',
   '🎼 Olay Ufku Müziği': '🎼 Event Horizon Music', '🌌 Kozmik Geçiş aktif! +100 altın': '🌌 Cosmic Pass active! +100 gold', 'altın': 'gold', '(ilk alım x2!)': '(first purchase x2!)',
   'Bugünlük reklam hakkın bitti': "You're out of ads for today", 'Bugünün ödülünü aldın': "You've claimed today's reward", 'Tüm elementleri keşfettin! 🎉': "You've discovered every element! 🎉",
-  'Özel teklifler': 'Special offers', '🪙 Altın Paketleri': '🪙 Gold Packs', '• İLK ALIM x2!': '• FIRST PURCHASE x2!', '🌌 Kozmik Geçiş': '🌌 Cosmic Pass', 'Reklamsız • her ödül x2 • +100 altın': 'Ad-free • every reward x2 • +100 gold',
+  'Özel teklifler': 'Special offers', '🪙 Altın Paketleri': '🪙 Gold Packs', '• İLK ALIM x2!': '• FIRST PURCHASE x2!', '🌌 Kozmik Geçiş': '🌌 Cosmic Pass', 'Reklamsız • günlük ve reklam ödülü x2 • +100 altın': 'Ad-free • daily and ad rewards x2 • +100 gold',
   '🆓 Altın Kazan': '🆓 Earn Gold', '7 günlük seri: 20 → 150 altın': '7-day streak: 20 → 150 gold', '✓ Alındı': '✓ Claimed', '🎬 Reklam İzle': '🎬 Watch Ad', 'İZLE': 'WATCH',
   '⚡ Güçlendiriciler': '⚡ Power-ups', '🎨 Görünümler': '🎨 Skins', '✓ Kullanımda': '✓ In use', 'ÇIKAR': 'UNEQUIP', '🧪 Keşif': '🧪 Discovery', '📦 Element Keşif Kutusu': '📦 Element Discovery Box',
   'Yetersiz altın! Mağazadan alabilirsin': 'Not enough gold! You can buy more in the shop', "Dünya'dan kalkış… 🚀": 'Leaving Earth… 🚀', 'Gezegenler arasında yolculuk 🪐': 'Traveling between planets 🪐',
