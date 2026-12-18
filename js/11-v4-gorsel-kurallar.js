@@ -26,6 +26,7 @@ function k2Yaz() {
   document.getElementById('k2Sayac').textContent = `${ks.i + 1} / ${KS.length}`;
   document.getElementById('k2Ileri').textContent = ks.i === KS.length - 1 ? (ks.yardim ? 'TAMAM ✓' : 'OYUNA BAŞLA ▶') : 'SONRAKİ ▶';
   document.getElementById('k2Nokta').innerHTML = KS.map((_, i) => `<i style="width:${i === ks.i ? 28 : 12}px;height:12px;border-radius:9px;background:${i === ks.i ? '#fcd34d' : '#ffffff44'};transition:.3s"></i>`).join('');
+  { const geri = document.querySelector('button[onclick="k2Git(-1)"]'); if (geri) { geri.style.opacity = ks.i === 0 ? .3 : 1; geri.disabled = ks.i === 0; } }
   g.style.animation = 'none'; void g.offsetWidth; g.style.animation = 'kuralGecis .6s ease';
 }
 function k2Git(d) { if (ks.i + d >= KS.length) return k2Bitir(); ks.i = Math.max(0, ks.i + d); ks.t = 0; k2Yaz(); }

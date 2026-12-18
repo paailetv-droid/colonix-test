@@ -44,7 +44,7 @@
   window.profilAdKaydet = function () {
     const v = ($('pfAd').value || '').trim();
     if (!/^[A-Za-z0-9_.ğüşıöçĞÜŞİÖÇ]{3,14}$/.test(v)) return ciz('3-14 karakter: harf, rakam, _ veya .');
-    v3.ad = v; v3Yaz(); ciz(); toastGoster('Adın güncellendi: ' + v, 'emerald');
+    v3.ad = v; v3Yaz(); ciz(); toastGoster('✓ Kaydedildi: ' + v, 'emerald'); const h = $('pfHata'); if (h) { h.style.color = '#4ade80'; h.textContent = '✓ Kaydedildi'; setTimeout(() => { const x = $('pfHata'); if (x && x.textContent === '✓ Kaydedildi') x.textContent = ''; }, 2500); } try { menuYenile(); } catch (e) { hataKaydi(e); }
   };
   const ust = $('v11Ust'); if (ust) ust.insertAdjacentHTML('afterbegin', '<button id="profilBtn" onclick="profilAc()" class="ibtn" aria-label="Profil">' + svgIk('user', 22) + '</button>');
 })();

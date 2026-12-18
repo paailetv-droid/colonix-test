@@ -99,16 +99,34 @@
   window.duelPaylas = function (k, puan) {
     const metin = `ColoniX düellosu: ${puan} puan yaptım. Beni geçebilir misin? Kodu oyunda Düello bölümüne yapıştır: ${k}`;
     if (navigator.share) navigator.share({ text: metin }).catch(() => {});
-    else { try { navigator.clipboard.writeText(metin); toastGoster('Mesaj kopyalandı', 'emerald'); } catch (e) { toastGoster(k, 'sky'); } }
+    else { try { navigator.clipboard.writeText(metin).then(() => toastGoster('Mesaj kopyalandı', 'emerald'), () => toastGoster(k, 'sky')); } catch (e) { toastGoster(k, 'sky'); } }
   };
   window.duelKodGir = function () {
-    const m = /KT-([A-Z0-9]{6})-(\d{1,7})/i.exec(($i('duelGirdi') || {}).value || '');
-    if (!m) return toastGoster('Kod geçersiz. Örnek: KT-AB12CD-4820', 'rose');
-    duelBaslat(m[1].toUpperCase(), +m[2]);
+    const m = /KT-([A-Z0-9]{6})(?:-(\d{1,7}))?/i.exec(($i('duelGirdi') || {}).value || '');
+    if (!m) return toastGoster('Kod geçersiz. Örnek: KT-AB12CD', 'rose');
+    duelBaslat(m[1].toUpperCase(), m[2] != null ? +m[2] : null);
   };
-  window.duelYeni = function () { duelBaslat(Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, 'K'), null); };
+  window.duelYeni = function () {
+    const seed = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, 'K'), k = 'KT-' + seed;
+    kutu('duelKutu', `<div class="card" style="width:100%;max-width:340px;margin:0;text-align:center"><div class="h2" style="margin:0 0 4px">Düello kodun</div><div class="sub" style="margin-bottom:10px">Arkadaşına gönder. Aynı kodla aynı parçaları oynar.</div><div style="margin:6px 0 12px;padding:12px;border-radius:12px;background:var(--ink);font:800 22px Unbounded,sans-serif;letter-spacing:1px;color:var(--sun);user-select:all">${k}</div><button class="btn-sec" style="width:100%;margin-bottom:8px" onclick="duelKodPaylas('${k}')">Kodu paylaş</button><button class="btn-pri" style="width:100%;margin-bottom:8px" onclick="duelBaslat('${seed}',null)">Başla</button><button class="btn-sec" style="width:100%" onclick="document.getElementById('duelKutu').remove()">Vazgeç</button></div>`);
+  };
+  window.duelKodPaylas = function (k) {
+    const metin = `ColoniX düellosuna gel! 90 saniyede aynı parçalarla oynayalım. Oyunda Düello > koda katıl: ${k}`;
+    if (navigator.share) navigator.share({ text: metin }).catch(() => { });
+    else { try { navigator.clipboard.writeText(metin).then(() => toastGoster('Kod kopyalandı: ' + k, 'emerald'), () => toastGoster(k, 'sky')); } catch (e) { toastGoster(k, 'sky'); } }
+  };
+  // oyun içi kod çipi (dokununca paylaş)
+  function duelCip() {
+    const D = window.__duel, h = document.getElementById('hudStats'); if (!h) return;
+    let c = document.getElementById('duelChip');
+    if (!D) { if (c) c.remove(); return; }
+    const k = 'KT-' + D.seed; if (!c) { c = document.createElement('button'); c.id = 'duelChip'; c.type = 'button'; c.className = 'chip'; c.style.cssText = 'margin-left:auto;border-color:var(--sun);color:var(--sun);font:800 12px Figtree,sans-serif;cursor:pointer'; c.setAttribute('data-noemoji', '1'); h.appendChild(c); }
+    c.textContent = k + ' • Paylaş'; c.onclick = () => duelKodPaylas(k);
+  }
+  window.duelCip = duelCip;
+  baslatKanca('duello-kod-cipi', ic => function () { const r = ic.apply(this, arguments); setTimeout(duelCip, 50); return r; });
   window.duelAc = function () {
-    kutu('duelKutu', `<div class="card" style="width:100%;max-width:340px;margin:0"><div class="h2" style="margin:0 0 4px;text-align:center">Arkadaş düellosu</div><div class="sub" style="text-align:center;margin-bottom:12px">${DSN} saniye. İkiniz de aynı parçaları alırsınız, en çok puan yapan kazanır.</div><button class="btn-pri" style="width:100%" onclick="duelYeni()">Yeni düello başlat</button><div class="sub" style="margin:14px 0 6px;text-align:center">Ya da arkadaşının kodunu yapıştır</div><input id="duelGirdi" placeholder="KT-AB12CD-4820" autocomplete="off" style="width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--star);padding:0 12px;font:700 16px Figtree;box-sizing:border-box;text-transform:uppercase"><button class="btn-sec" style="width:100%;margin-top:8px" onclick="duelKodGir()">Koda katıl</button><button class="btn-sec" style="width:100%;margin-top:8px;opacity:.8" onclick="document.getElementById('duelKutu').remove()">Kapat</button></div>`);
+    kutu('duelKutu', `<div class="card" style="width:100%;max-width:340px;margin:0"><div class="h2" style="margin:0 0 4px;text-align:center">Arkadaş düellosu</div><div class="sub" style="text-align:center;margin-bottom:12px">${DSN} saniye. İkiniz de aynı parçaları alırsınız, en çok puan yapan kazanır.</div><button class="btn-pri" style="width:100%" onclick="duelYeni()">Yeni düello başlat</button><div class="sub" style="margin:14px 0 6px;text-align:center">Ya da arkadaşının kodunu yapıştır</div><input id="duelGirdi" placeholder="KT-AB12CD" autocomplete="off" style="width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--star);padding:0 12px;font:700 16px Figtree;box-sizing:border-box;text-transform:uppercase"><button class="btn-sec" style="width:100%;margin-top:8px" onclick="duelKodGir()">Koda katıl</button><button class="btn-sec" style="width:100%;margin-top:8px;opacity:.8" onclick="document.getElementById('duelKutu').remove()">Kapat</button></div>`);
   };
   // düello bittiyse ana ekrana dönerken durumu temizle
   ekranKanca('duello-bitis', _sh => function (h) { if (h === 'splash' && window.__duel) window.__duel = null; /* düello bitti ya da yarıda bırakıldı: normal oyuna dön */ return _sh.apply(this, arguments); });

@@ -50,19 +50,19 @@
   const pAd = ([k, n]) => k === 'sure' ? `+${n} sn` : k === 'altin' ? `${n} altın` : `${PAD[k]} +${n}`;
   window.v11Xp = function (n) { const v = V(), eski = Math.floor(v.sz.xp / 100); v.sz.xp = Math.min(1000, v.sz.xp + n); if (Math.floor(v.sz.xp / 100) > eski) toastGoster('Sezon basamağı açıldı: ' + Math.floor(v.sz.xp / 100) + '. basamak', 'sky'); kay(); };
   window.sezonAl = function (i, prem) {
-    const v = V(); if (v.sz.xp < (i + 1) * 100) return;
-    if (prem) { if (!gecisAktif()) return toastGoster('Premium ödül için Kozmik Geçiş gerekir', 'rose'); if (v.sz.p.includes(i)) return; v.sz.p.push(i); const [k, n] = SZ_P[i]; if (k === 'altin') oyunDurumu.altin += n; else v3.ek[k] += n; toastGoster(pAd(SZ_P[i]) + ' kazandın'); }
-    else { if (v.sz.f.includes(i)) return; v.sz.f.push(i); oyunDurumu.altin += SZ_F[i]; toastGoster(SZ_F[i] + ' altın kazandın'); }
+    const v = V(); if (v.sz.xp < (i + 1) * 100) return toastGoster(`Bu ödül için ${(i + 1) * 100} sezon puanı gerek (sende ${v.sz.xp})`, 'amber');
+    if (prem) { if (!gecisAktif()) return toastGoster('Premium ödül için Kozmik Geçiş gerekir', 'rose'); if (v.sz.p.includes(i)) return toastGoster('Bu ödülü zaten aldın', 'amber'); v.sz.p.push(i); const [k, n] = SZ_P[i]; if (k === 'altin') oyunDurumu.altin += n; else v3.ek[k] += n; toastGoster(pAd(SZ_P[i]) + ' kazandın'); }
+    else { if (v.sz.f.includes(i)) return toastGoster('Bu ödülü zaten aldın', 'amber'); v.sz.f.push(i); oyunDurumu.altin += SZ_F[i]; toastGoster(SZ_F[i] + ' altın kazandın'); }
     kay(); gorevYenile();
   };
 
   /* ---------- Koleksiyon bonusları ---------- */
   const SETS = [['Soy gazlar', ['He', 'Ne', 'Ar', 'Kr', 'Xe', 'Rn'], 200], ['Alkali metaller', ['Li', 'Na', 'K', 'Rb', 'Cs'], 150], ['Halojenler', ['F', 'Cl', 'Br', 'I'], 150], ['Toprak alkaliler', ['Be', 'Mg', 'Ca', 'Sr', 'Ba'], 150]];
-  window.setAl = function (i) { const v = V(), s = SETS[i]; if (v.sets.includes(i) || !s[1].every(e => v3.kesif.includes(e))) return; v.sets.push(i); oyunDurumu.altin += s[2]; v11Xp(40); toastGoster(s[0] + ' tamamlandı: +' + s[2] + ' altın'); kay(); gorevYenile(); };
+  window.setAl = function (i) { const v = V(), s = SETS[i]; if (v.sets.includes(i)) return toastGoster('Bu koleksiyon ödülünü zaten aldın', 'amber'); if (!s[1].every(e => v3.kesif.includes(e))) return toastGoster(`Önce ${s[1].filter(e => !v3.kesif.includes(e)).length} elementi daha keşfet`, 'amber'); v.sets.push(i); oyunDurumu.altin += s[2]; v11Xp(40); toastGoster(s[0] + ' tamamlandı: +' + s[2] + ' altın'); kay(); gorevYenile(); };
 
   /* ---------- Görev / sandık ödülleri ---------- */
-  window.gorevAl = function (i) { const v = V(), q = v.q.a[i], h = HAV[q.id]; if (q.claimed || q.have < h[1]) return; q.claimed = 1; oyunDurumu.altin += h[2]; v11Xp(20); toastGoster('+' + h[2] + ' altın'); kay(); gorevYenile(); };
-  window.sandikAl = function () { const v = V(); if (v.q.chest || !v.q.a.every(q => q.claimed)) return; v.q.chest = 1; oyunDurumu.altin += 60; v3.ek.kalkan += 1; v11Xp(30); toastGoster('Günlük sandık: 60 altın + Kalkan'); kay(); gorevYenile(); };
+  window.gorevAl = function (i) { const v = V(), q = v.q.a[i], h = HAV[q.id]; if (q.claimed) return toastGoster('Bu ödülü zaten aldın', 'amber'); if (q.have < h[1]) return toastGoster(`Görev sürüyor: ${q.have}/${h[1]}`, 'amber'); q.claimed = 1; oyunDurumu.altin += h[2]; v11Xp(20); toastGoster('+' + h[2] + ' altın'); kay(); gorevYenile(); };
+  window.sandikAl = function () { const v = V(); if (v.q.chest) return toastGoster('Günlük sandığı zaten aldın', 'amber'); if (!v.q.a.every(q => q.claimed)) return toastGoster('Önce 3 görevi bitirip ödüllerini al', 'amber'); v.q.chest = 1; oyunDurumu.altin += 60; v3.ek.kalkan += 1; v11Xp(30); toastGoster('Günlük sandık: 60 altın + Kalkan'); kay(); gorevYenile(); };
   window.haftaAl = function () { const v = V(); if (v.wk.ok || v.wk.n < 10) return; v.wk.ok = 1; oyunDurumu.altin += 300; v.freeze = Math.min(3, v.freeze + 1); v11Xp(60); toastGoster('Haftalık görev: 300 altın + seri koruma'); kay(); gorevYenile(); };
 
   /* ---------- Seri koruma / kurtarma ---------- */

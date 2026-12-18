@@ -92,8 +92,10 @@ function gunlukOdul() {
 }
 function esyaIslem(i) {
   const [tur, ad, f, v] = GOR[i];
-  if (!v3.sahip.includes(ad)) { if (oyunDurumu.altin < f) return toastGoster('Yetersiz altın!', 'rose'); oyunDurumu.altin -= f; v3.sahip.push(ad); }
-  v3.kuf[tur] = v3.kuf[tur] === v ? (tur === 'roket' ? '🚀' : '') : v; kuflariUygula(); kaydet(); navGit('magaza');
+  let msg;
+  if (!v3.sahip.includes(ad)) { if (oyunDurumu.altin < f) return toastGoster(`Yetersiz altın: ${f - oyunDurumu.altin} altın eksik`, 'rose'); oyunDurumu.altin -= f; v3.sahip.push(ad); msg = `Satın alındı ve kullanımda: ${ad}`; }
+  else msg = v3.kuf[tur] === v ? `Çıkarıldı: ${ad}` : `Kullanımda: ${ad}`;
+  v3.kuf[tur] = v3.kuf[tur] === v ? (tur === 'roket' ? '🚀' : '') : v; kuflariUygula(); kaydet(); navGit('magaza'); toastGoster(msg, 'emerald');
 }
 function kuflariUygula() {
   tahtaKanvas.style.filter = v3.kuf.tema || '';
@@ -103,7 +105,7 @@ function kuflariUygula() {
 }
 function kutuAc() {
   const kal = TUM_EL.filter(e => !v3.kesif.includes(e)); if (!kal.length) return toastGoster('Tüm elementleri keşfettin! 🎉');
-  if (oyunDurumu.altin < 150) return toastGoster('Yetersiz altın!', 'rose');
+  if (oyunDurumu.altin < 150) return toastGoster(`Yetersiz altın: ${150 - oyunDurumu.altin} altın eksik`, 'rose');
   oyunDurumu.altin -= 150; const e = kal[Math.floor(Math.random() * kal.length)]; v3.kesif.push(e); toastGoster(`🧪 Yeni element: ${ELEMENTLER[e].ad} (${e})!`); kaydet(); navGit('magaza');
 }
 navRota('magaza', function (k) { // Mağaza paneli (v11 'Özel teklifler' eklentisi navSonra ile 18-v11'de)
@@ -117,7 +119,7 @@ navRota('magaza', function (k) { // Mağaza paneli (v11 'Özel teklifler' eklent
     sat('🌌 Kozmik Geçiş', 'Reklamsız • her ödül x2 • +100 altın', bt((window.fiyat ? fiyat('kozmik_gecis', '₺49,99') : '₺49,99') + '/hf', 'odemeAc(-1)', 'lingo-yesil')) +
     baslik('🆓 Altın Kazan') + sat(`🎁 Günlük Ödül (seri ${v3.seri.n})`, '7 günlük seri: 20 → 150 altın', bt(seriBugun ? '✓ Alındı' : 'AL', 'gunlukOdul()')) + sat('🎬 Reklam İzle', `+${gecisAktif() ? 100 : 50} altın • bugün ${v3.rek.t === bugunStr() ? v3.rek.n : 0}/5`, bt('İZLE', 'reklamIzle()')) +
     baslik('⚡ Güçlendiriciler') + GUC.map(([a, f, key, m, n]) => sat(a, `${n}${v3.ek[key] ? ' • Sende: ' + v3.ek[key] : ''}`, bt('🪙 ' + f, `satinAl('${key}',${f},${m})`))).join('') +
-    baslik('🎨 Görünümler') + GOR.map((g, i) => { const sh = v3.sahip.includes(g[1]), ak = v3.kuf[g[0]] === g[3]; return sat(g[1], sh ? (ak ? '✓ Kullanımda' : 'Sende') : 'Tek seferlik', bt(sh ? (ak ? 'ÇIKAR' : 'KULLAN') : '🪙 ' + g[2], `esyaIslem(${i})`)); }).join('') +
+    baslik('🎨 Görünümler') + GOR.map((g, i) => { const sh = v3.sahip.includes(g[1]), ak = v3.kuf[g[0]] === g[3]; const ACK = ['Bloklar parlak neon renklere döner', 'Bloklar soğuk, buz mavisi tonlarda görünür', 'Bloklar daha canlı ve keskin renkte görünür', 'Sıralama yolunda roketin UFO olur', 'Sıralama yolunda roketin kuyruklu yıldız olur', 'Menü ve oyun müziği "Olay Ufku" bestesine geçer'][i] || ''; const onz = g[0] === 'tema' ? `<span style="display:inline-flex;gap:3px;filter:${g[3]}" data-noemoji="1">${['#ef4444', '#22c55e', '#3b82f6'].map(c => `<i style="width:16px;height:16px;border-radius:4px;background:${c};display:block"></i>`).join('')}</span>` : g[0] === 'roket' ? `<span style="font-size:20px" data-noemoji="1">${g[3]}</span>` : ''; return sat(g[1], (onz ? onz + ' ' : '') + ACK + (sh ? (ak ? ' • ✓ Kullanımda' : ' • Sende') : ''), bt(sh ? (ak ? 'ÇIKAR' : 'KULLAN') : '🪙 ' + g[2], `esyaIslem(${i})`)); }).join('') +
     baslik('🧪 Keşif') + sat('📦 Element Keşif Kutusu', `Kilitli bir elementi açar • ${v3.kesif.length}/118`, bt('🪙 150', 'kutuAc()')) +
     kart(`<b>Mağaza ve gizlilik</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${bt('Satın alımları geri yükle', 'satinAlimlariGeriYukle()', 'lingo-yesil')}${bt('Reklam / gizlilik seçenekleri', 'gizlilikSecenekleri()', 'lingo-yesil')}</div>`) +
     kart('<b>Pro İpuçları</b><br><small>• Hold (⇄ TUT / C): uygun olmayan parçayı sakla.<br>• Karanlık madde izi parçanın düşeceği yeri gösterir.<br>• Düz yüzey bırak, boşluk kalmasın.<br>• Sonraki parçaya bakıp 2 hamle önceden planla.</small>');

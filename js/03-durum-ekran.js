@@ -109,10 +109,13 @@
           clearTimeout(kutu._zamanlayici);
           kutu._zamanlayici = setTimeout(() => {
             kutu.style.opacity = '0';
-          }, 1500);
+          }, 2300);
         }
       } catch (e) { hataKaydi(e); }
     }
+
+    // Bildirim kutusu oyun ekranının İÇİNDE kalırsa menü/panel/profilde hiç görünmez: en üst katmana taşı
+    try { const tk = document.getElementById('toastKutusu'); if (tk && kasaEl) { kasaEl.appendChild(tk); tk.style.zIndex = '600'; tk.style.top = 'auto'; tk.style.bottom = '112px'; } } catch (e) { }
 
     function showScreen(hedefEkran) {
       try {
