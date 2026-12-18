@@ -393,15 +393,16 @@
 
           let tahtaW = maxGenislik;
           let tahtaH = tahtaW / oran;
+          if (tahtaH < maxYukseklik) tahtaH = Math.min(maxYukseklik, tahtaH * 1.2); // boş dikey alanı kullan: hücreler biraz uzar (en çok %20)
           if (tahtaH > maxYukseklik) {
             tahtaH = maxYukseklik;
-            tahtaW = tahtaH * oran;
+            tahtaW = Math.min(maxGenislik, tahtaH * oran);
           }
 
           tahtaCerceve.style.width = `${Math.floor(tahtaW)}px`;
           tahtaCerceve.style.height = `${Math.floor(tahtaH)}px`;
           tahtaKanvas.width = Math.max(160, Math.floor(tahtaW));
-          tahtaKanvas.height = Math.max(240, Math.floor(tahtaH));
+          tahtaKanvas.height = Math.max(240, Math.floor(tahtaW / oran)); // çizim kare hücreli kalır; ekranda dikey uzar (CSS)
         }
       } catch (e) { hataKaydi(e); }
     }
