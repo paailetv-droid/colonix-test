@@ -21,8 +21,20 @@ DIL_EN.kalip.push([/^(\d+) sa( (\d+) dk)?$/, '$1 h$2'], [/^Kalan (.+) • her b�
 Object.assign(DIL_EN.tam, {
   'Mutfak ocağı': 'Kitchen stove', 'Erzak deposu': 'Supply store', 'Kalk': 'Get up', 'Sabaha kadar (07:00)': 'Until morning (07:00)', '2 saat': '2 hours', '4 saat': '4 hours', '6 saat': '6 hours', '8 saat': '8 hours',
   'Uyumsuz karışım: reaksiyon olmadı. Elementler yerinde duruyor. Reçeteye bak.': 'Incompatible mix: no reaction. Your elements are untouched. Check the recipe.',
-  'Dört duvarlı tek odalı ev. Zemine dokun: yürür. Eşyaya dokun: gidip kullanır (yatak, ocak, dolap, tezgâh, reçete, pencere).': 'A one-room, four-walled home. Tap the floor to walk. Tap an object to walk over and use it (bed, stove, cabinet, bench, recipe, window).',
+  'Enerji ve tokluk 40 ve üzerindeyse her bölüm +8 sn ek süre verir (ikisi de: +16 sn). Düşükse yatakta dinlen, mutfakta ye. Zemine dokun: yürü; eşyaya dokun: kullan.': 'At 40 or above, energy and fullness each add +8 s to every level (both: +16 s). If low, rest in bed and eat in the kitchen. Tap the floor to walk; tap an object to use it.',
   'Dokun: yatak, mutfak, laboratuvar, dolap, reçete, pencere. Zemine dokun: yürü.': 'Tap: bed, kitchen, lab, cabinet, recipe, window. Tap the floor to walk.',
   'Karnın aç: mutfağa uğra.': 'You are hungry: visit the kitchen.'
 });
 DIL_EN.kalip.push([/^Gün (\d+) • (\d\d:\d\d)$/, 'Day $1 • $2'], [/^Zzz… (\d+(?:\.\d+)?) saat uyuyorsun$/, 'Zzz… sleeping $1 hours'], [/^Yeni gün: (\d+)\. Enerji (\d+)$/, 'New day: $1. Energy $2'], [/^Enerji (\d+)$/, 'Energy $1'], [/^Şimdi (\d\d:\d\d) • Enerji (\d+) • Tokluk (\d+)\.( Ne kadar uyuyacaksın\?| Yeterince dinçsin\. Bölüm oynadıkça yorulursun, o zaman uyu\.)$/, (m, a, b, c, d) => `Now ${a} • Energy ${b} • Fullness ${c}.${/Ne kadar/.test(d) ? ' How long will you sleep?' : " You're rested enough. You get tired as you play levels; sleep then."}`], [/^\+(\d+) enerji$/, '+$1 energy']);
+DIL_EN.kalip.push([/^Dinç ve tok: \+(\d+) sn$/, 'Rested and fed: +$1 s']);
+Object.assign(DIL_EN.tam, { 'Dinçsin: +8 sn (tokluk düşük)': 'Rested: +8 s (fullness low)', 'Tok: +8 sn (enerji düşük)': 'Fed: +8 s (energy low)', 'Yorgun ve açsın: süre bonusu yok. Koloniye dönüp uyu, ye.': 'Tired and hungry: no time bonus. Return to the colony to sleep and eat.' });
+/* EN: koloni ekranı yeniden düzenleme */
+Object.assign(DIL_EN.tam, {
+  'Zemine dokun: yürü. Eve dokun: içeri gir. Boş arsa işaretleri yeni yapı içindir.': 'Tap the ground to walk. Tap the house to go inside. Empty plot markers are for new structures.',
+  'Tüm arsalar dolu. Yapıları yükselt, sefer düzenle.': 'All plots are built. Upgrade structures or plan an expedition.',
+  'Kaynak yeterli: boş arsaya dokunup yapı kur.': 'Enough resources: tap an empty plot to build.',
+  'Durum ve görevler': 'Status and tasks', 'Kapat': 'Close', 'Kısa yollar': 'Shortcuts', 'Dinçlik': 'Condition', 'Bonus yok': 'No bonus', 'Uzaya bak': 'Look up', 'Dalış yap': 'Dive',
+  'Bu gezegendeki kurulum tamamlandı. +150 altın.': 'Setup on this planet is complete. +150 gold.', 'Yeni gezegene geç': 'Move to the new planet',
+  'Enerji ve tokluk 40 ve üzerindeyse her biri +8 sn verir.': 'Each of energy and fullness at 40 or above gives +8 s.'
+});
+DIL_EN.kalip.push([/^Hasarlı yapı: (\d+)\. Durum panelinden onarım yap\.$/, 'Damaged structures: $1. Repair them from the status panel.'], [/^Sıradaki yapı: (.+), Bölüm (\d+) bitince açılır\. Keşif: (\d+)\/5\.$/, 'Next structure: $1, unlocks after Level $2. Exploration: $3/5.'], [/^Kaynak toplamak için bölüm oyna\. Keşif noktaları: (\d+)\/5\.$/, 'Play levels to gather resources. Discovery points: $1/5.'], [/^\+(\d+) sn \/ bölüm$/, '+$1 s / level'], [/^Enerji (\d+) • Tokluk (\d+) • Her biri 40 ve üzerinde \+8 sn verir\. Evde dinlen ve ye\.$/, 'Energy $1 • Fullness $2 • Each at 40 or above gives +8 s. Rest and eat at home.']);

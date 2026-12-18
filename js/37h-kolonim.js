@@ -58,9 +58,9 @@
 
   /* ---------- 2) Fotoğraf modu ---------- */
   function fotoUret() {
-    const cv = $('kolCv'); if (!cv) return null; const k = KM(), kb = bilgi(), W = 720, ch = Math.round(W * cv.height / cv.width), H = ch + 150;
+    const cv = $('kolCv'); if (!cv) return null; const k = KM(), kb = bilgi(), W = 720, ch = Math.round(W * 10 / 13), H = ch + 150, oy = window.__kolOy ? __kolOy() : { OY: 0, VHD: 300 }, srcH = Math.min(cv.height, cv.width * 10 / 13), srcY = Math.max(0, Math.min(cv.height - srcH, (oy.OY + 10) * cv.height / oy.VHD));
     const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-    x.fillStyle = '#0a0f22'; x.fillRect(0, 0, W, H); x.drawImage(cv, 0, 0, W, ch);
+    x.fillStyle = '#0a0f22'; x.fillRect(0, 0, W, H); x.drawImage(cv, 0, srcY, cv.width, srcH, 0, 0, W, ch);
     x.fillStyle = '#101a3a'; x.fillRect(0, ch, W, 150);
     x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '700 34px sans-serif'; x.fillText(kb.kol || kb.ad || 'ColoniX', 120, ch + 58);
     x.fillStyle = '#93c5fd'; x.font = '600 22px sans-serif'; x.fillText((kb.ad || '') + ' • ' + new Date().toLocaleDateString(EN() ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }), 120, ch + 96);
