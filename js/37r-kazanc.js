@@ -46,14 +46,14 @@
   function satirlar(s) {
     const d = D(), k = s.kalem || {}, iki = d.iki, f = iki ? 2 : 1, L = [];
     L.push([T('Bölüm tamamlama'), k.tamam]); L.push([T('Kalan süre bonusu'), k.sureB]); L.push([T('Sıralama bonusu') + ' ×' + (s.carpan || 1), k.sirab]);
-    if (k.gunB) L.push([T('Günün ilk galibiyeti'), k.gunB]); L.push([T('Oyun içi: hedef, kombo, taş'), k.oyunIci]);
+    if (k.devamK) L.push([T('Devam kullandın') + ' ×' + (Math.round(k.devamK * 100) / 100), '−' + k.devamKayip]); if (k.gunB) L.push([T('Günün ilk galibiyeti') + ' (' + T('günde bir') + ')', k.gunB]); L.push([T('Oyun içi: hedef, kombo, taş'), k.oyunIci]);
     return { L, top: (s.altin || 0) + (k.oyunIci || 0), iki };
   }
   function ciz() {
     const d = D(), s = d.sira; if (!s || !s.kalem) return; const r = satirlar(s), el = G('kzTop'); if (!el) return;
     G('kzBas').textContent = `${T('BÖLÜM')} ${d.bolumNo} ${T('TAMAMLANDI')}`;
     G('kzAlt').textContent = T('Kazandığın altın') + (r.iki ? ' • 2×' : '');
-    let h = ''; const f = r.iki ? 2 : 1; r.L.forEach(([ad, v], i) => { const val = i < 4 && r.iki ? v : v; h += `<div class="kzSat${v ? '' : ' yok'}"><span>${ad}</span><b>+${v || 0}</b></div>`; });
+    let h = ''; const f = r.iki ? 2 : 1; r.L.forEach(([ad, v], i) => { const val = i < 4 && r.iki ? v : v; h += `<div class="kzSat${v ? '' : ' yok'}"><span>${ad}</span><b>${typeof v === 'string' ? v : '+' + (v || 0)}</b></div>`; });
     if (r.iki) h += `<div class="kzSat"><span>🎬 ${T('Reklam bonusu (2×)')}</span><b>+${s.altin / 2}</b></div>`;
     G('kzSat').innerHTML = h;
     const hedef = r.top; if (+el.dataset.h !== hedef) { el.dataset.h = hedef; clearInterval(ivme); const bas = +el.textContent || 0, t0 = performance.now(); ivme = setInterval(() => { const q = Math.min(1, (performance.now() - t0) / 900); el.textContent = Math.round(bas + (hedef - bas) * (1 - Math.pow(1 - q, 3))); if (q >= 1) clearInterval(ivme); }, 30); }

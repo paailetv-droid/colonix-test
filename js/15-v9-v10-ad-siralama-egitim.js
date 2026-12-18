@@ -177,7 +177,7 @@
     const d = D();
     if (d.reklamBorc && !(v3.gecis > Date.now())) { d.reklamBorc = false; reklamGoster('REKLAM', () => oyunuHemenBaslat()); return; }
     d.reklamBorc = false; _o();
-    if (d.aktifEkran === 'game') { d.kombo = 0; d.maxKombo = 0; d.oyunPuan = 0; d.t0 = Date.now(); d.devam = 0; d.sayildi = false; hudP(); if (!v3.egitim) egitimAc(); }
+    if (d.aktifEkran === 'game') { d.kombo = 0; d.maxKombo = 0; d.oyunPuan = 0; d.t0 = Date.now(); d.devam = 0; d.devamAlt = 0; d.sayildi = false; hudP(); if (!v3.egitim) egitimAc(); }
   });
   ekranKanca('reklam-borcu-splash', _sh => function (h) {
     const d = D();
@@ -195,6 +195,7 @@
     const d = D();
     const b = document.querySelector('#karaDelikDugmeleri button[onclick="ikinciSansBaslat()"]');
     if (b) b.textContent = (d.devam || 0) >= 2 ? '🎬 Reklam hakkın bitti' : d.bitis === 'sure' ? '🎬 Reklam izle → +2 DAKİKA kazan' : '🎬 Reklam izle → İkinci şans';
+    { const ga = document.querySelector('#karaDelikDugmeleri button[onclick="altinlaDevam()"]'), E = ZORLUK.ekonomi, n = d.devamAlt || 0; if (ga) { ga.textContent = n >= E.devamAltin.length ? '🪙 Altınla devam hakkı bitti' : `🪙 Altınla Devam Et (${E.devamAltin[n]})`; ga.style.opacity = n >= E.devamAltin.length ? .5 : 1; } }
     const nd = $('karaDelikNeden'); if (nd) nd.innerHTML += `<br><b style="color:#fde68a">⭐ ${d.oyunPuan || 0} puan • 🔥 en iyi kombo x${d.maxKombo || 0}</b>`;
   });
   ikinciSansBaslat = function () {

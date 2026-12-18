@@ -22,3 +22,4 @@ Object.assign(DIL_EN.tam, {
 });
 DIL_EN.kalip.push([/^Hasarlı yapı var \((\d+)\)\. Aşağıdan onar\.$/, 'Damaged building ($1). Repair below.'], [/^Kaynak için bölüm oyna\. Dolaş, keşif noktalarını bul \((\d+)\/5\)\.$/, 'Play a level for resources. Explore, find discovery spots ($1/5).'],
   [/^Eksik malzemeyi altınla al ya da reklam izle \(bugün (\d+) hak\)\.$/, 'Buy missing materials with gold or watch an ad ($1 left today).']);
+(function () { if (typeof DIL_EN !== 'undefined' && DIL_EN.kalip) DIL_EN.kalip.push([/Altınla Devam Et \((\d+)\)/, 'Continue with Gold ($1)']); })();

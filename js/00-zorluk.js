@@ -26,7 +26,8 @@ const ZORLUK_VARSAYILAN = {
     tamam: { taban: 30, artis: 1, ust: 60 }, sureBolu: 6, sureUst: 40, // bölüm tamamlama: min(60, 30 + bölüm); kalan süre: ⌊sn/6⌋ (≤40)
     komboAltin: 1, komboTavan: 3,                // kombo ≥3: +1…+3 altın
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
-    hedefAltin: 2, seri: [10, 15, 20, 25, 30, 40, 75]
+    hedefAltin: 2, seri: [10, 15, 20, 25, 30, 40, 75],
+    devamAltin: [100, 200, 300], devamCeza: 0.2, devamTaban: 0.4, // altınla devam: 1.=100, 2.=200, 3.=300 (en çok 3); her devam (altın ya da reklam) bölüm ödülünü %20 düşürür, en az %40 kalır
   },
   kilit: { koloni: 5, yapi_ev: 5, yapi_bahce: 6, gunluk: 6, sir: 7, yapi_gol: 8, yapi_panel: 9, kolonim: 9, mekik: 10, stil: 10, arsiv: 12, etkinlik: 12, yapi_kule: 12, yapi_sera: 14, teleskop: 5 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
   meteor: { ilk: 4, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 3, ilkBekle: [0, 0, 0, 0, 40, 50], tekBolum: 6 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum bölümde en çok 1 meteor

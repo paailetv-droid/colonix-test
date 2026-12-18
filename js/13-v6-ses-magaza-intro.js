@@ -63,7 +63,7 @@ muzikMotoru.donguyuDurdur(); muzikMotoru.donguyuBaslat();
 /* ===== v6: MAĞAZA (altın paketleri, güçlendirici, görünüm, keşif kutusu, kazanma yolları) ===== */
 const PAKET = [['500', 500, '₺29,99', ''], ['1.200', 1200, '₺59,99', '%20 bonus'], ['3.000', 3000, '₺129,99', '⭐ EN POPÜLER • %30 bonus'], ['8.000', 8000, '₺299,99', '%40 bonus']];
 const GUC = [['🛡 Kalkan +1', 80, 'kalkan', 1, 'Sonraki bölümde'], ['🕳 Kara Delik +1', 120, 'kara', 1, 'Sonraki bölümde'], ['⏱ +30 sn', 60, 'sure', 30, 'Sonraki bölümde'], ['📡 Element Radarı', 90, 'radar', 1, 'Hedef elementler daha sık düşer'], ['⚡ Çarpan Boost', 150, 'boost', 3, '3 bölüm boyunca çarpan ×2']];
-const GOR = [['tema', '🎨 Neon Bloklar', 200, 'hue-rotate(70deg) saturate(1.5)'], ['tema', '❄ Buz Bloklar', 200, 'hue-rotate(150deg) brightness(1.1)'], ['tema', '💎 Kristal Bloklar', 300, 'saturate(1.8) contrast(1.1)'], ['roket', '🛸 UFO Roketi', 150, '🛸'], ['roket', '☄ Kuyruklu Yıldız', 150, '☄️'], ['muzik', '🎼 Olay Ufku Müziği', 250, 'ufuk']];
+const GOR = [['tema', '🎨 Neon Bloklar', 600, 'hue-rotate(70deg) saturate(1.5)'], ['tema', '❄ Buz Bloklar', 600, 'hue-rotate(150deg) brightness(1.1)'], ['tema', '💎 Kristal Bloklar', 1000, 'saturate(1.8) contrast(1.1)'], ['roket', '🛸 UFO Roketi', 600, '🛸'], ['roket', '☄ Kuyruklu Yıldız', 600, '☄️'], ['muzik', '🎼 Olay Ufku Müziği', 1000, 'ufuk']];
 const gecisAktif = () => Date.now() < v3.gecis, kaydet = () => { v3Yaz(); ayarlariYaz(muzikMotoru.ayarlar); menuYenile(); };
 kasaEl.insertAdjacentHTML('beforeend', '<div id="odemeSheet" class="katman-kapali absolute inset-0 z-[57] flex-col justify-end" style="background:#000a"></div><div id="reklamSim" class="katman-kapali absolute inset-0 flex-col items-center justify-center text-center" style="z-index:120;background:#050310"></div>');
 function odemeAc(i) {
@@ -105,8 +105,8 @@ function kuflariUygula() {
 }
 function kutuAc() {
   const kal = TUM_EL.filter(e => !v3.kesif.includes(e)); if (!kal.length) return toastGoster('Tüm elementleri keşfettin! 🎉');
-  if (oyunDurumu.altin < 150) return toastGoster(`Yetersiz altın: ${150 - oyunDurumu.altin} altın eksik`, 'rose');
-  oyunDurumu.altin -= 150; const e = kal[Math.floor(Math.random() * kal.length)]; v3.kesif.push(e); toastGoster(`🧪 Yeni element: ${ELEMENTLER[e].ad} (${e})!`); kaydet(); navGit('magaza');
+  if (oyunDurumu.altin < 200) return toastGoster(`Yetersiz altın: ${200 - oyunDurumu.altin} altın eksik`, 'rose');
+  oyunDurumu.altin -= 200; const e = kal[Math.floor(Math.random() * kal.length)]; v3.kesif.push(e); toastGoster(`🧪 Yeni element: ${ELEMENTLER[e].ad} (${e})!`); kaydet(); navGit('magaza');
 }
 navRota('magaza', function (k) { // Mağaza paneli (v11 'Özel teklifler' eklentisi navSonra ile 18-v11'de)
   muzikMotoru.kilidiAcVeCal(); menuYenile(); const p = document.getElementById('panelEkran');
@@ -120,15 +120,17 @@ navRota('magaza', function (k) { // Mağaza paneli (v11 'Özel teklifler' eklent
     baslik('🆓 Altın Kazan') + sat(`🎁 Günlük Ödül (seri ${v3.seri.n})`, '7 günlük seri: 20 → 150 altın', bt(seriBugun ? '✓ Alındı' : 'AL', 'gunlukOdul()')) + sat('🎬 Reklam İzle', `+${gecisAktif() ? 100 : 50} altın • bugün ${v3.rek.t === bugunStr() ? v3.rek.n : 0}/5`, bt('İZLE', 'reklamIzle()')) +
     baslik('⚡ Güçlendiriciler') + GUC.map(([a, f, key, m, n]) => sat(a, `${n}${v3.ek[key] ? ' • Sende: ' + v3.ek[key] : ''}`, bt('🪙 ' + f, `satinAl('${key}',${f},${m})`))).join('') +
     baslik('🎨 Görünümler') + GOR.map((g, i) => { const sh = v3.sahip.includes(g[1]), ak = v3.kuf[g[0]] === g[3]; const ACK = ['Bloklar parlak neon renklere döner', 'Bloklar soğuk, buz mavisi tonlarda görünür', 'Bloklar daha canlı ve keskin renkte görünür', 'Sıralama yolunda roketin UFO olur', 'Sıralama yolunda roketin kuyruklu yıldız olur', 'Menü ve oyun müziği "Olay Ufku" bestesine geçer'][i] || ''; const onz = g[0] === 'tema' ? `<span style="display:inline-flex;gap:3px;filter:${g[3]}" data-noemoji="1">${['#ef4444', '#22c55e', '#3b82f6'].map(c => `<i style="width:16px;height:16px;border-radius:4px;background:${c};display:block"></i>`).join('')}</span>` : g[0] === 'roket' ? `<span style="font-size:20px" data-noemoji="1">${g[3]}</span>` : ''; return sat(g[1], (onz ? onz + ' ' : '') + ACK + (sh ? (ak ? ' • ✓ Kullanımda' : ' • Sende') : ''), bt(sh ? (ak ? 'ÇIKAR' : 'KULLAN') : '🪙 ' + g[2], `esyaIslem(${i})`)); }).join('') +
-    baslik('🧪 Keşif') + sat('📦 Element Keşif Kutusu', `Kilitli bir elementi açar • ${v3.kesif.length}/118`, bt('🪙 150', 'kutuAc()')) +
+    baslik('🧪 Keşif') + sat('📦 Element Keşif Kutusu', `Kilitli bir elementi açar • ${v3.kesif.length}/118`, bt('🪙 200', 'kutuAc()')) +
     kart(`<b>Mağaza ve gizlilik</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${bt('Satın alımları geri yükle', 'satinAlimlariGeriYukle()', 'lingo-yesil')}${bt('Reklam / gizlilik seçenekleri', 'gizlilikSecenekleri()', 'lingo-yesil')}</div>`) +
     kart('<b>Pro İpuçları</b><br><small>• Hold (⇄ TUT / C): uygun olmayan parçayı sakla.<br>• Karanlık madde izi parçanın düşeceği yeri gösterir.<br>• Düz yüzey bırak, boşluk kalmasın.<br>• Sonraki parçaya bakıp 2 hamle önceden planla.</small>');
   p.classList.replace('katman-kapali', 'katman-acik');
 });
 document.getElementById('karaDelikDugmeleri').insertAdjacentHTML('afterbegin', '<button type="button" onclick="altinlaDevam()" class="lingo-btn lingo-altin w-full py-3.5 px-3 rounded-2xl font-black text-sm">🪙 Altınla Devam Et (100)</button>');
 function altinlaDevam() {
-  const d = oyunDurumu; if (d.altin < 100) return toastGoster('Yetersiz altın! Mağazadan alabilirsin', 'rose');
-  d.altin -= 100; ayarlariYaz(muzikMotoru.ayarlar); const sil = Math.floor(SATIR / 2); d.izgara.splice(0, sil); for (let i = 0; i < sil; i++) d.izgara.unshift(Array(SUTUN).fill(null));
+  const d = oyunDurumu, E = ZORLUK.ekonomi, n = d.devamAlt || 0;
+  if (n >= E.devamAltin.length) return toastGoster('Bu oyunda altınla devam hakkın bitti', 'rose');
+  const bedel = E.devamAltin[n]; if (d.altin < bedel) return toastGoster(`Yetersiz altın: ${bedel - d.altin} altın eksik. Mağazadan alabilirsin`, 'rose');
+  d.altin -= bedel; d.devamAlt = n + 1; ayarlariYaz(muzikMotoru.ayarlar); const sil = Math.floor(SATIR / 2); d.izgara.splice(0, sil); for (let i = 0; i < sil; i++) d.izgara.unshift(Array(SUTUN).fill(null));
   d.sera = 0; d.farkliPatlamaSayisi = 0; d.kirmiziAlarm = false; kasaEl.classList.remove('kirmizi-alarm-ekran'); d.kalanSure = d.kalanSure > 0 ? d.kalanSure : 30; showScreen('game'); hudYenile(); toastGoster('🪙 Devam! Kaldığın süreden');
 }
 /* Element Radarı: hedef elementler havuzda ikiye katlanır */
