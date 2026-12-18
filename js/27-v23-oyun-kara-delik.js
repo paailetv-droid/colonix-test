@@ -1,13 +1,13 @@
 /* ColoniX — v23: sürüklenen kara delik, uyarılı meteor, sera hasarı
    Klasik betik: tüm js/*.js dosyaları index.html'deki sırayla TEK ortak kapsamda çalışır (modül değil). */
 /* =====================================================================
-   v23 — OYUN: sürüklenen 4x4 kara delik, uyarılı meteor, sera hasarı
+   v23 — OYUN: sürüklenen 6x6 kara delik, uyarılı meteor, sera hasarı
    ===================================================================== */
 
 /* ---------- 1) Sürüklenen kara delik ---------- */
 (function () {
   const G = id => document.getElementById(id);
-  const BS = 4;                 // etki alanı 4x4
+  const BS = 6;                 // etki alanı 6x6
   const SURE = 6.5;             // sn: karar süresi
   let ov = null, cx = null, bar = null, st = null, raf = 0;
 
@@ -19,7 +19,7 @@
     cer.appendChild(ov); cx = ov.getContext('2d');
     bar = document.createElement('div'); bar.id = 'bdBar';
     bar.style.cssText = 'position:absolute;left:8px;right:8px;bottom:8px;z-index:16;display:none;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:rgba(14,8,40,.92);border:2px solid #8B5CF6;color:#fff;font:700 13px Figtree,sans-serif';
-    bar.innerHTML = '<span style="flex:1;line-height:1.2">Kara deliği sürükle, bırakınca 4×4 alanı yutar</span><button type="button" id="bdIptal" style="border:2px solid #C4B5FD;background:#4C1D95;color:#fff;border-radius:10px;padding:4px 12px;font:700 13px Figtree,sans-serif">İptal</button>';
+    bar.innerHTML = '<span style="flex:1;line-height:1.2">Kara deliği sürükle, bırakınca 6×6 alanı yutar</span><button type="button" id="bdIptal" style="border:2px solid #C4B5FD;background:#4C1D95;color:#fff;border-radius:10px;padding:4px 12px;font:700 13px Figtree,sans-serif">İptal</button>';
     cer.appendChild(bar);
     G('bdIptal').addEventListener('click', e => { e.stopPropagation(); bitir(false); });
     ov.addEventListener('pointerdown', e => { if (!st || st.anim) return; try { ov.setPointerCapture(e.pointerId); } catch (x) { hataKaydi(x); } st.surukle = true; konum(e); });

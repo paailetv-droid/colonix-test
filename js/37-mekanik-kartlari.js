@@ -11,7 +11,7 @@
     yabanci: { m: 'Yabancı element! Fırlat’a bas.', btn: 'btnFirlat' },
     sera: { m: 'Yabancı yığılırsa sera bozulur. Fırlat!', btn: 'btnFirlat' },
     meteor: { m: 'Meteor geliyor! Kalkana dokun.', btn: 'btnKalkan' },
-    karaDelik: { m: 'Kara delik: 4×4 alanı yutar.', btn: 'btnKaraDelik' },
+    karaDelik: { m: 'Kara delik: 6×6 alanı yutar.', btn: 'btnKaraDelik' },
     ruzgar: { m: 'Rüzgâr: parça yana itilir.' },
     sis: { m: 'Sis: sıradaki parça gizli.' },
     tas: { m: 'Taş: satırı tamamla, kırılır.' }

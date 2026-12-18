@@ -138,7 +138,7 @@
     x.fillStyle = t > 1.4 && t < 3.0 ? '#7c3aed' : '#5b21b6'; x.strokeStyle = '#ddd6fe'; x.lineWidth = 2.5; x.beginPath(); x.roundRect(-dw / 2, -dh / 2, dw, dh, 13); x.fill(); x.stroke();
     x.fillStyle = '#000'; x.beginPath(); x.arc(-dw / 2 + 20, 0, 11, 0, 7); x.fill(); x.strokeStyle = '#c4b5fd'; x.lineWidth = 2; x.stroke();
     x.fillStyle = '#fff'; x.font = '800 15px Figtree,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText('Kara Delik', -dw / 2 + 38, 1); x.restore();
-    // kara delik (4×4 alan): düğmeye basınca belirir, parmakla yığına sürüklenir
+    // kara delik (6×6 alan): düğmeye basınca belirir, parmakla yığına sürüklenir
     let hx = 0, hy = 0, goster = t >= 2.15 && t < 4.4;
     const ax = BX + W / 2, ay = BY + H * .45, tx = BX + (c0 + K / 2) * CS, ty = BY + H - (son[c0] - K / 2) * CS;
     const sur = seg(t, 2.6, 3.5); hx = ax + (tx - ax) * sur; hy = ay + (ty - ay) * sur;
@@ -287,8 +287,22 @@
   }
   const DEMO = { tavan: demoTavan, meteor: demoMeteor, yabanci: demoYabanci, sera: demoSera, seraKalkan: demoSeraKalkan, ruzgar: demoRuzgar, sis: demoSis, tas: demoTas, karaDelik: demoTavan };
 
+  /* ---- Büyük ok: anlatılan düğmeyi gösterir (ilk 3 görünüşte) ---- */
+  const OKBTN = { tavan: 'btnKaraDelik', karaDelik: 'btnKaraDelik', meteor: 'btnKalkan', seraKalkan: 'btnKalkan', yabanci: 'btnFirlat', sera: 'btnFirlat' };
+  let okEl = null, okTm = 0;
+  { const st2 = document.createElement('style'); st2.textContent = '@keyframes okZipla{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-14px)}}#okIsaret{position:absolute;z-index:70;pointer-events:none;animation:okZipla .7s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7))}'; document.head.appendChild(st2); }
+  function okKaldir() { clearTimeout(okTm); if (okEl) { okEl.remove(); okEl = null; } }
+  function okGoster(id, ms) {
+    okKaldir(); const b = document.getElementById(id), kasa = typeof kasaEl !== 'undefined' ? kasaEl : null; if (!b || !kasa) return;
+    const rb = b.getBoundingClientRect(), rk = kasa.getBoundingClientRect(); if (!rb.width) return;
+    okEl = document.createElement('div'); okEl.id = 'okIsaret'; okEl.setAttribute('data-noemoji', '1');
+    okEl.style.left = (rb.left - rk.left + rb.width / 2) + 'px'; okEl.style.top = (rb.top - rk.top - 78) + 'px';
+    okEl.innerHTML = '<svg width="64" height="76" viewBox="0 0 64 76"><path d="M20 4h24v34h14L32 72 6 38h14z" fill="#FFD25E" stroke="#3a2400" stroke-width="4" stroke-linejoin="round"/></svg>';
+    kasa.appendChild(okEl); b.addEventListener('click', okKaldir, { once: true }); okTm = setTimeout(okKaldir, ms || 9000);
+  }
+  window.okGoster = okGoster; window.okKaldir = okKaldir;
   let kart = null, raf = 0, zam = 0;
-  function kapat() { cancelAnimationFrame(raf); raf = 0; clearTimeout(zam); const k = kart; kart = null; if (k) { k.style.opacity = 0; k.style.transform = 'scale(.94)'; setTimeout(() => k.remove(), 320); } }
+  function kapat() { cancelAnimationFrame(raf); raf = 0; clearTimeout(zam); const k = kart; kart = null; if (k && k.__dur) { const dv = document.getElementById('devamEkran'); if (oyunDurumu.aktifEkran === 'game' && !(dv && dv.classList.contains('katman-acik'))) oyunDurumu.duraklatildi = false; } if (k) { k.style.opacity = 0; k.style.transform = 'scale(.94)'; setTimeout(() => k.remove(), 320); } }
   function buyukUyari(id) {
     try {
       const d = oyunDurumu; if (!d || d.aktifEkran !== 'game' || window.__duel || (window.__ogr && window.__ogr.on)) return false;
@@ -297,6 +311,9 @@
       const demo = n < 3, M = MET[id], el = document.createElement('div'); el.id = 'uyariKart'; el.__id = id; el.setAttribute('role', 'alert'); el.setAttribute('data-noemoji', '1'); el.style.setProperty('--uc', RENK[id]);
       el.innerHTML = '<div class="ub">' + T(M[0]) + '</div><div class="ua">' + T(M[1]) + '</div>' + (demo ? '<canvas width="580" height="352"></canvas>' : '');
       (typeof tahtaCerceve !== 'undefined' ? tahtaCerceve : document.body).appendChild(el); kart = el;
+      if (!d.duraklatildi) { d.duraklatildi = true; el.__dur = true; } // uyarı açıkken oyun durur
+      el.style.pointerEvents = 'auto'; el.addEventListener('pointerdown', () => { if (kart === el) kapat(); }); // dokununca hemen kapanır, oyun sürer
+      if (demo && OKBTN[id]) okGoster(OKBTN[id], 9000);
       try { muzikMotoru.titret([30, 40, 30]); } catch (e) { if (window.hataKaydi) hataKaydi(e); }
       if (demo) {
         const cv = el.querySelector('canvas'), x = cv.getContext('2d'); x.scale(2, 2); const t0 = performance.now(), fn = DEMO[id], SURE = SUREDEMO[id];
@@ -311,6 +328,6 @@
   window.buyukUyari = buyukUyari; window.buyukUyariKapat = kapat;
   window.__uyariTest = { kart: () => kart, demoTavan, demoMeteor, demoYabanci, demoSera, demoSeraKalkan, demoRuzgar, demoSis, demoTas };
   // ekran değişince / yeni oyunda kapat
-  if (typeof baslatKanca === 'function') baslatKanca('uyari-kapat', ic => function () { kapat(); return ic.apply(this, arguments); });
-  setInterval(() => { if (kart && !window.__uyariDonuk && (oyunDurumu.aktifEkran !== 'game' || oyunDurumu.duraklatildi)) kapat(); }, 400);
+  if (typeof baslatKanca === 'function') baslatKanca('uyari-kapat', ic => function () { kapat(); okKaldir(); return ic.apply(this, arguments); });
+  setInterval(() => { if (okEl && oyunDurumu.aktifEkran !== 'game') okKaldir(); if (kart && !window.__uyariDonuk && (oyunDurumu.aktifEkran !== 'game' || (oyunDurumu.duraklatildi && !kart.__dur))) kapat(); }, 400);
 })();
