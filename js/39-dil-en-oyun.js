@@ -70,3 +70,5 @@ Object.assign(DIL_EN.tam, {
   'Geri yükleme başarısız': 'Restore failed', 'Yalnızca mobil uygulamada': 'Mobile app only', 'Gizlilik seçenekleri açılamadı': 'Could not open privacy options',
   'Mağaza ve gizlilik': 'Store and privacy', 'Satın alımları geri yükle': 'Restore purchases', 'Reklam / gizlilik seçenekleri': 'Ads / privacy options', 'Önce kurduklarını yükselt': 'Upgrade what you built first'
 });
+
+Object.assign(DIL_EN.tam, { 'Hepsi bir arada': 'All in one', 'EN İYİ DEĞER': 'BEST VALUE', 'BAŞLANGIÇ PAKETİ': 'STARTER PACK', '1.500 altın': '1,500 gold', '3 Kalkan': '3 Shields', '3 Kara delik': '3 Black Holes', 'Neon blok teması': 'Neon block theme', '₺79,99 • Al': '₺79.99 • Buy', 'Alındı • teşekkürler': 'Purchased • thanks', 'KOLONİ': 'COLONY', 'Gir': 'Enter' });

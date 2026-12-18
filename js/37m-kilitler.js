@@ -51,8 +51,7 @@
     const el = $('v11Ana'); if (!el || $('kilitSatir')) return; const kk = $('kolKart'), oy = (el.querySelector('.btn-pri') || {}).parentElement; if (!oy) return;
     if (!acik('koloni') && kk) {
       kk.onclick = () => toastGoster(t(`Koloni: Bölüm ${ZORLUK.kilit.koloni} bitince açılır`, `Colony opens after Level ${ZORLUK.kilit.koloni}`), 'amber'); kk.setAttribute('onclick', ''); kk.onclick = () => toastGoster(t(`Koloni: Bölüm ${ZORLUK.kilit.koloni} bitince açılır`, `Colony opens after Level ${ZORLUK.kilit.koloni}`), 'amber');
-      kk.setAttribute('data-noemoji', '1'); kk.style.opacity = '.7';
-      kk.innerHTML = `<span class="kol-ik">${window.svgIk ? svgIk('lock', 26) : ''}</span><span style="flex:1;text-align:left;min-width:0"><b style="display:block">${t('Koloni', 'Colony')}</b><span class="sub">${t(`Bölüm ${ZORLUK.kilit.koloni} bitince açılır`, `Opens after Level ${ZORLUK.kilit.koloni}`)} • ${Math.min(zirve(), ZORLUK.kilit.koloni)}/${ZORLUK.kilit.koloni}</span></span>`;
+      const k0 = ZORLUK.kilit.koloni, z0 = Math.min(zirve(), k0); kk.insertAdjacentHTML('afterend', window.kolKartHtml(t('Koloni', 'Colony'), t(`Bölüm ${k0} bitince açılır`, `Opens after Level ${k0}`) + ` • ${z0}/${k0}`, { kilit: true, ilerleme: z0 / k0 })); kk.remove(); const k2 = $('kolKart'); if (k2) k2.onclick = () => toastGoster(t(`Koloni: Bölüm ${k0} bitince açılır`, `Colony opens after Level ${k0}`), 'amber');
     }
     const s = siradaki(); if (s && (kk || acik('koloni'))) oy.insertAdjacentHTML('beforebegin', `<div id="kilitSatir" class="sub" data-noemoji="1" style="text-align:center;margin:-2px 0 6px">${window.svgIk ? svgIk('lock', 13) : ''} ${t('Sıradaki', 'Next')}: ${grup(s[1]).map(ad).join(', ')} • ${t('Bölüm', 'Level')} ${s[1]}</div>`);
   }

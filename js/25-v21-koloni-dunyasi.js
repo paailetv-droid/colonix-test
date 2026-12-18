@@ -610,6 +610,34 @@
   });
   ekranKanca('koloni-banner', _sg => function (h) { if (h !== 'life') { const b = G('kolBanner'); if (b) b.style.display = 'none'; } return _sg.apply(this, arguments); });
 
+  /* ---------- Ana ekran koloni kartı: sahneli, ışıltılı kahraman kartı (kilitliyken sönük + ilerleme) ---------- */
+  window.kolKartHtml = function (baslik, alt, o) {
+    o = o || {};
+    if (!G('kkStil')) { const st = document.createElement('style'); st.id = 'kkStil'; st.textContent = `
+.kk-hero{position:relative;overflow:hidden;display:block!important;width:100%;min-height:108px;margin:0 0 8px!important;padding:0!important;text-align:left;border:1px solid rgba(255,206,130,.6)!important;border-radius:20px!important;background:#120d33;color:#fff;cursor:pointer;box-shadow:0 0 0 1px rgba(255,170,90,.12),0 10px 28px rgba(255,120,50,.28);animation:kkNefes 3.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.kk-hero:active{transform:scale(.985)}
+.kk-hero .kk-sahne{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kk-hero .kk-gol{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,28,.9) 0%,rgba(8,6,28,.62) 46%,rgba(8,6,28,0) 78%)}
+.kk-hero::after{content:'';position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,236,190,.28),transparent);transform:skewX(-18deg);animation:kkParla 4.8s ease-in-out infinite;pointer-events:none}
+.kk-hero .kk-ic{position:relative;z-index:2;display:flex;flex-direction:column;gap:3px;padding:14px 16px;max-width:66%}
+.kk-hero .kk-et{font:800 10px Figtree,system-ui;letter-spacing:.16em;color:#ffd58a;display:flex;align-items:center;gap:6px}
+.kk-hero .kk-bs{font:900 24px Unbounded,Figtree,system-ui;line-height:1.1;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.kk-hero .kk-alt{font:600 12.5px Figtree,system-ui;color:#e6dcf5;line-height:1.3}
+.kk-hero .kk-gir{position:absolute;z-index:3;right:12px;bottom:12px;height:36px;display:flex;align-items:center;gap:4px;padding:0 16px;border-radius:18px;background:linear-gradient(#ffd25c,#f0a02c);color:#3a2605;font:800 13px Figtree,system-ui;box-shadow:0 3px 0 #a8681a,0 6px 16px rgba(240,160,44,.4)}
+.kk-hero .kk-nokta{position:absolute;z-index:4;top:10px;right:12px;width:11px;height:11px;border-radius:50%;background:#f87171;box-shadow:0 0 0 3px rgba(18,13,51,.8),0 0 12px #f87171}
+.kk-hero.kk-kilit{animation:none;border-color:rgba(255,255,255,.2)!important;box-shadow:0 6px 18px rgba(0,0,0,.35)}.kk-hero.kk-kilit .kk-sahne{filter:saturate(.35) brightness(.7)}.kk-hero.kk-kilit::after{display:none}
+.kk-hero .kk-il{height:5px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:5px;max-width:160px}.kk-hero .kk-il b{display:block;height:100%;background:linear-gradient(90deg,#ffd25c,#f0a02c);border-radius:3px}
+@keyframes kkNefes{0%,100%{box-shadow:0 0 0 1px rgba(255,170,90,.12),0 10px 28px rgba(255,120,50,.24)}50%{box-shadow:0 0 0 1px rgba(255,200,120,.35),0 10px 34px rgba(255,140,60,.5)}}
+@keyframes kkParla{0%,55%{left:-80px}100%{left:115%}}`; document.head.appendChild(st); }
+    const sahne = `<svg class="kk-sahne" viewBox="0 0 360 112" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="kkSk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120d3a"/><stop offset=".55" stop-color="#5b2a68"/><stop offset="1" stop-color="#e0805c"/></linearGradient><radialGradient id="kkGn" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient><linearGradient id="kkYr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c4a38"/><stop offset="1" stop-color="#4a1f1c"/></linearGradient><linearGradient id="kkHg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceef2"/><stop offset="1" stop-color="#a0a5af"/></linearGradient></defs>
+<rect width="360" height="112" fill="url(#kkSk)"/><g fill="#fff" opacity=".8"><circle cx="30" cy="14" r="1"/><circle cx="96" cy="26" r=".8"/><circle cx="168" cy="10" r="1"/><circle cx="226" cy="22" r=".8"/><circle cx="318" cy="12" r="1"/><circle cx="288" cy="30" r=".7"/></g>
+<circle cx="258" cy="70" r="46" fill="url(#kkGn)"/><circle cx="318" cy="26" r="13" fill="#c9a07a"/><ellipse cx="318" cy="26" rx="25" ry="5" fill="none" stroke="#ead6b8" stroke-width="2" transform="rotate(-18 318 26)" opacity=".85"/>
+<path d="M0 78 L38 54 L70 72 L112 44 L150 70 L190 52 L230 74 L280 50 L330 72 L360 60 V112 H0Z" fill="#4a2358"/><path d="M0 92 Q90 74 180 88 T360 84 V112 H0Z" fill="url(#kkYr)"/>
+<g transform="translate(262 84)"><ellipse cx="2" cy="12" rx="52" ry="6" fill="#000" opacity=".35"/><rect x="-44" y="-30" width="92" height="38" rx="9" fill="url(#kkHg)"/><rect x="-44" y="0" width="92" height="8" fill="#d9b351"/><rect x="14" y="-22" width="26" height="12" rx="2" fill="#ffd88a"/><rect x="-36" y="-24" width="16" height="30" rx="2" fill="#7b828f"/><circle cx="-28" cy="-14" r="4" fill="#9fd0ee"/><path d="M-34 -30 L-26 -42 L30 -42 L40 -30Z" fill="#2f5fb0"/><path d="M26 -42 V-62" stroke="#8b919d" stroke-width="2"/><ellipse cx="26" cy="-62" rx="6" ry="2.4" fill="#c9ced8"/></g>
+<g transform="translate(214 96)"><ellipse cx="0" cy="3" rx="7" ry="2" fill="#000" opacity=".35"/><rect x="-3" y="-20" width="6" height="14" rx="2.6" fill="#f1f3f6"/><circle cx="0" cy="-24" r="4.2" fill="#f1f3f6"/><ellipse cx="1.2" cy="-24" rx="2.4" ry="2" fill="#5b8fd6"/><rect x="-3" y="-6" width="2.4" height="9" fill="#2f5fb0"/><rect x="0.8" y="-6" width="2.4" height="9" fill="#2f5fb0"/></g></svg><span class="kk-gol"></span>`;
+    const kilit = !!o.kilit, ik = window.svgIk ? svgIk('lock', 12) : '';
+    return `<button id="kolKart" class="card kk-hero${kilit ? ' kk-kilit' : ''}" onclick="${kilit ? '' : 'kolonAc()'}" data-noemoji="1">${sahne}<span class="kk-ic"><span class="kk-et">${kilit ? ik : '<span style="width:6px;height:6px;border-radius:50%;background:#7dffb0;box-shadow:0 0 8px #7dffb0"></span>'}KOLONİ</span><span class="kk-bs">${baslik}</span><span class="kk-alt">${alt}</span>${o.ilerleme != null ? `<span class="kk-il"><b style="width:${Math.round(o.ilerleme * 100)}%"></b></span>` : ''}</span>${kilit ? '' : '<span class="kk-gir">Gir<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>'}${o.dot ? '<i class="kk-nokta"></i>' : ''}</button>`;
+  };
   /* ---------- Ana ekran kartı ---------- */
   function anaKart() {
     const el = G('v11Ana'); if (!el || G('kolKart')) return; const oy = (el.querySelector('.btn-pri') || {}).parentElement; if (!oy) return;
@@ -617,7 +645,7 @@
     const sfx = SEF(), sefHazir = sfx.aktif && sfx.aktif.bitis <= Date.now(), zvh = zvBekle();
     const insN = aktifInsaat(), insKalan = (() => { let m = 1e15; Object.values(S().gez).forEach(g => g.plots.forEach(p => { if (p && p.bitis && p.bitis > Date.now()) m = Math.min(m, p.bitis - Date.now()); })); return m; })();
     const alt = hasarlar().length ? `${hasarlar().length} yapı hasarlı: onar` : insN && insKalan < 1e15 ? `🔨 İnşaat sürüyor • en yakın ${fmt(insKalan)}` : zvh ? 'Bir ziyaretçi seni bekliyor' : sefHazir ? 'Keşif ekibi döndü: teslim al' : !st.ogr ? 'Yeni! Gezegende koloni kur' : yb ? 'Yeni yapı kurabilirsin' : `${isim(st.cur)} • ${n}/${NP} yapı`;
-    oy.insertAdjacentHTML('beforebegin', `<button id="kolKart" class="card kol-kart" onclick="kolonAc()"><span class="kol-ik">${IC.ev}</span><span style="flex:1;text-align:left;min-width:0"><b style="display:block">Kolonin</b><span class="sub">${alt}</span></span>${!st.ogr || yb || zvh || sefHazir ? '<i class="dot" style="position:static;margin-left:6px"></i>' : ''}<span style="color:var(--mute)">›</span></button>`);
+    oy.insertAdjacentHTML('beforebegin', window.kolKartHtml('Kolonin', alt, { dot: !st.ogr || yb || zvh || sefHazir }));
   }
   menuSonra('koloni-ana-kart', function () { anaKart(); });
 
