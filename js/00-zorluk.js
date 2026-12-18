@@ -10,11 +10,11 @@ const ZORLUK_VARSAYILAN = {
   hedef: { taban: 15, artis: 0.8, ust: 40, ilkTaban: 5, ilkArtis: 2 },            // bölüm hedef eşiği: min(ust, taban + ⌊(b-1)·artis⌋, ilkTaban + (b-1)·ilkArtis) → 5,7,9,11,13,15,17,19,21… — her iki elementten bu kadar adet
   sure: {                                               // süre = min(ust·K, max(alt·K, eşik · parçaBaşınaSn · pay · K))
     carpanUst: 1.5, carpanArtis: 0.1,                   //   K = min(carpanUst, 1 + carpanArtis·(b-1))  (çoğunluk kuralını dengeler)
-    tppBas: 4.2, tppDusus: 0.05, tppTaban: 2.6,         //   parça başına saniye: max(tppTaban, tppBas - tppDusus·(b-1))
+    tppBas: 4.5, tppDusus: 0.05, tppTaban: 2.8,         //   (12 sütunda yatay yol uzun: +%7 pay) parça başına saniye: max(tppTaban, tppBas - tppDusus·(b-1))
     payBas: 1.8, payDusus: 0.02, payTaban: 1.25,        //   güvenlik payı: max(payTaban, payBas - payDusus·(b-1))
     ust: 260, altIlk3: 150, alt: 100                    //   sınırlar (K ile çarpılır); altIlk3: bölüm ≤3 için alt sınır
   },
-  dusme: { ilk2: 780, sonra: 640, dusus: 9, taban: 240, duello: 560, rahatCarpan: 1.3 }, // ms/satır: max(taban, (b≤2 ? ilk2 : sonra) - dusus·(b-1)); rahat kip ×rahatCarpan
+  dusme: { ilk2: 680, sonra: 560, dusus: 8, taban: 210, duello: 490, rahatCarpan: 1.3 }, // 12×16 için: 9×14'e göre ×0,875 (14/16) → parçanın dibe inme süresi aynı kalır // ms/satır: max(taban, (b≤2 ? ilk2 : sonra) - dusus·(b-1)); rahat kip ×rahatCarpan
   yabanci: [[4, 0, 0], [6, 8, 1], [9, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-4. bölümde yabancı YOK (kademeli tanıtım)
   kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 5, karaDelik: 7, ruzgar: 15, sis: 20, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)

@@ -87,7 +87,7 @@
     const SEKIL_TIPLERI = Object.keys(SEKILLER);
 
     /* Tahta boyutu 12×16 (kalıcı karar). TEST: test sitesinde adrese ?tahta=10x16 eklenirse o boyut (yalnız github.io/localhost; mağaza sürümü etkilenmez). */
-    const _TB = /[?&]tahta=(\d{1,2})x(\d{1,2})\b/.exec(location.search), _TBOK = _TB && /(github\.io|^localhost$|^127\.0\.0\.1$)/.test(location.hostname) && !window.Capacitor;
+    const _TB = /[?&]tahta=(\d{1,2})x(\d{1,2})\b/.exec(location.search), _TBOK = _TB && (location.protocol === 'file:' || /(github\.io|^localhost$|^127\.0\.0\.1$)/.test(location.hostname)) && !window.Capacitor;
     const SUTUN = _TBOK ? Math.max(6, Math.min(12, +_TB[1])) : 12;
     const SATIR = _TBOK ? Math.max(10, Math.min(24, +_TB[2])) : 16;
     const DEPO_ANAHTARI = 'cosmos_block_kayit_v2';
