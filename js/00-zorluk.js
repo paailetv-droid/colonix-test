@@ -19,6 +19,13 @@ const ZORLUK_VARSAYILAN = {
   yabanci: [[4, 0, 0], [6, 8, 1], [9, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-4. bölümde yabancı YOK (kademeli tanıtım)
   kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 5, karaDelik: 7, ruzgar: 15, sis: 20, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
   lig: { esikK: 50, sureK: 10, refSure: 90, hizK: 1.25, ligler: [0, 5000, 20000, 75000, 185000] }, // lig puanı/bölüm = hedef×50 + kalanSn×10; rakipler 'ortalama tempo'ya (kalan 90 sn) göre ölçeklenir
+  ciftlik: { // yetiştirme (ev deneme kutusu + sera): gerçek zamanlı büyüme + bölüm/uyku/sulama hızlandırması. tasarim/ekonomi.md "çiftlik"
+    bolumKesinti: 0.08, seraKesinti: 0.04,        // her biten bölüm: tüm bitkilerin süresinin %8'i (+ sera varsa %4) kadar kısalır
+    uykuDk: 0.5, uykuEsik: 90,                    // uyku: geri gelen her enerji puanı için 0,5 dk atlatır; enerji ≥90 iken uyunmaz
+    sulamaOran: 0.1, sulamaEng: 2, suMal: 4,      // sula: süre %10 kısalır, bitki başına ≤2, 4 su
+    kutuCarpan: 0.7, seraLv: [1, 1, 1.15, 1.3, 1.5], // hasat altını: deneme kutusu ×0,7; sera seviyesine göre ×1…1,5
+    bitki: { yaprak: { dk: 30, altin: 4 }, temel: { dk: 60, altin: 7 }, domates: { dk: 120, altin: 12 }, biber: { dk: 240, altin: 20 }, havuc: { dk: 480, altin: 30 } } // süre (dk) ve hasat altını
+  },
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
     insaatDk: [4, 8, 15, 30, 55, 90, 150, 240], // n. yapının inşaat süresi (dk)
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok

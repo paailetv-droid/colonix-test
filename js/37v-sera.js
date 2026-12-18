@@ -5,7 +5,7 @@
   'use strict';
   const I = window.__evIc, K = window.__kolIc; if (!I || !K) return;
   const G = id => document.getElementById(id), kasa = G('kozmosKasa'), W = 390, H = 330, { TOHUM, E, kutuSayi, cl } = I;
-  const SU_MAL = 4, SULAMA_ENG = 2;
+  const SU_MAL = I.C.suMal, SULAMA_ENG = I.C.sulamaEng;
   const seraLv = () => { let m = 1; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'sera' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'seralv'); } return m; };
   const SU = () => { const d = K.S().depo; return d.su | 0; };
   const YER = [[78, 150], [195, 150], [312, 150], [78, 262], [195, 262], [312, 262]];
@@ -59,28 +59,28 @@
     if (seraLv() >= 3) { x.fillStyle = '#fff2b0'; [100, 195, 290].forEach(cx => { x.fillRect(cx - 14, 96, 28, 5); const gg = x.createRadialGradient(cx, 102, 2, cx, 102, 46); gg.addColorStop(0, 'rgba(255,240,170,.35)'); gg.addColorStop(1, 'rgba(255,240,170,0)'); x.fillStyle = gg; x.beginPath(); x.arc(cx, 102, 46, 0, 7); x.fill(); x.fillStyle = '#fff2b0'; }); }
   }
   function dongu(ts) {
-    if (!A) return; A.raf = requestAnimationFrame(dongu); const dt = Math.min(.05, (ts - (A.son || ts)) / 1000); A.son = ts; if (A.su) { A.su.p += dt / 1.1; if (A.su.p >= 1) A.su = null; }
+    if (!A) return; A.raf = requestAnimationFrame(dongu); const dt = Math.min(.05, (ts - (A.son || ts)) / 1000); A.son = ts; I.senk(); if (A.su) { A.su.p += dt / 1.1; if (A.su.p >= 1) A.su = null; }
     const c = G('seraCan'), x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, W, H); ciz(x, ts);
   }
   function bas() { const e = E(), n = kutuSayi(), dolu = e.kutu.filter(Boolean).length; G('seraBas').innerHTML = `Sera • Seviye ${seraLv()}<small>${dolu}/${n} yuva dolu • Su: ${SU()}</small>`; }
   function hs() { const s = G('seraSahne'); s.querySelectorAll('.sHs').forEach(b => b.remove()); YER.forEach(([cx, cy], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sHs'; b.setAttribute('aria-label', 'Yatak ' + (i + 1)); b.style.cssText = `left:${(cx - 50) / W * 100}%;top:${(cy - 70) / H * 100}%;width:${100 / W * 100}%;height:${98 / H * 100}%`; b.onclick = () => { sec = i; panel(); }; s.appendChild(b); }); }
   function panel() {
-    const e = E(), n = kutuSayi(), i = sec, k = e.kutu[i]; bas();
+    I.senk(); const e = E(), n = kutuSayi(), i = sec, k = e.kutu[i]; bas();
     const tum = e.kutu.some(q => q && q.buy >= q.gerek), tohum = Object.entries(e.tohum).filter(([, c]) => c > 0);
     let h = '';
     if (i >= n) h = `<div class="sK"><b>Yatak ${i + 1}</b><div style="color:#86d6a8;margin-top:4px">İkinci bir sera kurunca açılır.</div></div>`;
     else if (!k) h = `<div class="sK"><b>Yatak ${i + 1}: boş</b><div style="margin:6px 0;display:flex;flex-wrap:wrap;gap:8px">${tohum.map(([id, c]) => `<button class="sS" onclick="seraEk('${id}')">${TOHUM[id].ad} ×${c}</button>`).join('') || '<span style="color:#86d6a8">Tohum yok. Evdeki laboratuvarda üret.</span>'}</div></div>`;
-    else if (k.buy >= k.gerek) h = `<div class="sK"><b>${TOHUM[k.id].sebze}: hazır!</b><div style="margin:6px 0;color:#86d6a8">Sera hasadı: ${4 + (seraLv() >= 4 ? 1 : 0)} sebze + 1 tohum + 8 altın.</div><button class="sB" style="width:100%" onclick="seraHasat(${i})">Hasat et</button></div>`;
-    else h = `<div class="sK"><b>${TOHUM[k.id].sebze}: büyüyor</b><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin:6px 0"><div style="height:100%;width:${Math.round(k.buy / k.gerek * 100)}%;background:#4ade80;border-radius:4px"></div></div><button class="sB" style="width:100%" onclick="seraSula(${i})" ${(k.s || 0) >= SULAMA_ENG || SU() < SU_MAL ? 'disabled' : ''}>Sula (${SU_MAL} su, +0,5 büyüme) ${(k.s || 0)}/${SULAMA_ENG}</button><div style="margin-top:6px;color:#86d6a8;font-size:12px">${SU() < SU_MAL ? 'Su az: bölüm oyna ya da gölet kur.' : 'Uyku ve bölümler de büyütür.'}</div></div>`;
+    else if (k.buy >= k.gerek) h = `<div class="sK"><b>${TOHUM[k.id].sebze}: hazır!</b><div style="margin:6px 0;color:#86d6a8">Sera hasadı: ${4 + (seraLv() >= 4 ? 1 : 0)} sebze + 1 tohum + ${I.hasatAltin(k.id, true, seraLv())} altın.</div><button class="sB" style="width:100%" onclick="seraHasat(${i})">Hasat et</button></div>`;
+    else h = `<div class="sK"><b>${TOHUM[k.id].sebze}: büyüyor</b> <span style="color:#86d6a8;font-size:12px">kalan ${I.sureTxt(I.kalan(k))}</span><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin:6px 0"><div style="height:100%;width:${Math.round(k.buy / k.gerek * 100)}%;background:#4ade80;border-radius:4px"></div></div><button class="sB" style="width:100%" onclick="seraSula(${i})" ${(k.s || 0) >= SULAMA_ENG || SU() < SU_MAL ? 'disabled' : ''}>Sula (${SU_MAL} su, süre %${Math.round(I.C.sulamaOran * 100)} kısalır) ${(k.s || 0)}/${SULAMA_ENG}</button><div style="margin-top:6px;color:#86d6a8;font-size:12px">${SU() < SU_MAL ? 'Su az: bölüm oyna ya da gölet kur.' : 'Uyku ve bölümler de büyütür.'}</div></div>`;
     h += `<div class="sK" style="display:flex;gap:8px"><button class="sS" style="flex:1" onclick="seraHepsi()" ${tum ? '' : 'disabled'}>Hepsini hasat et</button><button class="sS" onclick="seraBilgi()">Bilgi</button></div>`;
     sheet(h);
   }
-  window.seraEk = id => { const e = E(); if ((e.tohum[id] || 0) < 1 || e.kutu[sec]) return; if (sec >= kutuSayi()) return; e.tohum[id]--; e.kutu[sec] = { id, buy: 0, gerek: TOHUM[id].gun, s: 0 }; for (let i = 0; i < sec; i++) if (e.kutu[i] === undefined) e.kutu[i] = null; v3Yaz(); try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'sera-ses'); } toastGoster(TOHUM[id].ad + ' ekildi', 'emerald'); panel(); };
-  window.seraSula = i => { const e = E(), k = e.kutu[i]; if (!k || (k.s || 0) >= SULAMA_ENG || SU() < SU_MAL || k.buy >= k.gerek) return; K.S().depo.su -= SU_MAL; k.s = (k.s || 0) + 1; k.buy = Math.min(k.gerek, k.buy + .5); A.su = { i, p: 0 }; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(12); } catch (x) { hataKaydi(x, 'sera-ses'); } panel(); };
-  function hasat(i) { const e = E(), k = e.kutu[i]; if (!k || k.buy < k.gerek) return 0; const n = 4 + (seraLv() >= 4 ? 1 : 0); e.sebze[k.id] = (e.sebze[k.id] || 0) + n; e.tohum[k.id] = (e.tohum[k.id] || 0) + 1; oyunDurumu.altin += 8; e.kutu[i] = null; return n; }
-  window.seraHasat = i => { const n = hasat(i); if (!n) return; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (x) { hataKaydi(x, 'sera-ses'); } toastGoster(`Hasat: ${n} sebze + tohum + 8 altın`, 'emerald'); panel(); };
+  window.seraEk = id => { const e = E(); if ((e.tohum[id] || 0) < 1 || e.kutu[sec]) return; if (sec >= kutuSayi()) return; e.tohum[id]--; e.kutu[sec] = { id, buy: 0, gerek: TOHUM[id].dk, s: 0, t: Date.now() }; for (let i = 0; i < sec; i++) if (e.kutu[i] === undefined) e.kutu[i] = null; v3Yaz(); try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'sera-ses'); } toastGoster(TOHUM[id].ad + ' ekildi', 'emerald'); panel(); };
+  window.seraSula = i => { const e = E(), k = e.kutu[i]; if (!k || (k.s || 0) >= SULAMA_ENG || SU() < SU_MAL || k.buy >= k.gerek) return; K.S().depo.su -= SU_MAL; k.s = (k.s || 0) + 1; I.senk(); I.ilerlet(k, k.gerek * I.C.sulamaOran); A.su = { i, p: 0 }; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(12); } catch (x) { hataKaydi(x, 'sera-ses'); } panel(); };
+  function hasat(i) { const e = E(), k = e.kutu[i]; if (!k || k.buy < k.gerek) return 0; const n = 4 + (seraLv() >= 4 ? 1 : 0); e.sebze[k.id] = (e.sebze[k.id] || 0) + n; e.tohum[k.id] = (e.tohum[k.id] || 0) + 1; oyunDurumu.altin += I.hasatAltin(k.id, true, seraLv()); e.kutu[i] = null; return n; }
+  window.seraHasat = i => { const k0 = E().kutu[i], altinSon = k0 ? I.hasatAltin(k0.id, true, seraLv()) : 0; const n = hasat(i); if (!n) return; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (x) { hataKaydi(x, 'sera-ses'); } toastGoster(`Hasat: ${n} sebze + tohum + ${altinSon} altın`, 'emerald'); panel(); };
   window.seraHepsi = () => { let t = 0, c = 0; E().kutu.forEach((k, i) => { const n = hasat(i); if (n) { t += n; c++; } }); if (!c) return; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (x) { hataKaydi(x, 'sera-ses'); } toastGoster(`${c} yatak hasat edildi: ${t} sebze`, 'emerald'); panel(); };
-  window.seraBilgi = () => sheet('<div class="sK"><b>Sera nasıl çalışır?</b><div style="margin-top:6px;line-height:1.5;color:#bbf7d0">Evdeki laboratuvarda üretilen tohumları yataklara ek. Büyüme uyku, bölüm ve sulamayla ilerler. Sera varken her bölüm bitkilere fazladan büyüme verir. Hasat edilen sebze evdeki mutfakta taze yemek olur. Sera seviyesi 4 olunca her hasat +1 sebze verir.</div><button class="sS" style="margin-top:8px" onclick="seraPanel()">Geri</button></div>');
+  window.seraBilgi = () => sheet(`<div class="sK"><b>Sera nasıl çalışır?</b><div style="margin-top:6px;line-height:1.5;color:#bbf7d0">Evdeki laboratuvarda üretilen tohumları yataklara ek. Bitkiler gerçek zamanda büyür (uygulama kapalıyken de). Bölüm, uyku ve sulama süreyi kısaltır; sera varken her bölüm %${Math.round(I.C.seraKesinti * 100)} fazladan kısaltır. Hasat edilen sebze evdeki mutfakta taze yemek olur. Sera seviyesi arttıkça hasat altını artar; seviye 4'te +1 sebze.</div><button class="sS" style="margin-top:8px" onclick="seraPanel()">Geri</button></div>`);
   window.seraPanel = panel;
   window.seraGir = function (ip) {
     try { K.kapat(); } catch (x) { hataKaydi(x, 'sera-kapat'); }
@@ -89,5 +89,5 @@
   function kapat() { if (!A) return; cancelAnimationFrame(A.raf); A = null; G('seraIc').style.display = 'none'; try { window.__kolYenile && window.__kolYenile(); } catch (x) { hataKaydi(x, 'sera-yenile'); } }
   G('seraCik').onclick = kapat; window.seraKapat = kapat;
   window.__seraDurum = () => ({ acik: !!A, lv: seraLv(), sec });
-  yasamKanca('sera-buyume', _y => function () { const once = oyunDurumu.aktifEkran === 'life'; _y.apply(this, arguments); if (once || window.__duel) return; try { if (I.seraN() > 0) { E().kutu.forEach(k => { if (k && k.buy < k.gerek) k.buy = Math.min(k.gerek, k.buy + .25); }); v3Yaz(); } } catch (er) { hataKaydi(er, 'sera-buyume'); } });
+  yasamKanca('sera-buyume', _y => function () { const once = oyunDurumu.aktifEkran === 'life'; _y.apply(this, arguments); if (once || window.__duel) return; try { if (I.seraN() > 0) { I.senk(); E().kutu.forEach(k => { if (k) I.ilerlet(k, k.gerek * I.C.seraKesinti); }); v3Yaz(); } } catch (er) { hataKaydi(er, 'sera-buyume'); } });
 })();
