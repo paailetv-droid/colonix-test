@@ -7,7 +7,7 @@
    Geliştirme sürümünde: zorlukAyarla('sure.carpanUst', 1.3) / zorlukSifirla() / zorlukTablosu(30); telefonda Ayarlar → "Zorluk" paneli.
    Üretim sürümünde override'lar yok sayılır. */
 const ZORLUK_VARSAYILAN = {
-  hedef: { taban: 15, artis: 0.8, ust: 40, ilkTaban: 5, ilkArtis: 2 },            // bölüm hedef eşiği: min(ust, taban + ⌊(b-1)·artis⌋, ilkTaban + (b-1)·ilkArtis) → 5,7,9,11,13,15,17,19,21… — her iki elementten bu kadar adet
+  hedef: { taban: 15, artis: 0.8, ust: 40, ilkTaban: 5, ilkArtis: 2, sureRef: 215 }, // sureRef: süre bu değeri aşınca hedef aynı oranla büyür (hedef × süre/sureRef): süre uzadıkça iş de artar, zorluk dengede kalır;            // bölüm hedef eşiği: min(ust, taban + ⌊(b-1)·artis⌋, ilkTaban + (b-1)·ilkArtis) → 5,7,9,11,13,15,17,19,21… — her iki elementten bu kadar adet
   sure: {                                               // süre = min(ust·K, max(alt·K, eşik · parçaBaşınaSn · pay · K))
     carpanUst: 1.5, carpanArtis: 0.1,                   //   K = min(carpanUst, 1 + carpanArtis·(b-1))  (çoğunluk kuralını dengeler)
     tppBas: 4.5, tppDusus: 0.05, tppTaban: 2.8,         //   (12 sütunda yatay yol uzun: +%7 pay) parça başına saniye: max(tppTaban, tppBas - tppDusus·(b-1))

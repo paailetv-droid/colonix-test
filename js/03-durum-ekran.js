@@ -73,7 +73,7 @@
     /* Bölüm başına hedef adedi: 15'ten başlar, her bölümde ~0,8 artar, en çok 40.
        (Eski v1/v3 formülleri kaldırıldı; canlı olan v23 formülüdür.) */
     function hedefEsigiHesapla(bolumNo) {
-      const h = ZORLUK.hedef; const b1 = Math.max(1, bolumNo) - 1; return Math.min(h.ust, h.taban + Math.floor(b1 * h.artis), (h.ilkTaban || 99) + b1 * (h.ilkArtis || 99)); // ilk bölümlerde kademeli giriş: 5,7,9,… // sayılar: js/00-zorluk.js
+      const h = ZORLUK.hedef; const b1 = Math.max(1, bolumNo) - 1; const t = Math.min(h.ust, h.taban + Math.floor(b1 * h.artis), (h.ilkTaban || 99) + b1 * (h.ilkArtis || 99)); const S = ZORLUK.sure; if (!(S.bas && h.sureRef)) return t; const sure = Math.min(S.tavan, S.bas + S.artis * b1); return Math.round(t * Math.max(1, sure / h.sureRef)); // ilk bölümlerde kademeli giriş: 5,7,9,… // sayılar: js/00-zorluk.js
     }
 
     function aktifGezegenVeHedefleriAl() {
