@@ -175,7 +175,7 @@
     rect(x, '#2a2230', M.x + 5, M.y + 38, 36, 42, 3); rect(x, '#2a2230', M.x + 45, M.y + 38, 36, 42, 3); rect(x, '#c9a15a', M.x + 38, M.y + 52, 3, 10, 1); rect(x, '#c9a15a', M.x + 45, M.y + 52, 3, 10, 1);
     { const fk = fircaDoku(); x.beginPath(); x.rect(M.x - 3, M.y + 22, M.w + 6, 9); dokuBindir(x, fk, .8, 'overlay'); x.beginPath(); x.rect(M.x + 8, M.y + 10, 44, 12); dokuBindir(x, fk, .5, 'overlay'); x.beginPath(); x.rect(M.x + 5, M.y + 38, 36, 42); dokuBindir(x, fk, .35, 'overlay'); x.beginPath(); x.rect(M.x + 45, M.y + 38, 36, 42); dokuBindir(x, fk, .35, 'overlay'); rect(x, 'rgba(255,255,255,.28)', M.x - 3, M.y + 22, M.w + 6, 1.5, 1); }
     // yatak (zeminde): ahşap çerçeve + başlık, çarşaflı şilte, kapitone yorgan, iki yastık, katlı çarşaf kenarı
-    const Y = L.yatak, uy = A.uyku || A.yatakta, yg = (x0, y0, x1, y1, st) => { const g = x.createLinearGradient(x0, y0, x1, y1); st.forEach((c, i) => g.addColorStop(i / (st.length - 1), c)); return g; };
+    const Y = L.yatak, uy = A.uyku || A.yatakta || uykuAktif(), yg = (x0, y0, x1, y1, st) => { const g = x.createLinearGradient(x0, y0, x1, y1); st.forEach((c, i) => g.addColorStop(i / (st.length - 1), c)); return g; };
     const yol = (pts, f) => { x.fillStyle = f; x.beginPath(); x.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) x.lineTo(pts[i], pts[i + 1]); x.closePath(); x.fill(); };
     const yor1 = lux ? ['#d85a5a', '#b43d3d', '#8a2a2a'] : ['#86a9d1', '#6a8fb8', '#4f7299'], yor2 = lux ? '#7a2222' : '#456a94';
     golge(x, 76, 389, 84, 9, .42);
@@ -201,7 +201,7 @@
     rect(x, 'rgba(0,0,0,.18)', 51, 325 - br, 81, 1.6, 1);
     const yas = (px, py) => { rect(x, 'rgba(0,0,0,.22)', px + 1.5, py + 3, 33, 17, 8); rect(x, yg(px, py, px + 8, py + 18, ['#ffffff', '#ebe4d2']), px, py, 33, 17, 8); x.strokeStyle = 'rgba(110,95,70,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(px + 6, py + 8.5); x.quadraticCurveTo(px + 16, py + 12, px + 28, py + 8.5); x.stroke(); rect(x, 'rgba(255,255,255,.7)', px + 4, py + 2, 22, 2.4, 1.2); };
     yas(20, 320); yas(20, 339);                                                                                                         // iki yastık
-    if (uy) { rect(x, '#e8c9a0', 27, 323, 15, 14, 7); rect(x, '#3b2a1a', 27, 322, 15, 6, 3); rect(x, yg(0, 322, 0, 362, yor1), 40, 322 - br, 99, 38, 10); rect(x, yor2, 40, 356, 99, 8, 5); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 308 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
+    if (uy) { rect(x, '#e8c9a0', 27, 323, 15, 14, 7); rect(x, '#3b2a1a', 27, 322, 15, 6, 3); rect(x, yg(0, 322, 0, 362, yor1), 40, 322 - br, 99, 38, 10); rect(x, yor2, 40, 356, 99, 8, 5); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku || uykuAktif()) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 308 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
     // avatar ve laboratuvar tezgâhı (derinlik sırası)
     const avCiz = () => { if (uy) return; const a = A.av, sc = 1 + (a.y - 264) / 128 * .3; golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3); K.cizAvatar(x, K.S().avatar, a.x, a.y, sc, a.dir, a.yur, ts, !!A.pisir); };
     const lab = () => { const B = L.lab; golge(x, B.x + B.w / 2, 346, B.w * .6, 6, .3); rect(x, '#8a6a46', B.x, B.y + 40, B.w, 10, 3); rect(x, '#a07f58', B.x, B.y + 40, B.w, 3, 2); rect(x, '#5a3b26', B.x + 6, B.y + 50, 8, 40, 1); rect(x, '#5a3b26', B.x + B.w - 14, B.y + 50, 8, 40, 1); rect(x, '#4a3020', B.x + 8, B.y + 74, B.w - 16, 5, 1);
@@ -233,6 +233,7 @@
     if (A.yol && A.yol.length) { const p = A.yol[0], dx = p.x - a.x, dy = p.y - a.y, d = Math.hypot(dx, dy), adim = 130 * dt;
       if (d <= adim + .5) { a.x = p.x; a.y = p.y; A.yol.shift(); if (!A.yol.length) { a.yur = 0; const f = A.bitir; A.bitir = null; if (f) f(); } } else { a.x += dx / d * adim; a.y += dy / d * adim; if (Math.abs(dx) > 1) a.dir = dx > 0 ? 1 : -1; a.yur = (a.yur || 0) + dt; } }
     if (A.uyku) { A.uyku.p += dt / 3.8; if (A.uyku.p >= 1) { const f = A.uyku.bitti; A.uyku = null; f(); } }
+    if (uykuAktif() && !A.uyku) { const el = G('evUyS'); if (el) el.textContent = kalanTxt(E().uy2.bit - Date.now()); else if (!A.modal) uykuSheet(); }
     else if (!A.yatakta) { A.sa = (A.sa || 0) + dt; if (A.sa >= 1) { saatEkle(Math.floor(A.sa)); A.sa -= Math.floor(A.sa); A.kirli = 1; } } // oda içinde 1 gerçek sn = 1 oyun dk
     if (A.lab) { A.lab.p += dt / 1.4; if (A.lab.p >= 1) A.lab = null; }
     if (A.kirli && ts - (A.ky || 0) > 4000) { A.ky = ts; A.kirli = 0; konumKaydet(); }
@@ -244,25 +245,44 @@
   function hsKur() {
     const s = G('evSahne'); s.querySelectorAll('.evHs').forEach(b => b.remove());
     Object.entries(A.L).forEach(([k, r]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'evHs'; b.setAttribute('aria-label', ETKT[k]); b.style.cssText = `left:${r.x / W * 100}%;top:${r.y / H * 100}%;width:${r.w / W * 100}%;height:${r.h / H * 100}%`; b.onclick = () => git(k); s.appendChild(b); });
-    G('evCan').onclick = ev => { if (!A || A.uyku || A.yatakta || A.lab) return; const r = G('evCan').getBoundingClientRect(), p = kisit((ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H); if (OB.some(o => icinde(p, o))) return; A.hedef = { x: p.x, y: p.y, t: performance.now() }; yuru(p.x, p.y, konumKaydet); };
+    G('evCan').onclick = ev => { if (!A || A.uyku || A.yatakta || A.lab) return; if (uykuAktif()) return toastGoster('Uyuyorsun: kalan ' + kalanTxt(E().uy2.bit - Date.now()), 'sky'); const r = G('evCan').getBoundingClientRect(), p = kisit((ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H); if (OB.some(o => icinde(p, o))) return; A.hedef = { x: p.x, y: p.y, t: performance.now() }; yuru(p.x, p.y, konumKaydet); };
   }
   function git(k) {
-    if (A.uyku || A.lab || A.yatakta) return; const r = A.L[k]; A.pisir = false; A.hedef = null;
+    if (A.uyku || A.lab || A.yatakta) return; if (uykuAktif() && k !== 'yatak') return toastGoster('Uyuyorsun: kalan ' + kalanTxt(E().uy2.bit - Date.now()), 'sky'); const r = A.L[k]; A.pisir = false; A.hedef = null;
     yuru(r.ax, r.ay, () => { A.av.dir = (k === 'lab' || k === 'yatak') ? (k === 'yatak' ? -1 : 1) : 1; if (k === 'yatak') yatakGir(); else panel(k); });
     sheet(`<div class="evK" style="text-align:center;color:#b9b4f5">${ETKT[k]}…</div>`);
   }
   /* ---------- yatak: yürü → yatağa gir → süre seç ---------- */
-  function yatakGir() { yuru(96, 352, () => { A.yatakta = true; yatakModal(); }, true); }
+  function yatakGir() { if (uykuAktif()) { uykuSheet(); return toastGoster('Zaten uyuyorsun', 'sky'); } yuru(96, 352, () => { A.yatakta = true; yatakModal(); }, true); }
   function yatakModal() {
     const e = E(), g = G('evModal'), yorgun = e.enerji < C.uykuEsik, sa = e.saat, L2 = evLv(), kon = 1 + .05 * (L2 - 1);
     const hSabah = (() => { let h = 7 - sa; if (h < 1) h += 24; return Math.round(Math.min(12, h) * 2) / 2; })();
-    const sec = [[2, '2 saat'], [4, '4 saat'], [6, '6 saat'], [8, '8 saat'], [hSabah, 'Sabaha kadar (07:00)']];
-    g.innerHTML = `<div class="evMc"><b style="font-size:17px;color:#fde68a">Yatak</b><div style="margin:4px 0 10px;color:#b9b4f5;font-size:13px">Şimdi ${saatTxt(sa)} • Enerji ${Math.round(e.enerji)} • Tokluk ${Math.round(e.tokluk)}.${yorgun ? ' Ne kadar uyuyacaksın?' : ' Yeterince dinçsin. Bölüm oynadıkça yorulursun, o zaman uyu.'}</div>`
-      + sec.map(([h, ad]) => { const gel = Math.round(Math.min(100 - e.enerji, h * 12.5 * kon)); return `<button class="evB" style="width:100%;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;padding:0 14px" onclick="evUyuSec(${h})" ${yorgun ? '' : 'disabled'}><span>${ad}</span><small style="font-weight:700">+${gel} enerji</small></button>`; }).join('')
+    const sec = [[2, '2 saat'], [4, '4 saat'], [6, '6 saat'], [8, '8 saat'], [hSabah, 'Sabaha kadar (07:00)']], kal = uykuKalite(e, sa);
+    g.innerHTML = `<div class="evMc"><b style="font-size:17px;color:#fde68a">Yatak</b><div style="margin:4px 0 10px;color:#b9b4f5;font-size:13px">Şimdi ${saatTxt(sa)} • Enerji ${Math.round(e.enerji)} • Tokluk ${Math.round(e.tokluk)}.${yorgun ? ' Ne kadar uyuyacaksın?' : ' Yeterince dinçsin. Bölüm oynadıkça yorulursun, o zaman uyu.'}<br>Uyku verimi: <b style="color:${kal.q < 1 ? '#fca5a5' : '#86efac'}">%${Math.round(kal.q * 100)}</b>${kal.n.length ? ' (' + kal.n.join(', ') + ')' : ''} • gerçek zamanlı: ${Math.ceil(2 * C.uykuDkSaat)}–${Math.ceil(8 * C.uykuDkSaat)} dk</div>`
+      + sec.map(([h, ad]) => { const gel = Math.round(Math.min(100 - e.enerji, h * 12.5 * kon * kal.q)); return `<button class="evB" style="width:100%;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;padding:0 14px" onclick="evUyuSec(${h})" ${yorgun ? '' : 'disabled'}><span>${ad} • ${Math.ceil(h * C.uykuDkSaat)} dk</span><small style="font-weight:700">+${gel} enerji</small></button>`; }).join('')
       + `<button class="evS" style="width:100%;height:42px" onclick="evKalk()">Kalk</button></div>`; g.style.display = 'flex'; A.modal = 1;
   }
   window.evKalk = () => { if (!A) return; G('evModal').style.display = 'none'; A.modal = 0; A.yatakta = false; A.av.x = 158; A.av.y = 374; A.av.dir = 1; konumKaydet(); sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Dokun: yatak, mutfak, laboratuvar, dolap, reçete, pencere. Zemine dokun: yürü.</div>'); };
   const sheet = h => { G('evSheet').innerHTML = h; };
+  /* ---------- uyku: GERÇEK ZAMANLI + koşullu verim (aç: ×0,5/0,8 • gündüz: ×0,6 • ev seviyesi +%5/sv) ---------- */
+  const uykuAktif = () => { const u = E().uy2; return !!(u && u.bit > Date.now()); };
+  function uykuKalite(e, s0) { let q = 1; const n = []; const ac = C.uykuAclik.find(([es]) => e.tokluk < es); if (ac) { q *= ac[1]; n.push('aç ×' + ac[1]); } const sa = s0 % 24; if (sa >= 8 && sa < 20) { q *= C.uykuGunduz; n.push('gündüz ×' + C.uykuGunduz); } return { q, n }; }
+  window.__uykuBilgi = () => { const u = E().uy2; return u && u.bit > Date.now() ? { kalanMs: u.bit - Date.now(), gel: u.gel } : null; };
+  function uykuBitir() {
+    const e = E(), u = e.uy2; if (!u || u.bit > Date.now()) return false; e.uy2 = null;
+    const gun0 = e.gun, en0 = e.enerji, tk0 = e.tokluk; e.enerji = cl(e.enerji + u.gel, 0, 100); e.tokluk = cl(e.tokluk - u.tk, 0, 100); e.uyku = (e.uyku || 0) + 1; saatEkle(u.saat * 60); e.t = Date.now(); senk();
+    e.kutu.forEach(k => { if (k) ilerlet(k, u.gel * C.uykuDk); }); v3Yaz();
+    try { toastGoster((e.gun !== gun0 ? 'Yeni gün: ' + e.gun + '. ' : '') + `Günaydın! Enerji ${Math.round(en0)} → ${Math.round(e.enerji)}`, 'emerald'); } catch (x) { hataKaydi(x, 'uyku-toast'); }
+    if (A) { A.yatakta = false; A.uyku = null; sheet(`<div class="evK"><b style="color:#fde68a">Günaydın • Gün ${e.gun} • ${saatTxt(e.saat)}</b><div style="margin-top:6px;color:#b9b4f5;font-size:13px">${u.saat} saat uyudun.<br>Enerji ${Math.round(en0)} → <b style="color:#7dd3fc">${Math.round(e.enerji)}</b> • Tokluk ${Math.round(tk0)} → <b style="color:#fbbf24">${Math.round(e.tokluk)}</b>${e.tokluk < 25 ? '<br><span style="color:#fca5a5">Karnın aç: mutfağa uğra.</span>' : ''}</div></div>`); }
+    return true;
+  }
+  window.__evUykuKontrol = uykuBitir; setInterval(() => { try { uykuBitir(); } catch (x) { hataKaydi(x, 'uyku-kontrol'); } }, 3000);
+  const kalanTxt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  function uykuSheet() { const u = E().uy2; if (!u) return; const kalan = u.bit - Date.now(), alt = Math.ceil(ZORLUK.ekonomi.hizK * Math.pow(Math.max(1, Math.ceil(kalan / 60000)), ZORLUK.ekonomi.hizUs));
+    sheet(`<div class="evK"><b style="color:#fde68a">Uyuyorsun… ${u.saat} saatlik uyku</b><div style="margin-top:6px;color:#b9b4f5;font-size:13px">Kalan <b id="evUyS" style="color:#fff">${kalanTxt(kalan)}</b> • uyanınca <b style="color:#7dd3fc">+${u.gel} enerji</b>. Uykun gerçek zamanda geçer; Tetris oynayabilirsin.</div><div style="display:flex;gap:8px;margin-top:8px"><button class="evB" style="flex:1" onclick="evUyan('altin')">${alt} altın: uyan</button><button class="evS" style="flex:1" onclick="evUyan('reklam')">Reklam: −${C.uykuReklamDk} dk</button></div></div>`); }
+  window.evUyan = mod => { const e = E(), u = e.uy2; if (!u) return;
+    if (mod === 'altin') { const alt = Math.ceil(ZORLUK.ekonomi.hizK * Math.pow(Math.max(1, Math.ceil((u.bit - Date.now()) / 60000)), ZORLUK.ekonomi.hizUs)); if (oyunDurumu.altin < alt) return toastGoster(`${alt - oyunDurumu.altin} altın eksik`, 'amber'); oyunDurumu.altin -= alt; try { hudYenile(); } catch (x) { hataKaydi(x, 'uyan-hud'); } u.bit = Date.now(); uykuBitir(); }
+    else reklamGoster('UYKUYU KISALT', () => { u.bit -= C.uykuReklamDk * 60000; v3Yaz(); if (!uykuBitir()) uykuSheet(); }); };
   const chip = (s, n, ek) => `<button type="button" class="evEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'}" ${ek || ''} aria-label="${s}">${n != null ? `<b>${n}</b>` : ''}</button>`;
   const malHtml = (mal, e) => { const c = {}; mal.forEach(s => c[s] = (c[s] || 0) + 1); return `<span class="evF">${Object.entries(c).map(([s, n]) => `<span style="color:${(e.dolap[s] || 0) >= n ? '#86efac' : '#fca5a5'};font-weight:800">${s}${n > 1 ? '×' + n : ''}</span>`).join(' + ')}</span>`; };
 
@@ -308,17 +328,14 @@
   window.evEk = (id, i) => { const e = E(); if ((e.tohum[id] || 0) < 1 || e.kutu[i]) return; e.tohum[id]--; e.kutu[i] = { id, buy: 0, gerek: TOHUM[id].dk, t: Date.now(), s: 0 }; v3Yaz(); try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(TOHUM[id].ad + ' ekildi', 'emerald'); kutuPanel(); };
   window.evHasat = i => { const e = E(), k = e.kutu[i]; if (!k || k.buy < k.gerek) return; const ga = hasatAltin(k.id, false); oyunDurumu.altin += ga; e.sebze[k.id] = (e.sebze[k.id] || 0) + 3; e.tohum[k.id] = (e.tohum[k.id] || 0) + 1; e.kutu[i] = null; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(`${TOHUM[k.id].sebze} ×3 + tohum + ${ga} altın`, 'emerald'); kutuPanel(); };
   /* ---------- uyku / yemek ---------- */
-  window.evUyu = () => { if (!A) return; if (!A.yatakta) { A.av.x = 96; A.av.y = 352; A.yatakta = true; } yatakModal(); }; // yatağa gir + süre seçici
+  window.evUyu = () => { if (!A) return; if (uykuAktif()) return uykuSheet(); if (!A.yatakta) { A.av.x = 96; A.av.y = 352; A.yatakta = true; } yatakModal(); }; // yatağa gir + süre seçici
   window.evUyuSec = saat => {
-    const e = E(); if (!A || A.uyku) return; if (e.enerji >= C.uykuEsik) return toastGoster('Yeterince dinçsin. Biraz bölüm oyna, yorulunca uyu.', 'amber');
-    saat = cl(+saat || 0, 1, 12); G('evModal').style.display = 'none'; A.modal = 0; senk(); const kon = 1 + .05 * (evLv() - 1), en0 = e.enerji, tk0 = e.tokluk, s0 = e.saat, gun0 = e.gun;
+    const e = E(); if (!A || A.uyku || uykuAktif()) return; if (e.enerji >= C.uykuEsik) return toastGoster('Yeterince dinçsin. Biraz bölüm oyna, yorulunca uyu.', 'amber');
+    saat = cl(+saat || 0, 1, 12); G('evModal').style.display = 'none'; A.modal = 0; senk(); const kon = 1 + .05 * (evLv() - 1), kal = uykuKalite(e, e.saat), gel = Math.round(Math.min(100 - e.enerji, saat * 12.5 * kon * kal.q));
     try { muzikMotoru.titret(15); } catch (x) { hataKaydi(x, 'ev-tit'); }
-    sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Zzz… ' + saat + ' saat uyuyorsun</div>');
-    A.uyku = { p: 0, h: saat, s0, bitti: () => {
-      e.enerji = cl(en0 + saat * 12.5 * kon, 0, 100); e.tokluk = cl(tk0 - saat * 2, 0, 100); const gel = e.enerji - en0; e.uyku = (e.uyku || 0) + 1; saatEkle(saat * 60); e.t = Date.now(); senk();
-      e.kutu.forEach(k => { if (k) ilerlet(k, gel * C.uykuDk); }); A.yatakta = false; A.av.x = 158; A.av.y = 374; A.av.dir = 1; v3Yaz(); konumKaydet();
-      sheet(`<div class="evK"><b style="color:#fde68a">Günaydın • Gün ${e.gun} • ${saatTxt(e.saat)}</b><div style="margin-top:6px;color:#b9b4f5;font-size:13px">${saat} saat uyudun.<br>Enerji ${Math.round(en0)} → <b style="color:#7dd3fc">${Math.round(e.enerji)}</b> • Tokluk ${Math.round(tk0)} → <b style="color:#fbbf24">${Math.round(e.tokluk)}</b>${e.kutu.some(Boolean) && gel > 0 ? '<br>Bitkiler ' + sureTxt(gel * C.uykuDk) + ' büyüdü.' : ''}${e.tokluk < 25 ? '<br><span style="color:#fca5a5">Karnın aç: mutfağa uğra.</span>' : ''}</div></div>`);
-      toastGoster((e.gun !== gun0 ? 'Yeni gün: ' + e.gun + '. ' : '') + 'Enerji ' + Math.round(e.enerji), 'emerald'); } };
+    e.uy2 = { bit: Date.now() + Math.ceil(saat * C.uykuDkSaat) * 60000, saat, gel, tk: saat * 2 }; v3Yaz();
+    sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Zzz…</div>');
+    A.uyku = { p: 0, h: Math.min(saat, 3), s0: e.saat, bitti: () => { A.yatakta = false; uykuSheet(); } };
   };
   window.evYemek = tur => {
     const e = E(); if (tur === 'erzak') { if (e.erzak < 1) return; e.erzak--; e.tokluk = cl(e.tokluk + 40, 0, 100); }

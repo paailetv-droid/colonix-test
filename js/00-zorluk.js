@@ -21,7 +21,7 @@ const ZORLUK_VARSAYILAN = {
   lig: { esikK: 50, sureK: 10, refSure: 90, hizK: 1.25, ligler: [0, 5000, 20000, 75000, 185000] }, // lig puanı/bölüm = hedef×50 + kalanSn×10; rakipler 'ortalama tempo'ya (kalan 90 sn) göre ölçeklenir
   ciftlik: { // yetiştirme (ev deneme kutusu + sera): gerçek zamanlı büyüme + bölüm/uyku/sulama hızlandırması. tasarim/ekonomi.md "çiftlik"
     bolumKesinti: 0.08, seraKesinti: 0.04,        // her biten bölüm: tüm bitkilerin süresinin %8'i (+ sera varsa %4) kadar kısalır
-    uykuDk: 0.5, uykuEsik: 90,                    // uyku: geri gelen her enerji puanı için 0,5 dk atlatır; enerji ≥90 iken uyunmaz
+    uykuDk: 0.5, uykuEsik: 75, uykuDkSaat: 4, uykuAclik: [[30, .5], [50, .8]], uykuGunduz: .6, uykuReklamDk: 15,                    // uyku: geri gelen her enerji puanı için 0,5 dk atlatır; enerji ≥90 iken uyunmaz
     sulamaOran: 0.1, sulamaEng: 2, suMal: 4,      // sula: süre %10 kısalır, bitki başına ≤2, 4 su
     kutuCarpan: 0.7, seraLv: [1, 1, 1.15, 1.3, 1.5], // hasat altını: deneme kutusu ×0,7; sera seviyesine göre ×1…1,5
     bitki: { filiz: { dk: 30, altin: 4 }, golet: { dk: 120, altin: 12 }, isik: { dk: 480, altin: 30 } }, // süre (dk) ve hasat altını
