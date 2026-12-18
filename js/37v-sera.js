@@ -1,0 +1,93 @@
+/* ColoniX — SERA İÇİ: büyük yetiştirme ekranı. Kolonide sera yapısına dokun → "Sera içine gir".
+   6 yatak (açık yuva sayısı = deneme kutusu yuvaları: 1 + 3 × sera); tohum ek, SULA (kolonideki su), hasat (deneme kutusundan %33 fazla: 4 sebze + 1 tohum + altın).
+   Büyüme verisi deneme kutusuyla ORTAK (v3.kol3.ev.kutu). Sera varken her bölüm ekstra +0,25 aşama büyütür. Test: tests/sera.js */
+(function () {
+  'use strict';
+  const I = window.__evIc, K = window.__kolIc; if (!I || !K) return;
+  const G = id => document.getElementById(id), kasa = G('kozmosKasa'), W = 390, H = 330, { TOHUM, E, kutuSayi, cl } = I;
+  const SU_MAL = 4, SULAMA_ENG = 2;
+  const seraLv = () => { let m = 1; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'sera' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'seralv'); } return m; };
+  const SU = () => { const d = K.S().depo; return d.su | 0; };
+  const YER = [[78, 150], [195, 150], [312, 150], [78, 262], [195, 262], [312, 262]];
+  let A = null, sec = 0;
+  const st = document.createElement('style'); st.textContent = `#seraIc{position:absolute;inset:0;z-index:100;background:#06100d;display:none;flex-direction:column;color:#e8fff3;font-family:Figtree,system-ui,sans-serif}
+#seraIc .sUst{display:flex;align-items:center;gap:8px;padding:10px 12px}#seraIc .sUst button{height:38px;padding:0 14px;border-radius:19px;border:1.5px solid rgba(134,239,172,.7);background:rgba(6,30,20,.9);color:#bbf7d0;font:800 14px Figtree,system-ui;cursor:pointer}
+#seraIc .sTop{flex:1;font:800 13px Figtree;color:#bbf7d0}#seraIc .sTop small{display:block;font:600 11px Figtree;color:#86d6a8}
+#seraIc .sSahne{position:relative;flex:none;margin:0 6px}#seraIc canvas{width:100%;display:block;border-radius:14px;touch-action:manipulation}
+#seraIc .sHs{position:absolute;background:transparent;border:0;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:rgba(134,239,172,.25)}
+#seraIc .sSheet{flex:1;min-height:0;overflow-y:auto;padding:10px 14px 18px}#seraIc .sK{background:rgba(255,255,255,.06);border:1px solid rgba(134,239,172,.25);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+#seraIc .sB{height:42px;padding:0 16px;border-radius:12px;border:0;background:linear-gradient(#7ee08c,#33a84f);color:#05260f;font:800 14px Figtree;cursor:pointer;box-shadow:0 3px 0 #1d6b32}#seraIc .sB[disabled]{opacity:.4;box-shadow:none}
+#seraIc .sS{height:34px;padding:0 12px;border-radius:10px;border:1px solid #2f7a4a;background:#0c2a1a;color:#bbf7d0;font:800 12px Figtree;cursor:pointer}`;
+  document.head.appendChild(st);
+  kasa.insertAdjacentHTML('beforeend', '<div id="seraIc" data-noemoji="1"><div class="sUst"><button type="button" id="seraCik" aria-label="Dışarı çık">‹ Dışarı</button><div class="sTop" id="seraBas"></div></div><div class="sSahne" id="seraSahne"><canvas id="seraCan" width="780" height="660"></canvas></div><div class="sSheet" id="seraSheet"></div></div>');
+  const sheet = h => { G('seraSheet').innerHTML = h; };
+
+  function bitki(x, id, o, cx, cy, ts) {
+    const sw = Math.sin(ts / 900 + cx) * 1.5, ev = o >= 1;
+    x.lineCap = 'round';
+    if (o < .34) { x.strokeStyle = '#4ade80'; x.lineWidth = 3; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + sw, cy - 14); x.stroke(); x.fillStyle = '#6ee7a0'; x.beginPath(); x.ellipse(cx - 5 + sw, cy - 14, 6, 3, -.5, 0, 7); x.ellipse(cx + 6 + sw, cy - 15, 6, 3, .5, 0, 7); x.fill(); return; }
+    const sc = .55 + o * .55;
+    x.save(); x.translate(cx, cy); x.scale(sc, sc);
+    if (id === 'yaprak' || id === 'temel') { for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * .42; x.fillStyle = i % 2 ? '#4fcf6b' : '#7ae08a'; x.beginPath(); x.ellipse(Math.cos(a) * 14 + sw, Math.sin(a) * 18 - 14, 9, 17, a + Math.PI / 2, 0, 7); x.fill(); } if (id === 'temel' && o >= .67) { x.fillStyle = '#d9a066'; x.beginPath(); x.ellipse(0, 2, 9, 6, 0, 0, 7); x.fill(); } }
+    else if (id === 'domates') { x.strokeStyle = '#3f9a55'; x.lineWidth = 3; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(-8 + sw, -30, 2 + sw, -58); x.stroke(); for (let i = 0; i < 5; i++) { x.fillStyle = '#4fcf6b'; x.beginPath(); x.ellipse(i % 2 ? 11 : -11, -10 - i * 10, 9, 4, i % 2 ? -.5 : .5, 0, 7); x.fill(); } if (o >= .67) [[-9, -30], [10, -44], [-6, -52]].forEach(([fx, fy]) => { x.fillStyle = ev ? '#ef4444' : '#9bd06b'; x.beginPath(); x.arc(fx, fy, 7, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.arc(fx - 2, fy - 2, 2, 0, 7); x.fill(); }); }
+    else if (id === 'biber') { x.strokeStyle = '#3f9a55'; x.lineWidth = 3; x.beginPath(); x.moveTo(0, 0); x.lineTo(sw, -46); x.stroke(); for (let i = 0; i < 4; i++) { x.fillStyle = '#4fcf6b'; x.beginPath(); x.ellipse(i % 2 ? 10 : -10, -8 - i * 11, 9, 4, i % 2 ? -.5 : .5, 0, 7); x.fill(); } if (o >= .67) [[-8, -24], [9, -36]].forEach(([fx, fy]) => { x.fillStyle = ev ? '#f59e0b' : '#7cc45a'; x.beginPath(); x.ellipse(fx, fy + 6, 5, 11, 0, 0, 7); x.fill(); }); }
+    else { for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * .38; x.strokeStyle = '#5ecb6a'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(Math.cos(a) * 10, Math.sin(a) * 20, Math.cos(a) * 20 + sw, Math.sin(a) * 36 - 6); x.stroke(); } if (o >= .67) { x.fillStyle = '#f97316'; x.beginPath(); x.moveTo(-7, 0); x.lineTo(7, 0); x.lineTo(0, 12); x.closePath(); x.fill(); } }
+    x.restore();
+    if (ev) { x.fillStyle = 'rgba(255,240,150,.9)'; const a = ts / 500 + cx; x.beginPath(); x.arc(cx + Math.cos(a) * 18, cy - 30 + Math.sin(a) * 8, 2.4, 0, 7); x.fill(); }
+  }
+  function ciz(x, ts) {
+    const e = E(), n = kutuSayi(), t = ts / 1000;
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9fe3d6'); g.addColorStop(.55, '#cdeee4'); g.addColorStop(1, '#7fc49a'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = 'rgba(255,255,255,.55)'; [[60, 40, 40], [250, 28, 52]].forEach(([cx, cy, r], i) => { x.beginPath(); x.ellipse(cx + Math.sin(t / 3 + i) * 8, cy, r, 12, 0, 0, 7); x.fill(); });
+    x.fillStyle = '#d8a66a'; x.beginPath(); x.arc(290, 50, 14, 0, 7); x.fill();
+    // cam kubbe çerçevesi
+    x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 3; x.beginPath(); x.moveTo(6, H); x.lineTo(6, 120); x.quadraticCurveTo(6, 4, W / 2, 4); x.quadraticCurveTo(W - 6, 4, W - 6, 120); x.lineTo(W - 6, H); x.stroke(); x.lineWidth = 1.6; for (let i = 1; i < 5; i++) { x.beginPath(); x.moveTo(i * W / 5, 4); x.lineTo(i * W / 5 + (i - 2.5) * 14, H); x.stroke(); } x.beginPath(); x.moveTo(6, 120); x.lineTo(W - 6, 120); x.stroke();
+    x.fillStyle = '#6a5a48'; x.fillRect(0, 296, W, 34); x.fillStyle = 'rgba(0,0,0,.2)'; for (let i = 0; i < 10; i++) x.fillRect(i * 40, 296, 2, 34);
+    // yataklar
+    YER.forEach(([cx, cy], i) => {
+      const k = e.kutu[i], acik = i < n; x.fillStyle = acik ? '#7a5636' : '#4a4a4a'; x.beginPath(); x.roundRect(cx - 46, cy - 6, 92, 30, 5); x.fill(); x.fillStyle = acik ? '#3b2414' : '#2a2a2a'; x.beginPath(); x.roundRect(cx - 42, cy - 10, 84, 14, 5); x.fill();
+      if (!acik) { x.fillStyle = 'rgba(255,255,255,.5)'; x.font = '800 10px Figtree'; x.textAlign = 'center'; x.fillText('2. sera ile', cx, cy + 12); x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 2; x.strokeRect(cx - 7, cy - 4, 14, 10); return; }
+      if (k) bitki(x, k.id, cl(k.buy / k.gerek, 0, 1), cx, cy - 6, ts);
+      if (i === sec) { x.strokeStyle = '#fde047'; x.lineWidth = 2.4; x.setLineDash([6, 4]); x.lineDashOffset = -ts / 60; x.beginPath(); x.roundRect(cx - 50, cy - 70, 100, 98, 10); x.stroke(); x.setLineDash([]); }
+      if (A.su && A.su.i === i) { x.fillStyle = 'rgba(125,211,252,.85)'; for (let d = 0; d < 7; d++) { const q = (A.su.p * 1.4 + d / 7) % 1; x.beginPath(); x.arc(cx - 24 + d * 8, cy - 62 + q * 56, 2.2, 0, 7); x.fill(); } }
+      if (k && k.buy >= k.gerek) { x.fillStyle = '#fde047'; x.font = '800 11px Figtree'; x.textAlign = 'center'; x.fillText('HAZIR', cx, cy + 40); }
+    });
+    // su deposu göstergesi
+    x.fillStyle = 'rgba(30,90,150,.9)'; x.fillRect(W - 40, 28, 26, 56); x.fillStyle = '#7dd3fc'; const su = cl(SU() / 80, 0, 1); x.fillRect(W - 38, 82 - 52 * su, 22, 52 * su); x.strokeStyle = '#e0f2fe'; x.lineWidth = 2; x.strokeRect(W - 40, 28, 26, 56);
+    x.fillStyle = '#075985'; x.font = '800 9px Figtree'; x.textAlign = 'center'; x.fillText('SU', W - 27, 24);
+    // asma ışık
+    if (seraLv() >= 3) { x.fillStyle = '#fff2b0'; [100, 195, 290].forEach(cx => { x.fillRect(cx - 14, 96, 28, 5); const gg = x.createRadialGradient(cx, 102, 2, cx, 102, 46); gg.addColorStop(0, 'rgba(255,240,170,.35)'); gg.addColorStop(1, 'rgba(255,240,170,0)'); x.fillStyle = gg; x.beginPath(); x.arc(cx, 102, 46, 0, 7); x.fill(); x.fillStyle = '#fff2b0'; }); }
+  }
+  function dongu(ts) {
+    if (!A) return; A.raf = requestAnimationFrame(dongu); const dt = Math.min(.05, (ts - (A.son || ts)) / 1000); A.son = ts; if (A.su) { A.su.p += dt / 1.1; if (A.su.p >= 1) A.su = null; }
+    const c = G('seraCan'), x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, W, H); ciz(x, ts);
+  }
+  function bas() { const e = E(), n = kutuSayi(), dolu = e.kutu.filter(Boolean).length; G('seraBas').innerHTML = `Sera • Seviye ${seraLv()}<small>${dolu}/${n} yuva dolu • Su: ${SU()}</small>`; }
+  function hs() { const s = G('seraSahne'); s.querySelectorAll('.sHs').forEach(b => b.remove()); YER.forEach(([cx, cy], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sHs'; b.setAttribute('aria-label', 'Yatak ' + (i + 1)); b.style.cssText = `left:${(cx - 50) / W * 100}%;top:${(cy - 70) / H * 100}%;width:${100 / W * 100}%;height:${98 / H * 100}%`; b.onclick = () => { sec = i; panel(); }; s.appendChild(b); }); }
+  function panel() {
+    const e = E(), n = kutuSayi(), i = sec, k = e.kutu[i]; bas();
+    const tum = e.kutu.some(q => q && q.buy >= q.gerek), tohum = Object.entries(e.tohum).filter(([, c]) => c > 0);
+    let h = '';
+    if (i >= n) h = `<div class="sK"><b>Yatak ${i + 1}</b><div style="color:#86d6a8;margin-top:4px">İkinci bir sera kurunca açılır.</div></div>`;
+    else if (!k) h = `<div class="sK"><b>Yatak ${i + 1}: boş</b><div style="margin:6px 0;display:flex;flex-wrap:wrap;gap:8px">${tohum.map(([id, c]) => `<button class="sS" onclick="seraEk('${id}')">${TOHUM[id].ad} ×${c}</button>`).join('') || '<span style="color:#86d6a8">Tohum yok. Evdeki laboratuvarda üret.</span>'}</div></div>`;
+    else if (k.buy >= k.gerek) h = `<div class="sK"><b>${TOHUM[k.id].sebze}: hazır!</b><div style="margin:6px 0;color:#86d6a8">Sera hasadı: ${4 + (seraLv() >= 4 ? 1 : 0)} sebze + 1 tohum + 8 altın.</div><button class="sB" style="width:100%" onclick="seraHasat(${i})">Hasat et</button></div>`;
+    else h = `<div class="sK"><b>${TOHUM[k.id].sebze}: büyüyor</b><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin:6px 0"><div style="height:100%;width:${Math.round(k.buy / k.gerek * 100)}%;background:#4ade80;border-radius:4px"></div></div><button class="sB" style="width:100%" onclick="seraSula(${i})" ${(k.s || 0) >= SULAMA_ENG || SU() < SU_MAL ? 'disabled' : ''}>Sula (${SU_MAL} su, +0,5 büyüme) ${(k.s || 0)}/${SULAMA_ENG}</button><div style="margin-top:6px;color:#86d6a8;font-size:12px">${SU() < SU_MAL ? 'Su az: bölüm oyna ya da gölet kur.' : 'Uyku ve bölümler de büyütür.'}</div></div>`;
+    h += `<div class="sK" style="display:flex;gap:8px"><button class="sS" style="flex:1" onclick="seraHepsi()" ${tum ? '' : 'disabled'}>Hepsini hasat et</button><button class="sS" onclick="seraBilgi()">Bilgi</button></div>`;
+    sheet(h);
+  }
+  window.seraEk = id => { const e = E(); if ((e.tohum[id] || 0) < 1 || e.kutu[sec]) return; if (sec >= kutuSayi()) return; e.tohum[id]--; e.kutu[sec] = { id, buy: 0, gerek: TOHUM[id].gun, s: 0 }; for (let i = 0; i < sec; i++) if (e.kutu[i] === undefined) e.kutu[i] = null; v3Yaz(); try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'sera-ses'); } toastGoster(TOHUM[id].ad + ' ekildi', 'emerald'); panel(); };
+  window.seraSula = i => { const e = E(), k = e.kutu[i]; if (!k || (k.s || 0) >= SULAMA_ENG || SU() < SU_MAL || k.buy >= k.gerek) return; K.S().depo.su -= SU_MAL; k.s = (k.s || 0) + 1; k.buy = Math.min(k.gerek, k.buy + .5); A.su = { i, p: 0 }; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(12); } catch (x) { hataKaydi(x, 'sera-ses'); } panel(); };
+  function hasat(i) { const e = E(), k = e.kutu[i]; if (!k || k.buy < k.gerek) return 0; const n = 4 + (seraLv() >= 4 ? 1 : 0); e.sebze[k.id] = (e.sebze[k.id] || 0) + n; e.tohum[k.id] = (e.tohum[k.id] || 0) + 1; oyunDurumu.altin += 8; e.kutu[i] = null; return n; }
+  window.seraHasat = i => { const n = hasat(i); if (!n) return; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (x) { hataKaydi(x, 'sera-ses'); } toastGoster(`Hasat: ${n} sebze + tohum + 8 altın`, 'emerald'); panel(); };
+  window.seraHepsi = () => { let t = 0, c = 0; E().kutu.forEach((k, i) => { const n = hasat(i); if (n) { t += n; c++; } }); if (!c) return; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (x) { hataKaydi(x, 'sera-ses'); } toastGoster(`${c} yatak hasat edildi: ${t} sebze`, 'emerald'); panel(); };
+  window.seraBilgi = () => sheet('<div class="sK"><b>Sera nasıl çalışır?</b><div style="margin-top:6px;line-height:1.5;color:#bbf7d0">Evdeki laboratuvarda üretilen tohumları yataklara ek. Büyüme uyku, bölüm ve sulamayla ilerler. Sera varken her bölüm bitkilere fazladan büyüme verir. Hasat edilen sebze evdeki mutfakta taze yemek olur. Sera seviyesi 4 olunca her hasat +1 sebze verir.</div><button class="sS" style="margin-top:8px" onclick="seraPanel()">Geri</button></div>');
+  window.seraPanel = panel;
+  window.seraGir = function (ip) {
+    try { K.kapat(); } catch (x) { hataKaydi(x, 'sera-kapat'); }
+    A = { raf: 0, son: 0, su: null }; sec = Math.min(kutuSayi() - 1, Math.max(0, E().kutu.findIndex(k => !k))); if (sec < 0) sec = 0; G('seraIc').style.display = 'flex'; hs(); panel(); A.raf = requestAnimationFrame(dongu); if (window.analitik) analitik('sera_ici', { lv: seraLv() });
+  };
+  function kapat() { if (!A) return; cancelAnimationFrame(A.raf); A = null; G('seraIc').style.display = 'none'; try { window.__kolYenile && window.__kolYenile(); } catch (x) { hataKaydi(x, 'sera-yenile'); } }
+  G('seraCik').onclick = kapat; window.seraKapat = kapat;
+  window.__seraDurum = () => ({ acik: !!A, lv: seraLv(), sec });
+  yasamKanca('sera-buyume', _y => function () { const once = oyunDurumu.aktifEkran === 'life'; _y.apply(this, arguments); if (once || window.__duel) return; try { if (I.seraN() > 0) { E().kutu.forEach(k => { if (k && k.buy < k.gerek) k.buy = Math.min(k.gerek, k.buy + .25); }); v3Yaz(); } } catch (er) { hataKaydi(er, 'sera-buyume'); } });
+})();

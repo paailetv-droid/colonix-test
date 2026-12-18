@@ -23,13 +23,14 @@
   const topla = o => Object.values(o).reduce((a, b) => a + b, 0);
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   function zamanDus() { const e = E(), dk = (Date.now() - (e.t || Date.now())) / 6e4; e.t = Date.now(); e.enerji = cl(e.enerji - Math.min(25, dk / 18), 0, 100); e.tokluk = cl(e.tokluk - Math.min(25, dk / 14), 0, 100); }
+  window.__evIc = { TOHUM, SIRA, E, kutuSayi, evLv, seraN, topla, cl, BOLUM_BUY, sheetOrt: null };
   window.__evDurum = () => ({ ev: E(), lv: evLv(), kutu: kutuSayi() });
 
   /* ---------- bölüm kancaları: dolap dolar, açlık/yorgunluk, filiz büyür, süre bonusu ---------- */
   yasamKanca('ev-dolap', _y => function () {
     const once = oyunDurumu.aktifEkran === 'life', d = oyunDurumu; _y.apply(this, arguments); if (once || window.__duel) return;
     try { const e = E(); zamanDus(); Object.entries(d.ilerleme || {}).forEach(([s, n]) => { if (n > 0 && ELEMENTLER[s]) e.dolap[s] = (e.dolap[s] || 0) + n; });
-      e.tokluk = cl(e.tokluk - 6, 0, 100); e.enerji = cl(e.enerji - 8, 0, 100); e.kutu.forEach(k => { if (k.buy < k.gerek) k.buy = Math.min(k.gerek, k.buy + BOLUM_BUY); }); v3Yaz(); } catch (er) { hataKaydi(er, 'ev-dolap'); }
+      e.tokluk = cl(e.tokluk - 6, 0, 100); e.enerji = cl(e.enerji - 8, 0, 100); e.kutu.forEach(k => { if (k && k.buy < k.gerek) k.buy = Math.min(k.gerek, k.buy + BOLUM_BUY); }); v3Yaz(); } catch (er) { hataKaydi(er, 'ev-dolap'); }
   });
   baslatKanca('ev-zindelik', _ob => function () {
     _ob(); try { const e = E(); zamanDus(); const b = (e.tokluk >= 40 ? 8 : 0) + (e.enerji >= 40 ? 8 : 0); if (b > 0 && !window.__duel) { oyunDurumu.kalanSure += b; oyunDurumu.evBonus = b; } else oyunDurumu.evBonus = 0; } catch (er) { hataKaydi(er, 'ev-bonus'); }
@@ -85,7 +86,7 @@
     if (lv >= 2) { x.fillStyle = lux ? 'rgba(180,70,70,.85)' : 'rgba(60,120,140,.8)'; x.beginPath(); x.moveTo(P.x - 6, P.y - 4); x.quadraticCurveTo(P.x + 12, P.y + 40, P.x - 6, P.y + P.h - 22); x.lineTo(P.x - 14, P.y + P.h - 22); x.lineTo(P.x - 14, P.y - 4); x.fill(); }
     // deneme kutusu (pencere önü, dışarıdaki kutuyla aynı)
     rect(x, '#6b4a2a', P.x + 14, P.y + P.h - 30, P.w - 28, 12, 3); rect(x, '#3b2414', P.x + 16, P.y + P.h - 32, P.w - 32, 5, 2);
-    e.kutu.slice(0, 1).forEach(k => { const oran = cl(k.buy / k.gerek, 0, 1), h = 4 + oran * 22; x.strokeStyle = oran >= 1 ? '#86efac' : '#4ade80'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(P.x + P.w / 2, P.y + P.h - 32); x.quadraticCurveTo(P.x + P.w / 2 + Math.sin(t) * 2, P.y + P.h - 32 - h * .6, P.x + P.w / 2 + 2, P.y + P.h - 32 - h); x.stroke(); if (oran >= 1) { x.fillStyle = '#f87171'; x.beginPath(); x.arc(P.x + P.w / 2 + 2, P.y + P.h - 34 - h, 4, 0, 7); x.fill(); } else { x.fillStyle = '#4ade80'; x.beginPath(); x.ellipse(P.x + P.w / 2 + 6, P.y + P.h - 32 - h * .6, 6, 3, .5, 0, 7); x.fill(); } });
+    e.kutu.slice(0, 1).filter(Boolean).forEach(k => { const oran = cl(k.buy / k.gerek, 0, 1), h = 4 + oran * 22; x.strokeStyle = oran >= 1 ? '#86efac' : '#4ade80'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(P.x + P.w / 2, P.y + P.h - 32); x.quadraticCurveTo(P.x + P.w / 2 + Math.sin(t) * 2, P.y + P.h - 32 - h * .6, P.x + P.w / 2 + 2, P.y + P.h - 32 - h); x.stroke(); if (oran >= 1) { x.fillStyle = '#f87171'; x.beginPath(); x.arc(P.x + P.w / 2 + 2, P.y + P.h - 34 - h, 4, 0, 7); x.fill(); } else { x.fillStyle = '#4ade80'; x.beginPath(); x.ellipse(P.x + P.w / 2 + 6, P.y + P.h - 32 - h * .6, 6, 3, .5, 0, 7); x.fill(); } });
     // reçete panosu
     const R = L.recete; rect(x, '#e9dcb4', R.x, R.y, R.w, R.h, 4); x.strokeStyle = '#8a6a3a'; x.lineWidth = 2; x.strokeRect(R.x, R.y, R.w, R.h); x.fillStyle = '#5a4524'; x.font = '800 7.5px Figtree'; x.textAlign = 'center'; x.fillText('TOHUM REÇETESİ', R.x + R.w / 2, R.y + 13);
     SIRA.slice(0, 4).forEach((k, i) => { const acik = bolumNo() >= TOHUM[k].bolum; x.fillStyle = acik ? '#3a2c12' : '#9a8a64'; x.font = '700 8px Figtree'; x.fillText(acik ? TOHUM[k].mal.join('+') : '? ? ?', R.x + R.w / 2, R.y + 28 + i * 14); });
@@ -193,10 +194,10 @@
     sheet(`<div class="evK"><b>${n > 1 ? 'Sera' : 'Deneme kutusu'}</b><div class="sub" style="margin:4px 0;color:#b9b4f5">${n > 1 ? 'Sera sayesinde yuvalar çoğaldı.' : 'Pencerenin önündeki rüzgâra dayanıklı küçük toprak kutusu. Burada bir şeyler yetişebiliyor. Asıl yetiştiricilik sera kurulunca başlar.'}</div></div>${sl.join('')}`);
   }
   window.evEk = (id, i) => { const e = E(); if ((e.tohum[id] || 0) < 1 || e.kutu[i]) return; e.tohum[id]--; e.kutu[i] = { id, buy: 0, gerek: TOHUM[id].gun }; v3Yaz(); try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(TOHUM[id].ad + ' ekildi', 'emerald'); kutuPanel(); };
-  window.evHasat = i => { const e = E(), k = e.kutu[i]; if (!k || k.buy < k.gerek) return; e.sebze[k.id] = (e.sebze[k.id] || 0) + 3; e.tohum[k.id] = (e.tohum[k.id] || 0) + 1; e.kutu[i] = null; e.kutu = e.kutu.filter(Boolean).length === e.kutu.length ? e.kutu : e.kutu.filter(Boolean); v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(`${TOHUM[k.id].sebze} ×3 + tohum ×1`, 'emerald'); kutuPanel(); };
+  window.evHasat = i => { const e = E(), k = e.kutu[i]; if (!k || k.buy < k.gerek) return; e.sebze[k.id] = (e.sebze[k.id] || 0) + 3; e.tohum[k.id] = (e.tohum[k.id] || 0) + 1; e.kutu[i] = null; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(`${TOHUM[k.id].sebze} ×3 + tohum ×1`, 'emerald'); kutuPanel(); };
   /* ---------- uyku / yemek ---------- */
   window.evUyu = () => {
-    const e = E(); A.av.y = 372; A.uyku = { p: 0, bitti: () => { e.enerji = cl(e.enerji + 70, 0, 100); e.uyku = (e.uyku || 0) + 1; e.t = Date.now(); e.kutu.forEach(k => { if (k.buy < k.gerek) k.buy = Math.min(k.gerek, k.buy + 1); }); v3Yaz(); toastGoster('Yeni gün. Enerjin doldu' + (e.kutu.length ? ', filiz büyüdü' : ''), 'emerald'); sheet('<div class="evK" style="text-align:center">Günaydın. Dokun: yatak, mutfak, laboratuvar…</div>'); } };
+    const e = E(); A.av.y = 372; A.uyku = { p: 0, bitti: () => { e.enerji = cl(e.enerji + 70, 0, 100); e.uyku = (e.uyku || 0) + 1; e.t = Date.now(); e.kutu.forEach(k => { if (k && k.buy < k.gerek) k.buy = Math.min(k.gerek, k.buy + 1); }); v3Yaz(); toastGoster('Yeni gün. Enerjin doldu' + (e.kutu.some(Boolean) ? ', filiz büyüdü' : ''), 'emerald'); sheet('<div class="evK" style="text-align:center">Günaydın. Dokun: yatak, mutfak, laboratuvar…</div>'); } };
     sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Zzz…</div>'); try { muzikMotoru.titret(15); } catch (x) { hataKaydi(x, 'ev-tit'); }
   };
   window.evYemek = tur => {
