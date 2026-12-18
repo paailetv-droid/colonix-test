@@ -321,7 +321,7 @@
   }
   /* --- paneller --- */
   const md = h => { const m = G('rkMd'); m.innerHTML = `<div class="rkMc">${h}</div>`; m.style.display = 'flex'; A.modal = 1; };
-  window.rkModalKapat = () => { if (A) { G('rkMd').style.display = 'none'; A.modal = 0; } };
+  window.rkModalKapat = () => { radyoDur(); if (A) { G('rkMd').style.display = 'none'; A.modal = 0; } };
   const chipHtml = (D, sec, fn) => EL6.map(s => `<button type="button" class="rkCh ${sec === s ? 'on' : ''}" onclick="${fn}('${s}')" style="color:${ELR[s]}">${s}<span style="color:#94a3b8">${D[s] || 0}</span></button>`).join('');
   function panel(k) {
     const D = dolap(), R = RK();
@@ -330,15 +330,56 @@
     } else if (k === 'tara') {
       const bitti = R.tarGun === gunNo();
       md(`<h3>${t('Yörüngeyi Tara', 'Scan Orbit')}</h3><p>${bitti ? t('Bugünkü tarama tamam. Yarın yeniden dene.', 'Today’s scan is done. Try again tomorrow.') : t('Tarama 3 saniye sürer ve element toplar.', 'The scan takes 3 seconds and finds elements.')}</p><button class="rkB" style="width:100%;margin-bottom:8px" ${bitti ? 'disabled style="opacity:.4;width:100%;margin-bottom:8px"' : ''} onclick="rkTaraBasla()">${t('Taramayı başlat', 'Start scan')}</button><button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
-    } else if (k === 'iletisim') {
-      const z = v3.zy || {}, son = (z.onc && z.onc[0]) || null, ad = son && window.__tls && __tls.KIM[son] ? __tls.KIM[son].ad : t('henüz yok', 'none yet'), kal = Math.max(0, (z.need || 3) - ((oyunDurumu.bolumNo || 1) - (z.son || 0)));
-      md(`<h3>${t('İletişim paneli', 'Comms panel')}</h3><p>${t('Son ziyaretçi', 'Last visitor')}: <b style="color:#fde68a">${ad}</b><br>${kal > 0 ? t('Sonraki mekik', 'Next shuttle') + ': ~' + kal + ' ' + t('bölüm', 'levels') : t('Mekik yolda. Koloni ekranında bekle.', 'A shuttle is due. Wait in the colony.')}</p>${window.hatiraAc ? `<button class="rkB" style="width:100%;margin-bottom:8px" onclick="rkModalKapat();hatiraAc()">${t('Hatıralar', 'Keepsakes')}</button>` : ''}<button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
+    } else if (k === 'iletisim') { radyoAc();
     } else if (k === 'donus') { A.src = A.src || 'H'; A.hdf = A.hdf || 'O'; donusPanel(); }
   }
   function donusPanel() {
     const D = dolap(), ok = (D[A.src] || 0) >= 3 && A.src !== A.hdf;
     md(`<h3>${t('Element dönüştürücü', 'Element converter')}</h3><p>${t('3 element → 1 seçtiğin element.', '3 of one element → 1 of another.')}</p><div style="font-size:11px;color:#64748b;margin-bottom:4px">${t('Harca', 'Spend')}</div><div>${chipHtml(D, A.src, 'rkSec1')}</div><div style="font-size:11px;color:#64748b;margin:2px 0 4px">${t('Al', 'Get')}</div><div>${chipHtml({}, A.hdf, 'rkSec2')}</div><button class="rkB" style="width:100%;margin:6px 0 8px" ${ok ? '' : 'disabled style="opacity:.4;width:100%;margin:6px 0 8px"'} onclick="rkDonustur()">${t('Dönüştür', 'Convert')}</button><button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
   }
+
+  /* ---- İletişim paneli: yalnızca Web Audio ile üretilen düşük sesli frekans ayarı (diyalog/altyazı yok) ----
+     Boşluk: sinyal yok • Yankı: yakın (yankılı atım) • Kilitli: yakalandı. Kilitlenince günlük tek kod v3.hat listesine eklenir. */
+  const RD = { ctx: null, n: null, raf: 0, f: 250, durum: 0, kilit0: 0, canv: null };
+  const hedefHz = () => { const g = gunNo(); return 120 + ((g * 2654435761) >>> 0) % 300; };
+  const kodMu = f => `KV-${f}-${gunNo() % 1000}`;
+  function radyoSes() {
+    try {
+      const ay = window.muzikMotoru && muzikMotoru.ayarlar; if (ay && ay.efekt === false) return;
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const c = RD.ctx = new C(); if (c.state === 'suspended') c.resume();
+      const o1 = c.createOscillator(), o2 = c.createOscillator(), g1 = c.createGain(), g2 = c.createGain(), tr = c.createGain(), lfo = c.createOscillator(), la = c.createGain(), lp = c.createBiquadFilter(), dl = c.createDelay(1), fb = c.createGain(), wet = c.createGain(), ana = c.createGain();
+      o1.type = o2.type = 'sine'; o1.frequency.value = RD.f; o2.frequency.value = RD.f * 2; g1.gain.value = 1; g2.gain.value = 0; tr.gain.value = 1; lfo.frequency.value = 2.2; la.gain.value = 0; lp.type = 'lowpass'; lp.frequency.value = 1100; dl.delayTime.value = .24; fb.gain.value = .38; wet.gain.value = 0; ana.gain.value = .0001;
+      o1.connect(g1); o2.connect(g2); g1.connect(tr); g2.connect(tr); lfo.connect(la); la.connect(tr.gain); tr.connect(lp); lp.connect(ana); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(ana); ana.connect(c.destination);
+      o1.start(); o2.start(); lfo.start(); RD.n = { o1, o2, g2, la, wet, ana };
+    } catch (e) { hataKaydi(e, 'rk-radyo-ses'); RD.n = null; }
+  }
+  function radyoUygula() { // durum → ses parametreleri (yumuşak geçiş; en yüksek seviye çok düşük)
+    const n = RD.n; if (!n) return; const c = RD.ctx, tm = c.currentTime, d = RD.durum;
+    n.o1.frequency.setTargetAtTime(RD.f, tm, .06); n.o2.frequency.setTargetAtTime(RD.f * 2, tm, .06);
+    n.ana.gain.setTargetAtTime(d === 2 ? .05 : d === 1 ? .032 : .004, tm, .12); n.la.gain.setTargetAtTime(d === 1 ? .55 : 0, tm, .12); n.wet.gain.setTargetAtTime(d === 1 ? .55 : d === 2 ? .12 : 0, tm, .12); n.g2.gain.setTargetAtTime(d === 2 ? .22 : 0, tm, .12);
+  }
+  const DURUM = [['Boşluk', 'Void', '#64748b'], ['Yankı', 'Echo', '#fbbf24'], ['Kilitli', 'Locked', '#34d399']];
+  function radyoAc() {
+    RD.f = RD.f || 250; RD.durum = 0; RD.kilit0 = 0;
+    md(`<h3>${t('İletişim', 'Comms')}</h3><canvas id="rkDal" width="600" height="120" style="width:100%;height:60px;display:block;background:#04090f;border:1px solid rgba(94,234,212,.3);border-radius:8px"></canvas><div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px"><b id="rkHz" style="font:800 22px ui-monospace,Menlo,monospace;color:#e2e8f0">${RD.f} Hz</b><span id="rkKod" style="font:700 11px ui-monospace,Menlo,monospace;color:#34d399"></span></div><div style="display:flex;gap:6px;margin-bottom:8px">${DURUM.map((q, i) => `<span class="rkCh" id="rkD${i}" style="cursor:default;height:30px;flex:1;justify-content:center;font-size:12px;border-color:rgba(255,255,255,.12);color:#64748b">${t(q[0], q[1])}</span>`).join('')}</div><input id="rkFr" type="range" min="80" max="480" step="1" value="${RD.f}" style="width:100%;margin:2px 0 12px" aria-label="${t('Frekans', 'Frequency')}"><button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
+    radyoSes(); G('rkFr').oninput = e => { RD.f = +e.target.value; radyoUygula(); G('rkHz').textContent = RD.f + ' Hz'; try { if (RD.ctx && RD.ctx.state === 'suspended') RD.ctx.resume(); } catch (er) { hataKaydi(er, 'rk-res'); } };
+    RD.canv = G('rkDal'); const T0 = performance.now();
+    const dongu2 = ts => { if (!RD.canv || !G('rkDal')) return; RD.raf = requestAnimationFrame(dongu2); const dist = Math.abs(RD.f - hedefHz()), d = dist <= 8 ? 2 : dist <= 40 ? 1 : 0;
+      if (d !== RD.durum) { RD.durum = d; radyoUygula(); DURUM.forEach((q, i) => { const el = G('rkD' + i); if (el) { el.style.color = i === d ? q[2] : '#64748b'; el.style.borderColor = i === d ? q[2] : 'rgba(255,255,255,.12)'; el.style.boxShadow = i === d ? `0 0 10px ${q[2]}66` : 'none'; } }); }
+      if (d === 2) { if (!RD.kilit0) RD.kilit0 = ts; if (ts - RD.kilit0 > 1500) kodKaydet(); } else RD.kilit0 = 0;
+      const x = RD.canv.getContext('2d'), w = 600, h = 120, tt = (ts - T0) / 1000; x.clearRect(0, 0, w, h); x.strokeStyle = 'rgba(94,234,212,.07)'; x.lineWidth = 1; x.beginPath(); x.moveTo(0, h / 2); x.lineTo(w, h / 2); x.stroke();
+      const col = DURUM[d][2], amp = d === 2 ? 34 : d === 1 ? 24 : 4, cyc = RD.f / 40;
+      const iz = (ph, a, al) => { x.strokeStyle = col; x.globalAlpha = al; x.lineWidth = d === 2 ? 1.6 : 1.1; x.beginPath(); for (let i = 0; i <= w; i += 3) { const u = i / w, nz = d === 0 ? (Math.sin(i * .9 + tt * 40) + Math.sin(i * .37 - tt * 23)) * .5 : 0, env = d === 1 ? .6 + .4 * Math.sin(tt * 4.4 + u * 3) : 1, y = h / 2 + (Math.sin(u * cyc * Math.PI * 2 + ph + tt * 6) * a * env + nz * a); i ? x.lineTo(i, y) : x.moveTo(i, y); } x.stroke(); };
+      iz(0, amp, 1); if (d === 1) { iz(-.9, amp * .6, .35); iz(-1.8, amp * .35, .18); } x.globalAlpha = 1; };
+    RD.raf = requestAnimationFrame(dongu2);
+  }
+  function kodKaydet() {
+    const R = RK(); if (R.sinGun === gunNo()) return; R.sinGun = gunNo(); const kod = kodMu(RD.f);
+    const L = (v3.hat = v3.hat || []); L.push({ k: 'sinyal', i: 0, kod, ad: ['Sinyal ' + kod, 'Signal ' + kod], not: [RD.f + ' Hz', RD.f + ' Hz'], bolum: oyunDurumu.bolumNo || 1, gun: new Date().toISOString().slice(0, 10), gor: 0 }); v3Yaz();
+    const el = G('rkKod'); if (el) el.textContent = kod; try { toastGoster(t('Sinyal kaydedildi: ', 'Signal saved: ') + kod, 'emerald'); } catch (e) { hataKaydi(e, 'rk-kod'); }
+  }
+  function radyoDur() { cancelAnimationFrame(RD.raf); RD.raf = 0; RD.canv = null; try { if (RD.n) { RD.n.ana.gain.setTargetAtTime(.0001, RD.ctx.currentTime, .05); const c = RD.ctx, n = RD.n; setTimeout(() => { try { n.o1.stop(); n.o2.stop(); c.close(); } catch (e) { hataKaydi(e, 'rk-dur'); } }, 300); } } catch (e) { hataKaydi(e, 'rk-dur2'); } RD.n = null; RD.ctx = null; }
+  window.__rkRadyo = { RD, hedefHz, kodKaydet, kodMu };
   window.rkSec1 = s => { A.src = s; donusPanel(); }; window.rkSec2 = s => { A.hdf = s; donusPanel(); };
   window.rkDonustur = () => { const D = dolap(); if (!A || A.src === A.hdf || (D[A.src] || 0) < 3) return; D[A.src] -= 3; D[A.hdf] = (D[A.hdf] || 0) + 1; A.flas = 1; try { v3Yaz(); muzikMotoru.efektCal('saf'); toastGoster(`${A.src} −3  →  ${A.hdf} +1`, 'sky'); } catch (e) { hataKaydi(e, 'rk-donus'); } donusPanel(); };
   window.rkTaraBasla = () => { if (!A || RK().tarGun === gunNo()) return; G('rkMd').style.display = 'none'; A.modal = 0; A.tara = 3.2; try { muzikMotoru.efektCal('saf'); } catch (e) { hataKaydi(e, 'rk-ses'); } };
@@ -358,7 +399,7 @@
     G('rkIc').style.display = 'flex'; G('rkMd').style.display = 'none'; alanKur(); A.raf = requestAnimationFrame(dongu); try { window.analitik && analitik('roket_gir', {}); } catch (e) { hataKaydi(e, 'rk-an'); }
   }
   function zamanSenk() { try { window.__evIc.E(); } catch (e) { hataKaydi(e, 'rk-senk'); } }
-  function kapat() { if (!A) return; if (A.tara > 0) return; cancelAnimationFrame(A.raf); A = null; G('rkIc').style.display = 'none'; G('rkMd').style.display = 'none'; try { window.__kolIc.kapat(); } catch (e) { hataKaydi(e, 'rk-kapat'); } }
+  function kapat() { if (!A) return; if (A.tara > 0) return; radyoDur(); cancelAnimationFrame(A.raf); A = null; G('rkIc').style.display = 'none'; G('rkMd').style.display = 'none'; try { window.__kolIc.kapat(); } catch (e) { hataKaydi(e, 'rk-kapat'); } }
   G('rkCik').onclick = () => git('cikis');
   window.rkIcKapat = kapat; window.rkIcAc = icAc;
   window.__rkTest = { durum: () => ({ acik: !!A, av: A && A.av, tar: RK(), dolap: dolap(), konum: konum() }), ST, tara: taraBitir };
