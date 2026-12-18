@@ -13,3 +13,5 @@ DIL_EN.kalip.push(
 Object.assign(DIL_EN.tam, { 'Yarım kalan oyun': 'Unfinished game', 'Kaldığın yerden devam edebilirsin.': 'You can pick up where you left off.', 'KALDIĞIN YERDEN DEVAM ET': 'RESUME WHERE YOU LEFT OFF', 'YENİ BAŞLA': 'START OVER', 'az önce': 'just now', 'dk önce': 'min ago' });
 Object.assign(DIL_EN.tam, { 'Bu oyunda toplanan altın': 'Gold collected this game', 'Puan': 'Score' });
 DIL_EN.kalip.push([/^Hedef: (\w+)$/, 'Target: $1']);
+DIL_EN.kalip.push([/^🔭 Teleskop: Bölüm (\d+) bitince açılır \((\d+)\/(\d+)\)$/, '🔭 Telescope: unlocks after Level $1 ($2/$3)']);
+Object.assign(DIL_EN.tam, { 'Teleskop': 'Telescope' });

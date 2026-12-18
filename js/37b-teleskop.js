@@ -241,6 +241,12 @@
     if (!yakin) { x.fillStyle = `rgba(253,230,138,${.5 + .4 * pu})`; x.font = '800 12px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('✦', 0, -70 - 3 * pu); }
     x.restore();
   };
+  /* Koloni kısayolu: her zaman görünür; kilitliyse kaç bölüm kaldığını söyler */
+  window.teleskopKisayol = function () {
+    if (kilitAcik('teleskop')) { try { kolModalKapat && kolModalKapat(); } catch (e) { } return teleskopAc(); }
+    const n = ZORLUK.kilit.teleskop, z = Math.min(n, v3.zirve || 0);
+    toastGoster(`🔭 Teleskop: Bölüm ${n} bitince açılır (${z}/${n})`, 'amber');
+  };
   window.telKart = () => '';
   window.__telDurum = () => ({ fx: K && K.fx ? { kd: K.fx.kd.length, kay: K.fx.kay.length, kayToplam: K.fx.toplam || 0, tas: K.fx.tas.length } : null, acik: !!E, z: K && K.z, nesne: K && K.o.map(o => ({ id: o.id, tur: o.tur, x: o.x, y: o.y })), tel: T(), sec: K && K.sec && K.sec.tur });
   window.__telOdak = (id, z) => { const o = K.o.find(q => q.id === id || q.tur === id); K.cx = o.x; K.cy = o.y; K.z = z || K.z; sinirla(); return ekran(o.x, o.y); };
