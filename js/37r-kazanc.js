@@ -69,4 +69,18 @@
     } catch (e) { if (window.hataKaydi) hataKaydi(e); }
     return r;
   });
+
+  /* ---- Yenilgi kartı: bu oyunun dökümü (hedef ilerlemesi, toplanan altın, puan) ---- */
+  ekranKanca('yenilgi-dokumu', _sg => function (h) {
+    const r = _sg.apply(this, arguments);
+    try {
+      if (h === 'blackhole' && !window.__duel) {
+        const d = D(), esik = hedefEsigiHesapla(d.bolumNo), k = G('karaDelikDugmeleri'); if (!k) return r;
+        let e = G('kzYenik'); if (!e) { e = document.createElement('div'); e.id = 'kzYenik'; e.style.cssText = "margin:0 0 12px;display:grid;gap:6px;text-align:left;font:600 12px 'Figtree',sans-serif;color:#E8E6FF"; k.parentElement.insertBefore(e, k); }
+        const sat = (a, b) => `<div style="display:flex;justify-content:space-between;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.07)"><span>${a}</span><b style="font-family:'Unbounded';font-size:12px;color:#FFD25E">${b}</b></div>`;
+        e.innerHTML = Object.keys(d.ilerleme || {}).map(el => sat(`${T('Hedef')}: ${el}`, `${Math.min(esik, d.ilerleme[el])}/${esik}`)).join('') + sat(T('Bu oyunda toplanan altın'), '+' + Math.round(d.kazAltin || 0));
+      }
+    } catch (e) { if (window.hataKaydi) hataKaydi(e); }
+    return r;
+  });
 })();
