@@ -491,7 +491,7 @@
   window.__kolAv = () => av; window.__kolGit = (gx, gy) => { av.tx = cl(gx, 24, WW - 24); av.ty = cl(gy, YT, YB); av.hedefPlot = -1; av.ins = 0; };
   window.__kolOy = () => ({ OY, VHD, YB });
   window.__kolTest = { ekran: (wx, wy) => { const r = G('kolCv').getBoundingClientRect(); return [r.left + (wx - cam) / VW * r.width, r.top + (wy + OY) / VHD * r.height]; }, turDolu, bosHak, insaatDk, hizlaAltin, bosPlotAcik, av: () => av, TEL, GOL, yakin: () => telYakin, golYakin: () => golYakin, golSecili: () => !!golSecili, plotTik: (i) => plotAc(i), yapiTik: (i) => yapiAc(i) };
-  window.__kolBilgi = () => { const g = GZ(S().cur); return { cur: S().cur, ad: ad(S().cur), kol: (g.tabela && g.tabela.m) || '', yapi: yapiSay(), gece: geceMi(), ev: g.plots.some(q => q && q.born && q.t === 'ev') }; }; // arşiv/teleskop gibi dış modüller için
+  window.__kolBilgi = () => { const g = GZ(S().cur); return { cur: S().cur, ad: ad(S().cur), kol: (g.tabela && g.tabela.m) || '', yapi: yapiSay(), gece: geceMi(), ev: g.plots.some(q => q && q.born && q.t === 'ev'), evPos: (i => i >= 0 ? { x: POS[i].x, y: POS[i].y } : null)(g.plots.findIndex(q => q && q.born && q.t === 'ev')) }; }; // arşiv/teleskop gibi dış modüller için
   function yenile() {
     const l = G('kolListe'); if (!l) return; l.innerHTML = listeHtml(); minik();
     const r = G('kolRes'); if (r) r.innerHTML = resHtml(); const br = G('kolBar'); if (br) br.innerHTML = barHtml(); const m = G('kolIp'); if (m) m.textContent = mesaj();
@@ -549,7 +549,7 @@
     const tap = e => {
       const r = cv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * VW, vy = (e.clientY - r.top) / r.height * VHD - OY, wx = vx + cam;
       if (view !== S().cur) return; const gez = GZ(view);
-      if (anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy)) || tabelaTikla(wx, vy, e)) return;
+      if (anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy)) || tabelaTikla(wx, vy, e)) return;
       if (Math.abs(wx - GOL.x) < GOL.rx * 1.25 && Math.abs(vy - GOL.y) < GOL.ry * 1.45) { golSecili = Date.now() + 12000; av.tx = cl(wx, 24, WW - 24); av.ty = cl(vy, YT, YB); av.hedefPlot = -1; av.ins = 0; return; } // su birikintisine yürü (kıyıya)
       if (Math.abs(wx - TEL.x) < 30 && vy > TEL.y - 85 * sc(TEL.y) && vy < TEL.y + 12) { if (telYakin) { teleskopKisayol(); return; } av.tx = TEL.x - 34; av.ty = TEL.y; av.hedefPlot = -1; av.ins = 0; return; } // teleskoba yürü
       if (vy < 130 && geceMi() && yapiSay() >= 3) { gokAc(); return; }
@@ -1241,6 +1241,7 @@
     if (window.arsGolCiz) N.push({ y: -5, c: () => window.arsGolCiz(x, GOL.x, GOL.y, GOL.rx, GOL.ry, ts, golYakin && gi === st.cur, pal.su, gece, gi === st.cur) });
     if (window.telSahneCiz && KA('teleskop')) N.push({ y: TEL.y, c: () => window.telSahneCiz(x, TEL.x, TEL.y, sc(TEL.y), ts, telYakin && gi === st.cur, gece) });
     if (window.zyCiz && gi === st.cur) { try { window.zyCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
+    if (window.rkCiz && gi === st.cur) { try { window.rkCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     if (window.evCiz && gi === st.cur) { try { window.evCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     if (window.khCiz && gi === st.cur) { try { window.khCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     if (window.gsCiz && gi === st.cur) { try { window.gsCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
@@ -1321,6 +1322,11 @@
     const iv = setInterval(() => { n++; if (!kolAcik() || n > 80) { clearInterval(iv); return; } if (Math.hypot(av.x - av.tx, av.y - av.ty) < 6) { clearInterval(iv); avGizli = true; evIcinde = true; setTimeout(() => { if (G('kolEkran')) { if (window.evIcAc) evIcAc(ip); else esyaAc(); } }, 350); } }, 100);
   }
   window.__kolIc = { S, GZ, lvOf, cizAvatar, G, esyaAc: () => esyaAc(), kapat: () => kolModalKapat(), gece: () => false };
+  window.__kolSc = sc;
+  window.__kolRoketGir = function (tx, ty, cb) { // karakter roketin rampasına yürür, içeri girince (koloni karakteri gizlenir) cb çalışır
+    const st = S(); if (view !== st.cur || evIcinde) return; av.tx = cl(tx, 24, WW - 24); av.ty = cl(ty, YT, YB); av.hedefPlot = -1; av.ins = 0; let n = 0;
+    const iv = setInterval(() => { n++; if (!kolAcik() || n > 100) { clearInterval(iv); return; } if (Math.hypot(av.x - av.tx, av.y - av.ty) < 6) { clearInterval(iv); avGizli = true; evIcinde = true; setTimeout(() => { if (G('kolEkran')) cb(); else { avGizli = false; evIcinde = false; } }, 350); } }, 100);
+  };
   window.evGirBtn = function () { const st = S(), i = GZ(st.cur).plots.findIndex(p => p && p.t === 'ev' && p.born); if (i < 0) return toastGoster('Önce bir ev kur', 'amber'); girEv(i); };
   function satirHtml() {
     const st = S(), L = (st.satirlar || []).slice().reverse().slice(0, 20);
