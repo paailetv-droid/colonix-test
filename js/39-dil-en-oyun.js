@@ -72,3 +72,5 @@ Object.assign(DIL_EN.tam, {
 });
 
 Object.assign(DIL_EN.tam, { 'Hepsi bir arada': 'All in one', 'EN İYİ DEĞER': 'BEST VALUE', 'BAŞLANGIÇ PAKETİ': 'STARTER PACK', '1.500 altın': '1,500 gold', '3 Kalkan': '3 Shields', '3 Kara delik': '3 Black Holes', 'Neon blok teması': 'Neon block theme', '₺79,99 • Al': '₺79.99 • Buy', 'Alındı • teşekkürler': 'Purchased • thanks', 'KOLONİ': 'COLONY', 'Gir': 'Enter' });
+
+Object.assign(DIL_EN.tam, { 'Dokunmatikle oyna: sağa sola kaydır': 'Touch controls: swipe left or right', 'Parmağını tahtada sağa sola sürükle': 'Drag your finger left and right on the board', 'Tahtaya parmağınla bir kez dokun': 'Tap the board once with your finger', 'Parmağını tahtada aşağı çek': 'Pull your finger down on the board' });

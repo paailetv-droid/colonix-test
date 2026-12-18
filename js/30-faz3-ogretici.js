@@ -15,11 +15,11 @@
   const hedefler = () => Object.keys(aktifGezegenVeHedefleriAl().hedefler);
   const yabanci = () => { const h = hedefler(); return ['He', 'Ne', 'Ar', 'Kr', 'Xe'].find(e => !h.includes(e)) || 'Rn'; };
   const ADIM = [
-    { b: 'Kaydır', t: 'Parçayı sola ya da sağa kaydır', a: 'Sol/Sağ düğmeleri ya da tahtada parmağını sürükle', vurgu: ['btnSol', 'btnSag'],
+    { b: 'Kaydır', t: 'Dokunmatikle oyna: sağa sola kaydır', a: 'Parmağını tahtada sağa sola sürükle', el: 'kaydir', vurgu: [],
       hazirla(d) { d.aktifParca = parca('T', hedefler()[0]); d.sonrakiParca = parca('L', hedefler()[1]); OGR.x0 = d.aktifParca.x; } },
-    { b: 'Döndür', t: 'Parçayı döndür', a: 'Döndür düğmesi ya da tahtaya dokun', vurgu: ['btnDondur'], hazirla(d) { OGR._m0 = JSON.stringify(d.aktifParca.matris); } },
-    { b: 'Bırak', t: 'Parçayı aşağı bırak', a: 'İndir düğmesi ya da parmağını aşağı çek', vurgu: ['btnIndir'], hazirla() { } },
-    { b: 'Satırı tamamla', t: 'Boşluğa denk getirip bırak', a: 'Dolan satırdaki hedef elementlerden en çok olan sayılır', vurgu: ['btnIndir'], bosluk: [SUTUN - 3, 2],
+    { b: 'Döndür', t: 'Parçayı döndür', a: 'Tahtaya parmağınla bir kez dokun', el: 'dokun', vurgu: [], hazirla(d) { OGR._m0 = JSON.stringify(d.aktifParca.matris); } },
+    { b: 'Bırak', t: 'Parçayı aşağı bırak', a: 'Parmağını tahtada aşağı çek', el: 'asagi', vurgu: [], hazirla() { } },
+    { b: 'Satırı tamamla', t: 'Boşluğa denk getirip bırak', a: 'Dolan satırdaki hedef elementlerden en çok olan sayılır', vurgu: [], el: 'bosluk', bosluk: [SUTUN - 3, 2],
       hazirla(d) {
         const [A, B] = hedefler(); d.izgara = bosTahtaOlustur();
         [0, 1, 2, 3, 4].forEach(c => { d.izgara[SATIR - 1][c] = A; }); for (let c = 5; c < SUTUN; c++) if (c < SUTUN - 3 || c > SUTUN - 2) d.izgara[SATIR - 1][c] = B; // boşluk: SUTUN-3 ve SUTUN-2
@@ -35,6 +35,17 @@
 .ogr-v{box-shadow:0 0 0 3px #34d399,0 0 16px rgba(52,211,153,.8)!important;animation:ogrV .8s ease-in-out infinite alternate}
 @keyframes ogrV{from{filter:brightness(1)}to{filter:brightness(1.5)}}
 @media (prefers-reduced-motion:reduce){.ogr-v{animation:none}}
+#ogrEl{position:absolute;z-index:56;pointer-events:none;width:0;height:0}
+#ogrEl svg{position:absolute;left:-17px;top:-3px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
+#ogrEl .hl{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:3px solid #fbbf24;opacity:0}
+#ogrEl.kaydir{animation:ogrK 2.2s ease-in-out infinite}#ogrEl.kaydir .hl{opacity:.0}
+#ogrEl.dokun svg{animation:ogrD 1.3s ease-in-out infinite}#ogrEl.dokun .hl{animation:ogrH 1.3s ease-out infinite}
+#ogrEl.asagi,#ogrEl.bosluk{animation:ogrA 1.6s ease-in infinite}
+@keyframes ogrK{0%,100%{transform:translateX(-70px)}50%{transform:translateX(70px)}}
+@keyframes ogrD{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(8px) scale(.92)}}
+@keyframes ogrH{0%,30%{opacity:0;transform:scale(.4)}40%{opacity:.9}100%{opacity:0;transform:scale(1.6)}}
+@keyframes ogrA{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}80%{transform:translateY(90px);opacity:1}100%{transform:translateY(100px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#ogrEl,#ogrEl svg,#ogrEl .hl{animation:none!important}}
 #ogrBosluk{position:absolute;z-index:6;pointer-events:none;border:2px dashed #34d399;border-radius:10px;background:rgba(52,211,153,.14);display:flex;align-items:flex-start;justify-content:center;color:#34d399;font:900 20px 'Figtree',sans-serif}`;
   document.head.appendChild(css);
   function ui() {
@@ -44,6 +55,16 @@
     G('ogrAtla').onclick = () => bitir(false);
     document.querySelectorAll('.ogr-v').forEach(e => e.classList.remove('ogr-v'));
     a.vurgu.forEach(id => { const e = G(id); if (e) e.classList.add('ogr-v'); });
+
+    let el = G('ogrEl'); if (el) el.remove();
+    if (a.el) {
+      const c = tahtaKanvas.getBoundingClientRect(), f = tahtaCerceve.getBoundingClientRect(), cw = c.width / SUTUN, ch = c.height / SATIR;
+      const x = a.el === 'bosluk' ? c.left - f.left + (a.bosluk[0] + a.bosluk[1] / 2) * cw : c.left - f.left + c.width / 2;
+      const y = a.el === 'bosluk' ? c.top - f.top + ch * 3 : c.top - f.top + ch * 2.8;
+      el = document.createElement('div'); el.id = 'ogrEl'; el.className = a.el; el.style.cssText = `left:${x}px;top:${y}px`;
+      el.innerHTML = '<i class="hl"></i><svg width="34" height="52" viewBox="0 0 34 52"><rect x="12" y="1" width="10" height="26" rx="5" fill="#fff" stroke="#312e81" stroke-width="2"/><rect x="3" y="20" width="28" height="30" rx="11" fill="#fff" stroke="#312e81" stroke-width="2"/><path d="M12 26v8M17 26v8M22 26v8" stroke="#c7d2fe" stroke-width="2" stroke-linecap="round"/></svg>';
+      tahtaCerceve.appendChild(el);
+    }
     let bo = G('ogrBosluk'); if (bo) bo.remove();
     if (a.bosluk) {
       const c = tahtaKanvas.getBoundingClientRect(), f = tahtaCerceve.getBoundingClientRect(), cw = c.width / SUTUN, ch = c.height / SATIR;
@@ -58,7 +79,7 @@
     if (n > 0) { try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (e) { hataKaydi(e); } }
   }
   function temizle() {
-    ['ogrKart', 'ogrBosluk'].forEach(i => { const e = G(i); if (e) e.remove(); });
+    ['ogrKart', 'ogrBosluk', 'ogrEl'].forEach(i => { const e = G(i); if (e) e.remove(); });
     document.querySelectorAll('.ogr-v').forEach(e => e.classList.remove('ogr-v'));
   }
   function bitir(tamam) {
