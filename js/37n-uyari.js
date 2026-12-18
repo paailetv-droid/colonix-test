@@ -86,7 +86,7 @@
     P.efektCal = function (t) {
       if (t === 'karadelik') { if (oyunDurumu.aktifEkran === 'blackhole') { if (this.ayarlar.efekt) { this.kilidiAcVeCal(); vakum(); } return; } if (this.ayarlar.efekt) emis(); }
       if (t === 'patlama') { if (this.ayarlar.efekt) { this.kilidiAcVeCal(); patlama(); } return; }
-      if (t === 'meteor') { try { const sn = (ZORLUK.meteor.uyari || 4.5), kisa = Math.min(1.6, sn * 0.45); clearTimeout(window.__mtDus); window.__mtDus = setTimeout(() => { if (oyunDurumu.meteorUyari && oyunDurumu.aktifEkran === 'game') dusus(kisa); }, Math.max(0, (sn - kisa)) * 1000); } catch (e) { if (window.hataKaydi) hataKaydi(e); } }
+      if (t === 'meteor') { try { const sn = (ZORLUK.meteor.uyari || 3), kisa = Math.min(1.6, sn * 0.45); clearTimeout(window.__mtDus); window.__mtDus = setTimeout(() => { if (oyunDurumu.meteorUyari && oyunDurumu.aktifEkran === 'game') dusus(kisa); }, Math.max(0, (sn - kisa)) * 1000); } catch (e) { if (window.hataKaydi) hataKaydi(e); } }
       return _e.apply(this, arguments);
     };
     window.__uyariSes = { vakum, patlama, dusus, emis };
@@ -308,10 +308,11 @@
       const d = oyunDurumu; if (!d || d.aktifEkran !== 'game' || window.__duel || (window.__ogr && window.__ogr.on)) return false;
       if (kart) { if (kart.__id === id || (ONEM[kart.__id] || 0) > (ONEM[id] || 0)) return false; kapat(); } // önemli uyarı (meteor > tavan > diğerleri) küçüğüyle değiştirilmez
       v3.uyd = v3.uyd || {}; const n = v3.uyd[id] || 0; v3.uyd[id] = n + 1; try { v3Yaz(); } catch (e) { if (window.hataKaydi) hataKaydi(e); }
-      const demo = n < 3, M = MET[id], el = document.createElement('div'); el.id = 'uyariKart'; el.__id = id; el.setAttribute('role', 'alert'); el.setAttribute('data-noemoji', '1'); el.style.setProperty('--uc', RENK[id]);
-      el.innerHTML = '<div class="ub">' + T(M[0]) + '</div><div class="ua">' + T(M[1]) + '</div>' + (demo ? '<canvas width="580" height="352"></canvas>' : '');
+      const demo = n < (id === 'meteor' ? 1 : 3), kisa = !demo && id === 'meteor', M = MET[id], el = document.createElement('div'); el.id = 'uyariKart'; el.__id = id; el.setAttribute('role', 'alert'); el.setAttribute('data-noemoji', '1'); el.style.setProperty('--uc', RENK[id]);
+      el.innerHTML = '<div class="ub">' + T(kisa ? 'METEOR!' : M[0]) + '</div>' + (kisa ? '' : '<div class="ua">' + T(M[1]) + '</div>') + (demo ? '<canvas width="580" height="352"></canvas>' : '');
       (typeof tahtaCerceve !== 'undefined' ? tahtaCerceve : document.body).appendChild(el); kart = el;
-      if (!d.duraklatildi) { d.duraklatildi = true; el.__dur = true; } // uyarı açıkken oyun durur
+      if (!kisa && !d.duraklatildi) { d.duraklatildi = true; el.__dur = true; }
+      if (kisa) { try { tahtaCerceve.classList.add('kasa-sars'); setTimeout(() => tahtaCerceve.classList.remove('kasa-sars'), 700); } catch (e) { } } // uyarı açıkken oyun durur
       el.style.pointerEvents = 'auto'; el.addEventListener('pointerdown', () => { if (kart === el) kapat(); }); // dokununca hemen kapanır, oyun sürer
       if (demo && OKBTN[id]) okGoster(OKBTN[id], 9000);
       try { muzikMotoru.titret([30, 40, 30]); } catch (e) { if (window.hataKaydi) hataKaydi(e); }
@@ -320,7 +321,7 @@
         const kare = () => { if (kart !== el) return; const t = ((performance.now() - t0) / 1000) % SURE; try { fn(x, t); } catch (e) { if (window.hataKaydi) hataKaydi(e); } raf = requestAnimationFrame(kare); };
         raf = requestAnimationFrame(kare);
       }
-      clearTimeout(zam); zam = setTimeout(kapat, demo ? Math.round(SUREDEMO[id] * 1000 + 200) : 2600);
+      clearTimeout(zam); zam = setTimeout(kapat, demo ? Math.round(SUREDEMO[id] * 1000 + 200) : kisa ? 1600 : 2600);
       return true;
     } catch (e) { if (window.hataKaydi) hataKaydi(e); return false; }
   }
