@@ -20,7 +20,7 @@
   const hsl = (h, sa, l, a) => 'hsla(' + Math.round(h) + ',' + Math.round(sa * 100) + '%,' + Math.round(Math.max(0, Math.min(1, l)) * 100) + '%,' + (a == null ? 1 : a) + ')';
   const tonu = rgb => { const [r, g, b] = rgb.map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return 220; let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; return h < 0 ? h + 360 : h; };
   /* Görünüm (tema): blok renklerini DOĞRUDAN çizimde değiştirir (CSS filtre iPhone'da güvenilmez). Neon: canlı/parlak, Buz: soğuk mavi, Kristal: keskin doygun. */
-  window.__temaParam = function () { const t = (v3.kuf && v3.kuf.tema) || ''; if (!t) return null; if (t.indexOf('hue-rotate(70') === 0) return { dh: 70, sa: .2, l: .04 }; if (t.indexOf('hue-rotate(150') === 0) return { dh: 150, buz: 1, sa: .02, l: .08 }; return { dh: 0, sa: .22, l: -.03 }; };
+  window.__temaParam = function () { const t = (v3.kuf && v3.kuf.tema) || ''; if (!t) return null; if (t.indexOf('hue-rotate(70') === 0) return { id: 'neon', dh: 70, sa: .2, l: .04 }; if (t.indexOf('hue-rotate(150') === 0) return { id: 'buz', dh: 150, buz: 1, sa: .02, l: .08 }; return { id: 'kr', dh: 0, sa: .22, l: -.03 }; };
   kristalTasCiz = function (ctx, x, y, boyut, el, alfa = 1) { // v4 "tok mücevher": doygun koyu renk + eğimli çerçeve + ışıklı plaka + beyaz simge
     const def = ELEMENTLER[el] || ELEMENTLER.O, p = 1.3, bx = x + p, by = y + p, bs = Math.max(4, boyut - p * 2), r = Math.max(3, bs * .2);
     const tm = window.__temaParam ? __temaParam() : null;
@@ -63,6 +63,34 @@
     if (bs >= 22) { const sx = bx + bs * .8, sy = by + bs * .2, u = bs * .07; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.moveTo(sx, sy - u * 1.7); ctx.quadraticCurveTo(sx, sy, sx + u * 1.7, sy); ctx.quadraticCurveTo(sx, sy, sx, sy + u * 1.7); ctx.quadraticCurveTo(sx, sy, sx - u * 1.7, sy); ctx.quadraticCurveTo(sx, sy, sx, sy - u * 1.7); ctx.fill(); }
     ctx.restore();
   };
+  { const _k17 = kristalTasCiz;
+    kristalTasCiz = function (ctx, x, y, boyut, el, alfa = 1) {
+      _k17.apply(this, arguments);
+      const tm = window.__temaParam ? __temaParam() : null; if (!tm || boyut < 12) return;
+      const p = 1.3, bx = x + p, by = y + p, bs = Math.max(4, boyut - p * 2), r = Math.max(3, bs * .2);
+      ctx.save(); ctx.globalAlpha = alfa;
+      const yol = (a, b, w, h, rr) => { ctx.beginPath(); ctx.roundRect(a, b, w, h, rr); };
+      if (tm.id === 'neon') {                    // parlak neon tüp çerçeve + dış ışıma
+        ctx.shadowColor = '#22f0ff'; ctx.shadowBlur = bs * .35; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = Math.max(1.5, bs * .07); yol(bx + 1, by + 1, bs - 2, bs - 2, r); ctx.stroke();
+        ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,60,230,.85)'; ctx.lineWidth = Math.max(1, bs * .035); yol(bx + bs * .1, by + bs * .1, bs * .8, bs * .8, r * .7); ctx.stroke();
+      } else if (tm.id === 'buz') {              // buzlanma: beyaz kırağı + kristal çatlak çizgileri
+        const g = ctx.createLinearGradient(bx, by, bx, by + bs); g.addColorStop(0, 'rgba(235,250,255,.55)'); g.addColorStop(.45, 'rgba(180,225,255,.12)'); g.addColorStop(1, 'rgba(255,255,255,.28)');
+        ctx.fillStyle = g; yol(bx, by, bs, bs, r); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = Math.max(1, bs * .035); ctx.beginPath(); ctx.moveTo(bx + bs * .12, by + bs * .88); ctx.lineTo(bx + bs * .4, by + bs * .6); ctx.lineTo(bx + bs * .34, by + bs * .5); ctx.moveTo(bx + bs * .8, by + bs * .2); ctx.lineTo(bx + bs * .62, by + bs * .38); ctx.stroke();
+        ctx.strokeStyle = 'rgba(200,240,255,.95)'; ctx.lineWidth = Math.max(1.5, bs * .06); yol(bx + .8, by + .8, bs - 1.6, bs - 1.6, r); ctx.stroke();
+      } else {                                   // kristal: kesik mücevher yüzeyleri + altın-beyaz kenar
+        ctx.save(); yol(bx, by, bs, bs, r); ctx.clip();
+        ctx.fillStyle = 'rgba(255,255,255,.30)'; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + bs, by); ctx.lineTo(bx + bs * .5, by + bs * .5); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(0,0,30,.28)'; ctx.beginPath(); ctx.moveTo(bx, by + bs); ctx.lineTo(bx + bs, by + bs); ctx.lineTo(bx + bs * .5, by + bs * .5); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bs); ctx.lineTo(bx + bs * .5, by + bs * .5); ctx.closePath(); ctx.fill();
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(255,236,170,.95)'; ctx.lineWidth = Math.max(1.4, bs * .06); yol(bx + .8, by + .8, bs - 1.6, bs - 1.6, r); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx + 1, by + 1); ctx.lineTo(bx + bs * .5, by + bs * .5); ctx.lineTo(bx + bs - 1, by + 1); ctx.moveTo(bx + bs * .5, by + bs * .5); ctx.lineTo(bx + bs * .5, by + bs - 1); ctx.stroke();
+      }
+      ctx.restore();
+    };
+  }
+
   /* HTML'deki element kutuları (hedef çipleri, tepkime/harita/kutlama listeleri) oyundaki blokla AYNI görünsün: aynı çizim, resim olarak. */
   const blokOnb = new Map(); let blokStilEl = null;
   const blokCssYaz = () => { if (!blokStilEl) { blokStilEl = document.createElement('style'); blokStilEl.id = 'blokResimleri'; document.head.appendChild(blokStilEl); } blokStilEl.textContent = ':root{' + [...blokOnb].map(([k, u]) => '--bk-' + k + ':url(' + u + ')').join(';') + '}'; };

@@ -166,10 +166,34 @@
     if (A.pisir) { x.fillStyle = 'rgba(255,255,255,.65)'; for (let i = 0; i < 4; i++) { const r = ((t * .8 + i / 4) % 1); x.globalAlpha = 1 - r; x.beginPath(); x.arc(M.x + 22 + Math.sin(t * 2 + i) * 6, M.y + 4 - r * 40, 4 + r * 6, 0, 7); x.fill(); } x.globalAlpha = 1; }
     rect(x, '#2a2230', M.x + 5, M.y + 38, 36, 42, 3); rect(x, '#2a2230', M.x + 45, M.y + 38, 36, 42, 3); rect(x, '#c9a15a', M.x + 38, M.y + 52, 3, 10, 1); rect(x, '#c9a15a', M.x + 45, M.y + 52, 3, 10, 1);
     { const fk = fircaDoku(); x.beginPath(); x.rect(M.x - 3, M.y + 22, M.w + 6, 9); dokuBindir(x, fk, .8, 'overlay'); x.beginPath(); x.rect(M.x + 8, M.y + 10, 44, 12); dokuBindir(x, fk, .5, 'overlay'); x.beginPath(); x.rect(M.x + 5, M.y + 38, 36, 42); dokuBindir(x, fk, .35, 'overlay'); x.beginPath(); x.rect(M.x + 45, M.y + 38, 36, 42); dokuBindir(x, fk, .35, 'overlay'); rect(x, 'rgba(255,255,255,.28)', M.x - 3, M.y + 22, M.w + 6, 1.5, 1); }
-    // yatak (zeminde): çerçeve, yatak, yastık, battaniye
-    const Y = L.yatak, uy = A.uyku || A.yatakta; golge(x, 76, 384, 78, 8, .34); rect(x, '#4b3220', 8, 326, 132, 50, 6); rect(x, '#3a2616', 8, 366, 132, 10, 4); rect(x, '#4b3220', 6, 296, 12, 82, 4); rect(x, '#5a3b26', 128, 316, 12, 60, 4);
-    rect(x, '#efe9db', 15, 314, 114, 48, 10); rect(x, lux ? '#b43d3d' : '#6a8fb8', 52, 318, 78, 44, 9); rect(x, 'rgba(255,255,255,.14)', 52, 318, 78, 8, 5); x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(52, 326); x.lineTo(130, 326); x.stroke(); rect(x, '#f7f1e4', 20, 318, 32, 20, 8);
-    if (uy) { rect(x, '#e8c9a0', 28, 321, 15, 14, 7); rect(x, lux ? '#a63232' : '#557aa6', 40, 326, 90, 38, 10); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 308 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
+    // yatak (zeminde): ahşap çerçeve + başlık, çarşaflı şilte, kapitone yorgan, iki yastık, katlı çarşaf kenarı
+    const Y = L.yatak, uy = A.uyku || A.yatakta, yg = (x0, y0, x1, y1, st) => { const g = x.createLinearGradient(x0, y0, x1, y1); st.forEach((c, i) => g.addColorStop(i / (st.length - 1), c)); return g; };
+    const yol = (pts, f) => { x.fillStyle = f; x.beginPath(); x.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) x.lineTo(pts[i], pts[i + 1]); x.closePath(); x.fill(); };
+    const yor1 = lux ? ['#d85a5a', '#b43d3d', '#8a2a2a'] : ['#86a9d1', '#6a8fb8', '#4f7299'], yor2 = lux ? '#7a2222' : '#456a94';
+    golge(x, 76, 389, 84, 9, .42);
+    rect(x, '#2a190d', 13, 374, 9, 14, 2); rect(x, '#2a190d', 124, 374, 9, 14, 2);                                                   // ayaklar
+    rect(x, yg(0, 358, 0, 384, ['#7a5233', '#5a3b26', '#3b2615']), 8, 358, 132, 24, 5);                                              // ön pervaz (ahşap)
+    { x.beginPath(); x.roundRect(8, 358, 132, 24, 5); dokuBindir(x, ahsapDoku(), .55, 'overlay'); }
+    rect(x, 'rgba(255,255,255,.22)', 10, 359, 128, 2, 1); rect(x, 'rgba(0,0,0,.28)', 12, 378, 124, 3, 1);
+    rect(x, '#3d2817', 8, 352, 7, 30, 3); rect(x, '#3d2817', 133, 352, 7, 30, 3);                                                    // yan direkler
+    rect(x, yg(4, 0, 22, 0, ['#8a5f3b', '#5a3b26', '#3f2918']), 3, 282, 17, 104, 6);                                                 // yüksek başlık
+    { x.beginPath(); x.roundRect(3, 282, 17, 104, 6); dokuBindir(x, ahsapDoku(), .6, 'overlay'); }
+    rect(x, 'rgba(0,0,0,.25)', 7, 292, 9, 82, 3); rect(x, 'rgba(255,255,255,.2)', 4, 283, 15, 2.2, 1);
+    yol([20, 318, 131, 318, 139, 358, 14, 358], yg(0, 318, 0, 358, ['#fbf7ec', '#ece5d3']));                                         // şilte üstü (çarşaf)
+    rect(x, yg(0, 350, 0, 366, ['#e6dfcd', '#bdb4a0']), 14, 352, 126, 14, 6);                                                        // şilte ön kenarı
+    x.save(); x.beginPath(); x.rect(14, 318, 126, 40); x.clip(); x.strokeStyle = 'rgba(120,105,80,.16)'; x.lineWidth = 1; [[28, 318, 24, 358], [46, 318, 42, 358]].forEach(l => { x.beginPath(); x.moveTo(l[0], l[1]); x.lineTo(l[2], l[3]); x.stroke(); }); x.restore();
+    const br = uy ? Math.sin(t * 1.6) * 1.2 : 0;                                                                                       // uyurken nefes
+    yol([54, 316 - br, 130, 316 - br, 139, 360, 46, 360], yg(0, 316, 0, 360, yor1));                                                 // yorgan
+    rect(x, yor2, 46, 356, 94, 13, 6);                                                                                                // yorgan sarkıtı
+    x.save(); x.beginPath(); x.moveTo(54, 316 - br); x.lineTo(130, 316 - br); x.lineTo(139, 360); x.lineTo(46, 360); x.closePath(); x.clip();
+    x.strokeStyle = 'rgba(0,0,0,.14)'; x.lineWidth = 1.1; x.setLineDash([3, 2.5]); for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(54 + i * 21, 316); x.lineTo(46 + i * 24, 360); x.stroke(); } for (let j = 1; j < 3; j++) { x.beginPath(); x.moveTo(48, 316 + j * 14); x.lineTo(138, 316 + j * 14); x.stroke(); } x.setLineDash([]);
+    x.fillStyle = 'rgba(255,255,255,.2)'; x.beginPath(); x.moveTo(54, 316); x.lineTo(92, 316); x.lineTo(76, 360); x.lineTo(46, 360); x.closePath(); x.fill();
+    x.restore();
+    yol([52, 316 - br, 131, 316 - br, 132, 326 - br, 51, 326 - br], yg(0, 316, 0, 326, ['#fffdf6', '#e9e2cf']));                       // katlanmış çarşaf kenarı
+    rect(x, 'rgba(0,0,0,.18)', 51, 325 - br, 81, 1.6, 1);
+    const yas = (px, py) => { rect(x, 'rgba(0,0,0,.22)', px + 1.5, py + 3, 33, 17, 8); rect(x, yg(px, py, px + 8, py + 18, ['#ffffff', '#ebe4d2']), px, py, 33, 17, 8); x.strokeStyle = 'rgba(110,95,70,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(px + 6, py + 8.5); x.quadraticCurveTo(px + 16, py + 12, px + 28, py + 8.5); x.stroke(); rect(x, 'rgba(255,255,255,.7)', px + 4, py + 2, 22, 2.4, 1.2); };
+    yas(20, 320); yas(20, 339);                                                                                                         // iki yastık
+    if (uy) { rect(x, '#e8c9a0', 27, 323, 15, 14, 7); rect(x, '#3b2a1a', 27, 322, 15, 6, 3); rect(x, yg(0, 322, 0, 362, yor1), 40, 322 - br, 99, 38, 10); rect(x, yor2, 40, 356, 99, 8, 5); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 308 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
     // avatar ve laboratuvar tezgâhı (derinlik sırası)
     const avCiz = () => { if (uy) return; const a = A.av, sc = 1 + (a.y - 264) / 128 * .3; golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3); K.cizAvatar(x, K.S().avatar, a.x, a.y, sc, a.dir, a.yur, ts, !!A.pisir); };
     const lab = () => { const B = L.lab; golge(x, B.x + B.w / 2, 346, B.w * .6, 6, .3); rect(x, '#8a6a46', B.x, B.y + 40, B.w, 10, 3); rect(x, '#a07f58', B.x, B.y + 40, B.w, 3, 2); rect(x, '#5a3b26', B.x + 6, B.y + 50, 8, 40, 1); rect(x, '#5a3b26', B.x + B.w - 14, B.y + 50, 8, 40, 1); rect(x, '#4a3020', B.x + 8, B.y + 74, B.w - 16, 5, 1);

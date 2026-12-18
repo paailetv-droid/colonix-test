@@ -78,6 +78,8 @@
   const insaatDk = n => Math.max(2, Math.round(ZORLUK.ekonomi.insaatDk[Math.min(n, ZORLUK.ekonomi.insaatDk.length - 1)] * gezKat()));
   const hizlaAltin = ms => { const dk = Math.ceil(ms / 60000); return dk <= 0 ? 0 : Math.ceil(ZORLUK.ekonomi.hizK * Math.pow(dk, ZORLUK.ekonomi.hizUs)); };
   const ekipSayisi = () => 2 + (Object.values(S().gez).reduce((n, g) => n + g.plots.filter(p => p && p.born).length, 0) >= 4 ? 1 : 0);
+  const ISC = () => (ZORLUK.ekonomi && ZORLUK.ekonomi.iscilik) || 3;  // işçilik ücreti (altın) = malzeme × ISC: kolonide altına gerçek ihtiyaç (tasarim/ekonomi.md)
+  const ucretKur = (t, c) => Math.round(maliyet(t, c) * ISC()), ucretYuk = (t, lv) => Math.round(yukMal(t, lv) * ISC());
   const yukMal = (t, lv) => Math.round(YAPI[t].taban * UPK[lv + 1] * (S().avatar === 5 ? .9 : 1));
   const yukDk = lv => Math.round((DKS[lv] || 0) * gezKat());
   const toplamLv = gi => GZ(gi).plots.reduce((n, p) => n + (p && p.born ? lvOf(p) : 0), 0);
@@ -93,7 +95,7 @@
   const turDolu = t => !window.__kademeHepsi && turSay(t) >= turSinir();
   const bosHak = () => SIRA.filter(t => KA('yapi_' + t) && !turDolu(t)).length;
   const bosPlotAcik = i => { const g = GZ(S().cur).plots; let r = 0; for (let k = 0; k < i; k++) if (!g[k]) r++; return !g[i] && r < bosHak(); };
-  const yapilabilir = () => SIRA.filter(t => KA('yapi_' + t) && !turDolu(t) && bosVar() && S().depo[YAPI[t].kat] >= maliyet(t, sayi(t)));
+  const yapilabilir = () => SIRA.filter(t => KA('yapi_' + t) && !turDolu(t) && bosVar() && S().depo[YAPI[t].kat] >= maliyet(t, sayi(t)) && oyunDurumu.altin >= ucretKur(t, sayi(t)));
 
   /* ---------- renk ---------- */
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
@@ -562,9 +564,10 @@
     if (turDolu(t)) return toastGoster(`${y.ad}: bu gezegende zaten var. Yükseltmeyi dene.`, 'amber');
     if (i < 0) return toastGoster('Tüm arsalar dolu', 'amber');
     if (st.depo[y.kat] < mal) return toastGoster(`${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik. ${y.ipucu}.`, 'amber');
+    const ucK = ucretKur(t, c); if (oyunDurumu.altin < ucK) return toastGoster(`İşçilik ücreti için ${ucK - oyunDurumu.altin} altın eksik. Bölüm oyna ya da çiftlikten kazan.`, 'amber');
     if (ekipMesgul()) return toastGoster(`İnşaat ekibi meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır ya da bir bölüm oyna.`, 'amber');
     const nDolu = gez.plots.filter(Boolean).length;
-    st.depo[y.kat] -= mal; gez.plots[i] = { t, born: 0, yolda: 1, dk: Math.max(1, Math.round(insaatDk(nDolu) * (st.avatar === 3 ? .8 : 1))) }; st.ogr = 1; v3Yaz();
+    st.depo[y.kat] -= mal; oyunDurumu.altin -= ucK; try { hudYenile(); } catch (e) { hataKaydi(e); } gez.plots[i] = { t, born: 0, yolda: 1, dk: Math.max(1, Math.round(insaatDk(nDolu) * (st.avatar === 3 ? .8 : 1))) }; st.ogr = 1; v3Yaz();
     av.tx = POS[i].x; av.ty = POS[i].y + 14; av.hedefPlot = i; av.ins = 0; toastGoster(`${y.ad} inşaatı için yola çıkıldı (${fmtDk(gez.plots[i].dk)})`, 'emerald'); yenile();
   };
 
@@ -780,8 +783,9 @@
     if (p.hasar) return toastGoster('Önce yapıyı onar', 'amber');
     const y = YAPI[p.t], mal = yukMal(p.t, lv), dk = Math.round(yukDk(lv) * (st.avatar === 3 ? .8 : 1));
     if (st.depo[y.kat] < mal) return toastGoster(`${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik`, 'amber');
+    const ucY = ucretYuk(p.t, lv); if (oyunDurumu.altin < ucY) return toastGoster(`İşçilik ücreti için ${ucY - oyunDurumu.altin} altın eksik`, 'amber');
     if (dk > 0 && ekipMesgul()) return toastGoster(`İnşaat ekibi meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır ya da bir bölüm oyna.`, 'amber');
-    st.depo[y.kat] -= mal;
+    st.depo[y.kat] -= mal; oyunDurumu.altin -= ucY; try { hudYenile(); } catch (e) { hataKaydi(e); }
     if (dk <= 0) { p.lv = lv + 1; if (kolAcik() && +gi === view) patla(POS[i].x, POS[i].y); try { KM.stinger(2); } catch (e) { hataKaydi(e); } toastGoster(`${y.ad} Seviye ${p.lv} oldu`, 'emerald'); try { tamamKontrol(); avSoz('yuk'); KolSes.olay('yuk'); } catch (e) { hataKaydi(e); } }
     else { p.bitis = Date.now() + dk * 60000; toastGoster(`${y.ad} yükseltiliyor: ${dk} dk`, 'sky'); }
     v3Yaz(); yenile();
@@ -813,7 +817,7 @@
         alt = `<div class="kol-al"><button class="btn-sec" onclick="kolonHizla(${view},${i},'altin')">${IC.coin} ${c ? c + ' altın: bitir' : 'Ücretsiz bitir'}</button><button class="btn-ion" onclick="kolonHizla(${view},${i},'reklam')">${IC.ad} −15 dk</button></div>`;
       } else if (lv >= 5) sag = '<span class="sub" style="color:var(--sun);flex:none">En üst seviye</span>';
       else { const mal = yukMal(p.t, lv), dk = yukDk(lv), var_ = st.depo[y.kat], yeter = var_ >= mal, nok = yeter ? 0 : mal - var_;
-        sag = `<button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="${yeter ? '' : 'opacity:.7'}" onclick="kolonYukselt(${view},${i})"><span style="display:block;line-height:1.1">${yeter ? 'Yükselt' : 'Eksik'}</span><span style="display:block;font-size:11px;opacity:.85">${mal} ${kt.ad}${dk ? ' • ' + dk + ' dk' : ''}</span></button>`;
+        sag = `<button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="${yeter ? '' : 'opacity:.7'}" onclick="kolonYukselt(${view},${i})"><span style="display:block;line-height:1.1">${yeter ? 'Yükselt' : 'Eksik'}</span><span style="display:block;font-size:11px;opacity:.85">${mal} ${kt.ad} + ${ucretYuk(p.t, lv)} altın${dk ? ' • ' + dk + ' dk' : ''}</span></button>`;
         if (nok) alt = `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${nok} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${nok},'altin')">${IC.coin} ${nok * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${nok},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>`; }
       return `<div class="card kol-yapi" style="margin:0 0 8px"><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span>${pips}</span></div><div class="sub">Seviye ${lv} • ${y.perk(lv)}</div></div>${sag}${alt}</div>`;
     }
@@ -822,7 +826,7 @@
   let plotModal = null; // {tip:'bos'|'yapi', i}
   function yapiKarti(t, pi) {
     const st = S(), y = YAPI[t], c = sayi(t), mal = maliyet(t, c), var_ = st.depo[y.kat], yeter = var_ >= mal, kt = KAT[y.kat], noksan = yeter ? 0 : mal - var_;
-    return `<div class="card kol-yapi" style="margin:0 0 8px"><div class="kol-mini"><canvas width="112" height="112" data-t="${t}"></canvas></div><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span class="sub">${c ? c + ' adet' : ''}</span></div><div class="sub">${y.perk(c + 1)}</div><div class="sub" style="color:${kt.renk}">${y.ipucu}</div></div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="${yeter ? '' : 'opacity:.7'}" onclick="kolonKurPlot('${t}',${pi})"><span style="display:block;line-height:1.1">${yeter ? 'Kur' : 'Eksik'}</span><span style="display:block;font-size:11px;opacity:.85">${mal} ${kt.ad}</span></button><div class="sub" style="width:100%;margin-top:2px">⏱ İnşaat süresi: ${fmtDk(Math.max(1, Math.round(insaatDk(GZ(S().cur).plots.filter(Boolean).length) * (st.avatar === 3 ? .8 : 1))))}</div>${noksan ? `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${noksan} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${noksan},'altin')">${IC.coin} ${noksan * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${noksan},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>` : ''}</div>`;
+    return `<div class="card kol-yapi" style="margin:0 0 8px"><div class="kol-mini"><canvas width="112" height="112" data-t="${t}"></canvas></div><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span class="sub">${c ? c + ' adet' : ''}</span></div><div class="sub">${y.perk(c + 1)}</div><div class="sub" style="color:${kt.renk}">${y.ipucu}</div></div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="${yeter ? '' : 'opacity:.7'}" onclick="kolonKurPlot('${t}',${pi})"><span style="display:block;line-height:1.1">${yeter ? 'Kur' : 'Eksik'}</span><span style="display:block;font-size:11px;opacity:.85">${mal} ${kt.ad} + ${ucretKur(t, c)} altın</span></button><div class="sub" style="width:100%;margin-top:2px">⏱ İnşaat süresi: ${fmtDk(Math.max(1, Math.round(insaatDk(GZ(S().cur).plots.filter(Boolean).length) * (st.avatar === 3 ? .8 : 1))))}</div>${noksan ? `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${noksan} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${noksan},'altin')">${IC.coin} ${noksan * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${noksan},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>` : ''}</div>`;
   }
   const siradakiYapi = () => SIRA.map(t => [t, ZORLUK.kilit['yapi_' + t]]).filter(a => a[1] && !KA('yapi_' + a[0])).sort((a, b) => a[1] - b[1])[0];
   const ekipBanner = () => { const n = aktifInsaat(), e = ekipSayisi(); return `<div class="sub" style="margin:4px 0 8px;color:${n >= e ? '#fca5a5' : '#86efac'}">🔨 İnşaat ekibi: ${n}/${e} çalışıyor${n >= e ? ' • yeni iş için birini hızlandır ya da bir bölüm oyna (her bölüm inşaatları kısaltır)' : ''}</div>`; };
