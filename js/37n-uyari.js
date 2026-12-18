@@ -94,7 +94,7 @@
 
   /* =================== BÜYÜK UYARI + SİMÜLASYON =================== */
   const RENK = { tavan: '#a78bfa', meteor: '#fbbf24', yabanci: '#fb923c', sera: '#f87171', seraKalkan: '#f87171', ruzgar: '#67e8f9', sis: '#cbd5e1', tas: '#d6d3d1', karaDelik: '#a78bfa' };
-  const MET = { tavan: ['TAVAN YAKLAŞIYOR!', 'Kara Delik’e bas, yığına bırak'], meteor: ['METEOR GELİYOR!', 'Kalkan’a bas'], yabanci: ['YABANCI ELEMENT!', 'Fırlat’a bas'], sera: ['SERA BOZULUYOR!', 'Yabancıyı Fırlat’la at'], seraKalkan: ['SERA ÇÖKÜYOR!', 'Kalkan’a bas'], ruzgar: ['RÜZGÂR ESİYOR!', 'Parça yana kayar, düzelt'], sis: ['SİS ÇÖKTÜ!', 'Sıradaki parça gizli'], tas: ['TAŞ GELDİ!', 'Satırı doldur, taş kırılır'], karaDelik: ['KARA DELİK AÇILDI!', 'Düğmeye bas, yığına bırak'] };
+  const MET = { tavan: ['TAVAN YAKLAŞIYOR!', 'Kara Delik’e bas, yığına bırak'], meteor: ['METEOR GELİYOR!', 'Kalkan’a bas'], yabanci: ['YABANCI ELEMENT!', 'Çift dokun ya da Fırlat’a bas'], sera: ['SERA BOZULUYOR!', 'Yabancıyı çift dokun ya da Fırlat’la at'], seraKalkan: ['SERA ÇÖKÜYOR!', 'Kalkan’a bas'], ruzgar: ['RÜZGÂR ESİYOR!', 'Parça yana kayar, düzelt'], sis: ['SİS ÇÖKTÜ!', 'Sıradaki parça gizli'], tas: ['TAŞ GELDİ!', 'Satırı doldur, taş kırılır'], karaDelik: ['KARA DELİK AÇILDI!', 'Düğmeye bas, yığına bırak'] };
   const ONEM = { meteor: 3, tavan: 2, yabanci: 1, sera: 1, seraKalkan: 1, ruzgar: 1, sis: 1, tas: 1, karaDelik: 1 };
   const SUREDEMO = { tavan: 5.4, meteor: 4.0, yabanci: 4.2, sera: 4.6, seraKalkan: 4.4, ruzgar: 4.4, sis: 4.2, tas: 4.6, karaDelik: 5.4 };
   const st = document.createElement('style');

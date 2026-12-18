@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   const IP = {
-    yabanci: { m: 'Yabancı element! Fırlat’a bas.', btn: 'btnFirlat' },
+    yabanci: { m: 'Yabancı element! Çift dokun ya da Fırlat’a bas.', btn: 'btnFirlat' },
     sera: { m: 'Yabancı yığılırsa sera bozulur. Fırlat!', btn: 'btnFirlat' },
     meteor: { m: 'Meteor geliyor! Kalkana dokun.', btn: 'btnKalkan' },
     karaDelik: { m: 'Kara delik: 6×6 alanı yutar.', btn: 'btnKaraDelik' },
