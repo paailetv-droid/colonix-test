@@ -2,6 +2,12 @@
    Klasik betik: tüm js/*.js dosyaları index.html'deki sırayla TEK ortak kapsamda çalışır (modül değil). */
   /* ===== KOZMOS TETRİS v3 YAMASI ===== */
 const TABLO = "H Hidrojen,He Helyum,Li Lityum,Be Berilyum,B Bor,C Karbon,N Azot,O Oksijen,F Flor,Ne Neon,Na Sodyum,Mg Magnezyum,Al Alüminyum,Si Silisyum,P Fosfor,S Kükürt,Cl Klor,Ar Argon,K Potasyum,Ca Kalsiyum,Sc Skandiyum,Ti Titanyum,V Vanadyum,Cr Krom,Mn Mangan,Fe Demir,Co Kobalt,Ni Nikel,Cu Bakır,Zn Çinko,Ga Galyum,Ge Germanyum,As Arsenik,Se Selenyum,Br Brom,Kr Kripton,Rb Rubidyum,Sr Stronsiyum,Y İtriyum,Zr Zirkonyum,Nb Niyobyum,Mo Molibden,Tc Teknesyum,Ru Rutenyum,Rh Rodyum,Pd Paladyum,Ag Gümüş,Cd Kadmiyum,In İndiyum,Sn Kalay,Sb Antimon,Te Tellür,I İyot,Xe Ksenon,Cs Sezyum,Ba Baryum,La Lantan,Ce Seryum,Pr Praseodim,Nd Neodim,Pm Prometyum,Sm Samaryum,Eu Evropiyum,Gd Gadolinyum,Tb Terbiyum,Dy Disprosyum,Ho Holmiyum,Er Erbiyum,Tm Tulyum,Yb İterbiyum,Lu Lütesyum,Hf Hafniyum,Ta Tantal,W Tungsten,Re Renyum,Os Osmiyum,Ir İridyum,Pt Platin,Au Altın,Hg Cıva,Tl Talyum,Pb Kurşun,Bi Bizmut,Po Polonyum,At Astatin,Rn Radon,Fr Fransiyum,Ra Radyum,Ac Aktinyum,Th Toryum,Pa Protaktinyum,U Uranyum,Np Neptünyum,Pu Plütonyum,Am Amerisyum,Cm Küriyum,Bk Berkelyum,Cf Kaliforniyum,Es Aynştaynyum,Fm Fermiyum,Md Mendelevyum,No Nobelyum,Lr Lavrensiyum,Rf Rutherfordyum,Db Dubniyum,Sg Seaborgiyum,Bh Bohriyum,Hs Hassiyum,Mt Meitneriyum,Ds Darmstadtiyum,Rg Röntgenyum,Cn Kopernikyum,Nh Nihonyum,Fl Flerovyum,Mc Moskovyum,Lv Livermoryum,Ts Tennesin,Og Oganesson".split(',').map(s => s.split(' '));
+/* 119–393: kozmik elementler (IUPAC sistematik adlandırma: Uue, Ubn … Tet). Gerçek tablo 118'dir; ilk 118 gerçek, kalanı oyuna özgü koleksiyon hedefidir. */
+{ const K = ['nil', 'un', 'bi', 'tri', 'quad', 'pent', 'hex', 'sept', 'oct', 'enn'], Sm = 'nubtqpsohe'.split(''); const Sm2 = ['n', 'u', 'b', 't', 'q', 'p', 'h', 's', 'o', 'e'];
+  const var1 = new Set(TABLO.map(t => t[0]));
+  for (let z = 119; z <= 393; z++) { const d = String(z).split('').map(Number); let ad = d.map(i => K[i]).join('').replace(/ii/g, 'i').replace(/nn(?=nil)/g, 'nn'); ad = ad.charAt(0).toUpperCase() + ad.slice(1) + 'ium'; const sim = d.map(i => Sm2[i]).join(''); const S = sim.charAt(0).toUpperCase() + sim.slice(1); if (!var1.has(S)) { var1.add(S); TABLO.push([S, ad]); } }
+}
+const GERCEK_EL_SAYI = 118;
 function hslHex(h, s, l) { s /= 100; l /= 100; const a = s * Math.min(l, 1 - l); const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); }
 TABLO.forEach(([sim, ad], i) => {
   if (ELEMENTLER[sim]) return;
@@ -9,6 +15,7 @@ TABLO.forEach(([sim, ad], i) => {
   ELEMENTLER[sim] = { simge: sim, ad, ust: hslHex(h, 90, 76), orta: hslHex(h, 78, 46), alt: hslHex(h, 72, 22), yazi: '#ffffff' };
 });
 const TUM_EL = TABLO.map(t => t[0]);
+const GERCEK_EL = TUM_EL.slice(0, GERCEK_EL_SAYI);
 
 /* Kalıcı veri */
 const V3 = 'kozmos_v3';
@@ -66,7 +73,7 @@ baslatKanca('ek-esyalar-ve-kesif', _basla => function () {
   d.tutulan = null; d.tutKilit = false; tutGuncelle();
   d.kalanSure += v3.ek.sure; // Kalkan/Kara Delik envanteri artık bölüm başında eklenmez (sabit başlangıç); biten hakkın yerine envanterden kullanılır
   v3.ek.sure = 0;
-  aktifGezegenVeHedefleriAl().gezegen.hedefCifti.forEach(e => { if (!v3.kesif.includes(e)) v3.kesif.push(e); });
+  aktifGezegenVeHedefleriAl().gezegen.hedefCifti.forEach(e => { if (!window.__duel && !v3.kesif.includes(e)) v3.kesif.push(e); });
   v3Yaz(); hudYenile();
 });
 
@@ -167,7 +174,7 @@ function menuKur() {
 }
 function menuYenileCekirdek() {
   const set = (i, v) => { const e = document.getElementById(i); if (e) e.textContent = v; };
-  set('mAltin', oyunDurumu.altin.toLocaleString('tr')); set('mEl', v3.kesif.length + '/118'); set('splashBolum', oyunDurumu.bolumNo);
+  set('mAltin', oyunDurumu.altin.toLocaleString('tr')); set('mEl', v3.kesif.length + '/' + TUM_EL.length); set('splashBolum', oyunDurumu.bolumNo);
   set('mCarpan', 'x' + carpanAl()); set('mSira', '#' + siraNo(oyunDurumu.bolumNo, v3.puan));
 }
 /* ---- Ana sayfa/menü yenileme ----
@@ -193,7 +200,7 @@ function navCekirdek(k) {
       kart(ls.map((x, i) => `<div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:10px;font-weight:800;${x.ben ? 'background:#f59e0b;color:#1c1003' : ''}"><span>#${i + 1} ${x.ad}</span><span>${x.p}</span></div>`).join('')) +
       `<button class="lingo-btn lingo-yesil w-full py-3 rounded-2xl font-display font-black" onclick="oynaBasla()">HEMEN OYNA</button>`;
   } else if (k === 'element') {
-    h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">🧊 Element Koleksiyonu ${v3.kesif.length}/118</h2><p style="text-align:center;font-size:11px;color:#fde68a">Oynadıkça yeni elementler keşfedilir.</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px">${TUM_EL.map(s => { const a = v3.kesif.includes(s), e = ELEMENTLER[s]; return `<div title="${e.ad}" style="aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 14px Inter;background:${a ? `linear-gradient(180deg,${e.ust},${e.orta})` : '#1f1b3a'};color:${a ? '#fff' : '#4b4675'}">${s}<small style="font-size:7px">${a ? e.ad.slice(0, 7) : '?'}</small></div>`; }).join('')}</div>`;
+    h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">🧊 Element Koleksiyonu ${v3.kesif.length}/${TUM_EL.length}</h2><p style="text-align:center;font-size:11px;color:#fde68a">Oynadıkça yeni elementler keşfedilir.</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px">${TUM_EL.map(s => { const a = v3.kesif.includes(s), e = ELEMENTLER[s]; return `<div title="${e.ad}" style="aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 14px Inter;background:${a ? `linear-gradient(180deg,${e.ust},${e.orta})` : '#1f1b3a'};color:${a ? '#fff' : '#4b4675'}">${s}<small style="font-size:7px">${a ? e.ad.slice(0, 7) : '?'}</small></div>`; }).join('')}</div>`;
   } else {
     const it = [['🛡 Kalkan +1', 80, 'kalkan', 1], ['🕳 Kara Delik +1', 120, 'kara', 1], ['⏱ +30 sn', 60, 'sure', 30]];
     h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">🛒 Mağaza</h2><p style="text-align:center;color:#fcd34d;font-weight:800">✦ ${oyunDurumu.altin} Altın</p>` + it.map(([a, f, key, m]) => kart(`<div style="display:flex;justify-content:space-between;align-items:center;font-weight:800">${a}<button class="lingo-btn lingo-altin" style="padding:6px 14px;border-radius:12px;font-weight:900" onclick="satinAl('${key}',${f},${m})">✦ ${f}</button></div><small>Sonraki bölümde geçerli</small>`)).join('') + kart('<b>Pro İpuçları</b><br><small>• Hold (⇄ TUT / C): uygun olmayan parçayı sakla.<br>• Karanlık madde izi: parçanın nereye düşeceğini gösterir.<br>• Düz yüzey bırak, boşluk kalmasın.<br>• Sonraki parçaya bakıp 2 hamle önceden planla.<br>• Hedef elementleri aynı satır/sütunda topla.<br>• Zaman azalırken hızlı bırak (Space).</small>');

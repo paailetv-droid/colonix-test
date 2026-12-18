@@ -141,7 +141,7 @@
   /* ---------- Paylaş ---------- */
   window.v11Paylas = async function () {
     let ad = 'Kepler-452b'; try { ad = aktifGezegenVeHedefleriAl().gezegen.ad; } catch (e) { hataKaydi(e); }
-    const txt = `ColoniX'te ${v3.kesif.length}/118 elementi keşfettim ve ${ad} gezegeninde yaşam başlattım. Sen kaç elemente ulaşabilirsin?`;
+    const txt = `ColoniX'te ${v3.kesif.length}/${TUM_EL.length} elementi keşfettim ve ${ad} gezegeninde yaşam başlattım. Sen kaç elemente ulaşabilirsin?`;
     try { if (navigator.share) { await navigator.share({ title: 'ColoniX', text: txt, url: location.href.split('#')[0] }); return; } } catch (e) { return; }
     try { await navigator.clipboard.writeText(txt); toastGoster('Paylaşım metni kopyalandı'); } catch (e) { toastGoster(txt); }
   };

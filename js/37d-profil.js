@@ -33,7 +33,7 @@
       <div style="display:flex;gap:8px;width:100%;max-width:340px"><input id="pfAd" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false" value="${(v3.ad || '').replace(/"/g, '')}" style="flex:1;min-width:0;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:#fff;font-weight:700"><button class="lingo-btn lingo-yesil font-display" style="padding:0 16px;border-radius:14px;font-weight:900" onclick="profilAdKaydet()">Kaydet</button></div>
       <div id="pfHata" style="color:#fb7185;font-size:12px;min-height:16px">${hata || ''}</div></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
-        ${k('🧪 Keşfedilen element', n + '/118')}${k('🏆 Rekor puan', st.rekPuan || 0)}${k('🪐 En yüksek bölüm', st.rekBolum || 1)}${k('🔥 En uzun kombo', 'x' + (st.rekKombo || 0))}
+        ${k('🧪 Keşfedilen element', n + '/' + TUM_EL.length)}${k('🏆 Rekor puan', st.rekPuan || 0)}${k('🪐 En yüksek bölüm', st.rekBolum || 1)}${k('🔥 En uzun kombo', 'x' + (st.rekKombo || 0))}
         ${k('🎮 Oynanan oyun', st.oyun || 0)}${k('✅ Kazanılan', st.kazan || 0)}${k('⏱ Toplam süre', dk(st.sn || 0))}${k('🪙 Altın', (oyunDurumu.altin || 0).toLocaleString('tr'))}
         ${k('🏗 Koloni yapısı', plotSay())}${k('🌊 Keşfedilen canlı', canSay())}</div>
       <div style="display:flex;gap:8px;margin-top:12px"><button class="btn-sec" style="flex:1;height:44px" onclick="profilKapat();istatAc()">📊 Tüm istatistikler</button><button class="btn-sec" style="flex:1;height:44px" onclick="profilKapat()">Kapat</button></div>`;

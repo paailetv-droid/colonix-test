@@ -104,7 +104,7 @@ function kuflariUygula() {
   MA.pk = u; if (MA.acik) { maHazirla('menu'); maHazirla('oyun'); MA.menu.pk = MA.oyun.pk = u; maKilit(); }
 }
 function kutuAc() {
-  const kal = TUM_EL.filter(e => !v3.kesif.includes(e)); if (!kal.length) return toastGoster('Tüm elementleri keşfettin! 🎉');
+  let kal = GERCEK_EL.filter(e => !v3.kesif.includes(e)); if (!kal.length) kal = TUM_EL.filter(e => !v3.kesif.includes(e)); if (!kal.length) return toastGoster('Tüm elementleri keşfettin! 🎉');
   if (oyunDurumu.altin < 200) return toastGoster(`Yetersiz altın: ${200 - oyunDurumu.altin} altın eksik`, 'rose');
   oyunDurumu.altin -= 200; const e = kal[Math.floor(Math.random() * kal.length)]; v3.kesif.push(e); toastGoster(`🧪 Yeni element: ${ELEMENTLER[e].ad} (${e})!`); kaydet(); navGit('magaza');
 }
@@ -120,7 +120,7 @@ navRota('magaza', function (k) { // Mağaza paneli (v11 'Özel teklifler' eklent
     baslik('🆓 Altın Kazan') + sat(`🎁 Günlük Ödül (seri ${v3.seri.n})`, '7 günlük seri: 20 → 150 altın', bt(seriBugun ? '✓ Alındı' : 'AL', 'gunlukOdul()')) + sat('🎬 Reklam İzle', `+${gecisAktif() ? 100 : 50} altın • bugün ${v3.rek.t === bugunStr() ? v3.rek.n : 0}/5`, bt('İZLE', 'reklamIzle()')) +
     baslik('⚡ Güçlendiriciler') + GUC.map(([a, f, key, m, n]) => sat(a, `${n}${v3.ek[key] ? ' • Sende: ' + v3.ek[key] : ''}`, bt('🪙 ' + f, `satinAl('${key}',${f},${m})`))).join('') +
     baslik('🎨 Görünümler') + GOR.map((g, i) => { const sh = v3.sahip.includes(g[1]), ak = v3.kuf[g[0]] === g[3]; const ACK = ['Bloklar parlak neon renklere döner', 'Bloklar soğuk, buz mavisi tonlarda görünür', 'Bloklar daha canlı ve keskin renkte görünür', 'Sıralama yolunda roketin UFO olur', 'Sıralama yolunda roketin kuyruklu yıldız olur', 'Menü ve oyun müziği "Olay Ufku" bestesine geçer'][i] || ''; const onz = g[0] === 'tema' ? `<span style="display:inline-flex;gap:3px;filter:${g[3]}" data-noemoji="1">${['#ef4444', '#22c55e', '#3b82f6'].map(c => `<i style="width:16px;height:16px;border-radius:4px;background:${c};display:block"></i>`).join('')}</span>` : g[0] === 'roket' ? `<span style="font-size:20px" data-noemoji="1">${g[3]}</span>` : ''; return sat(g[1], (onz ? onz + ' ' : '') + ACK + (sh ? (ak ? ' • ✓ Kullanımda' : ' • Sende') : ''), bt(sh ? (ak ? 'ÇIKAR' : 'KULLAN') : '🪙 ' + g[2], `esyaIslem(${i})`)); }).join('') +
-    baslik('🧪 Keşif') + sat('📦 Element Keşif Kutusu', `Kilitli bir elementi açar • ${v3.kesif.length}/118`, bt('🪙 200', 'kutuAc()')) +
+    baslik('🧪 Keşif') + sat('📦 Element Keşif Kutusu', `Kilitli bir elementi açar • ${v3.kesif.length}/${TUM_EL.length}`, bt('🪙 200', 'kutuAc()')) +
     kart(`<b>Mağaza ve gizlilik</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${bt('Satın alımları geri yükle', 'satinAlimlariGeriYukle()', 'lingo-yesil')}${bt('Reklam / gizlilik seçenekleri', 'gizlilikSecenekleri()', 'lingo-yesil')}</div>`) +
     kart('<b>Pro İpuçları</b><br><small>• Hold (⇄ TUT / C): uygun olmayan parçayı sakla.<br>• Karanlık madde izi parçanın düşeceği yeri gösterir.<br>• Düz yüzey bırak, boşluk kalmasın.<br>• Sonraki parçaya bakıp 2 hamle önceden planla.</small>');
   p.classList.replace('katman-kapali', 'katman-acik');
