@@ -24,7 +24,7 @@
       v3Yaz(); const b = $('kolBanner'); if (!b) return;
       if (!acik('koloni')) { b.innerHTML = `<div class="h2" style="margin:0 0 4px;font-size:16px">${t('Elementler saklandı', 'Elements stored')}</div><div class="sub">${t(`Koloni: Bölüm ${ZORLUK.kilit.koloni} bitince açılır.`, `Colony opens after Level ${ZORLUK.kilit.koloni}.`)}</div>`; b.style.display = 'block'; }
       if (yeni.length) {
-        b.insertAdjacentHTML('afterbegin', `<div data-noemoji="1" style="margin:0 0 8px;padding:8px 10px;border-radius:12px;border:2px solid #fde68a;background:rgba(253,230,138,.1)"><b style="color:#fde68a">${t('Yeni açıldı', 'Unlocked')}:</b> ${yeni.map(ad).join(', ')}</div>`);
+        b.insertAdjacentHTML('afterbegin', `<div data-noemoji="1" id="yeniAcildi" role="button" onclick="this.remove()" style="cursor:pointer;margin:0 0 8px;padding:8px 10px;border-radius:12px;border:2px solid #fde68a;background:rgba(253,230,138,.1)"><b style="color:#fde68a">${t('Yeni açıldı', 'Unlocked')}:</b> ${yeni.map(ad).join(', ')}</div>`);
         try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 40, 20]); } catch (e) { hataKaydi(e, 'kilit-ses'); }
         if (window.analitik) analitik('kilit_acildi', { bolum: v3.zirve, n: yeni.length });
         if (yeni.includes('koloni')) koloniAcildi();

@@ -18,6 +18,9 @@
     gezegen_h: { ad: 'Halkalı gezegen', bilgi: 'Buz ve kaya parçalarından oluşan halkalarla çevrili bir dünya.', k: 'Gezegen' },
     gezegen_o: { ad: 'Okyanus dünyası', bilgi: 'Yüzeyi suyla kaplı olabilecek bir gezegen. Yaşam için umut verici.', k: 'Gezegen' },
     karadelik: { ad: 'Kara delik', bilgi: 'Işığın bile kaçamadığı yer. Çevresindeki parlak halka, içine düşen maddenin ısınmasıdır.', k: 'Egzotik' },
+    ufo: { ad: 'UFO', bilgi: 'Bilinmeyen uçan cisim: ışıkları yanıp sönen, yön değiştiren bir disk. Kimin olduğu belli değil; teleskopa selam verir gibi dönüyor.', k: 'Uzay aracı' },
+    sonda: { ad: 'Uzay sondası', bilgi: 'Yıllar önce yola çıkmış, güneş panelli ve antenli bir keşif aracı. Hâlâ yavaşça sinyal gönderiyor.', k: 'Uzay aracı' },
+    karanlik_madde: { ad: 'Karanlık madde', bilgi: 'Evrenin yaklaşık %27’si. Işık yaymaz, görünmez; ama çekimiyle galaksileri bir arada tutar ve arkadaki ışığı büker. Mor sis onun haritası.', k: 'Egzotik' },
     sinyal: { ad: 'Bilinmeyen sinyal', bilgi: 'Her 119 saniyede bir yinelenen zayıf bir titreşim. Kaynağı belli değil. Vael bunu biliyor olabilir.', k: 'Egzotik' }
   };
   const SIRA = Object.keys(TUR);
@@ -35,7 +38,8 @@
     ['bulutsu_e', 'bulutsu_y', 'bulutsu_g'].forEach(t => ekle(t, 95 + r() * 40));
     ['yildiz_k', 'yildiz_m', 'yildiz_c', 'pulsar'].forEach(t => ekle(t, 20));
     ['gezegen_g', 'gezegen_h', 'gezegen_o'].forEach(t => ekle(t, 26 + r() * 10));
-    ekle('karadelik', 34); ekle('sinyal', 12);
+    ekle('karadelik', 34); ekle('sinyal', 12); ekle('ufo', 17); ekle('sonda', 15); ekle('karanlik_madde', 75); ekle('karanlik_madde', 62);
+    o.forEach(q => { if (q.tur === 'ufo' || q.tur === 'sonda') { q.bx = q.x; q.by = q.y; } });
     return o;
   }
 
@@ -105,6 +109,31 @@
     if (o.tur === 'gezegen_h') { x.save(); x.translate(px, py); x.rotate(-.35); x.strokeStyle = 'rgba(240,225,190,.7)'; x.lineWidth = rr * .28; x.beginPath(); x.ellipse(0, 0, rr * 2.1, rr * .55, 0, 0, Math.PI); x.stroke(); x.restore(); }
     if (o.tur === 'gezegen_o') { x.strokeStyle = 'rgba(140,200,255,.35)'; x.lineWidth = rr * .09; x.beginPath(); x.arc(px, py, rr * 1.04, 0, 7); x.stroke(); }
   }
+  function ufoCiz(x, px, py, r, t, faz, yakin) {
+    const e = Math.sin(t / 900 + faz) * .08; x.save(); x.translate(px, py); x.rotate(e);
+    if (yakin) { const g = x.createLinearGradient(0, 0, 0, r * 3.2); g.addColorStop(0, 'rgba(150,255,200,.28)'); g.addColorStop(1, 'rgba(150,255,200,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(-r * .45, r * .3); x.lineTo(r * .45, r * .3); x.lineTo(r * 1.3, r * 3.2); x.lineTo(-r * 1.3, r * 3.2); x.fill(); }
+    parilti(x, 0, 0, r * 2.6, '120,255,190', .22);
+    const g = x.createLinearGradient(0, -r * .4, 0, r * .5); g.addColorStop(0, '#e2e8f0'); g.addColorStop(1, '#64748b'); x.fillStyle = g; x.strokeStyle = '#334155'; x.lineWidth = 1; x.beginPath(); x.ellipse(0, 0, r * 1.5, r * .5, 0, 0, 7); x.fill(); x.stroke();
+    x.fillStyle = 'rgba(125,240,255,.75)'; x.beginPath(); x.ellipse(0, -r * .28, r * .66, r * .55, 0, Math.PI, 7); x.fill();
+    for (let i = 0; i < 5; i++) { const a = i / 5 * 6.2832 + t / 500, on = Math.sin(t / 220 + i * 1.7) > -.2; x.fillStyle = on ? '#fde047' : '#78716c'; x.beginPath(); x.arc(Math.cos(a) * r * 1.05, r * .12 + Math.sin(a) * r * .22, Math.max(1.2, r * .09), 0, 7); x.fill(); }
+    x.restore();
+  }
+  function sondaCiz(x, px, py, r, t, faz) {
+    x.save(); x.translate(px, py); x.rotate(Math.sin(t / 3000 + faz) * .35);
+    x.fillStyle = '#1d4ed8'; x.strokeStyle = '#93c5fd'; x.lineWidth = 1; [-1, 1].forEach(k => { x.beginPath(); x.rect(k > 0 ? r * .55 : -r * 1.9, -r * .38, r * 1.35, r * .76); x.fill(); x.stroke(); });
+    x.fillStyle = '#cbd5e1'; x.strokeStyle = '#475569'; x.beginPath(); x.roundRect(-r * .55, -r * .45, r * 1.1, r * .9, 3); x.fill(); x.stroke();
+    x.strokeStyle = '#e2e8f0'; x.lineWidth = 1.4; x.beginPath(); x.arc(0, -r * .45, r * .45, Math.PI, 0); x.moveTo(0, -r * .45); x.lineTo(0, -r * 1.05); x.stroke();
+    x.fillStyle = Math.sin(t / 400 + faz) > 0 ? '#f87171' : '#7f1d1d'; x.beginPath(); x.arc(0, -r * 1.05, Math.max(1.5, r * .1), 0, 7); x.fill();
+    x.restore();
+  }
+  function karanlikMaddeCiz(x, px, py, rr, t, faz, acik) { // görünmez kütle: yalnızca karanlık madde modunda belirgin; modda değilken çok zayıf bir bozulma ipucu
+    const a = acik ? 1 : .07, R = Math.max(30, rr * 1.6);
+    x.save(); x.globalCompositeOperation = 'lighter';
+    parilti(x, px, py, R * 1.5, '120,70,255', .5 * a);
+    for (let i = 0; i < 7; i++) { const an = faz + i * .9 + t / 9000, d = R * (.35 + .5 * ((i * 37) % 10) / 10); parilti(x, px + Math.cos(an) * d, py + Math.sin(an) * d * .8, R * .55, i % 2 ? '90,120,255' : '170,90,255', .35 * a); }
+    if (acik) { x.strokeStyle = 'rgba(190,160,255,.5)'; x.lineWidth = 1.5; x.setLineDash([R * .25, R * .18]); for (let k = 0; k < 3; k++) { x.beginPath(); x.arc(px, py, R * (.9 + k * .32), faz + t / 3000 * (k % 2 ? -1 : 1), faz + t / 3000 * (k % 2 ? -1 : 1) + 1.7 + k * .5); x.stroke(); } x.setLineDash([]); } // ışık bükülmesi yayları
+    x.restore();
+  }
   function karaDelikCiz(x, px, py, r, t, yakin) {
     const a = yakin ? 1 : .55;
     x.save(); x.globalCompositeOperation = 'lighter'; x.translate(px, py);
@@ -139,7 +168,9 @@
   const olcek = () => (E.cv.width / (window.devicePixelRatio || 1)) / 800;
   const ekran = (wx, wy) => { const s = olcek() * K.z, W = E.cv.clientWidth, H = E.cv.clientHeight; return [W / 2 + (wx - K.cx) * s, H / 2 + (wy - K.cy) * s]; };
   const dunya = (sx, sy) => { const s = olcek() * K.z, W = E.cv.clientWidth, H = E.cv.clientHeight; return [K.cx + (sx - W / 2) / s, K.cy + (sy - H / 2) / s]; };
-  function sinirla() { K.z = Math.max(1, Math.min(5, K.z)); K.cx = Math.max(0, Math.min(DUNYA.w, K.cx)); K.cy = Math.max(0, Math.min(DUNYA.h, K.cy)); }
+  const sar = wx => { const w = DUNYA.w; let d = (((wx - K.cx) % w) + w) % w; if (d > w / 2) d -= w; return K.cx + d; }; // gökyüzü yatayda 360°: kenar yok, başa sarar
+  const ekO = o => ekran(sar(o.x), o.y);
+  function sinirla() { K.z = Math.max(1, Math.min(5, K.z)); K.cy = Math.max(0, Math.min(DUNYA.h, K.cy)); }
 
   function cizim(now) {
     if (!E) return; K.raf = requestAnimationFrame(cizim); if (now - K.son < 33) return; K.son = now;
@@ -150,17 +181,23 @@
     const yakin = K.z >= YAKIN_GEREK;
     if (hareket) fxCizAlt(x);
     K.o.forEach(o => {
-      const [px, py] = ekran(o.x, o.y), rr = o.rad * s; if (px < -rr * 4 || py < -rr * 4 || px > W + rr * 4 || py > H + rr * 4) return;
+      const km = o.tur === 'karanlik_madde', dim = K.km && !km ? .28 : 1; x.globalAlpha = dim;
+      if (o.bx !== undefined) { o.x = o.bx + Math.cos(t / 3600 + o.faz) * 55; o.y = o.by + Math.sin(t / 2300 + o.faz) * 22; }
+      const [px, py] = ekO(o), rr = o.rad * s; if (px < -rr * 4 || py < -rr * 4 || px > W + rr * 4 || py > H + rr * 4) return;
       const gor = T().g.bak.includes(o.id);
-      if (o.tur.startsWith('bulutsu')) { x.globalAlpha = .82 + .1 * Math.sin(t / 1900 + o.faz); const d = bulutsuDoku(o), nf = 1 + .035 * Math.sin(t / 2600 + o.faz); x.drawImage(d, px - rr * 1.6 * nf, py - rr * 1.6 * nf, rr * 3.2 * nf, rr * 3.2 * nf); x.globalAlpha = 1; }
+      if (o.tur.startsWith('bulutsu')) { x.globalAlpha = dim * (.82 + .1 * Math.sin(t / 1900 + o.faz)); const d = bulutsuDoku(o), nf = 1 + .035 * Math.sin(t / 2600 + o.faz); x.drawImage(d, px - rr * 1.6 * nf, py - rr * 1.6 * nf, rr * 3.2 * nf, rr * 3.2 * nf); x.globalAlpha = dim; }
       else if (o.tur === 'yildiz_k') yildizCiz(x, px, py, Math.max(3, rr * .22), '255,120,90', t);
       else if (o.tur === 'yildiz_m') yildizCiz(x, px, py, Math.max(4, rr * .34), '140,190,255', t);
       else if (o.tur === 'yildiz_c') { const a = t / 900 + o.faz, d = Math.max(7, rr * .55); yildizCiz(x, px + Math.cos(a) * d, py + Math.sin(a) * d * .6, Math.max(3, rr * .2), '255,230,150', t); yildizCiz(x, px - Math.cos(a) * d, py - Math.sin(a) * d * .6, Math.max(2.5, rr * .15), '170,210,255', t); }
       else if (o.tur === 'pulsar') { const a = t / 380 + o.faz; yildizCiz(x, px, py, Math.max(3, rr * .2), '190,160,255', t); x.strokeStyle = 'rgba(200,170,255,.55)'; x.lineWidth = Math.max(1.5, rr * .12); [a, a + Math.PI].forEach(q => { x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(q) * rr * 6, py + Math.sin(q) * rr * 6); x.stroke(); }); }
       else if (o.tur.startsWith('gezegen')) { gezegenCiz(x, o, px, py, Math.max(6, rr), t); if (o.tur !== 'gezegen_h') { const R = Math.max(6, rr), a = t / 1700 + o.faz, mx = px + Math.cos(a) * R * 2.3, my = py + Math.sin(a) * R * .75; if (Math.sin(a) > 0 || Math.abs(Math.cos(a)) > .5) { x.fillStyle = '#cbd5e1'; x.beginPath(); x.arc(mx, my, Math.max(1.6, R * .17), 0, 7); x.fill(); x.fillStyle = 'rgba(0,0,20,.35)'; x.beginPath(); x.arc(mx + 1, my + 1, Math.max(1.6, R * .17), 0, 7); x.fill(); } } }
       else if (o.tur === 'karadelik') { const Rk = Math.max(6, rr); karaDelikCiz(x, px, py, Rk, t, yakin); if (hareket) kdGirdap(x, px, py, Rk, t); }
+      else if (o.tur === 'ufo') ufoCiz(x, px, py, Math.max(9, rr), t, o.faz, yakin);
+      else if (o.tur === 'sonda') sondaCiz(x, px, py, Math.max(8, rr), t, o.faz);
+      else if (km) karanlikMaddeCiz(x, px, py, rr, t, o.faz, K.km);
       else if (o.tur === 'sinyal') { if (yakin) { const ph = (t / 1800) % 1; x.strokeStyle = `rgba(94,234,212,${.9 * (1 - ph)})`; x.lineWidth = 1.6; x.beginPath(); x.arc(px, py, 5 + ph * rr * 3, 0, 7); x.stroke(); parilti(x, px, py, rr * .9, '94,234,212', .9); } else { x.fillStyle = 'rgba(94,234,212,.35)'; x.fillRect(px - 1, py - 1, 2, 2); } }
       if (gor) { x.strokeStyle = 'rgba(134,239,172,.8)'; x.lineWidth = 1.5; x.beginPath(); x.arc(px + Math.max(10, rr * .9), py - Math.max(10, rr * .9), 6, 0, 7); x.stroke(); x.fillStyle = '#86efac'; x.font = '800 9px Figtree,system-ui'; x.textAlign = 'center'; x.fillText('✓', px + Math.max(10, rr * .9), py - Math.max(10, rr * .9) + 3); }
+      x.globalAlpha = 1;
       if (K.sec === o) { const R = Math.max(18, rr * (o.tur.startsWith('bulutsu') ? 1.3 : 1.8)); x.strokeStyle = '#fcd34d'; x.lineWidth = 1.6; x.setLineDash([6, 5]); x.lineDashOffset = -t / 40; x.beginPath(); x.arc(px, py, R, 0, 7); x.stroke(); x.setLineDash([]); }
       if (K.tara && K.tara.o === o) { const R = Math.max(22, rr * 2), p = Math.min(1, (performance.now() - K.tara.t0) / 1100); x.strokeStyle = '#5eead4'; x.lineWidth = 3; x.beginPath(); x.arc(px, py, R, -Math.PI / 2, -Math.PI / 2 + p * 6.2832); x.stroke(); x.fillStyle = 'rgba(94,234,212,.12)'; x.beginPath(); x.arc(px, py, R * p, 0, 7); x.fill(); }
     });
@@ -177,7 +214,7 @@
     const t = T(), tur = TUR[o.tur]; if (!tur) return; let odul = [];
     if (!t.g.bak.includes(o.id)) {
       t.g.bak.push(o.id); oyunDurumu.altin += 3; odul.push('+3 altın');
-      if (!t.tur[o.tur]) { oyunDurumu.altin += o.tur === 'karadelik' ? 40 : 15; odul.push(`İLK KEZ: ${tur.ad} • +${o.tur === 'karadelik' ? 40 : 15} altın`); }
+      if (!t.tur[o.tur]) { oyunDurumu.altin += o.tur === 'karadelik' ? 40 : o.tur === 'karanlik_madde' ? 25 : 15; odul.push(`İLK KEZ: ${tur.ad} • +${o.tur === 'karadelik' ? 40 : o.tur === 'karanlik_madde' ? 25 : 15} altın`); }
       t.tur[o.tur] = (t.tur[o.tur] || 0) + 1;
       if (o.tur === 'sinyal') { t.sinyal++; odul.push(`Sinyal parçası ${t.sinyal}`); }
       kaydet(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (e) { hataKaydi(e, 'tel-ses'); }
@@ -185,6 +222,11 @@
     K.sec = o;
     bilgiYaz(`<h4>${tur.ad}</h4><small>${o.ad} • ${tur.k} • ${o.ly.toLocaleString('tr-TR')} ışık yılı</small><div style="margin-top:4px">${tur.bilgi}</div>${odul.length ? `<div class="odul" style="margin-top:4px">✓ ${odul.join(' • ')}</div>` : '<div style="margin-top:4px;color:#94a3b8">Bugün bu nesneyi zaten inceledin.</div>'}`);
     ust();
+  }
+  function kmAcKapat() {
+    K.km = !K.km; K.sec = null; K.tara = null; E.el.querySelector('#telKm').style.cssText = K.km ? 'background:#4c1d95;border-color:#a78bfa;color:#fff' : '';
+    bilgiYaz(K.km ? '<h4 style="color:#c4b5fd">Karanlık madde modu</h4><div>Görünen her şey sönük. Mor sis, <b>görünmez kütlenin</b> haritası: yoğun yere dokun ve tara. Işığı büken yaylar onu ele verir.</div>' : '<div style="color:#94a3b8">Normal görünüm. Mor simge ile karanlık madde modunu aç: gözle görünmeyen kütleyi ara.</div>');
+    try { muzikMotoru.titret(15); } catch (e) { hataKaydi(e, 'tel-km'); }
   }
   function ust() { const t = T(); E.sayi.textContent = `🔭 ${t.g.bak.length}/${K.o.length} bugün • katalog ${Object.keys(t.tur).length}/${SIRA.length}`; }
   function katalog() {
@@ -197,9 +239,9 @@
   /* --- girdi --- */
   function dokun(sx, sy) {
     let en = null, ed = 1e9;
-    K.o.forEach(o => { const [px, py] = ekran(o.x, o.y), s = olcek() * K.z, rr = Math.max(o.rad * s * (o.tur.startsWith('bulutsu') ? 1.1 : 1.4), 24), d = Math.hypot(px - sx, py - sy); if (d < rr && d < ed) { en = o; ed = d; } });
-    if (!en) { K.sec = null; bilgiYaz('<div style="color:#94a3b8">Boş uzay. Sürükleyerek gökyüzünü gez, bir nesneye dokunarak incele.</div>'); return; }
-    if ((en.tur === 'karadelik' || en.tur === 'sinyal') && K.z < YAKIN_GEREK) { K.sec = en; bilgiYaz(`<h4>${en.tur === 'karadelik' ? 'Karanlık bir bölge…' : 'Zayıf bir titreşim…'}</h4><div>Çok uzak: net görmek için <b>yakınlaştır</b> (en az ${YAKIN_GEREK}×) ve tekrar dokun.</div>`); return; }
+    K.o.forEach(o => { if ((o.tur === 'karanlik_madde') !== !!K.km) return; const [px, py] = ekO(o), s = olcek() * K.z, rr = Math.max(o.rad * s * (o.tur.startsWith('bulutsu') ? 1.1 : 1.4), 24), d = Math.hypot(px - sx, py - sy); if (d < rr && d < ed) { en = o; ed = d; } });
+    if (!en) { K.sec = null; bilgiYaz(K.km ? '<div style="color:#c4b5fd">Mor sisin yoğun olduğu yere dokun: orada görünmez kütle var.</div>' : '<div style="color:#94a3b8">Boş uzay. Sürükleyerek gökyüzünü gez, bir nesneye dokunarak incele.</div>'); return; }
+    if ((en.tur === 'karadelik' || en.tur === 'sinyal') && K.z < YAKIN_GEREK) { K.sec = en; bilgiYaz(`<h4>${en.tur === 'karadelik' ? 'Kara delik' : 'Zayıf bir titreşim…'}</h4><div>Çok uzak: net görmek için <b>yakınlaştır</b> (en az ${YAKIN_GEREK}×) ve tekrar dokun.</div>`); return; }
     K.sec = en; K.tara = { o: en, t0: performance.now() }; bilgiYaz('<div style="color:#5eead4;font-weight:800">Taranıyor…</div>');
   }
   function girdi(cv) {
@@ -215,11 +257,11 @@
   }
   window.teleskopAc = function () {
     if (E) return; durumKur(); const el = document.createElement('div'); el.id = 'telEkran'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Teleskop');
-    el.innerHTML = `<div class="ust"><button id="telKapat" aria-label="Kapat">← Geri</button><b id="telSayi">🔭 Teleskop</b><button id="telEksi" aria-label="Uzaklaştır">−</button><button id="telArti" aria-label="Yakınlaştır">＋</button><button id="telKat" aria-label="Günlük">📖</button></div><canvas id="telCv"></canvas><div class="alt" id="telAlt"></div>`;
+    el.innerHTML = `<div class="ust"><button id="telKapat" aria-label="Kapat">← Geri</button><b id="telSayi">🔭 Teleskop</b><button id="telEksi" aria-label="Uzaklaştır">−</button><button id="telArti" aria-label="Yakınlaştır">＋</button><button id="telKm" aria-label="Karanlık madde"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="5" fill="currentColor"/><circle cx="12" cy="12" r="10" stroke-dasharray="3 4"/></svg></button><button id="telKat" aria-label="Günlük"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg></button></div><canvas id="telCv"></canvas><div class="alt" id="telAlt"></div>`;
     document.body.appendChild(el);
     E = { el, cv: el.querySelector('#telCv'), alt: el.querySelector('#telAlt'), sayi: el.querySelector('#telSayi') };
-    el.querySelector('#telKapat').onclick = teleskopKapat; el.querySelector('#telArti').onclick = () => { K.z *= 1.4; sinirla(); }; el.querySelector('#telEksi').onclick = () => { K.z /= 1.4; sinirla(); }; el.querySelector('#telKat').onclick = katalog;
-    girdi(E.cv); ust(); bilgiYaz('<div style="color:#cbd5e1"><b>Uzayı incele.</b> Sürükle: gökyüzünü gez • Sıkıştır ya da ＋ −: yakınlaştır • Bir nesneye dokun: incele.<br><span style="color:#94a3b8">Karanlık bölgelerde ve zayıf titreşimlerde yakınlaştırman gerekebilir.</span></div>');
+    el.querySelector('#telKapat').onclick = teleskopKapat; el.querySelector('#telArti').onclick = () => { K.z *= 1.4; sinirla(); }; el.querySelector('#telEksi').onclick = () => { K.z /= 1.4; sinirla(); }; el.querySelector('#telKat').onclick = katalog; el.querySelector('#telKm').onclick = kmAcKapat;
+    girdi(E.cv); ust(); bilgiYaz('<div style="color:#cbd5e1"><b>Uzayı incele.</b> Sürükle: gökyüzünü gez • Sıkıştır ya da ＋ −: yakınlaştır • Bir nesneye dokun: incele.<br><span style="color:#94a3b8">Kara delik ve zayıf titreşimlerde yakınlaştırman gerekebilir. Mor simge: karanlık madde modu.</span></div>');
     K.raf = requestAnimationFrame(cizim); if (window.analitik) analitik('teleskop_acildi', {});
   };
   window.teleskopKapat = function () { if (!E) return; cancelAnimationFrame(K.raf); E.el.remove(); E = null; K = null; try { window.__kolYenile && window.__kolYenile(); } catch (e) { hataKaydi(e, 'tel-yenile'); } };
@@ -248,6 +290,8 @@
     toastGoster(`🔭 Teleskop: Bölüm ${n} bitince açılır (${z}/${n})`, 'amber');
   };
   window.telKart = () => '';
-  window.__telDurum = () => ({ fx: K && K.fx ? { kd: K.fx.kd.length, kay: K.fx.kay.length, kayToplam: K.fx.toplam || 0, tas: K.fx.tas.length } : null, acik: !!E, z: K && K.z, nesne: K && K.o.map(o => ({ id: o.id, tur: o.tur, x: o.x, y: o.y })), tel: T(), sec: K && K.sec && K.sec.tur });
+  window.__telDurum = () => ({ fx: K && K.fx ? { kd: K.fx.kd.length, kay: K.fx.kay.length, kayToplam: K.fx.toplam || 0, tas: K.fx.tas.length } : null, acik: !!E, z: K && K.z, nesne: K && K.o.map(o => ({ id: o.id, tur: o.tur, x: o.bx !== undefined ? o.bx : o.x, y: o.by !== undefined ? o.by : o.y })), tel: T(), sec: K && K.sec && K.sec.tur });
+  window.__telKm = () => { kmAcKapat(); return K.km; };
+  window.__telSar = () => { K.cx = DUNYA.w * 3 + 5; K.z = 1; sinirla(); return K.cx; };
   window.__telOdak = (id, z) => { const o = K.o.find(q => q.id === id || q.tur === id); K.cx = o.x; K.cy = o.y; K.z = z || K.z; sinirla(); return ekran(o.x, o.y); };
 })();
