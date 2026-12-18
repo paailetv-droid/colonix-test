@@ -80,7 +80,6 @@
   }
   const kod = (seed, puan) => `KT-${seed}-${puan}`;
   window.duelBaslat = function (seed, rakip) {
-    if (!v3.egitim) return toastGoster('Önce bir bölüm oyna', 'amber');
     document.getElementById('duelKutu') && document.getElementById('duelKutu').remove();
     duelKur(seed, rakip); navGit('ana');
     try { k2Bitir(); } catch (e) { hataKaydi(e); }
