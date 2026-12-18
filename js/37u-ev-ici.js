@@ -38,12 +38,14 @@
   yasamKanca('ev-dolap', _y => function () {
     const once = oyunDurumu.aktifEkran === 'life', d = oyunDurumu; _y.apply(this, arguments); if (once || window.__duel) return;
     try { const e = E(); zamanDus(); Object.entries(d.ilerleme || {}).forEach(([s, n]) => { if (n > 0 && ELEMENTLER[s]) e.dolap[s] = (e.dolap[s] || 0) + n; });
-      e.tokluk = cl(e.tokluk - 6, 0, 100); e.enerji = cl(e.enerji - 8, 0, 100); saatEkle(45); senk(); e.kutu.forEach(k => { if (k) ilerlet(k, Math.max(2, k.gerek * C.bolumKesinti)); }); v3Yaz(); } catch (er) { hataKaydi(er, 'ev-dolap'); }
+      const kaz = Math.min(10, Math.round(d.enerjiKaz || 0)); e.tokluk = cl(e.tokluk - 6, 0, 100); e.enerji = cl(e.enerji - 8 + kaz, 0, 100); if (kaz > 0) setTimeout(() => { try { toastGoster(`Enerji: −8 +${kaz} (Tetris'ten) = ${kaz - 8 >= 0 ? '+' : ''}${kaz - 8}`, kaz >= 8 ? 'emerald' : 'sky'); } catch (x) { hataKaydi(x, 'enerji-toast'); } }, 1100); saatEkle(45); senk(); e.kutu.forEach(k => { if (k) ilerlet(k, Math.max(2, k.gerek * C.bolumKesinti)); }); v3Yaz(); } catch (er) { hataKaydi(er, 'ev-dolap'); }
   });
+  /* Enerji Tetris'ten de gelir: temizlenen her satır/sütun +1, kombo ≥3'te +1 daha (bölümde en çok +10; bölüm bedeli −8). Uyku koloniden. */
+  satirOnce('enerji-hucre', function (ctx) { const d = oyunDurumu, n = ctx.satirlar.length + ctx.sutunlar.length; if (!n || window.__duel || window.__ogr) return; d.enerjiKaz = Math.min(10, (d.enerjiKaz || 0) + n + ((d.kombo || 0) >= 3 ? 1 : 0)); });
   const ZD = v => v >= 40 ? 8 : v < 20 ? -8 : 0;   // dinçlik: ≥40 +8 sn, <20 −8 sn (koloni, Tetris'e karşılıklı muhtaç)
   window.__zindelikSn = () => { const e = E(); return ZD(e.tokluk) + ZD(e.enerji); };
   baslatKanca('ev-zindelik', _ob => function () {
-    _ob(); try { const e = E(); zamanDus(); const b = ZD(e.tokluk) + ZD(e.enerji); if (b !== 0 && !window.__duel) { oyunDurumu.kalanSure = Math.max(30, oyunDurumu.kalanSure + b); oyunDurumu.evBonus = b; } else oyunDurumu.evBonus = 0;
+    _ob(); oyunDurumu.enerjiKaz = 0; try { const e = E(); zamanDus(); const b = ZD(e.tokluk) + ZD(e.enerji); if (b !== 0 && !window.__duel) { oyunDurumu.kalanSure = Math.max(30, oyunDurumu.kalanSure + b); oyunDurumu.evBonus = b; } else oyunDurumu.evBonus = 0;
       if (!window.__duel && !window.__ogr && (oyunDurumu.bolumNo || 1) >= 2 && !window.__testSessiz) {
         const pr = [ZD(e.enerji) > 0 ? 'Dinçsin +8 sn' : ZD(e.enerji) < 0 ? 'Yorgunsun −8 sn' : '', ZD(e.tokluk) > 0 ? 'Toksun +8 sn' : ZD(e.tokluk) < 0 ? 'Açsın −8 sn' : ''].filter(Boolean), msg = (pr.join(' • ') || 'Enerji ve tokluk orta: süre bonusu yok') + (b < 0 ? ' — koloniye dön: uyu, ye.' : '');
         setTimeout(() => { try { toastGoster(msg, b > 0 ? 'emerald' : 'amber'); } catch (x) { hataKaydi(x, 'ev-bonus-toast'); } }, 700);
