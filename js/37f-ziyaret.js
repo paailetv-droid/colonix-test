@@ -30,13 +30,13 @@
     if (z.gun !== bugun()) { z.gun = bugun(); z.n = 0; }
     if (!z.bek && !A) { if (z.son == null) z.son = Math.max(0, (d.bolumNo || 1) - 1); const hazir = (d.bolumNo || 1) - z.son >= z.need && b.yapi >= 1; if (hazir && !document.getElementById('kolModal').style.display.includes('flex') && !document.getElementById('tlsEkran')) baslat(sec(), false); }
     if (A) { const now = performance.now(); if (hizli && A.ph !== 'bekle') { A.ph = A.ph === 'git' || A.ph === 'kalk' ? 'bitti' : 'bekle'; } const dur = SUR[A.ph]; if (dur && now - A.t0 > dur) { const sira = ['in', 'kapi', 'yuru']; const i = sira.indexOf(A.ph); if (i >= 0) { A.ph = sira[i + 1] || 'bekle'; A.t0 = now; if (A.ph === 'bekle') { try { window.__kolYenile && window.__kolYenile(); } catch (e) { hataKaydi(e, 'zy-y2'); } } } else if (A.ph === 'git') { A.ph = 'kalk'; A.t0 = now; } else if (A.ph === 'kalk') { A = null; try { window.__kolYenile && window.__kolYenile(); } catch (e) { hataKaydi(e, 'zy-y3'); } } } if (A && A.ph === 'bitti') { A = null; } }
-    if (A && A.ph === 'bekle' && !A.oto && kolAcik() && !document.getElementById('tlsEkran') && !document.getElementById('kolModal').style.display.includes('flex')) { A.oto = true; ac(); } // mekik inince sohbet kendiliğinden başlar (düğme yok)
+    if (A && A.ph === 'bekle' && !A.oto && kolAcik() && !document.getElementById('tlsEkran') && !document.getElementById('kolModal').style.display.includes('flex')) { A.oto = true; window.zyKarsila(); } // mekik inince sohbet kendiliğinden başlar (düğme yok)
     if (karsila && A && A.ph === 'bekle' && window.__kolAv) { const av = window.__kolAv(); if (Math.abs(av.x - GIR.x) < 40 && Math.abs(av.y - GIR.y) < 22) { karsila = false; ac(); } }
   }
   setInterval(() => { try { kontrol(); } catch (e) { hataKaydi(e, 'zy-kontrol'); } }, 500);
-  function ac() { if (!A || A.ph !== 'bekle' || document.getElementById('tlsEkran')) return; api().sohbetAc(A.k, { ziyaret: true }); }
+  function ac() { if (!A || A.ph !== 'bekle' || document.getElementById('tlsEkran')) return; A.soh = 1; window.zyBalonSifirla(); api().sohbetAc(A.k, { ziyaret: true }); }
   window.zyKarsila = function () { if (!A || A.ph !== 'bekle') return; karsila = true; try { window.__kolGit(GIR.x, GIR.y); } catch (e) { hataKaydi(e, 'zy-git'); } if (hizli) ac(); };
-  window.zyBitir = function (k) { // sohbet vedayla bitti: ödül, mekik kalkar
+  window.zyBitir = function (k) { window.zyBalonSifirla(); if (A) A.soh = 0; // sohbet vedayla bitti: ödül, mekik kalkar
     const z = ZY(), s = api().S().c[k]; s.bag = Math.min(10, s.bag + 1); s.zyGor = 0; oyunDurumu.altin += 25; z.son = oyunDurumu.bolumNo || 1; z.need = 2 + Math.floor(Math.random() * 2); z.hedVer = 0; z.n = (z.n || 0) + 1; z.onc = [k].concat(z.onc).slice(0, 2); z.bek = null; v3Yaz(); try { hudYenile(); } catch (e) { hataKaydi(e, 'zy-hud'); }
     try { toastGoster(t(`${api().KIM[k].ad} ayrıldı: +25 altın, bağ +1`, `${api().KIM[k].ad} left: +25 gold, bond +1`), 'emerald'); } catch (e) { hataKaydi(e, 'zy-t'); }
     try { window.hatiraVer && window.hatiraVer(k); } catch (e) { hataKaydi(e, 'zy-hatira'); }
@@ -44,6 +44,23 @@
   };
   window.zyKart = () => ''; // karşılama düğmesi kaldırıldı: sohbet mekik inince kendiliğinden açılır; ziyaretçiye dokunarak yeniden açılır
 
+  /* ---- konuşma balonları (en çok 39 karakter) ---- */
+  const BMAX = 39, B = { q: [], c: null, o: null, yaz: 0, act: null };
+  function parcala(m) { const cum = String(m).replace(/\s+/g, ' ').trim().split(/(?<=[.!?…])\s+/); if (cum.length > 1) return cum.reduce((a, q) => a.concat(parcala(q)), []); const w = String(m).replace(/\s+/g, ' ').trim().split(' '), out = []; let c = ''; w.forEach(x => { while (x.length > BMAX) { if (c) { out.push(c); c = ''; } out.push(x.slice(0, BMAX)); x = x.slice(BMAX); } if ((c + ' ' + x).trim().length > BMAX) { out.push(c); c = x; } else c = (c + ' ' + x).trim(); }); if (c) out.push(c); return out; }
+  function siradaki() { if (B.act && performance.now() < B.act.bit) return; if (B.act) { B[B.act.k] = B.act; B.act = null; } const n = B.q.shift(); if (n) { n.t0 = performance.now(); n.bit = n.t0 + Math.max(1700, n.m.length * 55); B.act = n; B[n.k] = null; B.yaz = 0; } }
+  window.zyBalon = (kim, m) => { if (kim === 'o') { B.q = []; if (B.act) B.act.bit = 0; } parcala(m).slice(0, 4).forEach(p => B.q.push({ k: kim, m: p })); siradaki(); };
+  window.zyYaz = v => { B.yaz = v; };
+  window.zyBalonSifirla = () => { B.q = []; B.c = B.o = B.act = null; B.yaz = 0; };
+  window.__zyBalon = () => ({ act: B.act && B.act.m, c: B.c && B.c.m, o: B.o && B.o.m, q: B.q.length, uzun: Math.max(0, ...B.q.map(q => q.m.length), B.act ? B.act.m.length : 0) });
+  setInterval(() => { try { siradaki(); } catch (e) { hataKaydi(e, 'zy-balon'); } }, 300);
+  function balonCiz(x, kx, ky, m, a, off) { off = off || 0;
+    x.save(); x.globalAlpha = a; x.font = '700 13px Inter,Figtree,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const sat = []; { const w = m.split(' '); let c = ''; w.forEach(q => { if (c && x.measureText(c + ' ' + q).width > 118) { sat.push(c); c = q; } else c = c ? c + ' ' + q : q; }); if (c) sat.push(c); }
+    const gen = Math.max(...sat.map(q => x.measureText(q).width)) + 16, yk = sat.length * 16 + 10, bx = kx + off - gen / 2, by = ky - yk - 8;
+    x.fillStyle = '#fff'; x.strokeStyle = 'rgba(15,23,42,.55)'; x.lineWidth = 1.5; x.beginPath(); x.roundRect(bx, by, gen, yk, 10); x.fill(); x.stroke();
+    x.beginPath(); x.moveTo(kx - 6, by + yk - .5); x.lineTo(kx, by + yk + 8); x.lineTo(kx + 6, by + yk - .5); x.closePath(); x.fill(); x.fillStyle = '#fff'; x.fillRect(kx - 5.2, by + yk - 2, 10.4, 3);
+    x.fillStyle = '#0f172a'; sat.forEach((q, i) => x.fillText(q, kx + off, by + 5 + 8 + i * 16)); x.restore();
+  }
   window.zyTikla = function (wx, vy) { if (!A || A.ph !== 'bekle') return false; if (Math.abs(wx - VP.x) < 42 && vy > 140 && vy < 292) { ac(); return true; } return false; };
   /* ---- çizim ---- */
   const ez = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
@@ -76,7 +93,8 @@
     if (A.ph === 'in') { const e = ez(u); sy = SH.y - 260 * (1 - e); isik = 1 - e * .4; } else if (A.ph === 'kapi') { rampa = ez(u); } else if (A.ph === 'yuru') { rampa = 1 - u * .8; kisi = true; kx = SH.x + 8 + (VP.x - SH.x - 8) * ez(u); ky = SH.y + 14 + (VP.y - SH.y - 14) * ez(u); yuru = true; }
     else if (A.ph === 'bekle') { kisi = true; rampa = .2; } else if (A.ph === 'git') { kisi = true; yuru = true; rampa = u; kx = VP.x + (SH.x + 8 - VP.x) * ez(u); ky = VP.y + (SH.y + 14 - VP.y) * ez(u); bak = 1; if (u > .85) kisi = false; } else if (A.ph === 'kalk') { const e = ez(u); sy = SH.y - 300 * e; isik = .3 + e * .7; }
     N.push({ y: SH.y, c: () => mekikCiz(x, SH.x, sy, sc(SH.y) * 1.15, ts, rampa, isik) });
-    if (kisi) N.push({ y: ky, c: () => { kisiCiz(x, k, kx, ky, sc(ky) * 1.05, ts, yuru, bak); if (A && A.ph === 'bekle') { const s0 = sc(ky), pu = .5 + .5 * Math.sin(ts / 350); x.fillStyle = `rgba(45,212,191,${.8 + .2 * pu})`; x.beginPath(); x.arc(kx, ky - 96 * s0, 9, 0, 7); x.fill(); x.fillStyle = '#04201c'; x.font = '800 13px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('!', kx, ky - 91.5 * s0); } } });
+    if (A.ph === 'bekle' && A.soh) { const av = window.__kolAv && window.__kolAv(); if (av && Math.abs(av.x - av.tx) < 3 && Math.abs(av.y - av.ty) < 3) av.dir = 1; N.push({ y: 99999, c: () => { const sA = sc(av.y), sK = sc(ky), tt = performance.now(); const ac = B.act, son = k2 => B[k2]; const goster = (kim, bx, by, sk) => { let b = ac && ac.k === kim ? ac : son(kim); if (!b) return; const al = ac && ac.k === kim ? 1 : .5; x.save(); x.translate(bx, by); x.scale(sk, sk); balonCiz(x, 0, 0, b.m, al, kim === 'o' ? -50 : 50); x.restore(); }; goster('o', av.x, av.y - 100 * sA, sA * 1.05); if (!B.yaz) goster('c', kx, ky - 100 * sK, sK * 1.05); if (B.yaz && !(ac && ac.k === 'c')) { x.save(); x.translate(kx, ky - 100 * sK); x.scale(sK * 1.05, sK * 1.05); balonCiz(x, 0, 0, '. . .'.slice(0, 1 + Math.floor(tt / 350) % 3 * 2), 1, 50); x.restore(); } } }); }
+    if (kisi) N.push({ y: ky, c: () => { kisiCiz(x, k, kx, ky, sc(ky) * 1.05, ts, yuru, bak); if (A && A.ph === 'bekle' && !A.soh) { const s0 = sc(ky), pu = .5 + .5 * Math.sin(ts / 350); x.fillStyle = `rgba(45,212,191,${.8 + .2 * pu})`; x.beginPath(); x.arc(kx, ky - 96 * s0, 9, 0, 7); x.fill(); x.fillStyle = '#04201c'; x.font = '800 13px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('!', kx, ky - 91.5 * s0); } } });
   };
   window.__zyDurum = () => ({ A: A && { k: A.k, ph: A.ph }, zy: ZY() });
   window.__zyTest = { spawn: (k, atla) => baslat(k || 'mira', atla), hizli: v => { hizli = !!v; }, ac, ph: () => A && A.ph };
