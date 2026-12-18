@@ -7,6 +7,7 @@
   const ANAHTAR = 'kozmos_dil';
   const ilk = () => { try { const k = localStorage.getItem(ANAHTAR); if (k === 'tr' || k === 'en') return k; } catch (e) { hataKaydi(e, 'dil-oku'); }
     const cd = (navigator.languages && navigator.languages[0]) || navigator.language || 'tr'; // cihazın birinci tercih dili
+    if (/(github\.io|^localhost$|^127\.0\.0\.1$)/.test(location.hostname) && !window.Capacitor) return 'tr'; // test sitesi: Türkçe-öncelikli; mağaza paketinde cihaz diline göre
     return /^tr/i.test(cd) ? 'tr' : 'en'; }; // desteklenen: tr, en; diğer tüm diller → en
   let dil = ilk();
   const ozgun = new WeakMap(); // düğüm/öznitelik → Türkçe özgün

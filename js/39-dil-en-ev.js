@@ -30,7 +30,7 @@ DIL_EN.kalip.push([/^Dinç ve tok: \+(\d+) sn$/, 'Rested and fed: +$1 s']);
 Object.assign(DIL_EN.tam, { 'Dinçsin: +8 sn (tokluk düşük)': 'Rested: +8 s (fullness low)', 'Tok: +8 sn (enerji düşük)': 'Fed: +8 s (energy low)', 'Yorgun ve açsın: süre bonusu yok. Koloniye dönüp uyu, ye.': 'Tired and hungry: no time bonus. Return to the colony to sleep and eat.' });
 /* EN: koloni ekranı yeniden düzenleme */
 Object.assign(DIL_EN.tam, {
-  'Zemine dokun: yürü. Eve dokun: içeri gir. Boş arsa işaretleri yeni yapı içindir.': 'Tap the ground to walk. Tap the house to go inside. Empty plot markers are for new structures.',
+  'Zemine dokun: yürü. Eve dokun: içeri gir.': 'Tap the ground to walk. Tap the house to go inside.',
   'Tüm arsalar dolu. Yapıları yükselt, sefer düzenle.': 'All plots are built. Upgrade structures or plan an expedition.',
   'Kaynak yeterli: boş arsaya dokunup yapı kur.': 'Enough resources: tap an empty plot to build.',
   'Durum ve görevler': 'Status and tasks', 'Kapat': 'Close', 'Kısa yollar': 'Shortcuts', 'Dinçlik': 'Condition', 'Bonus yok': 'No bonus', 'Uzaya bak': 'Look up', 'Dalış yap': 'Dive',
