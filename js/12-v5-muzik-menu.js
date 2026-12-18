@@ -69,8 +69,10 @@ yasamBaslat = function () {
   const d = oyunDurumu, esik = hedefEsigiHesapla(d.bolumNo), eski = siraNo(d.bolumNo, v3.puan), kazanc = Math.round(esik * 200 + Math.max(0, d.kalanSure) * 8);
   v3.puan += kazanc; const yeni = siraNo(d.bolumNo, v3.puan), cp = yeni === 1 ? 3 : yeni <= 3 ? 2 : 1.5; if (v3.ek.boost > 0) { cp *= 2; v3.ek.boost--; } let altin = Math.round(ZORLUK.ekonomi.bolumAltin * (cp - 1));
   if (!v3.gun || v3.gun.t !== bugunStr()) v3.gun = { t: bugunStr(), ok: 0 };
-  if (!v3.gun.ok) { v3.gun.ok = 1; altin += ZORLUK.ekonomi.ilkGunAltin; }
-  d.altin += altin; d.sira = { eski, yeni, kazanc, altin, carpan: cp, goster: true }; v3Yaz(); _yasam();
+  let gunB = 0; if (!v3.gun.ok) { v3.gun.ok = 1; gunB = ZORLUK.ekonomi.ilkGunAltin; }
+  const E = ZORLUK.ekonomi, tamam = Math.min(E.tamam.ust, E.tamam.taban + E.tamam.artis * d.bolumNo), sureB = Math.min(E.sureUst, Math.floor(Math.max(0, d.kalanSure) / E.sureBolu)), sirab = altin;
+  altin = tamam + sureB + sirab + gunB; const oyunIci = Math.round(d.kazAltin || 0);
+  d.altin += altin; d.sira = { eski, yeni, kazanc, altin, carpan: cp, goster: true, kalem: { tamam, sureB, sirab, gunB, oyunIci } }; v3Yaz(); _yasam();
 };
 /* ===== v5: Birinci bölüme geçerken kurallar OTOMATİK, tıklamasız tam ekran ===== */
 let kuralGosterildi = false;

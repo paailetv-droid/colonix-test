@@ -22,6 +22,7 @@ const ZORLUK_VARSAYILAN = {
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok
     bolumMin: 1, bolumK: 0.25, bolumMax: 4,      // bölüm sonu: her inşaattan clamp(1 + 0.25 × element, 1, 4) dk düşer
     bolumAltin: 25, ilkGunAltin: 30,             // bölüm kazancı round(25 × (sıraÇarpanı − 1)); günün ilk galibiyeti +30
+    tamam: { taban: 30, artis: 1, ust: 60 }, sureBolu: 6, sureUst: 40, // bölüm tamamlama: min(60, 30 + bölüm); kalan süre: ⌊sn/6⌋ (≤40)
     komboAltin: 1, komboTavan: 3,                // kombo ≥3: +1…+3 altın
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
     hedefAltin: 2, seri: [10, 15, 20, 25, 30, 40, 75]

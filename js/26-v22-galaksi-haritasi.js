@@ -14,6 +14,8 @@
   const gezRenk = p => RENK[p % RENK.length];
   window.haritaGez = p => ({ ad: gezAd(p), renk: gezRenk(p), galaksi: Math.floor(p / PG) });
 
+  /* Gezegendeki kaşif sayısı — sunucu yok; günlük değişen, deterministik SİMÜLASYON (ilerledikçe seyrelir) */
+  window.haritaKasif = function (p) { const g = Math.floor(Date.now() / 864e5), r = rnd(p * 7919 + g * 31 + 11); let n = Math.round(9000 / (1 + p * 0.55) * (0.8 + r() * 0.4)); const benP = Math.floor((oyunDurumu.bolumNo - 1) / KB); if (p === benP) n += 1; return Math.max(p === benP ? 1 : 0, n); };
   const pos = p => { const g = Math.floor(p / PG), i = p % PG; return { x: X[i] + (g % 2 ? -14 : 0), y: (NG - 1 - g) * GH + GH - 70 - i * 102 }; };
   const TOT = NG * GH + 20;
   function spiral(g) {
@@ -40,6 +42,7 @@
       ${tam ? `<circle cx="${x + r * .8}" cy="${y - r * .8}" r="9" fill="#38D26B" stroke="#0b0b30" stroke-width="2"/><path d="M ${x + r * .8 - 4} ${y - r * .8} l3 3 l5 -6" stroke="#0b0b30" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
       <text x="${x}" y="${y + r + 24}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Figtree,sans-serif">${gezAd(p)}</text>
       <text x="${x}" y="${y + r + 39}" text-anchor="middle" fill="#a9b0d6" font-size="11" font-family="Figtree,sans-serif">Bölüm ${bas}-${son} • ${biten}/${KB}</text>
+      <text x="${x}" y="${y + r + 53}" text-anchor="middle" fill="#7fd6ff" font-size="11" font-weight="700" font-family="Figtree,sans-serif">👥 ${haritaKasif(p).toLocaleString('tr-TR')} kaşif</text>
       ${cur ? `<g><rect x="${x - 30}" y="${y - r - 26}" width="60" height="18" rx="9" fill="#FFC93C"/><text x="${x}" y="${y - r - 13}" text-anchor="middle" fill="#2a1a00" font-size="11" font-weight="800" font-family="Figtree,sans-serif">Buradasın</text></g>` : ''}
     </g>`;
   }
@@ -56,16 +59,16 @@
     const basliklar = Array.from({ length: NG }, (_, g) => { const top = (NG - 1 - g) * GH, biten = Math.max(0, Math.min(PG * KB, b - 1 - g * PG * KB)); return `<text x="195" y="${top + 38}" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="Unbounded,Figtree,sans-serif" opacity="${g > cg + 1 ? .55 : 1}">${GAL[g]}</text><text x="195" y="${top + 58}" text-anchor="middle" fill="#a9b0d6" font-size="12" font-family="Figtree,sans-serif">Galaksi ${g + 1} • ${biten}/${PG * KB} bölüm</text>`; }).join('');
     const plan = Array.from({ length: NG * PG }, (_, p) => planet(p, b)).join('');
     window.__haritaCur = cpPos.y;
-    return `<div style="position:relative"><div style="position:sticky;top:0;z-index:5;padding:10px 12px;background:linear-gradient(#06061a 60%,transparent);text-align:center"><div class="h2" style="margin:0;font-size:20px">Galaksi haritası</div><div class="sub">Bölüm ${b} • ${GAL[cg] || ''} • ${gezAd(cp)}</div></div>
+    return `<div style="position:relative"><div style="position:sticky;top:0;z-index:5;padding:10px 12px 22px;background:linear-gradient(#06061a 78%,transparent);text-align:center"><div class="h2" style="margin:0;font-size:20px">Galaksi haritası</div><div class="sub">Bölüm ${b} • ${GAL[cg] || ''} • ${gezAd(cp)}</div><button type="button" onclick="haritaMerkez()" style="margin-top:6px;height:30px;padding:0 14px;border-radius:15px;border:1px solid #FFC93C;background:rgba(255,201,60,.12);color:#FFC93C;font:800 11px 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase">◎ Bulunduğum gezegene git</button></div>
       <svg viewBox="0 0 ${W} ${TOT}" width="100%" style="display:block;background:#06061a"><defs>${defs.join('')}</defs>${gal.join('')}${yol}${yolDone}${basliklar}${plan}</svg>
-      <button class="btn-pri" style="position:sticky;bottom:78px;display:block;margin:-60px auto 0;width:auto;height:44px;padding:0 22px;font-size:14px;white-space:nowrap;z-index:6" onclick="haritaMerkez()">Bulunduğum gezegene git</button>
       <div id="haritaSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;top:0;z-index:30;background:rgba(4,4,20,.6);align-items:flex-end" onclick="if(event.target===this)this.style.display='none'"></div></div>`;
   }
   window.haritaMerkez = function () { const p = G('panelEkran'); if (p) p.scrollTo({ top: Math.max(0, (window.__haritaCur || 0) - 300) * (p.querySelector('svg').clientWidth / W), behavior: 'smooth' }); };
   window.haritaAc = function (p) {
     const b = oyunDurumu.bolumNo, bas = p * KB + 1, [c1] = gezRenk(p), sh = G('haritaSheet'); if (!sh) return;
-    sh.innerHTML = `<div class="card" style="width:100%;margin:0;border-radius:20px 20px 0 0;padding:16px 16px 22px;border-bottom:0"><div class="rowx" style="justify-content:space-between"><div><div class="h2" style="margin:0">${gezAd(p)}</div><div class="sub">${GAL[Math.floor(p / PG)]} • Gezegen ${p % PG + 1}/${PG}</div></div><span style="width:34px;height:34px;border-radius:50%;background:${c1};box-shadow:0 0 16px ${c1}"></span></div>
+    sh.innerHTML = `<div class="card" style="width:100%;margin:0;border-radius:20px 20px 0 0;padding:16px 16px 22px;border-bottom:0"><div class="rowx" style="justify-content:space-between"><div><div class="h2" style="margin:0">${gezAd(p)}</div><div class="sub">${GAL[Math.floor(p / PG)]} • Gezegen ${p % PG + 1}/${PG}</div><div style="margin-top:6px;font:800 13px 'Space Grotesk',sans-serif;color:#7fd6ff">👥 ${haritaKasif(p).toLocaleString('tr-TR')} kaşif bu gezegende <span style="opacity:.6;font-weight:600">(simülasyon)</span></div></div><span style="width:34px;height:34px;border-radius:50%;background:${c1};box-shadow:0 0 16px ${c1}"></span></div>
       <div class="sub" style="margin:10px 0 8px">Bir bölüme dokun ve oyna</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${Array.from({ length: KB }, (_, i) => { const n = bas + i, tm = n < b, cu = n === b; return `<button class="${cu ? 'btn-pri' : 'btn-sec'}" style="height:44px;padding:0;font-size:15px;${tm ? 'border-color:#38D26B' : ''}" onclick="mapTik(${n})">${tm ? '✓ ' : ''}${n}</button>`; }).join('')}</div></div>`;
+    const pn = G('panelEkran'); if (pn) { sh.style.top = pn.scrollTop + 'px'; sh.style.bottom = 'auto'; sh.style.height = (pn.clientHeight - 84) + 'px'; }
     sh.style.display = 'flex';
   };
   navRota('gezegen', function (k) { // galaksi haritası (22-v14'ün gezegen rotasının yerine geçer)

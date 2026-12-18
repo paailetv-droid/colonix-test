@@ -1,0 +1,12 @@
+/* ColoniX — İngilizce sözlük: kazanç kartı / ödül çubuğu / harita */
+Object.assign(DIL_EN.tam, {
+  'altın': 'gold', 'Kalkan': 'Shield', 'Kara delik': 'Black hole', 'Süre': 'Time', 'Radar': 'Radar', 'Boost': 'Boost',
+  'BÖLÜM': 'LEVEL', 'TAMAMLANDI': 'COMPLETE', 'Kazandığın altın': 'Gold earned', 'Bölüm tamamlama': 'Level complete', 'Kalan süre bonusu': 'Time left bonus',
+  'Sıralama bonusu': 'Rank bonus', 'Günün ilk galibiyeti': "Day's first win", 'Oyun içi: hedef, kombo, taş': 'In game: targets, combos, stones',
+  'Reklam bonusu (2×)': 'Ad bonus (2×)', '2× alındı': '2× claimed', 'Reklam izle • 2×': 'Watch ad • 2×', 'Devam': 'Continue',
+  'Bulunduğun gezegen': 'Current planet', 'Bu gezegendeki kaşifler': 'Explorers on this planet', 'kaşif': 'explorers', '◎ Bulunduğum gezegene git': '◎ Go to my planet'
+});
+DIL_EN.kalip.push(
+  [/^👥 ([\d.,]+) kaşif bu gezegende \(simülasyon\)$/, '👥 $1 explorers on this planet (simulation)'], [/^👥 ([\d.,]+) kaşif$/, '👥 $1 explorers'], [/^\(simülasyon\)$/, '(simulation)'],
+  [/^Reklam izle • 2× \(\+(\d+)\)$/, 'Watch ad • 2× (+$1)'], [/^BÖLÜM (\d+) TAMAMLANDI$/, 'LEVEL $1 COMPLETE'], [/^Sıralama bonusu ×([\d.]+)$/, 'Rank bonus ×$1'], [/^Kazandığın altın • 2×$/, 'Gold earned • 2×']
+);

@@ -1,0 +1,72 @@
+/* ColoniX — kazanç görünürlüğü: (1) oyun içi altın "+N" ve bu oyunda toplanan, (2) bölüm sonu büyük kazanç kartı,
+   (3) menülerde alınan her ödül için ekranın üstünde bildirim çubuğu. Altın değişimi izlenir; oyun mantığına dokunmaz. */
+(function () {
+  const G = id => document.getElementById(id), T = s => (window.dilCevir ? window.dilCevir(s) : s), D = () => oyunDurumu;
+  const ADLAR = { kalkan: ['🛡', 'Kalkan'], kara: ['🕳', 'Kara delik'], sure: ['⏱', 'Süre'], radar: ['📡', 'Radar'], boost: ['⚡', 'Boost'] };
+  let sonAltin = null, sonEk = null, kuyruk = null, bTimer = 0;
+  const ekKopya = () => { const o = {}; Object.keys(ADLAR).forEach(k => o[k] = (v3.ek && v3.ek[k]) || 0); return o; };
+
+  function bar(parcalar) {
+    let el = G('kzBar'); if (!el) { el = document.createElement('div'); el.id = 'kzBar'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.innerHTML = parcalar.join('<span style="opacity:.4">•</span>'); void el.offsetWidth; el.classList.add('ac');
+    clearTimeout(bTimer); bTimer = setTimeout(() => el.classList.remove('ac'), 2800);
+  }
+  function pop(n) {
+    const chip = G('hudAltin'); if (!chip) return; const r = chip.getBoundingClientRect(); if (!r.width) return;
+    const e = document.createElement('div'); e.className = 'kzPop'; e.textContent = '+' + n; e.style.left = (r.left + r.width / 2) + 'px'; e.style.top = (r.bottom + 2) + 'px';
+    document.body.appendChild(e); setTimeout(() => e.remove(), 1200);
+    const c = chip.parentElement; if (c && c.animate) c.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)', filter: 'brightness(1.6)' }, { transform: 'scale(1)' }], { duration: 380 });
+  }
+  function izle() {
+    try {
+      const d = D(); if (!d || typeof d.altin !== 'number') return;
+      const ek = ekKopya(); if (sonAltin === null) { sonAltin = d.altin; sonEk = ek; return; }
+      const fark = d.altin - sonAltin, e = d.aktifEkran;
+      if (fark > 0) {
+        if (e === 'game') { d.kazAltin = (d.kazAltin || 0) + fark; pop(fark); }
+        else if (e !== 'life') kuyruk = Object.assign(kuyruk || { altin: 0, ek: {} }, { altin: (kuyruk ? kuyruk.altin : 0) + fark });
+      }
+      if (e !== 'game' && e !== 'life') Object.keys(ek).forEach(k => { const f = ek[k] - sonEk[k]; if (f > 0) { kuyruk = kuyruk || { altin: 0, ek: {} }; kuyruk.ek[k] = (kuyruk.ek[k] || 0) + f; } });
+      sonAltin = d.altin; sonEk = ek;
+      if (kuyruk) { const k = kuyruk; kuyruk = null; const p = []; if (k.altin) p.push(`🪙 <b>+${k.altin}</b> ${T('altın')}`); Object.keys(k.ek).forEach(x => p.push(`${ADLAR[x][0]} <b>+${k.ek[x]}</b> ${T(ADLAR[x][1])}`)); if (p.length) bar(p); }
+    } catch (e) { if (window.hataKaydi) hataKaydi(e); }
+  }
+  setInterval(izle, 200);
+  baslatKanca('kazanc-sifirla', _b => function () { const d = D(); d.kazAltin = 0; sonAltin = null; return _b.apply(this, arguments); });
+
+  /* ---- Bölüm sonu kartı ---- */
+  let kart, say = 0, ivme = 0;
+  function kartOlustur() {
+    const h = (typeof kasaEl !== 'undefined' && kasaEl) || G('ekranYasam'); if (!h || G('kzKart')) return;
+    h.insertAdjacentHTML('beforeend', `<div id="kzKart" class="kapali"><div class="kz"><div class="kzBas" id="kzBas"></div><div class="kzBuyuk">${typeof ik === 'function' ? ik('coin', 40) : '🪙'}<span id="kzTop">0</span></div><div class="kzAlt" id="kzAlt"></div><div id="kzSat"></div>
+      <button class="kzIki" id="kzIki" type="button"></button><button class="kzDev" id="kzDev" type="button"></button></div></div>`);
+    G('kzIki').onclick = () => { if (window.odulIki) odulIki(); };
+    G('kzDev').onclick = () => { clearInterval(ivme); G('kzKart').classList.add('kapali'); };
+  }
+  function satirlar(s) {
+    const d = D(), k = s.kalem || {}, iki = d.iki, f = iki ? 2 : 1, L = [];
+    L.push([T('Bölüm tamamlama'), k.tamam]); L.push([T('Kalan süre bonusu'), k.sureB]); L.push([T('Sıralama bonusu') + ' ×' + (s.carpan || 1), k.sirab]);
+    if (k.gunB) L.push([T('Günün ilk galibiyeti'), k.gunB]); L.push([T('Oyun içi: hedef, kombo, taş'), k.oyunIci]);
+    return { L, top: (s.altin || 0) + (k.oyunIci || 0), iki };
+  }
+  function ciz() {
+    const d = D(), s = d.sira; if (!s || !s.kalem) return; const r = satirlar(s), el = G('kzTop'); if (!el) return;
+    G('kzBas').textContent = `${T('BÖLÜM')} ${d.bolumNo} ${T('TAMAMLANDI')}`;
+    G('kzAlt').textContent = T('Kazandığın altın') + (r.iki ? ' • 2×' : '');
+    let h = ''; const f = r.iki ? 2 : 1; r.L.forEach(([ad, v], i) => { const val = i < 4 && r.iki ? v : v; h += `<div class="kzSat${v ? '' : ' yok'}"><span>${ad}</span><b>+${v || 0}</b></div>`; });
+    if (r.iki) h += `<div class="kzSat"><span>🎬 ${T('Reklam bonusu (2×)')}</span><b>+${s.altin / 2}</b></div>`;
+    G('kzSat').innerHTML = h;
+    const hedef = r.top; if (+el.dataset.h !== hedef) { el.dataset.h = hedef; clearInterval(ivme); const bas = +el.textContent || 0, t0 = performance.now(); ivme = setInterval(() => { const q = Math.min(1, (performance.now() - t0) / 900); el.textContent = Math.round(bas + (hedef - bas) * (1 - Math.pow(1 - q, 3))); if (q >= 1) clearInterval(ivme); }, 30); }
+    const b = G('kzIki'); b.disabled = !!r.iki; b.textContent = r.iki ? '✓ ' + T('2× alındı') : `🎬 ${T('Reklam izle • 2×')} (+${s.altin})`;
+    G('kzDev').textContent = T('Devam');
+  }
+  yasamKanca('kazanc-karti', _y => function () {
+    const d = D(); if (d.aktifEkran === 'life') return; const r = _y.apply(this, arguments);
+    try {
+      kartOlustur(); const k = G('kzKart'); if (!k || !d.sira) return;
+      const sp = document.querySelector('#ekranYasam span.sicak-cam'); if (sp) sp.textContent = `✨ YAŞAM BAŞLADI • +${(d.sira.altin || 0) + (d.sira.kalem ? d.sira.kalem.oyunIci : 0)} ALTIN`;
+      G("kzTop").dataset.h = ''; G('kzTop').textContent = '0'; k.classList.remove('kapali'); ciz(); clearInterval(say); say = setInterval(() => { if (k.classList.contains('kapali')) clearInterval(say); else ciz(); }, 250);
+    } catch (e) { if (window.hataKaydi) hataKaydi(e); }
+    return r;
+  });
+})();

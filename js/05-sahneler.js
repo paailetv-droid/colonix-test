@@ -76,7 +76,6 @@
     function yasamBaslat() {
       if (oyunDurumu.aktifEkran === 'life') return;
       oyunDurumu.yasamGecen = 0;
-      oyunDurumu.altin += 60;
       kasaEl.classList.remove('kirmizi-alarm-ekran');
       ayarlariYaz(muzikMotoru.ayarlar);
 

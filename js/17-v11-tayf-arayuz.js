@@ -76,7 +76,7 @@
 
   /* ---------- 1) Simgeler (SVG) ve emoji dönüştürücü ---------- */
   const P = {
-    coin: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M9.3 10.4h5.4"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.6"/><path d="M12 9.6v4.8" opacity=".0"/>',
     star: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>',
     film: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
     shield: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/>',
