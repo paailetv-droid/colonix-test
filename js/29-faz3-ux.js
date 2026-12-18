@@ -20,11 +20,12 @@
   #ekranGame header>div:first-child,#hudStats{display:contents!important}
   #ekranGame header>div:first-child>button:first-child{order:1;flex:0 0 auto!important;min-width:0}
   #hudStats>*{order:2;height:32px!important}
-  #btnHudMuzik{order:3;margin-left:auto}
-  #btnHudAyarlar{order:4}
+  #btnHudDurdur{order:3;margin-left:auto}
+  #btnHudMuzik{order:4}
+  #btnHudAyarlar{order:5}
   #ekranGame header .card{order:9;flex:0 0 100%}
-  #ekranGame .chip{height:32px;padding:0 8px}
-  #ekranGame .ibtn{width:32px;height:32px}
+  #ekranGame .chip{height:32px;padding:0 6px}
+  #ekranGame .ibtn{width:30px;height:32px}
   #hudGezegenAd{font-size:0!important}
   #hudGezegenAd::after{content:attr(data-b);font-size:13px}
   #ekranGame footer{gap:4px!important}

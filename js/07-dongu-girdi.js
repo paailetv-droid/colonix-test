@@ -139,6 +139,8 @@
       let ilkParcaX = 0;
       let ilkParcaY = 0;
       let suruklendi = false;
+      let surukParca = null;   // sürüklemenin başladığı parça; parça değişirse (kilitlendi → yenisi doğdu) sürükleme yeniden bağlanır
+      let asagiKilit = false;  // parça değiştikten sonra, parmak kalkana dek aşağı sürükleme kapalı (yeni parça ışınlanmasın)
       let sonTikMs = 0;
       let sonTikX = 0;
       let sonTikY = 0;
@@ -153,6 +155,7 @@
         basY = e.clientY;
         ilkParcaX = oyunDurumu.aktifParca.x;
         ilkParcaY = oyunDurumu.aktifParca.y;
+        surukParca = oyunDurumu.aktifParca; asagiKilit = false;
         suruklendi = false;
       });
 
@@ -164,6 +167,9 @@
         const ch = tahtaKanvas.height / SATIR;
         if (cw <= 0 || ch <= 0) return;
 
+        if (oyunDurumu.aktifParca !== surukParca) { // yeni parça geldi: eski parmak izini bırak, yatayda yeni parçadan başla, aşağıyı parmak kalkana dek kapat
+          surukParca = oyunDurumu.aktifParca; asagiKilit = true; basX = e.clientX; basY = e.clientY; ilkParcaX = surukParca.x; ilkParcaY = surukParca.y; suruklendi = true; return;
+        }
         const dxToplam = e.clientX - basX;
         const dyToplam = e.clientY - basY;
 
@@ -178,7 +184,7 @@
           }
         }
 
-        if (dyToplam > ch * 0.9 && Math.abs(dyToplam) > Math.abs(dxToplam) * 1.15) {
+        if (!asagiKilit && dyToplam > ch * 0.9 && Math.abs(dyToplam) > Math.abs(dxToplam) * 1.15) {
           const hedefSatirFarki = Math.floor(dyToplam / (ch * 0.85));
           const hedefY = ilkParcaY + hedefSatirFarki;
           while (oyunDurumu.aktifParca.y < hedefY) {
