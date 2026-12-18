@@ -174,45 +174,27 @@
     if (A.pisir) { x.fillStyle = 'rgba(255,255,255,.65)'; for (let i = 0; i < 4; i++) { const r = ((t * .8 + i / 4) % 1); x.globalAlpha = 1 - r; x.beginPath(); x.arc(M.x + 22 + Math.sin(t * 2 + i) * 6, M.y + 4 - r * 40, 4 + r * 6, 0, 7); x.fill(); } x.globalAlpha = 1; }
     rect(x, '#2a2230', M.x + 5, M.y + 38, 36, 42, 3); rect(x, '#2a2230', M.x + 45, M.y + 38, 36, 42, 3); rect(x, '#c9a15a', M.x + 38, M.y + 52, 3, 10, 1); rect(x, '#c9a15a', M.x + 45, M.y + 52, 3, 10, 1);
     { const fk = fircaDoku(); x.beginPath(); x.rect(M.x - 3, M.y + 22, M.w + 6, 9); dokuBindir(x, fk, .8, 'overlay'); x.beginPath(); x.rect(M.x + 8, M.y + 10, 44, 12); dokuBindir(x, fk, .5, 'overlay'); x.beginPath(); x.rect(M.x + 5, M.y + 38, 36, 42); dokuBindir(x, fk, .35, 'overlay'); x.beginPath(); x.rect(M.x + 45, M.y + 38, 36, 42); dokuBindir(x, fk, .35, 'overlay'); rect(x, 'rgba(255,255,255,.28)', M.x - 3, M.y + 22, M.w + 6, 1.5, 1); }
-    // yatak (uzay habitatı): alüminyum platform + çekmece, duvar panelli başlık (LED şerit + okuma lambası), teknik battaniye tamamen örter, emniyet kayışı
+    // yatak: sade tek kişilik — metal çerçeve, şilte, tek yastık, şilteyi tamamen örten battaniye
     const Y = L.yatak, uy = A.uyku || A.yatakta || uykuAktif(), yg = (x0, y0, x1, y1, st) => { const g = x.createLinearGradient(x0, y0, x1, y1); st.forEach((c, i) => g.addColorStop(i / (st.length - 1), c)); return g; };
     const yol = (pts, f) => { x.fillStyle = f; x.beginPath(); x.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) x.lineTo(pts[i], pts[i + 1]); x.closePath(); x.fill(); };
-    const kb = lux ? ['#9a6a2e', '#7a4f1f', '#573613'] : ['#4d6f9c', '#35527a', '#243a5a'], kb2 = lux ? '#a97a38' : '#6d8fbb', led = lux ? '#ffb347' : '#5eead4', br = uy ? Math.sin(t * 1.6) * 1.2 : 0;
-    x.save(); x.filter = 'blur(5px)'; rect(x, 'rgba(0,0,0,.5)', 10, 368, 140, 22, 10); x.restore(); golge(x, 78, 390, 86, 9, .38);
-    // platform (fırçalı alüminyum) + çekmece + havalandırma + alt LED
-    rect(x, '#232a36', 14, 376, 122, 10, 4);                                                                                            // geri çekik taban
-    rect(x, yg(0, 356, 0, 380, ['#c4ccd8', '#8791a2', '#4a5463']), 8, 356, 134, 24, 5);
-    { x.beginPath(); x.roundRect(8, 356, 134, 24, 5); dokuBindir(x, fircaDoku(), .7, 'overlay'); }
-    rect(x, 'rgba(255,255,255,.45)', 10, 357, 130, 1.8, 1); x.strokeStyle = 'rgba(20,26,36,.55)'; x.lineWidth = 1.2; x.strokeRect(18, 361, 62, 14); x.strokeRect(86, 361, 46, 14);
-    rect(x, '#2a3140', 38, 366, 22, 3.4, 1.7); rect(x, 'rgba(255,255,255,.35)', 38, 366, 22, 1, .5);                                       // çekmece kulpu
-    x.fillStyle = 'rgba(20,26,36,.6)'; for (let i = 0; i < 5; i++) x.fillRect(96 + i * 7, 365, 4, 7);                                    // havalandırma
-    x.save(); x.shadowColor = led; x.shadowBlur = 6; rect(x, led, 20, 377, 108, 2, 1); x.restore();                                       // alt LED şerit
-    rect(x, yg(130, 0, 146, 0, ['#b6bfcc', '#5a6575']), 131, 322, 13, 58, 5); rect(x, 'rgba(255,255,255,.35)', 132, 323, 11, 2, 1);        // ayak ucu kapağı
-    // duvar panelli başlık: grafit panel + dikey LED + dokunmatik düğmeler + okuma lambası
-    rect(x, '#10141c', 1, 272, 22, 116, 7); rect(x, yg(3, 0, 21, 0, ['#3a4558', '#252d3b']), 3, 274, 18, 112, 6);
-    { x.beginPath(); x.roundRect(3, 274, 18, 112, 6); dokuBindir(x, fircaDoku(), .5, 'overlay'); }
-    x.save(); x.shadowColor = led; x.shadowBlur = 8; rect(x, led, 11, 282, 2.6, 78, 1.3); x.restore();
-    [292, 312, 332].forEach(yy => { rect(x, 'rgba(0,0,0,.45)', 5, yy, 4.5, 4.5, 2.2); rect(x, 'rgba(255,255,255,.35)', 5.4, yy + .4, 3.7, 1.2, .6); });
-    x.strokeStyle = '#9aa4b5'; x.lineWidth = 2; x.beginPath(); x.moveTo(21, 296); x.quadraticCurveTo(34, 284, 44, 292); x.stroke(); rect(x, '#d7dde8', 40, 289, 11, 5, 2.5);        // okuma lambası kolu + kafa
-    { const gece = dk && dk.gece !== undefined ? dk.gece : false; x.save(); x.globalAlpha = .22 + (uy ? .1 : 0); const lg = x.createRadialGradient(45, 296, 2, 45, 308, 36); lg.addColorStop(0, '#fff3c4'); lg.addColorStop(1, 'rgba(255,243,196,0)'); x.fillStyle = lg; x.beginPath(); x.moveTo(41, 294); x.lineTo(50, 294); x.lineTo(70, 332); x.lineTo(26, 332); x.closePath(); x.fill(); x.restore(); }
-    // şilte (koyu teknik köpük, kordonlu kenar)
-    yol([22, 316, 131, 316, 140, 357, 13, 357], yg(0, 316, 0, 357, ['#566175', '#3a4455']));
-    rect(x, yg(0, 349, 0, 366, ['#465167', '#2b3342']), 13, 351, 128, 15, 6); rect(x, 'rgba(255,255,255,.22)', 16, 352, 122, 1.6, .8);
-    // yastıklar (gri-beyaz, emniyet bantlı)
-    const yas = (px, py, w) => { rect(x, 'rgba(0,0,0,.3)', px + 1.5, py + 4, w, 18, 9); rect(x, yg(px, py, px + 6, py + 20, ['#f1f3f7', '#d4d9e2', '#aab2c1']), px, py, w, 18, 9); x.strokeStyle = 'rgba(70,80,100,.4)'; x.lineWidth = 1; x.beginPath(); x.moveTo(px + 5, py + 9); x.quadraticCurveTo(px + w / 2, py + 13.5, px + w - 5, py + 9); x.stroke(); rect(x, 'rgba(255,255,255,.85)', px + 5, py + 2, w - 12, 2.2, 1.1); rect(x, kb2, px + w - 9, py + 1, 3, 16, 1.5); };
-    yas(21, 318, 36); yas(23, 338, 36);
-    // teknik battaniye: şilteyi baştan sona KAPLAR (beyaz açıklık yok); ters çevrilmiş üst kenar aynı tonun açığı
-    yol([54, 316 - br, 131, 316 - br, 140, 359, 49, 359], yg(0, 316, 0, 360, kb));
-    x.save(); x.beginPath(); x.moveTo(54, 316 - br); x.lineTo(131, 316 - br); x.lineTo(140, 359); x.lineTo(49, 359); x.closePath(); x.clip();
-    x.strokeStyle = 'rgba(0,0,0,.22)'; x.lineWidth = 1.2; for (let j = 0; j < 5; j++) { x.beginPath(); x.moveTo(50, 332 + j * 6.2); x.quadraticCurveTo(95, 332 + j * 6.2 + 2.5, 142, 332 + j * 6.2); x.stroke(); }
-    x.strokeStyle = 'rgba(255,255,255,.14)'; for (let j = 0; j < 5; j++) { x.beginPath(); x.moveTo(50, 333.2 + j * 6.2); x.quadraticCurveTo(95, 333.2 + j * 6.2 + 2.5, 142, 333.2 + j * 6.2); x.stroke(); }
-    x.fillStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.moveTo(54, 316); x.lineTo(92, 316); x.lineTo(76, 359); x.lineTo(49, 359); x.closePath(); x.fill(); x.restore();
-    yol([53, 316 - br, 131, 316 - br, 134, 329 - br, 52, 329 - br], yg(0, 316, 0, 329, [kb2, kb[0]])); rect(x, 'rgba(0,0,0,.34)', 52, 328.5 - br, 82, 2.6, 1); // katlanmış üst kenar
-    rect(x, yg(0, 354, 0, 372, [kb[1], kb[2]]), 49, 355, 92, 15, 6); rect(x, 'rgba(255,255,255,.14)', 52, 356, 86, 1.4, .7);                  // sarkıt
-    yol([112, 316, 120, 316, 129, 359, 121, 359], yg(112, 0, 129, 0, ['#e3e8f0', '#9ea8b8']));                                            // yansıtıcı gümüş şerit
-    yol([74, 316, 81, 316, 90, 359, 83, 359], yg(74, 0, 90, 0, ['#ff9a3c', '#d9701a'])); rect(x, '#c9d1de', 76.5, 338, 8, 6, 1.5); rect(x, '#2b3342', 78.2, 339.6, 4.6, 2.8, 1); // emniyet kayışı + toka
-    x.fillStyle = '#f59e0b'; x.beginPath(); x.arc(100, 345, 4.6, 0, 7); x.fill(); x.fillStyle = '#10141c'; x.font = '800 6px Figtree'; x.textAlign = 'center'; x.fillText('★', 100, 347.2);   // görev yaması
-    if (uy) { rect(x, '#e8c9a0', 27, 322, 15, 14, 7); rect(x, '#3b2a1a', 27, 321, 15, 6, 3); rect(x, yg(0, 322, 0, 362, kb), 40, 322 - br, 99, 38, 11); rect(x, kb[2], 40, 356, 99, 8, 5); rect(x, 'rgba(255,255,255,.16)', 44, 324 - br, 88, 3, 1.5); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku || uykuAktif()) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 308 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
+    const kb = lux ? ['#a07038', '#7d5122', '#5a3914'] : ['#5b7fa8', '#40608a', '#2c4469'], kb2 = lux ? '#b88a47' : '#7b9bc2', br = uy ? Math.sin(t * 1.6) * 1.2 : 0;
+    x.save(); x.filter = 'blur(5px)'; rect(x, 'rgba(0,0,0,.45)', 12, 368, 132, 20, 10); x.restore(); golge(x, 76, 388, 80, 8, .34);
+    rect(x, yg(0, 358, 0, 382, ['#aeb7c4', '#7d8797', '#4a5463']), 10, 358, 130, 22, 5);                                                // çerçeve (ön yüz)
+    { x.beginPath(); x.roundRect(10, 358, 130, 22, 5); dokuBindir(x, fircaDoku(), .55, 'overlay'); }
+    rect(x, 'rgba(255,255,255,.4)', 12, 359, 126, 1.6, 1); rect(x, 'rgba(0,0,0,.28)', 14, 377, 122, 2.4, 1);
+    rect(x, '#2a3140', 14, 380, 7, 8, 2); rect(x, '#2a3140', 129, 380, 7, 8, 2);                                                          // ayaklar
+    rect(x, yg(130, 0, 146, 0, ['#aeb7c4', '#5a6575']), 132, 326, 11, 54, 4);                                                           // ayak ucu
+    rect(x, '#10141c', 2, 296, 20, 92, 6); rect(x, yg(4, 0, 21, 0, ['#46526a', '#2c3547']), 4, 298, 16, 88, 5);                          // başlık
+    yol([22, 320, 131, 320, 139, 358, 14, 358], yg(0, 320, 0, 358, ['#5d687d', '#3f4a5e']));                                            // şilte üstü
+    rect(x, yg(0, 351, 0, 365, ['#4a5569', '#2e3646']), 14, 352, 126, 13, 5);                                                           // şilte kenarı
+    rect(x, 'rgba(0,0,0,.3)', 23, 333, 36, 20, 9); rect(x, yg(21, 330, 28, 350, ['#f4f6fa', '#d6dbe4', '#b3bbc9']), 21, 329, 36, 20, 9); x.strokeStyle = 'rgba(70,80,100,.4)'; x.lineWidth = 1; x.beginPath(); x.moveTo(26, 339); x.quadraticCurveTo(39, 343.5, 52, 339); x.stroke(); rect(x, 'rgba(255,255,255,.85)', 26, 331, 24, 2.2, 1.1); // tek yastık
+    yol([56, 320 - br, 131, 320 - br, 140, 360, 49, 360], yg(0, 320, 0, 360, kb));                                                     // battaniye
+    x.save(); x.beginPath(); x.moveTo(56, 320 - br); x.lineTo(131, 320 - br); x.lineTo(140, 360); x.lineTo(49, 360); x.closePath(); x.clip();
+    x.lineWidth = 1.2; for (let j = 0; j < 4; j++) { x.strokeStyle = 'rgba(0,0,0,.2)'; x.beginPath(); x.moveTo(50, 336 + j * 6.5); x.quadraticCurveTo(95, 338 + j * 6.5, 142, 336 + j * 6.5); x.stroke(); }
+    x.fillStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.moveTo(56, 320); x.lineTo(90, 320); x.lineTo(74, 360); x.lineTo(49, 360); x.closePath(); x.fill(); x.restore();
+    yol([55, 320 - br, 131, 320 - br, 134, 331 - br, 54, 331 - br], yg(0, 320, 0, 331, [kb2, kb[0]])); rect(x, 'rgba(0,0,0,.3)', 54, 330.5 - br, 80, 2.4, 1);   // katlı üst kenar
+    rect(x, yg(0, 356, 0, 372, [kb[1], kb[2]]), 49, 357, 92, 13, 6);                                                                    // sarkıt
+    if (uy) { rect(x, '#e8c9a0', 27, 326, 15, 14, 7); rect(x, '#3b2a1a', 27, 325, 15, 6, 3); rect(x, yg(0, 326, 0, 362, kb), 40, 326 - br, 99, 34, 11); rect(x, kb[2], 40, 356, 99, 8, 5); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku || uykuAktif()) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 312 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
     // avatar ve laboratuvar tezgâhı (derinlik sırası)
     const avCiz = () => { if (uy) return; const a = A.av, sc = 1 + (a.y - 264) / 128 * .3; golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3); K.cizAvatar(x, K.S().avatar, a.x, a.y, sc, a.dir, a.yur, ts, !!A.pisir); };
     const lab = () => { const B = L.lab; golge(x, B.x + B.w / 2, 346, B.w * .6, 6, .3); rect(x, '#8a6a46', B.x, B.y + 40, B.w, 10, 3); rect(x, '#a07f58', B.x, B.y + 40, B.w, 3, 2); rect(x, '#5a3b26', B.x + 6, B.y + 50, 8, 40, 1); rect(x, '#5a3b26', B.x + B.w - 14, B.y + 50, 8, 40, 1); rect(x, '#4a3020', B.x + 8, B.y + 74, B.w - 16, 5, 1);
