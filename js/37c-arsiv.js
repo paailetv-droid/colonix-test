@@ -318,6 +318,9 @@
     for (let k = 0; k < 4; k++) { const mx = ((t * 6 * (.6 + k * .2) + k * 90) % (rx * 3)) - rx * 1.5, my = -ry * (.2 + k * .25) - 3, a = .07 + .03 * Math.sin(t + k); x.fillStyle = `rgba(190,200,220,${a})`; x.beginPath(); x.ellipse(mx, my, rx * .5, ry * .55, 0, 0, 7); x.fill(); }
     x.restore();
   };
+  /* ziyaretçiye hediye: tamamlanmış arşivlerden bir mandal (ziyaret sohbetinde "Hediye ver") */
+  window.arsHediyeAdet = () => { const a = A(); let n = 0; Object.keys(a.g).forEach(i => { const g = a.g[i]; if (g.tam) n += g.bul.length; }); return n; };
+  window.arsHediyeVer = () => { const a = A(); const i = Object.keys(a.g).find(i => a.g[i].tam && a.g[i].bul.length); if (i == null) return null; const g = a.g[i], id = g.bul.pop(); g.dizi = (g.dizi || []).filter(q => q !== id); const tm = icerik(+i).tm; v3Yaz(); return tm.mal ? L(tm.mal) : ''; };
   window.__arsDurum = () => ({ acik: !!E, mod: E && E.mod, ars: A(), gz: (b => GZ(b.cur))(bilgi()), ic: (b => icerik(b.cur))(bilgi()), dal: E && E.D ? { nok: E.D.nok.map(n => ({ x: n.x, y: n.y, hedef: n.hedef, acik: n.acik })), kan: E.D.kan.map(q => ({ k: q.k, x: q.x, y: q.y })), harabe: HARABE[E.D.I.tm.id] } : null });
   window.__arsIcerik = (i) => { const I = icerik(i); return { tema: I.tm.id, yil: I.mandal.map(m => m.yil), silik: I.mandal.filter(m => m.silik).map(m => m.id), olay0: I.mandal[0].olay.tr, dog: I.tm.dog || null }; };
 })();

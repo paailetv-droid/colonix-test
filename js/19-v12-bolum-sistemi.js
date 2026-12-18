@@ -17,7 +17,7 @@
     return Math.round(Math.min(Z.ust * K, Math.max((b <= 5 ? Z.altIlk3 : Z.alt) * K, es * tpp * pay * K)));
   };
   // v23: düşme hızı bölümle hızlanır (ms / satır) — js/00-zorluk.js
-  window.__dusmeMs = () => { const Z = ZORLUK.dusme, b = oyunDurumu.bolumNo || 1; let ms = window.__duel ? Z.duello : Math.max(Z.taban, (b <= 2 ? Z.ilk2 : Z.sonra) - Z.dusus * (b - 1)); if (muzikMotoru.ayarlar.rahat) ms *= Z.rahatCarpan; return ms; };
+  window.__dusmeMs = () => { const Z = ZORLUK.dusme, b = oyunDurumu.bolumNo || 1; let ms = window.__duel ? Z.duello * Math.max(.4, 1 - (window.__duel.gecen || 0) / 240) : Math.max(Z.taban, (b <= 2 ? Z.ilk2 : Z.sonra) - Z.dusus * (b - 1)); if (muzikMotoru.ayarlar.rahat) ms *= Z.rahatCarpan; return ms; };
   window.__sureHesapla = sureHesapla;
   bolumElSec = function (b) {
     if (bolumEl[b]) return bolumEl[b];

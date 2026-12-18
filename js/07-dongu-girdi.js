@@ -26,7 +26,7 @@
           const dk = String(Math.floor(s / 60)).padStart(2, '0');
           const snKalan = String(s % 60).padStart(2, '0');
           const sureEl = document.getElementById('hudSure');
-          if (sureEl) sureEl.textContent = `${dk}:${snKalan}`;
+          if (window.__duel) { window.__duel.gecen = (window.__duel.gecen || 0) + dt; oyunDurumu.kalanSure = 99999; const g = Math.floor(window.__duel.gecen); if (sureEl) { sureEl.textContent = `${String(Math.floor(g / 60)).padStart(2, '0')}:${String(g % 60).padStart(2, '0')}`; sureEl.style.color = ''; } } else if (sureEl) sureEl.textContent = `${dk}:${snKalan}`;
           if (s <= 10 && s > 0 && oyunDurumu.kalpSn !== s) { oyunDurumu.kalpSn = s; muzikMotoru.efektCal('kalp'); muzikMotoru.titret([30, 90, 30]); if (sureEl) { sureEl.style.color = '#fb7185'; } } else if (s > 10 && oyunDurumu.kalpSn) { oyunDurumu.kalpSn = 0; if (sureEl) sureEl.style.color = ''; }
 
           if (oyunDurumu.kalanSure <= 0) {
