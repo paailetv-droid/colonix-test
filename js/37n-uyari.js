@@ -1,7 +1,7 @@
 /* ColoniX — Büyük uyarılar + kısa simülasyon, kara delik vakum sesi, meteor patlama sesi.
    Klasik betik: tüm js/*.js dosyaları index.html'deki sırayla TEK ortak kapsamda çalışır (modül değil).
    İLKE: uyarı KISA (en çok 3-4 kelime başlık + tek satır talimat), BÜYÜK puntolu, oyunu durdurmaz; ne yapılacağı küçük bir animasyonla gösterilir.
-   Animasyon her tür için ilk 3 görünüşte oynar (v3.uyd), sonra yalnız büyük yazı (kısa) görünür.
+   Öğretici kart her tür için YALNIZ ilk görünüşte (v3.uyd); sonra hiç çıkmaz (meteor hariç: kısa "METEOR!" kartı).
    • buyukUyari('tavan')  → tahta tavana yaklaşırken: Kara Delik düğmesine bas → yığına bırak
    • buyukUyari('meteor') → meteor uyarısı başlarken: Kalkan düğmesine bas
    • Ses: efektCal('karadelik') ölüm sahnesinde (aktifEkran==='blackhole') vakum; 'patlama' = ağır meteor patlaması; 'meteor' uyarısı sonunda düşen ıslık. */
@@ -306,9 +306,10 @@
   function buyukUyari(id) {
     try {
       const d = oyunDurumu; if (!d || d.aktifEkran !== 'game' || window.__duel || (window.__ogr && window.__ogr.on)) return false;
+      if (id !== 'meteor' && ((v3.uyd && v3.uyd[id]) || 0) >= 1) return false; // öğretici kart yalnız İLK seferde; meteor sonrasında kısa kart
       if (kart) { if (kart.__id === id || (ONEM[kart.__id] || 0) > (ONEM[id] || 0)) return false; kapat(); } // önemli uyarı (meteor > tavan > diğerleri) küçüğüyle değiştirilmez
       v3.uyd = v3.uyd || {}; const n = v3.uyd[id] || 0; v3.uyd[id] = n + 1; try { v3Yaz(); } catch (e) { if (window.hataKaydi) hataKaydi(e); }
-      const demo = n < (id === 'meteor' ? 1 : 3), kisa = !demo && id === 'meteor', M = MET[id], el = document.createElement('div'); el.id = 'uyariKart'; el.__id = id; el.setAttribute('role', 'alert'); el.setAttribute('data-noemoji', '1'); el.style.setProperty('--uc', RENK[id]);
+      const demo = n < 1, kisa = !demo && id === 'meteor', M = MET[id], el = document.createElement('div'); el.id = 'uyariKart'; el.__id = id; el.setAttribute('role', 'alert'); el.setAttribute('data-noemoji', '1'); el.style.setProperty('--uc', RENK[id]);
       el.innerHTML = '<div class="ub">' + T(kisa ? 'METEOR!' : M[0]) + '</div>' + (kisa ? '' : '<div class="ua">' + T(M[1]) + '</div>') + (demo ? '<canvas width="580" height="352"></canvas>' : '');
       (typeof tahtaCerceve !== 'undefined' ? tahtaCerceve : document.body).appendChild(el); kart = el;
       if (!kisa && !d.duraklatildi) { d.duraklatildi = true; el.__dur = true; }
