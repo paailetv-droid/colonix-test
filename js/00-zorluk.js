@@ -17,7 +17,7 @@ const ZORLUK_VARSAYILAN = {
   },
   dusme: { ilk2: 680, sonra: 560, dusus: 8, taban: 210, duello: 490, rahatCarpan: 1.3 }, // 12×16 için: 9×14'e göre ×0,875 (14/16) → parçanın dibe inme süresi aynı kalır // ms/satır: max(taban, (b≤2 ? ilk2 : sonra) - dusus·(b-1)); rahat kip ×rahatCarpan
   yabanci: [[4, 0, 0], [6, 8, 1], [9, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-4. bölümde yabancı YOK (kademeli tanıtım)
-  kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 5, karaDelik: 7, ruzgar: 15, sis: 20, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
+  kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 1, karaDelik: 7, ruzgar: 15, sis: 20, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
   lig: { esikK: 50, sureK: 10, refSure: 90, hizK: 1.25, ligler: [0, 5000, 20000, 75000, 185000] }, // lig puanı/bölüm = hedef×50 + kalanSn×10; rakipler 'ortalama tempo'ya (kalan 90 sn) göre ölçeklenir
   ciftlik: { // yetiştirme (ev deneme kutusu + sera): gerçek zamanlı büyüme + bölüm/uyku/sulama hızlandırması. tasarim/ekonomi.md "çiftlik"
     bolumKesinti: 0.08, seraKesinti: 0.04,        // her biten bölüm: tüm bitkilerin süresinin %8'i (+ sera varsa %4) kadar kısalır
@@ -37,7 +37,7 @@ const ZORLUK_VARSAYILAN = {
     hedefAltin: 2, seri: [10, 15, 20, 25, 30, 40, 75],
     devamAltin: [100, 200, 300], devamCeza: 0.2, devamTaban: 0.4, // altınla devam: 1.=100, 2.=200, 3.=300 (en çok 3); her devam (altın ya da reklam) bölüm ödülünü %20 düşürür, en az %40 kalır
   },
-  kilit: { koloni: 5, yapi_ev: 5, yapi_bahce: 6, gunluk: 6, sir: 7, yapi_gol: 8, yapi_panel: 9, kolonim: 9, mekik: 10, stil: 10, arsiv: 12, etkinlik: 12, yapi_kule: 12, yapi_sera: 14, teleskop: 5 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
+  kilit: { koloni: 1, yapi_ev: 1, yapi_bahce: 6, gunluk: 6, sir: 7, yapi_gol: 8, yapi_panel: 9, kolonim: 9, mekik: 10, stil: 10, arsiv: 12, etkinlik: 12, yapi_kule: 12, yapi_sera: 14, teleskop: 5 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
   meteor: { ilk: 4, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 3, ilkBekle: [0, 0, 0, 0, 40, 50], tekBolum: 6 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum bölümde en çok 1 meteor
   baslangic: { kalkan: 2, kara: 2 },                    // her bölümün başlangıç Kalkan / Kara Delik hakkı (SABİT; koloni/ödül/mağaza eklemez). Biterse: envanter → 30 altın → reklam
   sera: { yabanciBasina: 3 },                           // yabancı element patlayınca sera +yabanciBasina (hücre başına)

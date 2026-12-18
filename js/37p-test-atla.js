@@ -13,3 +13,14 @@
     toastGoster('TEST: Bölüm ' + n + ' ile başlıyor', 'emerald');
   });
 })();
+/* TEST: ?koloni=1 → açılışta doğrudan koloni açılır (Bölüm 1, yalnız ev verilmiş) */
+(function () {
+  'use strict';
+  if (!/[?&]koloni=1\b/.test(location.search) || !/(github\.io|^localhost$|^127\.0\.0\.1$)/.test(location.hostname) || window.Capacitor) return;
+  let y = false;
+  menuSonra('test-koloni', function () {
+    if (y) return; y = true;
+    try { v3.ad = v3.ad || 'test'; v3.egitim = 1; v3.kural = 1; v3.zirve = Math.max(v3.zirve || 0, 1); if (v3.kol3 && v3.kol3.avatar < 0) v3.kol3.avatar = 0; v3Yaz(); } catch (e) { }
+    setTimeout(() => { try { kolonAc(); } catch (e) { hataKaydi(e); } }, 400);
+  });
+})();

@@ -436,10 +436,14 @@
     };
   }
   function avKucuk() { const c = G('kolAvKucuk'); if (!c) return; const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 44, 44); cizAvatar(x, S().avatar, 22, 41, 1, 1, 0, 0, false); }
+  function evVer() { // Bölüm 1'den itibaren ev hazır verilir (satın alınmaz); ilk gezegende hiç ev yoksa 1. arsaya (ekranın başı) konur
+    const g = GZ(0); if (g.plots.some(q => q && q.t === 'ev')) return;
+    const i = g.plots[0] ? g.plots.findIndex(q => !q) : 0; if (i < 0) return; g.plots[i] = { t: 'ev', born: 1 }; v3Yaz();
+  }
   window.kolonAc = function () {
     kur(); try { muzikMotoru.kilidiAcVeCal(); } catch (e) { hataKaydi(e); }
     const st = S(); if (st.avatar < 0) { avatarSec(false, () => kolonAc()); return; }
-    view = st.cur; const e = G('kolEkran'); e.style.display = 'flex'; yenile(); avKucuk(); sonTs = 0; if (!raf) raf = requestAnimationFrame(dongu);
+    evVer(); view = st.cur; const e = G('kolEkran'); e.style.display = 'flex'; yenile(); avKucuk(); sonTs = 0; if (!raf) raf = requestAnimationFrame(dongu);
     const b = G('kolBanner'); if (b) b.style.display = 'none';
   };
   window.kolonKapat = function () { const st = S(); st.ogr = 1; GZ(st.cur).plots.forEach((p, i) => { if (p && !p.born && p.yolda && !p.bitis) insaatBaslat(p, i); }); v3Yaz(); const e = G('kolEkran'); if (e) e.style.display = 'none'; try { menuYenile(); } catch (er) { hataKaydi(er); } };
