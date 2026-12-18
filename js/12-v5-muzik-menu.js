@@ -59,14 +59,17 @@ navRota('yorunge', function (k) { // Sıralama (simüle) paneli
   let h;
     const ls = siraListe(oyunDurumu.bolumNo, v3.puan), sr = siraNo(oyunDurumu.bolumNo, v3.puan), cp = carpanAl();
     h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">🚀 Sıralama</h2>` + `<p style="text-align:center;font-size:12px;color:#fde68a">Rakipler yapay zekâ kaşifleridir (simülasyon); gerçek oyunculu sıralama değildir.</p>` +
-      kart(`<div style="text-align:center"><div style="font:900 44px 'Unbounded';color:#fcd34d">#${sr}</div><b>SIRA ÇARPANI x${cp}</b><br><small>Bölüm sonunda kazandığın altın bu çarpanla artar.<br>🥇 1. sıra: x3 • 🥈🥉 2-3. sıra: x2 • diğerleri: x1.5</small></div>`) +
+      kart(`<div style="text-align:center"><div style="font:900 44px 'Unbounded';color:#fcd34d">#${sr}</div><b>SIRA ÇARPANI x${cp}</b><br><small>Lig puanı: bölümü ne kadar hızlı bitirirsen o kadar artar. Sıran çarpanını belirler:<br>Bölüm sonunda kazandığın altın bu çarpanla artar.<br>🥇 1. sıra: x3 • 🥈🥉 2-3. sıra: x2 • diğerleri: x1.5</small></div>`) +
       kart(ls.map((x, i) => `<div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:10px;font-weight:800;${x.ben ? 'background:#f59e0b;color:#1c1003' : ''}"><span>#${i + 1} ${x.ad}</span><span>${x.p}</span></div>`).join('')) +
       `<button class="lingo-btn lingo-yesil w-full py-3 rounded-2xl font-display font-black" onclick="oynaBasla()">OYNA VE YÜKSEL</button>`;
   p.innerHTML = h; p.classList.remove('katman-kapali'); p.classList.add('katman-acik');
 });
 yasamBaslat = function () {
   if (oyunDurumu.aktifEkran === 'life') return;
-  const d = oyunDurumu, esik = hedefEsigiHesapla(d.bolumNo), eski = siraNo(d.bolumNo, v3.puan), kazanc = Math.round(esik * 200 + Math.max(0, d.kalanSure) * 8);
+  window.__ligBiten = true; try { yasamBaslat2(); } finally { window.__ligBiten = false; }
+};
+function yasamBaslat2() {
+  const d = oyunDurumu, esik = hedefEsigiHesapla(d.bolumNo), eski = siraNo(d.bolumNo, v3.puan), kazanc = Math.round(esik * ZORLUK.lig.esikK + Math.max(0, d.kalanSure) * ZORLUK.lig.sureK); // lig puanı: hedef zorluğu + kalan süre (hız)
   v3.puan += kazanc; const yeni = siraNo(d.bolumNo, v3.puan), cp = yeni === 1 ? 3 : yeni <= 3 ? 2 : 1.5; if (v3.ek.boost > 0) { cp *= 2; v3.ek.boost--; } let altin = Math.round(ZORLUK.ekonomi.bolumAltin * (cp - 1));
   if (!v3.gun || v3.gun.t !== bugunStr()) v3.gun = { t: bugunStr(), ok: 0 };
   let gunB = 0; if (!v3.gun.ok) { v3.gun.ok = 1; gunB = ZORLUK.ekonomi.ilkGunAltin; }

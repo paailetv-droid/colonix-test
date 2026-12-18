@@ -18,6 +18,7 @@ const ZORLUK_VARSAYILAN = {
   dusme: { ilk2: 680, sonra: 560, dusus: 8, taban: 210, duello: 490, rahatCarpan: 1.3 }, // 12×16 için: 9×14'e göre ×0,875 (14/16) → parçanın dibe inme süresi aynı kalır // ms/satır: max(taban, (b≤2 ? ilk2 : sonra) - dusus·(b-1)); rahat kip ×rahatCarpan
   yabanci: [[4, 0, 0], [6, 8, 1], [9, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-4. bölümde yabancı YOK (kademeli tanıtım)
   kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 5, karaDelik: 7, ruzgar: 15, sis: 20, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
+  lig: { esikK: 50, sureK: 10, refSure: 90, hizK: 1.25, ligler: [0, 5000, 20000, 75000, 185000] }, // lig puanı/bölüm = hedef×50 + kalanSn×10; rakipler 'ortalama tempo'ya (kalan 90 sn) göre ölçeklenir
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
     insaatDk: [4, 8, 15, 30, 55, 90, 150, 240], // n. yapının inşaat süresi (dk)
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok

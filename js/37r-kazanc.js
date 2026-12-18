@@ -38,7 +38,7 @@
   let kart, say = 0, ivme = 0;
   function kartOlustur() {
     const h = (typeof kasaEl !== 'undefined' && kasaEl) || G('ekranYasam'); if (!h || G('kzKart')) return;
-    h.insertAdjacentHTML('beforeend', `<div id="kzKart" class="kapali"><div class="kz"><div class="kzBas" id="kzBas"></div><div class="kzBuyuk">${typeof ik === 'function' ? ik('coin', 40) : '🪙'}<span id="kzTop">0</span></div><div class="kzAlt" id="kzAlt"></div><div id="kzSat"></div>
+    h.insertAdjacentHTML('beforeend', `<div id="kzKart" class="kapali"><div class="kz"><div class="kzBas" id="kzBas"></div><div class="kzBuyuk">${typeof ik === 'function' ? ik('coin', 40) : '🪙'}<span id="kzTop">0</span></div><div class="kzAlt" id="kzAlt"></div><div id="kzSat"></div><div id="kzLig"></div>
       <button class="kzIki" id="kzIki" type="button"></button><button class="kzDev" id="kzDev" type="button"></button></div></div>`);
     G('kzIki').onclick = () => { if (window.odulIki) odulIki(); };
     G('kzDev').onclick = () => { clearInterval(ivme); G('kzKart').classList.add('kapali'); };
@@ -56,6 +56,7 @@
     let h = ''; const f = r.iki ? 2 : 1; r.L.forEach(([ad, v], i) => { const val = i < 4 && r.iki ? v : v; h += `<div class="kzSat${v ? '' : ' yok'}"><span>${ad}</span><b>${typeof v === 'string' ? v : '+' + (v || 0)}</b></div>`; });
     if (r.iki) h += `<div class="kzSat"><span>🎬 ${T('Reklam bonusu (2×)')}</span><b>+${s.altin / 2}</b></div>`;
     G('kzSat').innerHTML = h;
+    { const e = G('kzLig'); if (e && s.eski && s.yeni) { const ok = s.yeni < s.eski ? '▲' + (s.eski - s.yeni) : s.yeni > s.eski ? '▼' + (s.yeni - s.eski) : '•'; e.innerHTML = `<b>${T('Lig puanı')} +${s.kazanc}</b> · ${T('Sıra')} #${s.eski} → #${s.yeni} ${ok}<br><span>${T('Hızlı bitirirsen sıran yükselir, altın çarpanın artar')}</span>`; } }
     const hedef = r.top; if (+el.dataset.h !== hedef) { el.dataset.h = hedef; clearInterval(ivme); const bas = +el.textContent || 0, t0 = performance.now(); ivme = setInterval(() => { const q = Math.min(1, (performance.now() - t0) / 900); el.textContent = Math.round(bas + (hedef - bas) * (1 - Math.pow(1 - q, 3))); if (q >= 1) clearInterval(ivme); }, 30); }
     const b = G('kzIki'); b.disabled = !!r.iki; b.textContent = r.iki ? '✓ ' + T('2× alındı') : `🎬 ${T('Reklam izle • 2×')} (+${s.altin})`;
     G('kzDev').textContent = T('Devam');

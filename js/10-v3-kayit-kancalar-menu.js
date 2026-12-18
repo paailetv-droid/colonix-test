@@ -187,7 +187,7 @@ function navCekirdek(k) {
   if (k === 'ana') { p.classList.remove('katman-acik'); p.classList.add('katman-kapali'); return; }
   let h = '';
   if (k === 'turnuva' || k === 'lig') {
-    const ls = siraListe(oyunDurumu.bolumNo, v3.puan), P = v3.puan, ligler = [['Bronz', 0], ['Gümüş', 3000], ['Altın', 8000], ['Elmas', 16000], ['Kozmik', 30000]], li = ligler.filter(l => P >= l[1]).length - 1, sn = ligler[li + 1];
+    const ls = siraListe(oyunDurumu.bolumNo, v3.puan), P = v3.puan, ligler = [['Bronz', 0], ['Gümüş', 5000], ['Altın', 20000], ['Elmas', 75000], ['Kozmik', 185000]] /* ≈ ortalama tempoda 4. / 12. / 30. / 60. bölüm */, li = ligler.filter(l => P >= l[1]).length - 1, sn = ligler[li + 1];
     h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">${k === 'lig' ? '🥇 Ligler' : '🏆 Günlük Turnuva'}</h2>` + `<p style="text-align:center;font-size:12px;color:#fde68a">Rakipler yapay zekâ kaşifleridir (simülasyon); gerçek oyunculu sıralama değildir.</p>` +
       (k === 'lig' ? kart(`<b style="color:#fcd34d">${ligler[li][0]} Ligi</b> • ${P} puan${sn ? `<div style="height:8px;background:#0006;border-radius:9px;margin-top:6px"><div style="height:8px;width:${Math.min(100, (P - ligler[li][1]) / (sn[1] - ligler[li][1]) * 100)}%;background:#34d399;border-radius:9px"></div></div><small>${sn[0]} için ${sn[1] - P} puan</small>` : ''}`) : '') +
       kart(ls.map((x, i) => `<div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:10px;font-weight:800;${x.ben ? 'background:#f59e0b;color:#1c1003' : ''}"><span>#${i + 1} ${x.ad}</span><span>${x.p}</span></div>`).join('')) +

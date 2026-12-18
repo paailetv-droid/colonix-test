@@ -243,3 +243,5 @@ body{font-weight:600}
 
 /* altın zemin üzerindeki ikonlar zeminle aynı renkte kalmasın */
 .lingo-altin .ic,.btn-sec .ic{color:#4A2606!important}
+#kzLig{margin:8px 0 10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06);font:700 13px 'Space Grotesk',sans-serif;color:#E8E6FF;text-align:center}
+#kzLig span{font:600 11px Figtree,sans-serif;color:#B9B4F5}
