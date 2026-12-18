@@ -300,6 +300,18 @@
     if (!raf) raf = requestAnimationFrame(cizMeteor);
   }
 
+  /* Meteor çarpınca tahta 2,5 sn sisli/flu olur; oyun o sürede durur (heyecan) */
+  function meteorSisi() {
+    try {
+      const d = oyunDurumu; if (d.aktifEkran !== 'game' || window.__duel || document.getElementById('sisKat')) return;
+      const el = document.createElement('div'); el.id = 'sisKat'; el.setAttribute('data-noemoji', '1');
+      el.style.cssText = 'position:absolute;inset:0;z-index:40;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 50% 55%,rgba(215,225,240,.32),rgba(130,145,170,.45));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;transition:opacity .35s';
+      if (!d.duraklatildi) { d.duraklatildi = true; el.__dur = true; }
+      tahtaCerceve.appendChild(el); requestAnimationFrame(() => { el.style.opacity = 1; });
+      setTimeout(() => { el.style.opacity = 0; if (el.__dur && oyunDurumu.aktifEkran === 'game') { const dv = document.getElementById('devamEkran'); if (!(dv && dv.classList.contains('katman-acik'))) oyunDurumu.duraklatildi = false; } setTimeout(() => el.remove(), 380); }, 2500);
+    } catch (e) { if (window.hataKaydi) hataKaydi(e); }
+  }
+
   function carpisi() {
     const d = oyunDurumu, mw = d.meteorUyari; d.meteorUyari = null; try { tahtaCerceve.style.transform = ''; muzikMotoru.efektCal('patlama'); muzikMotoru.titret([90, 30, 120]); } catch (e0) { hataKaydi(e0); }
     const bn = G('meteorUyariBanner'); if (bn) { bn.classList.remove('katman-acik'); bn.classList.add('katman-kapali'); }
@@ -308,6 +320,7 @@
     const W = tahtaKanvas.width, H = tahtaKanvas.height, cw = W / SUTUN, ch = H / SATIR, c = mw.sutun, top = ustSatir(c), h = SATIR - top;
     tahtaCerceve.classList.add('kasa-sars'); setTimeout(() => tahtaCerceve.classList.remove('kasa-sars'), 420);
     d.sonMeteorMs = performance.now();
+    meteorSisi();
     if (h <= GUVENLI) {                                    // temiz iniş
       d.altin += 25; try { v3.kol3 && (v3.kol3.depo.metal += 4); v3Yaz(); } catch (e) { hataKaydi(e); }
       d.sera = Math.max(0, d.sera - 15);
