@@ -117,3 +117,4 @@ Object.assign(DIL_EN.parca, {
   'taş kırıldı': 'stones broken', 'Bölüm ': 'Level ', ' seçildi': ' selected', 'Yeni bileşik! ': 'New compound! ', 'Tepkime: ': 'Reaction: ', 'Bölüm başlıyor': 'Level starting', 'düellosu': 'duel',
   'puan yaptım. Beni geçebilir misin? Kodu oyunda Düello bölümüne yapıştır:': 'points. Can you beat me? Paste the code in the Duel section of the game:'
 });
+DIL_EN.kalip.push([/Kilitli: önce Bölüm (\d+)'i bitir/, 'Locked: finish Level $1 first']);

@@ -12,6 +12,7 @@
   const KB = 10;
   window.mapTik = function (n) {
     const b = oyunDurumu.bolumNo;
+    if (n > b) { try { muzikMotoru.titret(30); } catch (e) { hataKaydi(e); } return toastGoster(`Kilitli: önce Bölüm ${b}'i bitir`, 'amber'); }
     if (n !== b) { oyunDurumu.bolumNo = n; oyunDurumu.gezegenIdx = (Math.floor((n - 1) / 1)) % GEZEGENLER.length; try { ayarlariYaz(muzikMotoru.ayarlar); } catch (e) { hataKaydi(e); } toastGoster(`Bölüm ${n} seçildi`, 'emerald'); }
     navGit('ana'); oynaBasla();
   };
