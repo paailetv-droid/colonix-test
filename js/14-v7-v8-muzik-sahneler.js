@@ -57,7 +57,7 @@ mzSentez = function (mod) {
     try { const H = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Haptics; if (H && H.vibrate) { H.vibrate({ duration: Math.max(15, a[0]) }); return; } } catch (e) { hataKaydi(e); }
     if (typeof navigator.vibrate === 'function') { try { if (navigator.vibrate(a.map((d, i) => i % 2 === 0 ? Math.max(15, d) : d))) return; } catch (e) { hataKaydi(e); } } // Android: çok kısa vuruşlar hissedilmez → en az 15 ms
     if (!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) return;
-    if (performance.now() - sonJest > 1200) { bekleyen = k; return; } iosVur(a);
+    return; // iPhone Safari: titreşim desteği yok (buton kaldırıldı); mağaza sürümünde Capacitor Haptics kullanılır
   };
 
   /* Uygulama arka plana gidince müzik dursun */

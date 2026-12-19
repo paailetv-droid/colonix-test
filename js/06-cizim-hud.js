@@ -357,7 +357,6 @@
         };
         boya('ayarBtnMuzik', a.muzik);
         boya('ayarBtnEfekt', a.efekt);
-        boya('ayarBtnTitresim', a.titresim);
         boya('ayarBtnRahat', a.rahat);
 
         const splashMetin = document.getElementById('splashMuzikYazi');
