@@ -26,6 +26,7 @@
   const bolumNo = () => (v3.zirve || 0) + 1;
   const E = () => { const st = K.S(); if (!st.ev) st.ev = { enerji: 70, tokluk: 60, t: Date.now(), erzak: ERZAK_BASLA, sebze: {}, dolap: { C: 3, O: 3, H: 4, N: 2, P: 1, K: 1 }, tohum: {}, kutu: [], uyku: 0, rec: {}, gun: 1, saat: 8, konum: null }; const e = st.ev; if (e.gun == null) { e.gun = 1; e.saat = 8; } if (!e.s3) { e.s3 = 1; const m = (o, f) => { Object.keys(o).forEach(k => { if (ESKI_ID[k]) { o[ESKI_ID[k]] = (o[ESKI_ID[k]] || 0) + o[k]; delete o[k]; } }); }; m(e.tohum || {}); m(e.sebze || {}); (e.kutu || []).forEach(q => { if (q && ESKI_ID[q.id]) { q.gerek = (ZORLUK.ciftlik.bitki[ESKI_ID[q.id]] || {}).dk || q.gerek; q.id = ESKI_ID[q.id]; } }); } return e; };
   const GAZ_BEDEL = { C: 2, H: 3, O: 1 }; // lamba deposunu %100 yapan bileşke (karbon-hidrojen odaklı, az oksijen)
+  const ICECEK = { N: 2, P: 1, K: 1 }; // enerji içeceği: amino (N) + ATP (P) + elektrolit (K); günde 1
   const gaz = () => { const e = E(); if (!e.gaz) e.gaz = { depo: 100 }; return e.gaz; };
   const evLv = () => { let m = 1; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'ev' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'evlv'); } return m; };
   const seraN = () => { let n = 0; try { Object.values(K.S().gez).forEach(g => g.plots.forEach(p => { if (p && p.t === 'sera' && p.born) n++; })); } catch (e) { hataKaydi(e, 'seran'); } return n; };
@@ -33,7 +34,7 @@
   const topla = o => Object.values(o).reduce((a, b) => a + b, 0);
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   function zamanDus() { const e = E(), dk = (Date.now() - (e.t || Date.now())) / 6e4; e.t = Date.now(); e.enerji = cl(e.enerji - Math.min(25, dk / 18), 0, 100); e.tokluk = cl(e.tokluk - Math.min(25, dk / 14), 0, 100); }
-  window.__evIc = { gaz, GAZ_BEDEL, TOHUM, SIRA, E, kutuSayi, evLv, seraN, topla, cl, C, senk, ilerlet, kalan, sureTxt, hasatAltin, av: () => A && A.av };
+  window.__evIc = { ICECEK, gaz, GAZ_BEDEL, TOHUM, SIRA, E, kutuSayi, evLv, seraN, topla, cl, C, senk, ilerlet, kalan, sureTxt, hasatAltin, av: () => A && A.av };
   window.__evDurum = () => ({ ev: E(), lv: evLv(), kutu: kutuSayi() });
 
   /* ---------- bölüm kancaları: dolap dolar, açlık/yorgunluk, filiz büyür, süre bonusu ---------- */
@@ -330,13 +331,22 @@
     else if (k === 'pencere') kutuPanel();
   }
   /* ---------- laboratuvar: 3 sabit tarif, tek dokunuşla üretim ---------- */
+  const icBugun = () => Math.floor(Date.now() / 864e5);
+  const icEksik = e => Object.entries(ICECEK).map(([q, n]) => [q, Math.max(0, n - (e.dolap[q] || 0))]).filter(a => a[1] > 0);
   const eksik = (id, e) => TOHUM[id].mal.map(s => [s, Math.max(0, TARIF_ADET - (e.dolap[s] || 0))]).filter(a => a[1] > 0);
   function labPanel() {
     const e = E();
     sheet(`<div class="evK"><b>Laboratuvar tezgâhı</b><div class="sub" style="margin:4px 0 6px;color:#b9b4f5">Her tarif ${TARIF_ADET} + ${TARIF_ADET} element ister ve 2 tohum verir.</div></div>`
       + SIRA.map(id => { const T = TOHUM[id], ek = eksik(id, e), var_ = ek.length === 0; return `<div class="evK"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><b>${T.sebze}</b><div class="sub" style="color:#b9b4f5">${T.mal.map(s => `${s} ${e.dolap[s] || 0}/${TARIF_ADET}`).join(' • ')}</div></div><button class="evB" style="flex:none;min-width:84px" onclick="evUret('${id}')" ${var_ ? '' : 'disabled'}>Üret</button></div>${var_ ? '' : `<div class="sub" style="margin-top:4px;color:#fbbf24">Tetris'te ${ek.map(([s, n]) => '+' + n + ' ' + s).join(' • ')}</div>`}</div>`; }).join('')
+      + (() => { const ek = icEksik(e), bu = e.icecek === icBugun(), dolu = e.enerji >= 99, off = bu || dolu || ek.length > 0; return `<div class="evK"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><b>Enerji İçeceği</b><div class="sub" style="color:#b9b4f5">${Object.keys(ICECEK).map(q => `${q} ${e.dolap[q] || 0}/${ICECEK[q]}`).join(' • ')} • enerji %100</div></div><button class="evB" style="flex:none;min-width:84px" onclick="evIcecek()" ${off ? 'disabled' : ''}>Hazırla</button></div><div class="sub" style="margin-top:4px;color:${bu || dolu ? '#93c5fd' : '#fbbf24'}">${bu ? 'Bugün içtin. Yarın yine.' : dolu ? 'Enerjin zaten dolu.' : ek.length ? "Tetris'te " + ek.map(([q, n]) => '+' + n + ' ' + q).join(' • ') : 'Günde 1 kez.'}</div></div>`; })()
       + `<div class="evK"><b>Tohumların</b><div class="sub" style="color:#b9b4f5">${Object.entries(e.tohum).filter(([, n]) => n > 0).map(([id, n]) => `${TOHUM[id].sebze} ×${n}`).join(' • ') || 'Henüz tohum yok.'}</div></div>`);
   }
+  window.evIcecek = () => {
+    const e = E(); if (!A || A.lab) return; if (e.icecek === icBugun()) return toastGoster('Bugün içtin. Yarın yine.', 'sky'); if (e.enerji >= 99) return toastGoster('Enerjin zaten dolu', 'sky');
+    const ek = icEksik(e); if (ek.length) { A.lab = { p: 0, ok: false }; labPanel(); return toastGoster(`Tetris'te ${ek.map(([q, n]) => '+' + n + ' ' + q).join(' • ')}`, 'amber'); }
+    Object.entries(ICECEK).forEach(([q, n]) => { e.dolap[q] -= n; }); const en0 = Math.round(e.enerji); e.enerji = 100; e.icecek = icBugun(); saatEkle(10); A.lab = { p: 0, ok: true }; v3Yaz();
+    try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 30, 20]); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(`Enerji içeceği: ${en0} → 100`, 'emerald'); labPanel();
+  };
   window.evUret = id => {
     const e = E(), T = TOHUM[id]; if (!T || !A || A.lab) return;
     const ek = eksik(id, e); if (ek.length) { A.lab = { p: 0, ok: false }; try { muzikMotoru.titret(30); } catch (x) { hataKaydi(x, 'ev-tit'); } labPanel(); return toastGoster(`Tetris'te ${ek.map(([s, n]) => '+' + n + ' ' + s).join(' • ')}`, 'amber'); }
