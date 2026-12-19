@@ -332,7 +332,7 @@
     try { muzikMotoru.titret(15); } catch (x) { hataKaydi(x, 'ev-tit'); }
     e.uy2 = { bit: Date.now() + Math.ceil(saat * C.uykuDkSaat) * 60000, saat, gel, tk: saat * 2 }; v3Yaz();
     sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Zzz…</div>');
-    A.uyku = { p: 0, h: Math.min(saat, 3), s0: e.saat, bitti: () => { A.yatakta = false; uykuSheet(); } };
+    A.uyku = { p: 0, h: Math.min(saat, 3), s0: e.saat, bitti: () => { A.yatakta = false; A.av.x = 158; A.av.y = 374; A.av.dir = 1; A.yol = null; konumKaydet(); uykuSheet(); } };
   };
   window.evYemek = tur => {
     const e = E(); if (tur === 'erzak') { if (e.erzak < 1) return; e.erzak--; e.tokluk = cl(e.tokluk + 40, 0, 100); }
