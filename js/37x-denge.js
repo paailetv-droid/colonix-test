@@ -66,11 +66,9 @@
 
   /* Reklam kancası: isteğe bağlı, günde en çok 1 kez kanca başına, oyunu hiç kesmez. */
   const kanca = (ad, f) => { const d = DG(); if (d.ad[ad]) return toastGoster(t('Bugün kullanıldı.', 'Used today.'), 'sky'); reklamGoster('ÖDÜL', () => { try { f(); DG().ad[ad] = 1; v3Yaz(); } catch (e) { hataKaydi(e, 'adHooks:' + ad); } }, 15); };
-  window.adHooks = {
-    acilGaz() { kanca('acilGaz', () => { const g = __evIc.gaz(); g.depo = Math.min(100, g.depo + 30); toastGoster(t('Acil gaz: +%30', 'Emergency gas: +30%'), 'emerald'); if (window.evSheetKapat) evSheetKapat(); }); },
-    dolapGenislet() { kanca('dolap', () => { DG().kap += 10; toastGoster(t(`Dolap kapasitesi: ${kap()}`, `Locker capacity: ${kap()}`), 'emerald'); }); },
-    cekirdek() { kanca('cekirdek', () => { const e = ev(), s = ['C', 'H', 'O', 'N', 'P', 'K'][Math.floor(Math.random() * 6)]; e.dolap[s] = (e.dolap[s] || 0) + 2; toastGoster(t(`Çekirdek: +2 ${s}`, `Core: +2 ${s}`), 'emerald'); }); }
-  };
+  /* Tek reklam kancası: Acil Reaktör Desteği (gaz +%30, enerji +40). İsteğe bağlı, günde 1, oyunu kilitlemez. */
+  window.adHooks = { acilReaktor() { kanca('acilReaktor', () => { const g = __evIc.gaz(), e = ev(); g.depo = Math.min(100, g.depo + 30); e.enerji = Math.min(100, (e.enerji || 0) + 40); toastGoster(t('Reaktör desteği: gaz +%30, enerji +40', 'Reactor support: gas +30%, energy +40'), 'emerald'); }); } };
+
 
   /* Yankı günü (Yörünge Yankısı): her 3 günde bir Öncü-1 sinyali yüksek bantta (530–630 Hz). */
   window.dgYanki = () => asama().zirve >= 40 && gunNo() % 3 === 0;
@@ -85,7 +83,7 @@
   /* Görev kartı: 1 ana (Tetris satırı) + 1 yan hedef. Acil mod: enerji 0 → Tetris açık, kart acil enerji sunar. */
   function yanHedef() {
     const e = ev() || {}, g = window.gazDurum ? gazDurum() : { seviye: 'normal', pct: 100 }, gn = gunNo();
-    if ((e.enerji || 0) <= 0) return { m: t('Enerji bitti. Tetris açık; içecek hazırla.', 'Out of energy. Tetris stays open; brew a drink.'), r: '#f87171', ad: 'acilEnerji' };
+    if ((e.enerji || 0) <= 0) return { m: t('Enerji bitti. Tetris açık; içecek hazırla.', 'Out of energy. Tetris stays open; brew a drink.'), r: '#f87171', ad: 'acilReaktor' };
     if (g.seviye !== 'normal') return { m: t(`Gaz %${g.pct}: metan dalışı yap.`, `Gas ${g.pct}%: do a methane dive.`), r: '#2dd4bf' };
     if (Object.values(e.dolap || {}).some(n => n >= kap())) return { m: t('Dolap dolu: elementleri kullan.', 'Locker full: use elements.'), r: '#2dd4bf' };
     if ((v3.rk || {}).tarGun !== gn) return { m: t('Öncü-1: yörüngeyi tara.', 'Pioneer-1: scan the orbit.'), r: '#2dd4bf' };
@@ -94,10 +92,9 @@
   }
   function gorevKart() {
     const l = document.getElementById('kolListe'); if (!l) return; const d = DG(), y = yanHedef(), p = Math.min(1, d.satir / HEDEF);
-    const h = `<div class="s"><i style="background:#fbbf24"></i><span>${t('Ana', 'Main')}: ${t(`Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} satır`, `Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} lines`)}</span></div><div class="b"><b style="width:${Math.round(p * 100)}%"></b></div><div class="s"><i style="background:${y.r}"></i><span>${t('Yan', 'Side')}: ${y.m}</span>${y.ad ? `<button type="button" onclick="adHooks.acilEnerji()">${t('+40 (reklam)', '+40 (ad)')}</button>` : ''}</div>`;
+    const h = `<div class="s"><i style="background:#fbbf24"></i><span>${t('Ana', 'Main')}: ${t(`Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} satır`, `Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} lines`)}</span></div><div class="b"><b style="width:${Math.round(p * 100)}%"></b></div><div class="s"><i style="background:${y.r}"></i><span>${t('Yan', 'Side')}: ${y.m}</span>${y.ad ? `<button type="button" onclick="adHooks.acilReaktor()">${t('Reaktör (reklam)', 'Reactor (ad)')}</button>` : ''}</div>`;
     let c = document.getElementById('dgGorev'); if (!c) { c = document.createElement('div'); c.id = 'dgGorev'; l.insertBefore(c, l.firstChild); } if (c.dataset.h !== h) { c.innerHTML = h; c.dataset.h = h; }
   }
-  window.adHooks.acilEnerji = function () { kanca('acilEnerji', () => { const e = ev(); e.enerji = Math.min(100, (e.enerji || 0) + 40); toastGoster(t('Acil enerji: +40', 'Emergency energy: +40'), 'emerald'); }); };
   setInterval(gorevKart, 700);
   baslatKanca('denge-acil', _b => function () { _b.apply(this, arguments); try { const e = ev(); if (e && (e.enerji || 0) <= 0 && !window.__duel) setTimeout(() => toastGoster(t('Enerji bitti: Tetris açık. Fosfor+potasyumla içecek yap.', 'Out of energy: Tetris stays open. Brew a P+K drink.'), 'amber'), 900); } catch (x) { hataKaydi(x, 'denge-acil'); } });
   window.__denge = { ASAMA, asama, verim, kap, HEDEF, DG, dengeDurum, tazele };
