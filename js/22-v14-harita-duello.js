@@ -18,7 +18,7 @@
   };
   function haritaHtml() {
     const b = oyunDurumu.bolumNo, ch = Math.floor((b - 1) / KB), son = ch + 1, nG = GEZEGENLER.length;
-    let out = `<div class="h2" style="text-align:center">Gezegen haritası</div><div class="sub" style="text-align:center;margin-bottom:12px">Bölüm ${b} • ${window.zorlukAd ? zorlukAd(b) : ''}. İstediğin bölüme dokunarak oyna.</div>`;
+    let out = `<div class="h2" style="text-align:center">Gezegen haritası</div><div class="sub" style="text-align:center;margin-bottom:12px">Bölüm ${b} • ${window.zorlukAd ? zorlukAd(b) : ''}. İstediğin bölüme dokun. Her yeni gezegen kolonine arsa açar.</div>`;
     for (let c = son; c >= 0; c--) {
       const g = GEZEGENLER[c % nG], ad = g.ad + (c >= nG ? ' ' + ['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][Math.min(8, Math.floor(c / nG) - 1)] : ''), a = c * KB + 1, z = (c + 1) * KB, kilit = a > b;
       const biten = Math.max(0, Math.min(KB, b - a));
