@@ -155,7 +155,7 @@
     /* element tüpleri: her dalışta 2; her 3. bölümde 6 (bol) */
     const nt = bolum % 3 === 0 ? 6 : 2; for (let k = 0; k < nt; k++) { const x0 = 180 + r() * (WW - 360); D.tup.push({ x: x0, y: 500 + r() * (Math.min(2400, fl(x0) - 120) - 500), el: EL6[Math.floor(r() * 6)], ph: r() * 6, al: false }); }
     /* metan bacaları: dipte kabarcık sütunu; içinden geçince ev gaz deposu +%25 */
-    for (let k = 0; k < 5; k++) { const vx = 220 + r() * (WW - 440); D.vent.push({ x: vx, y: fl(vx) + 2, ph: r() * 6, p: 0, al: false }); }
+    for (let k = 0, KN = window.dgVent ? dgVent() : 5; k < KN; k++) { const vx = 220 + r() * (WW - 440); D.vent.push({ x: vx, y: fl(vx) + 2, ph: r() * 6, p: 0, al: false }); }
     /* günlük sandık */
     { const sx = 300 + r() * (WW - 600); D.sandik = { x: sx, y: fl(sx) - 16, ac: S0.sandik === gn, a: 0 }; }
     for (let k = 0; k < 90; k++) { const x0 = r() * WW; D.flora.push({ x: x0, h: 24 + r() * 60, ph: r() * 6, c: [`rgba(110,255,200,A)`, `rgba(255,130,190,A)`, `rgba(130,170,255,A)`, `rgba(255,210,120,A)`][Math.floor(r() * 4)], e: r() }); }
@@ -217,9 +217,9 @@
     /* tüp toplama + sandık */
     D.tup.forEach(q => { if (!q.al && Math.hypot(D.x - q.x, D.y - (q.y + Math.sin(T * 1.5 + q.ph) * 5)) < 36) { q.al = true; odulElement(D, q.el, 1); D.msjGoster(`🧪 +1 <b>${q.el}</b>`, 1800); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (e) { } D.el.querySelector('#suCam').textContent = '🧪 ' + D.tup.filter(u => u.al).length; } });
     D.vent.forEach(v => { if (v.al) return; const ic = Math.abs(D.x - v.x) < 55 && D.y < v.y - 6 && D.y > v.y - 190; v.p = ic ? v.p + dt / .9 : Math.max(0, v.p - dt);
-      if (v.p >= 1) { const g = window.__evIc && __evIc.gaz && __evIc.gaz(); if (!g) { v.p = 0; return; } if (g.depo >= 99) { v.p = 0; D.msjGoster(t('Gaz deposu dolu.', 'Gas tank is full.'), 2200); return; } g.depo = Math.min(100, g.depo + 25); v.al = true; try { v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (e) { } D.msjGoster(`⛽ ${t('Metan toplandı: +%25 gaz', 'Methane collected: +25% gas')}`, 2600); } });
+      if (v.p >= 1) { const g = window.__evIc && __evIc.gaz && __evIc.gaz(); if (!g) { v.p = 0; return; } if (g.depo >= 99) { v.p = 0; D.msjGoster(t('Gaz deposu dolu.', 'Gas tank is full.'), 2200); return; } g.depo = Math.min(100, g.depo + Math.round(25 * (window.dgVerim ? dgVerim() : 1))); v.al = true; try { v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (e) { } D.msjGoster(`⛽ ${t('Metan toplandı: gaz doldu', 'Methane collected: gas refilled')}`, 2600); } });
     { const g = window.__evIc && __evIc.gaz && __evIc.gaz(), e = D.el.querySelector('#suGaz'); if (e && g) e.textContent = '⛽ %' + Math.round(g.depo); }
-    { const s = D.sandik; if (!s.ac && Math.hypot(D.x - s.x, D.y - s.y) < 60) { s.ac = true; s.a = T; const S0 = SU(); S0.sandik = gunNo(); const g = []; for (let k = 0; k < 3; k++) g.push(EL6[Math.floor(Math.random() * 6)]); g.forEach(e => odulElement(D, e, 1)); oyunDurumu.altin += 20; try { hudYenile(); v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret([30, 40, 30]); } catch (e) { }
+    { const s = D.sandik; if (!s.ac && Math.hypot(D.x - s.x, D.y - s.y) < 60) { s.ac = true; s.a = T; const S0 = SU(); S0.sandik = gunNo(); const g = []; for (let k = 0, KS = window.dgSandik ? dgSandik() : 3; k < KS; k++) g.push(EL6[Math.floor(Math.random() * 6)]); g.forEach(e => odulElement(D, e, 1)); oyunDurumu.altin += 20; try { hudYenile(); v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret([30, 40, 30]); } catch (e) { }
       g.forEach((e, k) => D.uc.push({ x: s.x + (k - 1) * 14, y: s.y - 20, el: e, t0: T + k * .15 })); D.msjGoster(`🧰 ${t('Derin Sandık açıldı', 'Deep Chest opened')}: <b>${g.join(' ')}</b> +20 ${t('altın', 'gold')}`, 3800); } }
     /* --- çizim: su --- */
     const g0 = x.createLinearGradient(0, sy(SURF), 0, sy(HH)); g0.addColorStop(0, '#1b97ad'); g0.addColorStop(.1, '#0d6a86'); g0.addColorStop(.28, '#09405e'); g0.addColorStop(.55, '#05182e'); g0.addColorStop(1, '#010409'); x.fillStyle = '#05182e'; x.fillRect(0, 0, W, H); x.fillStyle = g0; x.fillRect(0, Math.max(0, sy(SURF)), W, H);

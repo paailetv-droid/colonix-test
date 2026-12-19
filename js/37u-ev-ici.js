@@ -325,12 +325,12 @@
         <div class="sub" style="margin-top:8px;color:${gaz().depo < 5 ? '#fca5a5' : '#b9b4f5'}">${gaz().depo < 5 ? 'Gaz yok. Karanlık suda metan topla.' : 'Gaz: %' + Math.round(gaz().depo) + ' • yemek %5 harcar.'}</div></div>`);
     } else if (k === 'lamba') {
       const g = gaz(), d = e.dolap, eks = Object.entries(GAZ_BEDEL).filter(([q, n]) => (d[q] || 0) < n).map(([q, n]) => `${q} ${n - (d[q] || 0)}`);
-      sheet(`<div class="evK"><b>Gaz lambası</b><div class="sub" style="margin:4px 0 2px;color:#b9b4f5">Depo: <b style="color:${g.depo < 20 ? '#fca5a5' : '#fde68a'}">%${Math.round(g.depo)}</b> • Bileşke: C 2 · H 3 · O 1</div><div class="sub" style="margin-bottom:8px;color:${eks.length ? '#fca5a5' : '#86efac'}">${eks.length ? 'Eksik: ' + eks.join(', ') + '.' : 'Dolapta yeterli bileşke var.'}</div><button class="evB" onclick="evGazDoldur()" style="width:100%" ${g.depo >= 99 ? 'disabled' : ''}>Depoyu Doldur</button></div>`);
+      sheet(`<div class="evK"><b>Gaz lambası</b><div class="sub" style="margin:4px 0 2px;color:#b9b4f5">Depo: <b style="color:${g.depo < 20 ? '#fca5a5' : '#fde68a'}">%${Math.round(g.depo)}</b> • Bileşke: C 2 · H 3 · O 1</div><div class="sub" style="margin-bottom:8px;color:${eks.length ? '#fca5a5' : '#86efac'}">${eks.length ? 'Eksik: ' + eks.join(', ') + '.' : 'Dolapta yeterli bileşke var.'}</div><button class="evB" onclick="evGazDoldur()" style="width:100%" ${g.depo >= 99 ? 'disabled' : ''}>Depoyu Doldur</button>${g.depo <= 35 && window.adHooks ? '<button class="evB" onclick="adHooks.acilGaz()" style="width:100%;margin-top:6px;opacity:.9">Acil gaz +%30 (reklam)</button>' : ''}</div>`);
     } else if (k === 'raf') {
       sheet(`<div class="evK"><b>Erzak rafı</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Dünya'dan gelen konserveler: ${e.erzak}/${ERZAK_BASLA}. Her yemekte biri azalır.</div><button class="evS" onclick="evEsya()">Eşyalarım</button></div>`);
     } else if (k === 'dolap') {
       const l = Object.entries(e.dolap).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
-      sheet(`<div class="evK"><b>Element dolabı</b><div class="sub" style="margin:4px 0;color:#b9b4f5">Tetris'te topladığın elementler burada durur.</div><div class="evSat">${l.length ? l.map(([s, n]) => chip(s, n)).join('') : '<span class="sub">Henüz element yok. Bölüm oyna.</span>'}</div></div>`);
+      sheet(`<div class="evK"><b>Element dolabı</b><div class="sub" style="margin:4px 0;color:#b9b4f5">Tetris'te topladığın elementler burada durur.</div><div class="evSat">${l.length ? l.map(([s, n]) => chip(s, n)).join('') : '<span class="sub">Henüz element yok. Bölüm oyna.</span>'}</div>${window.adHooks ? `<div class="sub" style="margin-top:6px">Kapasite: ${__denge.kap()} / element</div><button class="evB" onclick="adHooks.dolapGenislet()" style="width:100%;margin-top:6px;opacity:.9">Dolabı genişlet +10 (reklam)</button>` : ''}</div>`);
     } else if (k === 'recete') {
       sheet(`<div class="evK"><b>Tohum reçetesi</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Her tarif iki elementten ${TARIF_ADET}'şer ister ve 2 tohum verir. Üretim tezgâhta yapılır.</div>${SIRA.map(id => { const T = TOHUM[id]; return `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.1)"><b>${T.mal.join(' + ')} → ${T.sebze}</b><div class="sub" style="color:#fbbf24">Büyüme ${sureTxt(T.dk)} • hasat ${hasatAltin(id, false)} altın (sera ${hasatAltin(id, true, 1)}+)</div><div class="sub" style="color:#b9b4f5">${T.not}</div></div>`; }).join('')}</div>`);
     } else if (k === 'lab') labPanel();
@@ -356,7 +356,7 @@
   window.evUret = id => {
     const e = E(), T = TOHUM[id]; if (!T || !A || A.lab) return;
     const ek = eksik(id, e); if (ek.length) { A.lab = { p: 0, ok: false }; try { muzikMotoru.titret(30); } catch (x) { hataKaydi(x, 'ev-tit'); } labPanel(); return toastGoster(`Tetris'te ${ek.map(([s, n]) => '+' + n + ' ' + s).join(' • ')}`, 'amber'); }
-    T.mal.forEach(s => { e.dolap[s] -= TARIF_ADET; }); saatEkle(20); e.tohum[id] = (e.tohum[id] || 0) + 2; e.rec[id] = 1; A.lab = { p: 0, ok: true }; v3Yaz();
+    T.mal.forEach(s => { e.dolap[s] -= TARIF_ADET; }); saatEkle(20); e.tohum[id] = (e.tohum[id] || 0) + (window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2); e.rec[id] = 1; A.lab = { p: 0, ok: true }; v3Yaz();
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 30, 20]); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(`${T.ad} ×2 elde edildi`, 'emerald'); labPanel();
   };
   /* ---------- deneme kutusu / sera ---------- */

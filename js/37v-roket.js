@@ -436,7 +436,7 @@
   window.rkDonustur = () => { const D = dolap(); if (!A || A.src === A.hdf || (D[A.src] || 0) < 3) return; D[A.src] -= 3; D[A.hdf] = (D[A.hdf] || 0) + 1; A.flas = 1; try { v3Yaz(); muzikMotoru.efektCal('saf'); toastGoster(`${A.src} −3  →  ${A.hdf} +1`, 'sky'); } catch (e) { hataKaydi(e, 'rk-donus'); } donusPanel(); };
   window.rkTaraBasla = () => { if (!A || RK().tarGun === gunNo()) return; G('rkMd').style.display = 'none'; A.modal = 0; A.tara = 3.2; try { muzikMotoru.efektCal('saf'); } catch (e) { hataKaydi(e, 'rk-ses'); } };
   function taraBitir() {
-    const R = RK(), D = dolap(), n = 2 + Math.floor((v3.zirve || 0) / 10), sec = EL6.slice().sort(() => Math.random() - .5).slice(0, 3), alt = 15;
+    const R = RK(), D = dolap(), n = Math.max(1, Math.round((2 + Math.floor((v3.zirve || 0) / 10)) * (window.dgVerim ? dgVerim() : 1))), sec = EL6.slice().sort(() => Math.random() - .5).slice(0, 3), alt = 15;
     sec.forEach(s => { D[s] = (D[s] || 0) + n; }); oyunDurumu.altin += alt; R.tarGun = gunNo(); R.n = (R.n || 0) + 1; try { v3Yaz(); hudYenile(); toastGoster(`${sec.map(s => '+' + n + ' ' + s).join(' ')} • +${alt} ${t('altın', 'gold')}`, 'emerald'); } catch (e) { hataKaydi(e, 'rk-tara'); }
   }
   function alanKur() {
