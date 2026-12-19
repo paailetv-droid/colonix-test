@@ -71,6 +71,35 @@
     dolapGenislet() { kanca('dolap', () => { DG().kap += 10; toastGoster(t(`Dolap kapasitesi: ${kap()}`, `Locker capacity: ${kap()}`), 'emerald'); }); },
     cekirdek() { kanca('cekirdek', () => { const e = ev(), s = ['C', 'H', 'O', 'N', 'P', 'K'][Math.floor(Math.random() * 6)]; e.dolap[s] = (e.dolap[s] || 0) + 2; toastGoster(t(`Çekirdek: +2 ${s}`, `Core: +2 ${s}`), 'emerald'); }); }
   };
+
+  /* Yankı günü (Yörünge Yankısı): her 3 günde bir Öncü-1 sinyali yüksek bantta (530–630 Hz). */
+  window.dgYanki = () => asama().zirve >= 40 && gunNo() % 3 === 0;
+  /* Yapı tepkisi: yapıya dokununca kısa ses + yumuşak ışık halkası. */
+  { const _g = window.kolEylemGoster; if (_g) window.kolEylemGoster = function () { _g.apply(this, arguments); try { if (window.muzikMotoru) muzikMotoru.efektCal('kaydir'); const el = document.getElementById('kolEylem'); if (el) { el.classList.remove('dgIsik'); void el.offsetWidth; el.classList.add('dgIsik'); } } catch (e) { hataKaydi(e, 'yapi-tepki'); } }; }
+  const css2 = document.createElement('style'); css2.textContent = `@keyframes dgHalka{0%{box-shadow:0 0 0 0 rgba(255,214,120,.55)}100%{box-shadow:0 0 0 26px rgba(255,214,120,0)}}#kolEylem.dgIsik{animation:dgHalka .9s ease-out 1;border-radius:18px}
+#dgGorev{margin:0 0 8px;padding:10px 12px;border-radius:14px;background:rgba(20,16,50,.72);border:1px solid rgba(255,255,255,.12);font:600 12.5px Figtree,system-ui;color:#dfe3f5}
+#dgGorev .s{display:flex;align-items:center;gap:8px;min-height:24px}#dgGorev .s+.s{margin-top:4px}#dgGorev i{width:8px;height:8px;border-radius:50%;flex:none}
+#dgGorev .b{height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:2px}#dgGorev .b b{display:block;height:100%;background:#fbbf24}
+#dgGorev button{margin-left:auto;border:0;border-radius:10px;padding:5px 10px;font:700 12px Figtree,system-ui;background:#fbbf24;color:#1b1426}`;
+  document.head.appendChild(css2);
+  /* Görev kartı: 1 ana (Tetris satırı) + 1 yan hedef. Acil mod: enerji 0 → Tetris açık, kart acil enerji sunar. */
+  function yanHedef() {
+    const e = ev() || {}, g = window.gazDurum ? gazDurum() : { seviye: 'normal', pct: 100 }, gn = gunNo();
+    if ((e.enerji || 0) <= 0) return { m: t('Enerji bitti. Tetris açık; içecek hazırla.', 'Out of energy. Tetris stays open; brew a drink.'), r: '#f87171', ad: 'acilEnerji' };
+    if (g.seviye !== 'normal') return { m: t(`Gaz %${g.pct}: metan dalışı yap.`, `Gas ${g.pct}%: do a methane dive.`), r: '#2dd4bf' };
+    if (Object.values(e.dolap || {}).some(n => n >= kap())) return { m: t('Dolap dolu: elementleri kullan.', 'Locker full: use elements.'), r: '#2dd4bf' };
+    if ((v3.rk || {}).tarGun !== gn) return { m: t('Öncü-1: yörüngeyi tara.', 'Pioneer-1: scan the orbit.'), r: '#2dd4bf' };
+    if ((v3.su || {}).sandik !== gn) return { m: t('Derin sandığı aç.', 'Open the deep chest.'), r: '#2dd4bf' };
+    return { m: t('Yan hedef tamam.', 'Side goal done.'), r: '#86efac', ok: 1 };
+  }
+  function gorevKart() {
+    const l = document.getElementById('kolListe'); if (!l) return; const d = DG(), y = yanHedef(), p = Math.min(1, d.satir / HEDEF);
+    const h = `<div class="s"><i style="background:#fbbf24"></i><span>${t('Ana', 'Main')}: ${t(`Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} satır`, `Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} lines`)}</span></div><div class="b"><b style="width:${Math.round(p * 100)}%"></b></div><div class="s"><i style="background:${y.r}"></i><span>${t('Yan', 'Side')}: ${y.m}</span>${y.ad ? `<button type="button" onclick="adHooks.acilEnerji()">${t('+40 (reklam)', '+40 (ad)')}</button>` : ''}</div>`;
+    let c = document.getElementById('dgGorev'); if (!c) { c = document.createElement('div'); c.id = 'dgGorev'; l.insertBefore(c, l.firstChild); } if (c.dataset.h !== h) { c.innerHTML = h; c.dataset.h = h; }
+  }
+  window.adHooks.acilEnerji = function () { kanca('acilEnerji', () => { const e = ev(); e.enerji = Math.min(100, (e.enerji || 0) + 40); toastGoster(t('Acil enerji: +40', 'Emergency energy: +40'), 'emerald'); }); };
+  setInterval(gorevKart, 700);
+  baslatKanca('denge-acil', _b => function () { _b.apply(this, arguments); try { const e = ev(); if (e && (e.enerji || 0) <= 0 && !window.__duel) setTimeout(() => toastGoster(t('Enerji bitti: Tetris açık. Fosfor+potasyumla içecek yap.', 'Out of energy: Tetris stays open. Brew a P+K drink.'), 'amber'), 900); } catch (x) { hataKaydi(x, 'denge-acil'); } });
   window.__denge = { ASAMA, asama, verim, kap, HEDEF, DG, dengeDurum, tazele };
   window.dgVerim = verim; window.dgVent = () => asama().vent; window.dgSandik = () => asama().sandik;
 })();

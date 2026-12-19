@@ -158,6 +158,10 @@
     x.fillStyle = gece ? '#2a1a2a' : '#8a5a4a'; x.beginPath(); x.moveTo(P.x, P.y + ph); x.lineTo(P.x + 20, P.y + ph - 16); x.lineTo(P.x + 44, P.y + ph - 6); x.lineTo(P.x + 62, P.y + ph - 20); x.lineTo(P.x + P.w, P.y + ph - 4); x.lineTo(P.x + P.w, P.y + ph); x.fill(); x.restore();
     x.strokeStyle = '#efe3c9'; x.lineWidth = 4; x.strokeRect(P.x, P.y, P.w, ph); x.beginPath(); x.moveTo(P.x + P.w / 2, P.y); x.lineTo(P.x + P.w / 2, P.y + ph); x.moveTo(P.x, P.y + ph / 2); x.lineTo(P.x + P.w, P.y + ph / 2); x.stroke(); rect(x, '#efe3c9', P.x - 6, P.y + ph, P.w + 12, 6, 2);
     if (mid) { x.fillStyle = lux ? 'rgba(180,70,70,.9)' : 'rgba(60,120,140,.85)'; [[P.x - 4, -1], [P.x + P.w + 4, 1]].forEach(([cx, s]) => { x.beginPath(); x.moveTo(cx, P.y - 6); x.quadraticCurveTo(cx - s * 2 + s * 16, P.y + 40, cx + s * 4, P.y + ph + 2); x.lineTo(cx + s * 16, P.y + ph + 2); x.lineTo(cx + s * 16, P.y - 6); x.fill(); }); }
+    if (window.__denge && __denge.asama().zirve >= 8) { // Sığınak ödülü: pencere üstü duvar saati (oyun saati)
+      const cx = P.x + P.w / 2, cy = P.y - 18, hh = (saat % 24 + 24) % 24; x.save(); x.fillStyle = '#1b1426'; x.beginPath(); x.arc(cx, cy, 14, 0, 7); x.fill(); x.strokeStyle = '#c9a25a'; x.lineWidth = 2.4; x.stroke(); x.fillStyle = '#efe3c9'; x.beginPath(); x.arc(cx, cy, 11.2, 0, 7); x.fill();
+      x.strokeStyle = '#6b5a45'; x.lineWidth = 1; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; x.beginPath(); x.moveTo(cx + Math.sin(a) * 9, cy - Math.cos(a) * 9); x.lineTo(cx + Math.sin(a) * 10.6, cy - Math.cos(a) * 10.6); x.stroke(); }
+      x.strokeStyle = '#2a1d12'; x.lineCap = 'round'; const ah = (hh % 12) / 12 * Math.PI * 2, am = (hh % 1) * Math.PI * 2; x.lineWidth = 2.2; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.sin(ah) * 5.6, cy - Math.cos(ah) * 5.6); x.stroke(); x.lineWidth = 1.4; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.sin(am) * 8.4, cy - Math.cos(am) * 8.4); x.stroke(); x.restore(); }
     return dk;
   }
   const yg2 = (x0, y0, x1, y1, st) => { const g = A.cx.createLinearGradient(x0, y0, x1, y1); st.forEach((c, i) => g.addColorStop(i / (st.length - 1), c)); return g; };
