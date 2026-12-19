@@ -55,7 +55,7 @@
       e = Object.assign({}, tur.e);
     }
     const nadir = l.some(s => Z(s) > 56) ? 1.3 : 1; Object.keys(e).forEach(q => { e[q] = Math.max(1, Math.round(e[q] * nadir)); });
-    return { id: k, ad: [`${tur.ad[0]} (${formul(l)})`, `${tur.ad[1]} (${formul(l)})`], e, adli: 0 };
+    return { id: k, ad: [tur.ad[0], tur.ad[1]], e, adli: 0 };
   }
   const B = () => (v3.bil = (v3.bil && typeof v3.bil === 'object') ? v3.bil : {});
   const eAd = { su: ['su', 'water'], bitki: ['bitki', 'plants'], metal: ['metal', 'metal'], kristal: ['kristal', 'crystal'], gaz: ['gaz', 'gas'], enerji: ['enerji', 'energy'], tokluk: ['tokluk', 'fullness'], erzak: ['erzak', 'supplies'] };
@@ -76,29 +76,29 @@
     const ev = E(); if (!SEL.length) return; const l = SEL.slice(); if (l.some(s => (ev.dolap[s] || 0) < 1)) { SEL.length = 0; return bilesimPanel(); }
     const r = coz(l), b = B(), kay = b[r.id] || (b[r.id] = { n: 0, ad: r.ad }); const usta = 1 + Math.min(.5, .1 * Math.floor(kay.n / 2)), yeni = kay.n === 0; const e = {}; Object.entries(r.e).forEach(([q, n]) => { e[q] = Math.max(1, Math.round(n * usta)); });
     l.forEach(s => { ev.dolap[s] -= 1; }); kay.n++; kay.ad = r.ad; uygula(e); try { IC().saatEkle(10); } catch (x) { } v3Yaz(); SEL.length = 0;
-    son = `<div class="evK" style="border-color:#34d399"><b>${r.ad[EN() ? 1 : 0]}</b>${yeni ? ` <span style="color:#fde68a">${t('Yeni keşif!', 'New discovery!')}</span>` : ''}<div class="sub" style="color:#86efac">${etkiTxt(e)}${usta > 1 ? ` • ${t('ustalık', 'mastery')} ×${usta.toFixed(1)}` : ''}</div></div>`;
+    son = `<div class="evK" style="border-color:#34d399"><b>${r.ad[EN() ? 1 : 0]}</b>${yeni ? ` <span style="color:#fde68a">${t('Yeni!', 'New!')}</span>` : ''}<div class="sub" style="color:#86efac">${etkiTxt(e)}${usta > 1 ? `` : ''}</div></div>`;
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 30, 20]); toastGoster(`${r.ad[EN() ? 1 : 0]}: ${etkiTxt(e)}`, 'emerald'); } catch (x) { hataKaydi(x, 'bil-ses'); }
     bilesimPanel();
   };
   window.bilDefter = () => {
-    const b = B(), bul = Object.entries(b).filter(([, v]) => v.n > 0), kal = Object.entries(TARIF).filter(([k]) => !(b[k] && b[k].n));
-    sheet(`<div class="evK"><b>${t('Bileşim Defteri', 'Compound Book')}</b><div class="sub" style="margin:4px 0;color:#b9b4f5">${t('Keşfedilen', 'Discovered')}: ${bul.length}</div>${bul.map(([k, v]) => `<div class="sub" style="color:#e9e6ff">${v.ad[EN() ? 1 : 0]} ×${v.n}</div>`).join('') || `<div class="sub">${t('Henüz bileşim yok.', 'No compounds yet.')}</div>`}</div>`
-      + `<div class="evK"><b>${t('Keşfedilmemiş tarifler', 'Undiscovered recipes')}: ${kal.length}</b>${kal.map(([k, v]) => `<div class="sub" style="color:#8f8ab8">??? — ${v.ip[EN() ? 1 : 0]}</div>`).join('')}</div><button class="evB" onclick="bilesimPanel()" style="width:100%">${t('Dolaba dön', 'Back to locker')}</button>`);
+    const b = B(), bul = Object.entries(b).filter(([, v]) => v.n > 0), kal = Object.entries(TARIF).filter(([k]) => !(b[k] && b[k].n)), ipu = kal.slice(0, 2);
+    sheet(`<div class="evK"><b>${t('Defter', 'Book')} (${bul.length})</b>${bul.map(([k, v]) => `<div class="sub" style="color:#e9e6ff">${v.ad[EN() ? 1 : 0]}${TARIF[k] ? '' : ' • ' + k.replace(/\+/g, '·')} ×${v.n}</div>`).join('') || `<div class="sub">${t('Henüz bileşim yok.', 'No compounds yet.')}</div>`}</div>`
+      + (ipu.length ? `<div class="evK"><b>${t('İpucu', 'Hint')}</b>${ipu.map(([k, v]) => `<div class="sub" style="color:#8f8ab8">${v.ip[EN() ? 1 : 0]} → ???</div>`).join('')}</div>` : '') + `<button class="evB" onclick="bilesimPanel()" style="width:100%">${t('Geri', 'Back')}</button>`);
   };
   window.bilesimPanel = () => {
     const e = E(), l = Object.entries(e.dolap).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]); SEL.splice(0, SEL.length, ...SEL.filter(s => (e.dolap[s] || 0) > 0));
     const r = SEL.length ? coz(SEL) : null, b = B(), bilinen = r && (r.adli || (b[r.id] && b[r.id].n));
-    sheet(`<div class="evK"><b>${t('Element dolabı', 'Element locker')}</b><div class="sub" style="margin:4px 0;color:#b9b4f5">${t('Elementlere dokun (en çok 3), sonra karıştır.', 'Tap elements (up to 3), then mix.')}</div>
+    sheet(`<div class="evK"><b>${t('Element dolabı', 'Element locker')}</b><div class="sub" style="margin:4px 0;color:#b9b4f5">${t('Dokun, karıştır.', 'Tap, then mix.')}</div>
       <div class="evSat">${l.length ? l.map(([s, n]) => `<button type="button" class="evEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'}" data-sec="${SEL.includes(s) ? 1 : 0}" onclick="bilSec('${s}')" aria-label="${s}"><b>${n}</b></button>`).join('') : `<span class="sub">${t('Henüz element yok. Bölüm oyna.', 'No elements yet. Play a level.')}</span>`}</div></div>`
-      + son + `<div class="evK"><b>${t('Tezgâh', 'Bench')}: ${SEL.join(' + ') || '—'}</b><div class="sub" style="color:#b9b4f5;margin:3px 0 6px">${r ? (bilinen ? r.ad[EN() ? 1 : 0] : t('Bilinmeyen karışım. Dene, ne çıkacak?', 'Unknown mixture. Try it!')) : t('Elementleri seç.', 'Pick elements.')}</div>
-      <button class="evB" onclick="bilKaristir()" style="width:100%" ${r ? '' : 'disabled'}>${t('Karıştır', 'Mix')}</button><button class="evB" onclick="bilDefter()" style="width:100%;margin-top:6px;opacity:.9">${t('Bileşim Defteri', 'Compound Book')} (${Object.values(b).filter(v => v.n > 0).length})</button></div>`);
+      + son + `<div class="evK"><b>${SEL.join(' + ') || t('Tezgâh', 'Bench')}${r ? ' → ' + (bilinen ? r.ad[EN() ? 1 : 0] : '?') : ''}</b><div style="height:6px"></div>
+      <button class="evB" onclick="bilKaristir()" style="width:100%" ${r ? '' : 'disabled'}>${t('Karıştır', 'Mix')}</button><button class="evB" onclick="bilDefter()" style="width:100%;margin-top:6px;opacity:.9">${t('Defter', 'Book')} (${Object.values(b).filter(v => v.n > 0).length})</button></div>`);
   };
   const css = document.createElement('style'); css.textContent = '.evEl[data-sec="1"]{outline:3px solid #fde68a;outline-offset:1px;transform:translateY(-2px)}'; document.head.appendChild(css);
   /* Bölüm sonu merak: dolapta henüz keşfedilmemiş adlı tarif yapılabiliyorsa tek satır ipucu. */
   yasamKanca('bil-ipucu', _y => function () {
     const once = oyunDurumu.aktifEkran === 'life'; _y.apply(this, arguments); if (once || window.__duel) return;
     try { const e = E(), b = B(), hz = Object.entries(TARIF).find(([k]) => !(b[k] && b[k].n) && k.split('+').every(s => (e.dolap[s] || 0) > 0));
-      setTimeout(() => { try { toastGoster(hz ? t(`Laboratuvarda yeni bir bileşim deneyebilirsin: ${hz[1].ad[0]}.`, `You can try a new compound in the lab: ${hz[1].ad[1]}.`) : t('Dolaba yeni elementler geldi. Laboratuvarda karıştır.', 'New elements in the locker. Mix them in the lab.'), 'sky'); } catch (x) { } }, 2800); } catch (x) { hataKaydi(x, 'bil-ipucu'); }
+      setTimeout(() => { try { toastGoster(hz ? t(`Laboratuvarda dene: ${hz[1].ad[0]}.`, `Try in the lab: ${hz[1].ad[1]}.`) : t('Yeni elementler var. Karıştır.', 'New elements. Mix them.'), 'sky'); } catch (x) { } }, 2800); } catch (x) { hataKaydi(x, 'bil-ipucu'); }
   });
   window.__bil = { coz, aile, TARIF, SEL };
 })();
