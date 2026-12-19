@@ -56,6 +56,11 @@
       oyunDurumu.dusmeBirikimi = 0;
 
       if (!yerlesebilirMi(oyunDurumu.aktifParca, oyunDurumu.aktifParca.x, oyunDurumu.aktifParca.y)) {
+        { // adil kural: orta doğmaya yer yoksa ama yan tarafta boşluk varsa parça oraya doğar (kayıp ancak hiçbir yere sığmazsa)
+          const ap = oyunDurumu.aktifParca, mx = ap.x; let bul = null;
+          for (let dx = 1; dx < SUTUN && bul === null; dx++) for (const nx of [mx - dx, mx + dx]) if (nx >= 0 && yerlesebilirMi(ap, nx, 0)) { bul = nx; break; }
+          if (bul !== null) { ap.x = bul; hudYenile(); return; }
+        }
         karaDelikBaslat('Bloklar tahtanın tavanına ulaştı ve kara delik çekimi başladı!');
         return;
       }
