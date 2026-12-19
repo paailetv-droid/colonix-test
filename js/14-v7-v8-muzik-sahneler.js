@@ -43,14 +43,21 @@ mzSentez = function (mod) {
   document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('button')) muzikMotoru.efektCal('tik'); }, { passive: true });
 
   /* iOS Safari navigator.vibrate desteklemez: gizli "switch" checkbox hilesiyle haptik tık (iOS 17.4+) */
-  const lab = document.createElement('label'); lab.style.cssText = 'position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none';
-  const inp = document.createElement('input'); inp.type = 'checkbox'; inp.setAttribute('switch', ''); lab.appendChild(inp); document.body.appendChild(lab);
+  const lab = document.createElement('label'); lab.setAttribute('aria-hidden', 'true'); lab.style.display = 'none';
+  const inp = document.createElement('input'); inp.type = 'checkbox'; inp.setAttribute('switch', ''); lab.appendChild(inp); (document.head || document.body).appendChild(lab);
   const tikla = () => { try { lab.click(); } catch (e) { hataKaydi(e); } };
+  /* iOS dokunsal vuruşu yalnızca kullanıcı dokunuşunun hemen ardından çalışır: son dokunuştan >1,2 sn geçtiyse vuruşu sıraya al, sonraki dokunuşta ver */
+  let sonJest = 0, bekleyen = null; const jest = () => { sonJest = performance.now(); if (bekleyen) { const k = bekleyen; bekleyen = null; muzikMotoru.titret(k); } };
+  ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click', 'keydown'].forEach(o => document.addEventListener(o, jest, { capture: true, passive: true }));
+  const iosVur = a => { let t = 0; a.forEach((d, i) => { if (i % 2 === 0) { setTimeout(tikla, t); if (d >= 25) setTimeout(tikla, t + 55); if (d >= 70) setTimeout(tikla, t + d * .5); } t += d; }); };
+  window.__titreCoz = { iosVur, bekleyen: () => bekleyen };
   P.titret = function (k) {
     if (!this.ayarlar.titresim) return;
-    if (typeof navigator.vibrate === 'function') { try { if (navigator.vibrate(k)) return; } catch (e) { hataKaydi(e); } }
-    const a = Array.isArray(k) ? k : [k]; let t = 0;
-    a.forEach((d, i) => { if (i % 2 === 0) { setTimeout(tikla, t); if (d > 70) setTimeout(tikla, t + d * .5); } t += d; });
+    const a = Array.isArray(k) ? k : [k];
+    try { const H = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Haptics; if (H && H.vibrate) { H.vibrate({ duration: Math.max(15, a[0]) }); return; } } catch (e) { hataKaydi(e); }
+    if (typeof navigator.vibrate === 'function') { try { if (navigator.vibrate(a.map((d, i) => i % 2 === 0 ? Math.max(15, d) : d))) return; } catch (e) { hataKaydi(e); } } // Android: çok kısa vuruşlar hissedilmez → en az 15 ms
+    if (!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) return;
+    if (performance.now() - sonJest > 1200) { bekleyen = k; return; } iosVur(a);
   };
 
   /* Uygulama arka plana gidince müzik dursun */
