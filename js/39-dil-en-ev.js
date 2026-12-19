@@ -40,7 +40,7 @@ Object.assign(DIL_EN.tam, {
 DIL_EN.kalip.push([/^Hasarlı yapı: (\d+)\. Durum panelinden onarım yap\.$/, 'Damaged structures: $1. Repair them from the status panel.'], [/^Sıradaki yapı: (.+), Bölüm (\d+) bitince açılır\. Keşif: (\d+)\/5\.$/, 'Next structure: $1, unlocks after Level $2. Exploration: $3/5.'], [/^Kaynak toplamak için bölüm oyna\. Keşif noktaları: (\d+)\/5\.$/, 'Play levels to gather resources. Discovery points: $1/5.'], [/^\+(\d+) sn \/ bölüm$/, '+$1 s / level'], [/^Enerji (\d+) • Tokluk (\d+) • Her biri 40 ve üzerinde \+8 sn verir\. Evde dinlen ve ye\.$/, 'Energy $1 • Fullness $2 • Each at 40 or above gives +8 s. Rest and eat at home.']);
 /* EN: 3 sabit tohum tarifi */
 Object.assign(DIL_EN.tam, {
-  'Filiz tohumu': 'Sprout seed', 'Gölet Otu tohumu': 'Pond Weed seed', 'Işık Bitkisi tohumu': 'Glow Plant seed', 'Filiz': 'Sprout', 'Gölet Otu': 'Pond Weed', 'Işık Bitkisi': 'Glow Plant', 'Üret': 'Make',
+  'Kızıl Kök tohumu': 'Red Root seed', 'Mavi Yosun tohumu': 'Blue Algae seed', 'Kehribar Yosunu tohumu': 'Amber Algae seed', 'Kızıl Kök': 'Red Root', 'Mavi Yosun': 'Blue Algae', 'Kehribar Yosunu': 'Amber Algae', 'Üret': 'Make',
   'Karbon ve oksijen: ilk yeşil sürgün.': 'Carbon and oxygen: the first green shoot.', 'Hidrojen ve azot: sulak yerde büyüyen ot.': 'Hydrogen and nitrogen: a weed of wet ground.', 'Fosfor ve potasyum: karanlıkta hafif parlar.': 'Phosphorus and potassium: glows faintly in the dark.',
   'Henüz tohum yok.': 'No seeds yet.', 'Tohumların': 'Your seeds'
 });

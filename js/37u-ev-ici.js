@@ -7,11 +7,11 @@
   'use strict';
   const K = window.__kolIc; if (!K) return;
   const G = id => document.getElementById(id), kasa = G('kozmosKasa');
-  /* 3 SABİT TARİF (her biri 2 element × TARIF_ADET → 2 tohum): C+O Filiz • H+N Gölet Otu • P+K Işık Bitkisi */
+  /* 3 SABİT TARİF (her biri 2 element × TARIF_ADET → 2 tohum): C+O Kızıl Kök • H+N Mavi Yosun • P+K Kehribar Yosunu */
   const TOHUM = {
-    filiz: { ad: 'Filiz tohumu', sebze: 'Filiz', mal: ['C', 'O'], bolum: 1, tok: 40, not: 'Karbon ve oksijen: ilk yeşil sürgün.' },
-    golet: { ad: 'Gölet Otu tohumu', sebze: 'Gölet Otu', mal: ['H', 'N'], bolum: 1, tok: 50, not: 'Hidrojen ve azot: sulak yerde büyüyen ot.' },
-    isik: { ad: 'Işık Bitkisi tohumu', sebze: 'Işık Bitkisi', mal: ['P', 'K'], bolum: 1, tok: 55, not: 'Fosfor ve potasyum: karanlıkta hafif parlar.' }
+    filiz: { ad: 'Kızıl Kök tohumu', sebze: 'Kızıl Kök', mal: ['C', 'O'], bolum: 1, tok: 40, not: 'Karbon ve oksijen: erzak ve tokluk.' },
+    golet: { ad: 'Mavi Yosun tohumu', sebze: 'Mavi Yosun', mal: ['H', 'N'], bolum: 1, tok: 50, not: 'Hidrojen ve azot: gölet ve denge.' },
+    isik: { ad: 'Kehribar Yosunu tohumu', sebze: 'Kehribar Yosunu', mal: ['P', 'K'], bolum: 1, tok: 55, not: 'Fosfor ve potasyum: enerji ve sera.' }
   };
   const TARIF_ADET = 2; // her elementten gereken miktar
   const ESKI_ID = { yaprak: 'filiz', temel: 'filiz', domates: 'golet', biber: 'isik', havuc: 'isik' };
@@ -26,7 +26,7 @@
   const bolumNo = () => (v3.zirve || 0) + 1;
   const E = () => { const st = K.S(); if (!st.ev) st.ev = { enerji: 70, tokluk: 60, t: Date.now(), erzak: ERZAK_BASLA, sebze: {}, dolap: { C: 3, O: 3, H: 4, N: 2, P: 1, K: 1 }, tohum: {}, kutu: [], uyku: 0, rec: {}, gun: 1, saat: 8, konum: null }; const e = st.ev; if (e.gun == null) { e.gun = 1; e.saat = 8; } if (!e.s3) { e.s3 = 1; const m = (o, f) => { Object.keys(o).forEach(k => { if (ESKI_ID[k]) { o[ESKI_ID[k]] = (o[ESKI_ID[k]] || 0) + o[k]; delete o[k]; } }); }; m(e.tohum || {}); m(e.sebze || {}); (e.kutu || []).forEach(q => { if (q && ESKI_ID[q.id]) { q.gerek = (ZORLUK.ciftlik.bitki[ESKI_ID[q.id]] || {}).dk || q.gerek; q.id = ESKI_ID[q.id]; } }); } return e; };
   const GAZ_BEDEL = { C: 2, H: 3, O: 1 }; // lamba deposunu %100 yapan bileşke (karbon-hidrojen odaklı, az oksijen)
-  const ICECEK = { N: 2, P: 1, K: 1 }; // enerji içeceği: amino (N) + ATP (P) + elektrolit (K); günde 1
+  const ICECEK = { P: 1, K: 1 }; // enerji içeceği: fosfor (P) + potasyum (K); günde 1
   const gaz = () => { const e = E(); if (!e.gaz) e.gaz = { depo: 100 }; return e.gaz; };
   const evLv = () => { let m = 1; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'ev' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'evlv'); } return m; };
   const seraN = () => { let n = 0; try { Object.values(K.S().gez).forEach(g => g.plots.forEach(p => { if (p && p.t === 'sera' && p.born) n++; })); } catch (e) { hataKaydi(e, 'seran'); } return n; };
@@ -79,8 +79,8 @@
     return {
       yatak: { x: 6, y: 296, w: 134, h: 90, ax: 158, ay: 374 },
       dolap: { x: 50, y: 88, w: 66, h: 162, ax: 84, ay: 272 },
-      recete: { x: 138, y: 66, w: 52, h: 82, ax: 164, ay: 272 },
-      lamba: { x: 117, y: 78, w: 20, h: 42, ax: 127, ay: 272 },
+      recete: { x: 130, y: 66, w: 60, h: 82, ax: 160, ay: 272 },
+      lamba: { x: 8, y: 104, w: 26, h: 52, ax: 54, ay: 282 },
       pencere: { x: 204, y: 64, w: 78, h: 104, ax: 243, ay: 272 },
       raf: { x: 290, y: 56, w: 56, h: 104, ax: 318, ay: 268 },
       mutfak: { x: 262, y: 166, w: 86, h: 84, ax: 300, ay: 274 },
@@ -106,7 +106,7 @@
   }
   const saatTxt = h => { const m = Math.round(h * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   const karanlik = h => { h = ((h % 24) + 24) % 24; return h >= 21 || h < 5 ? 1 : h >= 19 ? (h - 19) / 2 : h < 7 ? (7 - h) / 2 : 0; };
-  function saatEkle(dk) { const e = E(); { const gz = gaz(); gz.depo = Math.max(0, gz.depo - dk / 60 * 1.4); } e.saat = (e.saat == null ? 8 : e.saat) + dk / 60; while (e.saat >= 24) { e.saat -= 24; e.gun = (e.gun || 1) + 1; } }
+  function saatEkle(dk) { const e = E(); { const gz = gaz(); gz.depo = Math.max(0, gz.depo - dk / 60 * (100 / 24)); } e.saat = (e.saat == null ? 8 : e.saat) + dk / 60; while (e.saat >= 24) { e.saat -= 24; e.gun = (e.gun || 1) + 1; } }
   window.__evIc.saatEkle = saatEkle; window.__evIc.saatTxt = saatTxt;
   function rect(x, c, a, b, w, h, r) { x.fillStyle = c; x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, r || 0) : x.rect(a, b, w, h); x.fill(); }
   const poly = (x, c, pts) => { x.fillStyle = c; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.fill(); };
@@ -225,7 +225,7 @@
     if (A.av.y < 330) { avCiz(); lab(); } else { lab(); avCiz(); }
     // lamba + ışık, gece örtüsü
     // duvar gaz lambası: malzeme dokulu fener (tavan lambası yok); yakıt azaldıkça alev küçülür
-    { const LX = 127, LY = 96, dep = gaz().depo, fl2 = dep > 0 ? .9 + .1 * Math.sin(t * 7) * Math.sin(t * 3.1) : 0, sz = .45 + .55 * dep / 100;
+    { const LX = 21, LY = 128, dep = gaz().depo, fl2 = dep > 0 ? .9 + .1 * Math.sin(t * 7) * Math.sin(t * 3.1) : 0, sz = .45 + .55 * dep / 100;
       golge(x, LX + 1, LY + 26, 9, 2.2, .25); rect(x, '#2a2d38', LX - 1.4, LY - 22, 2.8, 12, 1); rect(x, yg2(LX - 8, 0, LX + 8, 0, ['#d8b765', '#8a6a24']), LX - 7, LY - 11, 14, 4, 1.6);
       rect(x, 'rgba(255,238,190,.5)', LX - 5, LY - 7, 10, 16, 4); rect(x, 'rgba(255,255,255,.55)', LX - 3.6, LY - 5, 1.6, 10, .8);
       if (dep > 0) { const fg = x.createRadialGradient(LX, LY + 3, 0, LX, LY + 3, 8); fg.addColorStop(0, `rgba(255,250,210,${.95 * fl2})`); fg.addColorStop(.5, `rgba(255,185,70,${.8 * fl2})`); fg.addColorStop(1, 'rgba(255,120,30,0)'); x.fillStyle = fg; x.beginPath(); x.ellipse(LX, LY + 3, 3 * sz + .6, 6.5 * sz * fl2 + .8, 0, 0, 7); x.fill(); }
@@ -237,10 +237,10 @@
         const fl = x.createRadialGradient(P2.x + P2.w + 30, 330, 4, P2.x + P2.w + 30, 330, 70); fl.addColorStop(0, `rgba(255,220,170,${.28 * gun})`); fl.addColorStop(1, 'rgba(255,220,170,0)'); x.fillStyle = fl; x.beginPath(); x.ellipse(P2.x + P2.w + 30, 330, 80, 22, 0, 0, 7); x.fill();
         x.fillStyle = `rgba(255,236,200,${.5 * gun})`; for (let i = 0; i < 9; i++) { const u = ((t * .05 + i / 9) % 1), dx = P2.x + 10 + (i * 37 % 60) + u * 60, dy = P2.y + 20 + u * 270; x.beginPath(); x.arc(dx + Math.sin(t + i) * 3, dy, .9 + (i % 3) * .4, 0, 7); x.fill(); } x.restore(); } }
     if (dk > 0) { x.fillStyle = `rgba(6,8,36,${.18 * dk})`; x.fillRect(0, 0, W, H); }
-    { const LX = 127, LY = 96, dep = gaz().depo, kL = .42 + .58 * dep / 100, fl3 = dep > 0 ? .93 + .07 * Math.sin(t * 7) * Math.sin(t * 3.1) : .3, fp = A.alevT ? Math.max(0, 1 - (ts - A.alevT) / 1200) : 0, R = 110 + 210 * kL;
+    { const LX = 21, LY = 128, dep = gaz().depo, kL = .42 + .58 * dep / 100, fl3 = dep > 0 ? .93 + .07 * Math.sin(t * 7) * Math.sin(t * 3.1) : .3, fp = A.alevT ? Math.max(0, 1 - (ts - A.alevT) / 1200) : 0, R = 110 + 210 * kL;
       x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = `rgba(255,230,195,${.04 + .03 * dk})`; x.fillRect(0, 0, W, H);
       const a0 = (.3 + .26 * dk) * (.35 + .65 * kL) * fl3 * (1 + .9 * fp), gl = x.createRadialGradient(LX, LY + 4, 5, LX, LY + 4, R); gl.addColorStop(0, `rgba(255,208,130,${Math.min(.85, a0)})`); gl.addColorStop(.45, `rgba(255,196,110,${a0 * .4})`); gl.addColorStop(1, 'rgba(255,196,110,0)'); x.fillStyle = gl; x.fillRect(0, 0, W, H);
-      x.save(); x.translate(LX + 24, 322); x.scale(1, .22); const fr = x.createRadialGradient(0, 0, 4, 0, 0, 40 + 120 * kL); fr.addColorStop(0, `rgba(255,214,150,${.34 * kL * fl3})`); fr.addColorStop(1, 'rgba(255,214,150,0)'); x.fillStyle = fr; x.beginPath(); x.arc(0, 0, 40 + 120 * kL, 0, 7); x.fill(); x.restore(); x.restore();
+      x.save(); x.translate(LX + 70, 330); x.scale(1, .22); const fr = x.createRadialGradient(0, 0, 4, 0, 0, 40 + 120 * kL); fr.addColorStop(0, `rgba(255,214,150,${.34 * kL * fl3})`); fr.addColorStop(1, 'rgba(255,214,150,0)'); x.fillStyle = fr; x.beginPath(); x.arc(0, 0, 40 + 120 * kL, 0, 7); x.fill(); x.restore(); x.restore();
       const gd = x.createRadialGradient(LX, LY + 30, R * .55, LX, LY + 30, R * 1.6); gd.addColorStop(0, 'rgba(8,5,3,0)'); gd.addColorStop(1, `rgba(8,5,3,${.05 + .3 * (1 - kL) + .06 * dk})`); x.fillStyle = gd; x.fillRect(0, 0, W, H); }
     // hotspot vurguları + yürüme hedefi
     Object.keys(L).forEach(k => { const r = L[k]; x.strokeStyle = `rgba(253,230,138,${.16 + .1 * Math.sin(t * 2.4)})`; x.lineWidth = 1.5; x.setLineDash([5, 5]); x.beginPath(); x.roundRect(r.x, r.y, r.w, r.h, 8); x.stroke(); x.setLineDash([]); });
