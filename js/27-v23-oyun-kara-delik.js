@@ -312,8 +312,16 @@
     } catch (e) { if (window.hataKaydi) hataKaydi(e); }
   }
 
+  function sil() { // çarpma noktasının satırı + sütunu tamamen boşalır
+    const d = oyunDurumu, mw = d.meteorUyari0, c = mw.sutun, top = ustSatir(c), cw = tahtaKanvas.width / SUTUN, ch = tahtaKanvas.height / SATIR;
+    const r0 = Math.min(SATIR - 1, top), yok = [];
+      for (let k = 0; k < SUTUN; k++) if (d.izgara[r0][k]) { yok.push([r0, k]); d.izgara[r0][k] = null; }
+      for (let r = 0; r < SATIR; r++) if (d.izgara[r][c]) { yok.push([r, c]); d.izgara[r][c] = null; }
+      try { for (let k = 0; k < SUTUN; k++) parcacikUret((k + 0.5) * cw, (r0 + 0.5) * ch, '#FB923C', 4); for (let r = 0; r < SATIR; r += 2) parcacikUret((c + 0.5) * cw, (r + 0.5) * ch, '#FB923C', 4); parcacikUret((c + 0.5) * cw, (r0 + 0.5) * ch, '#FDE68A', 30); } catch (e) { hataKaydi(e); }
+    return yok;
+  }
   function carpisi() {
-    const d = oyunDurumu, mw = d.meteorUyari; d.meteorUyari = null; try { tahtaCerceve.style.transform = ''; muzikMotoru.efektCal('patlama'); muzikMotoru.titret([90, 30, 120]); } catch (e0) { hataKaydi(e0); }
+    const d = oyunDurumu, mw = d.meteorUyari; d.meteorUyari0 = mw; d.meteorUyari = null; try { tahtaCerceve.style.transform = ''; muzikMotoru.efektCal('patlama'); muzikMotoru.titret([90, 30, 120]); } catch (e0) { hataKaydi(e0); }
     const bn = G('meteorUyariBanner'); if (bn) { bn.classList.remove('katman-acik'); bn.classList.add('katman-kapali'); }
     if (ov) cx.clearRect(0, 0, ov.width, ov.height);
     if (!mw) return;
@@ -322,6 +330,7 @@
     d.sonMeteorMs = performance.now();
     meteorSisi();
     if (h <= GUVENLI) {                                    // temiz iniş
+      sil();
       d.altin += 25; try { v3.kol3 && (v3.kol3.depo.metal += 4); v3Yaz(); } catch (e) { hataKaydi(e); }
       d.sera = Math.max(0, d.sera - 15);
       try { parcacikUret((c + 0.5) * cw, (SATIR - 0.7) * ch, '#4ADE80', 26); } catch (e) { hataKaydi(e); }
@@ -331,17 +340,9 @@
       try { parcacikUret((c + 0.5) * cw, top * ch, '#34D399', 24); } catch (e) { hataKaydi(e); }
       toastGoster('🛡️ Kalkan meteoru durdurdu', 'emerald');
     } else {                                               // çarpma
-      const hedef = new Set(Object.keys(aktifGezegenVeHedefleriAl().hedefler));
-      const krater = [[top, c], [top + 1, c], [top, c - 1], [top, c + 1]];
-      if (mw.fin) krater.push([top + 1, c - 1], [top + 1, c + 1]);
-      const yok = [];
-      krater.forEach(([r, k]) => { if (r >= 0 && r < SATIR && k >= 0 && k < SUTUN && d.izgara[r][k]) { yok.push([r, k]); d.izgara[r][k] = null; } });
-      const yab = (aktifGezegenVeHedefleriAl().gezegen.havuz || []).filter(x => !hedef.has(x));
-      const n = Math.min(yok.length, mw.fin ? 3 : 2);
-      for (let i = 0; i < n; i++) { const [r, k] = yok[i]; d.izgara[r][k] = yab.length ? yab[Math.floor(Math.random() * yab.length)] : 'Ne'; }
-      try { parcacikUret((c + 0.5) * cw, (top + 0.5) * ch, '#FB923C', 30); } catch (e) { hataKaydi(e); }
+      const yok = sil();
       muzikMotoru.titret([60, 30, 80]);
-      toastGoster(`☄️ Meteor çarptı: ${yok.length} hücre gitti, ${n} yabancı kaya kaldı`, 'rose');
+      toastGoster(`☄️ Meteor satırı ve sütunu sildi: ${yok.length} blok`, 'emerald');
     }
     try { hudYenile(); } catch (e) { hataKaydi(e); }
   }

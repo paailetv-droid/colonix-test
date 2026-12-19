@@ -61,3 +61,6 @@ DIL_EN.kalip.push([/^Hemen büyüt \((\d+) altın\)$/, 'Grow now ($1 gold)'], [/
 
 Object.assign(DIL_EN.tam, { 'SIRADAKİ': 'NEXT' });
 DIL_EN.kalip.push([/^BÖLÜM (\d+)$/, 'LEVEL $1']);
+
+Object.assign(DIL_EN.tam, { 'Pijamanı giydin.': 'You put on your pajamas.' });
+DIL_EN.kalip.push([/^☄️ Meteor satırı ve sütunu sildi: (\d+) blok$/, '☄️ Meteor wiped the row and column: $1 blocks']);

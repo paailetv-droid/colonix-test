@@ -221,7 +221,27 @@
   }
   /* ---------- Avatar ---------- */
   const tonHex = (h, k) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(k < 1 ? v * k : v + (255 - v) * (k - 1))))); return `rgb(${c[0]},${c[1]},${c[2]})`; };
+  function cizPijama(x, A, px, py, s, dir, yur, ts, calis) { // ev içi: pijama (kask/çanta yok, çizgili üst-alt, terlik)
+    const b = Math.sin(yur * 9), bacak = yur ? b * 5.2 : 0, zip = yur ? Math.abs(b) * 1.1 : Math.sin(ts / 700) * .35, P = '#7f93d6', P2 = '#c9d3f5', tenn = '#e8c9a0';
+    x.save(); x.translate(px, py); x.scale(s * dir, s); golge(x, 13, 3.8, .3); x.translate(0, -zip);
+    const bacakP = (ox, ph) => { x.strokeStyle = P; x.lineWidth = 4.6; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(ox, -17); x.lineTo(ox + ph * .45, -9); x.lineTo(ox + ph, -2.6); x.stroke(); x.fillStyle = '#f1ede4'; x.beginPath(); x.roundRect(ox + ph - 3.4, -3.4, 8.2, 4, 2); x.fill(); };
+    bacakP(-2.6, -bacak);
+    x.strokeStyle = P; x.lineWidth = 3.8; x.lineCap = 'round'; x.beginPath(); x.moveTo(-4.6, -33); x.lineTo(-5.5 + bacak * .5, -24); x.stroke();
+    x.fillStyle = P; x.beginPath(); x.moveTo(-6.4, -33); x.quadraticCurveTo(0, -35.4, 6.4, -33); x.lineTo(5.6, -15); x.lineTo(-5.6, -15); x.closePath(); x.fill();
+    x.save(); x.clip(); x.strokeStyle = P2; x.lineWidth = 1.5; for (let yy = -31; yy < -15; yy += 3.6) { x.beginPath(); x.moveTo(-7, yy); x.lineTo(7, yy); x.stroke(); } x.restore();
+    x.strokeStyle = 'rgba(0,0,0,.2)'; x.lineWidth = .8; x.beginPath(); x.moveTo(0, -32); x.lineTo(0, -16); x.stroke(); x.fillStyle = P2; for (let yy = -29; yy < -18; yy += 4) { x.beginPath(); x.arc(0, yy, .8, 0, 7); x.fill(); }
+    bacakP(2.6, bacak);
+    const sw = calis ? Math.sin(ts / 90) * 4.5 : -bacak * .6, ex = 6.5 + sw * .4, ey = -24 + (calis ? -4 + sw * .8 : 0);
+    x.strokeStyle = P; x.lineWidth = 3.9; x.beginPath(); x.moveTo(5, -32.5); x.lineTo(ex, ey); x.stroke(); x.fillStyle = tenn; x.beginPath(); x.arc(ex + .4, ey + 1.1, 2, 0, 7); x.fill();
+    x.fillStyle = tenn; x.fillRect(-1.8, -36, 3.6, 3);
+    x.fillStyle = tenn; x.beginPath(); x.arc(0, -38.5, 5.9, 0, 7); x.fill(); x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = .8; x.stroke();
+    x.fillStyle = '#3b2a1a'; x.beginPath(); x.arc(0, -39.2, 6, Math.PI * 1.02, Math.PI * 1.98); x.fill(); x.fillRect(-6, -39.6, 3, 4);
+    x.fillStyle = '#2a2018'; x.beginPath(); x.arc(2.6, -38, .85, 0, 7); x.fill(); x.strokeStyle = '#8a5a44'; x.lineWidth = .7; x.beginPath(); x.arc(2.6, -36, 1.4, .3, 2.6); x.stroke();
+    x.fillStyle = P2; x.beginPath(); x.moveTo(-6.2, -42.5); x.quadraticCurveTo(-1, -50, 6, -43); x.lineTo(6, -41.6); x.lineTo(-6.2, -41.6); x.closePath(); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(6.2, -42, 1.6, 0, 7); x.fill(); // uyku takkesi
+    x.restore();
+  }
   function cizAvatar(x, av, px, py, s, dir, yur, ts, calis) { // dengeli oranlı keşif kıyafetli figür: ~6,5 baş boyu, sırt çantası, bot, kemer, kask + vizör
+    const PJ = !!window.__avPijama; if (PJ) { const A0 = AV[av >= 0 ? av : 0]; return cizPijama(x, A0, px, py, s, dir, yur, ts, calis); }
     const A = AV[av >= 0 ? av : 0], b = Math.sin(yur * 9), bacak = yur ? b * 5.2 : 0, zip = yur ? Math.abs(b) * 1.1 : Math.sin(ts / 700) * .35;
     const su = A.suit, kol = tonHex(su, .78), acc = A.acc;
     x.save(); x.translate(px, py); x.scale(s * dir, s); golge(x, 13, 3.8, .3); x.translate(0, -zip);
