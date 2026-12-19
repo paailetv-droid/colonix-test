@@ -19,6 +19,7 @@
     panel: { ad: 'Güneş paneli', kat: 'kristal', taban: 10, ipucu: 'Silisyum, Sodyum, Klor topla', grup: 'kara', perk: n => `+${Math.min(2, n)} kara delik hakkı` }
   };
   const SIRA = ['gol', 'bahce', 'ev', 'panel', 'sera', 'kule'];
+  const t = (tr, en) => (window.dilAl && window.dilAl() === 'en') ? en : tr;
   const KA = ad => kilitAcik(ad); // js/00: kademeli özellik kilidi
   const NP = 8, WW = 1500, VW = 390, VH = 300, YT = 206; let YB = 292, VHD = 300, OY = 0, VB = 300; // VHD: ekran yüksekliği (sanal birim), OY: dünyanın aşağı kayması (gökyüzü uzar), VB: dünya tabanı, YB: yürünebilir alt sınır
   const POS = [{ x: 260, y: 274 }, { x: 560, y: 276 }, { x: 860, y: 274 }, { x: 1108, y: 272 }, { x: 140, y: 226 }, { x: 430, y: 224 }, { x: 740, y: 226 }, { x: 1040, y: 224 }];
@@ -28,7 +29,10 @@
   window.kolEylemKapat = function () { eylem = null; const el = document.getElementById('kolEylem'); if (el) el.style.display = 'none'; };
   window.__kolEylem = () => !!eylem;
   const golIt = (px, py, k) => { k = k || 1; const dx = (px - GOL.x) / (GOL.rx * k), dy = (py - GOL.y) / (GOL.ry * 1.1 * k), d = Math.hypot(dx, dy); if (d >= 1) return { x: px, y: py }; const u = d < .001 ? 1 : 1.03 / d; return { x: GOL.x + (d < .001 ? 1 : dx) * (d < .001 ? 1 : u) * GOL.rx * k, y: GOL.y + (d < .001 ? 0 : dy * u) * GOL.ry * 1.1 * k }; }; // göletin içine girilmez
-  const TEL = { x: 372, y: 256 }, GOL = { x: 1330, y: 272, rx: 170, ry: 46 }; let telYakin = false, golYakin = false, golSecili = 0;
+  /* yapılar engel: üstünden geçilmez; yalnız "gir" ile (av.gir) içeri yürünür */
+  const engeller = () => { const L = []; try { const st = S(), g = GZ(view); g.plots.forEach((q, i) => { if (q && q.born && POS[i]) L.push({ x: POS[i].x, y: POS[i].y - 2, rx: q.t === 'ev' ? 50 : 40, ry: 15 }); }); const ep = window.__kolBilgi && __kolBilgi().evPos; if (ep && g.plots.some(q => q && q.t === 'ev' && q.born) && view === st.cur) L.push({ x: ep.x + 138, y: ep.y + 6, rx: 34, ry: 12 }); } catch (e) {} return L; };
+  const yasakIt = (px, py) => { let q = golIt(px, py, 1.04); if (av.gir) return q; for (let n = 0; n < 2; n++) engeller().forEach(o => { const dx = (q.x - o.x) / o.rx, dy = (q.y - o.y) / o.ry, d = Math.hypot(dx, dy); if (d < 1) { const u = d < .001 ? 1 : 1 / d, ny = dy * u; q = { x: o.x + dx * u * o.rx * 1.04, y: o.y + (d < .001 ? 1 : ny) * o.ry * 1.1 + (Math.abs(ny) < .3 ? 8 : 0) }; } }); return q; };
+  const TEL = { x: 372, y: 256 }, GOL = { x: 1400, y: 290, rx: 210, ry: 80 }; let telYakin = false, golYakin = false, golSecili = 0;
   const KESIF = [{ x: 90, y: 262 }, { x: 520, y: 246 }, { x: 850, y: 252 }, { x: 1110, y: 300 }, { x: 1262, y: 207 }];
   const KOD = ['Kızıl Vadi', 'Pembe Ova', 'Turkuaz Kıyı', 'Mor Çöl', 'Altın Kum', 'Buz Havzası'];
   const PAL = [
@@ -360,12 +364,12 @@
     const gi = view, pal = palOf(gi), st = S(), gez = GZ(gi), son = gi === st.cur;
     /* hareket */
     if (son) {
-      { const q = golIt(av.tx, av.ty, 1.04); av.tx = q.x; av.ty = q.y; telYerles(); }
+      { const q = yasakIt(av.tx, av.ty); av.tx = q.x; av.ty = q.y; telYerles(); }
       const dx = av.tx - av.x, dy = av.ty - av.y, dist = Math.hypot(dx, dy);
       if (av.ins > 0) { av.ins -= dt; av.yur = 0; if (av.ins <= 0 && av.hedefPlot >= 0) { const p = gez.plots[av.hedefPlot]; if (p && !p.born && !p.bitis) { insaatBaslat(p, av.hedefPlot); patla(POS[av.hedefPlot].x, POS[av.hedefPlot].y); try { KM.stinger(1); } catch (e) { hataKaydi(e); } } av.hedefPlot = -1; } }
       else if (dist > 2.5) { const v = 62 * dt, k = Math.min(1, v / dist); av.x += dx * k; av.y += dy * k; if (Math.abs(dx) > 1) av.dir = dx > 0 ? 1 : -1; av.yur += dt; }
       else { av.yur = 0; if (av.hedefPlot >= 0 && av.ins <= 0 && gez.plots[av.hedefPlot] && !gez.plots[av.hedefPlot].born && !gez.plots[av.hedefPlot].bitis) av.ins = 1.1; }
-      { const q = golIt(av.x, av.y, 1); av.x = q.x; av.y = q.y; }
+      { const q = yasakIt(av.x, av.y); av.x = q.x; av.y = q.y; }
       gez.kesif.forEach((k, i) => { if (!k && Math.hypot(av.x - KESIF[i].x, (av.y - KESIF[i].y) * 1.6) < 22) kesfet(i); });
     }
     if (eylem) { const el = G('kolEylem'); if (Date.now() > eylem.bit) window.kolEylemKapat(); else if (el) { el.style.left = Math.max(22, Math.min(78, (eylem.wx - cam) / VW * 100)) + '%'; el.style.top = Math.max(8, (eylem.wy + OY) / VHD * 100) + '%'; } }
@@ -565,15 +569,15 @@
     });
     const tap = e => {
       const r = cv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * VW, vy = (e.clientY - r.top) / r.height * VHD - OY, wx = vx + cam;
-      if (view !== S().cur) return; const gez = GZ(view); if (eylem) window.kolEylemKapat();
+      if (view !== S().cur) return; const gez = GZ(view); if (eylem) window.kolEylemKapat(); av.gir = false;
       if (anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy)) || tabelaTikla(wx, vy, e)) return;
-      if (Math.abs(wx - GOL.x) < GOL.rx * 1.25 && Math.abs(vy - GOL.y) < GOL.ry * 1.45) { const q = golIt(cl(wx, 24, WW - 24), cl(vy, YT, YB), 1.04); av.tx = q.x; av.ty = q.y; av.hedefPlot = -1; av.ins = 0; if (KA('arsiv')) window.kolEylemGoster(GOL.x, GOL.y - 14, [[window.arsGolEtiket ? window.arsGolEtiket().replace(/^\S+\s/, '') : 'Dalış yap', () => window.arsGolTikla()]]); return; } // su birikintisi: kıyıya yürü, üstünde seçenek
+      if (Math.abs(wx - GOL.x) < GOL.rx * 1.25 && Math.abs(vy - GOL.y) < GOL.ry * 1.45) { const q = golIt(cl(wx, 24, WW - 24), cl(vy, YT, YB), 1.04); av.tx = q.x; av.ty = q.y; av.hedefPlot = -1; av.ins = 0; if (KA('arsiv')) window.kolEylemGoster(GOL.x - 70, GOL.y - 20, [[t('Karanlık suya gir', 'Enter the dark water'), () => window.arsGolTikla()]]); return; } // su birikintisi: kıyıya yürü, üstünde seçenek
       if (Math.abs(wx - TEL.x) < 30 && vy > TEL.y - 85 * sc(TEL.y) && vy < TEL.y + 12) { if (telYakin) { teleskopKisayol(); return; } av.tx = TEL.x - 34; av.ty = TEL.y; av.hedefPlot = -1; av.ins = 0; return; } // teleskoba yürü
       if (vy < 130 && geceMi() && yapiSay() >= 3) { gokAc(); return; }
       if (zvBekle() && Math.abs(wx - 600) < 34 && vy > 120 && vy < 270) { zvKonus(); return; }
       const ep = POS.findIndex((p, i) => !gez.plots[i] && Math.abs(p.x - wx) < 54 * sc(p.y) && vy > p.y - 40 * sc(p.y) && vy < p.y + 18); if (ep >= 0) { if (bosPlotAcik(ep)) plotAc(ep); else { const sn = siradakiYapi(); toastGoster(sn ? `Yeni yapı: ${YAPI[sn[0]].ad} • Bölüm ${sn[1]} bitince` : 'Önce kurduklarını yükselt', 'amber'); } return; }
       const ip = POS.findIndex((p, i) => gez.plots[i] && (gez.plots[i].born || gez.plots[i].bitis) && Math.abs(p.x - wx) < 42 * sc(p.y) && vy > p.y - 100 * sc(p.y) && vy < p.y + 12);
-      if (ip >= 0) { const pl = gez.plots[ip]; if (pl && pl.t === 'ev' && pl.born && !pl.bitis && view === S().cur) { const P0 = POS[ip]; window.kolEylemGoster(P0.x, P0.y - 96 * sc(P0.y), [['Eve gir', () => girEv(ip)], ['Yönet', () => yapiAc(ip)]]); return; } yapiAc(ip); return; }
+      if (ip >= 0) { const pl = gez.plots[ip]; if (pl && pl.t === 'ev' && pl.born && !pl.bitis && view === S().cur) { const P0 = POS[ip]; window.kolEylemGoster(P0.x, P0.y - 96 * sc(P0.y), [[t('Eve gir', 'Enter house'), () => girEv(ip)], [t('Yönet', 'Manage'), () => yapiAc(ip)]]); return; } if (pl && pl.born && !pl.bitis && view === S().cur) { const P0 = POS[ip]; window.kolEylemGoster(P0.x, P0.y - 80 * sc(P0.y), [[t('Gir', 'Enter'), () => yapiAc(ip)]]); return; } yapiAc(ip); return; }
       av.tx = cl(wx, 24, WW - 24); av.ty = cl(vy < YT ? YT : vy, YT, YB); av.hedefPlot = -1; av.ins = 0;
     };
   }
@@ -1336,13 +1340,13 @@
     icCiz();
   };
   function girEv(ip) {
-    const st = S(); if (view !== st.cur || evIcinde) return; av.tx = POS[ip].x; av.ty = POS[ip].y + 14; av.hedefPlot = -1; av.ins = 0; let n = 0;
+    const st = S(); if (view !== st.cur || evIcinde) return; av.gir = true; av.tx = POS[ip].x; av.ty = POS[ip].y + 14; av.hedefPlot = -1; av.ins = 0; let n = 0;
     const iv = setInterval(() => { n++; if (!kolAcik() || n > 80) { clearInterval(iv); return; } if (Math.hypot(av.x - av.tx, av.y - av.ty) < 6) { clearInterval(iv); avGizli = true; evIcinde = true; setTimeout(() => { if (G('kolEkran')) { if (window.evIcAc) evIcAc(ip); else esyaAc(); } }, 350); } }, 100);
   }
   window.__kolIc = { S, GZ, lvOf, cizAvatar, G, esyaAc: () => esyaAc(), kapat: () => kolModalKapat(), gece: () => false };
   window.__kolSc = sc;
   window.__kolRoketGir = function (tx, ty, cb) { // karakter roketin rampasına yürür, içeri girince (koloni karakteri gizlenir) cb çalışır
-    const st = S(); if (view !== st.cur || evIcinde) return; av.tx = cl(tx, 24, WW - 24); av.ty = cl(ty, YT, YB); av.hedefPlot = -1; av.ins = 0; let n = 0;
+    const st = S(); if (view !== st.cur || evIcinde) return; av.gir = true; av.tx = cl(tx, 24, WW - 24); av.ty = cl(ty, YT, YB); av.hedefPlot = -1; av.ins = 0; let n = 0;
     const iv = setInterval(() => { n++; if (!kolAcik() || n > 100) { clearInterval(iv); return; } if (Math.hypot(av.x - av.tx, av.y - av.ty) < 6) { clearInterval(iv); avGizli = true; evIcinde = true; setTimeout(() => { if (G('kolEkran')) cb(); else { avGizli = false; evIcinde = false; } }, 350); } }, 100);
   };
   window.evGirBtn = function () { const st = S(), i = GZ(st.cur).plots.findIndex(p => p && p.t === 'ev' && p.born); if (i < 0) return toastGoster('Önce bir ev kur', 'amber'); girEv(i); };
