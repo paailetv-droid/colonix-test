@@ -58,3 +58,6 @@ Object.assign(DIL_EN.tam, { 'Seyyar masa': 'Portable table', 'Masa': 'Table', 'M
 DIL_EN.kalip.push([/^Hızlandır \((\d+) altın\)$/, 'Speed up ($1 gold)'], [/^(.+) pişiyor$/, '$1 is cooking'], [/^(.+) hazır: masaya otur\.$/, '$1 is ready: sit at the table.'], [/^(.+) hazır$/, '$1 is ready'], [/^Kalan (.+)$/, 'Left: $1'], [/^(.+) pişiyor • kalan (.+)$/, '$1 is cooking • $2 left'], [/^(.+): (.+) → \+(\d+) • (\d+) dk$/, '$1: $2 → +$3 • $4 min'], [/^Erzak yemeği \(\+40 tokluk • (\d+) dk\)$/, 'Supply meal (+40 fullness • $1 min)'], [/^(.+): (\d+) dk$/, '$1: $2 min'], [/^Afiyet olsun: \+(\d+) tokluk$/, 'Enjoy: +$1 fullness'], [/^(\d+) altın gerek$/, '$1 gold needed'], [/^Gaz: %(\d+) • pişirme %5 harcar\.$/, 'Gas: $1% • cooking uses 5%.']);
 /* EN: altınla büyütme */
 DIL_EN.kalip.push([/^Hemen büyüt \((\d+) altın\)$/, 'Grow now ($1 gold)'], [/^(.+) büyüdü \(−(\d+) altın\)$/, '$1 grown (−$2 gold)']);
+
+Object.assign(DIL_EN.tam, { 'SIRADAKİ': 'NEXT' });
+DIL_EN.kalip.push([/^BÖLÜM (\d+)$/, 'LEVEL $1']);

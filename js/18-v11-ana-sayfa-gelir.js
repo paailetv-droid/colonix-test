@@ -166,7 +166,8 @@
     <div style="display:flex;gap:10px;align-items:center">
       <div style="flex:1;min-width:0;text-align:center">
         <svg width="150" height="150" viewBox="0 0 84 84" style="display:block;margin:0 auto;filter:drop-shadow(0 0 18px ${g.anaRenk}66)"><defs><radialGradient id="pg11" cx=".35" cy=".3"><stop offset="0" stop-color="${g.ikincilRenk}"/><stop offset="1" stop-color="${g.anaRenk}"/></radialGradient></defs><circle cx="42" cy="42" r="26" fill="url(#pg11)"/><ellipse cx="42" cy="42" rx="39" ry="9" fill="none" stroke="#EFE9DA" stroke-opacity=".55" stroke-width="1.6" transform="rotate(-18 42 42)"/></svg>
-        <div class="sub" style="margin-top:4px">Bölüm ${oyunDurumu.bolumNo} • ${window.zorlukAd ? zorlukAd(oyunDurumu.bolumNo) : ''}</div>
+        <div id="v11BolumRozet" style="margin:6px auto 0;display:inline-flex;flex-direction:column;align-items:center;padding:6px 18px 7px;border-radius:16px;background:linear-gradient(180deg,#ffd778,#f2b84b);color:#3a2204;box-shadow:0 0 18px rgba(242,184,75,.45),0 2px 0 #9a6a18"><small style="font:800 10px Figtree;letter-spacing:.16em;opacity:.8">SIRADAKİ</small><b style="font:800 26px Unbounded,Figtree,sans-serif;line-height:1.05">BÖLÜM ${oyunDurumu.bolumNo}</b></div>
+        <div class="sub" style="margin-top:4px">${window.zorlukAd ? zorlukAd(oyunDurumu.bolumNo) : ''}</div>
         <div class="h2" style="margin:2px 0 8px;font-size:17px">${g.ad}</div>
         <div class="rowx" style="gap:6px;justify-content:center"><span class="sub">Hedef</span>${Object.keys(h).map(e => tileHtml(e, 30)).join('')}</div>
       </div>
@@ -177,7 +178,7 @@
     </div>
     <div style="display:flex;flex-direction:column;gap:10px">
       ${starter ? `<button style="align-self:center;border:1px solid var(--sun);background:var(--panel);color:var(--sun);border-radius:999px;height:36px;padding:0 14px;display:flex;align-items:center;gap:8px;font:700 13px Figtree;cursor:pointer" onclick="v11Odeme('starter')">${ik('gift', 16)} Başlangıç paketi ${URUN.starter[1]} <span class="tabular-nums" id="v11Sure" style="color:var(--mute)">48:00:00</span></button>` : ''}
-      <div style="display:flex;gap:10px"><button class="btn-pri" style="flex:2;height:64px;font-size:22px" onclick="oynaBasla()">${ik('play', 24)} Oyna</button><button class="btn-sec" style="flex:1;height:64px;font-size:17px;border:2px solid var(--sun);color:var(--sun);display:flex;align-items:center;justify-content:center;gap:6px" onclick="duelAc()">${ik('bolt', 20)} Düello</button></div>
+      <div style="display:flex;gap:10px"><button class="btn-pri" style="flex:2;height:64px;font-size:22px" onclick="oynaBasla()">${ik('play', 24)} <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.05">Oyna<small style="font:700 12px Figtree;opacity:.8">Bölüm ${oyunDurumu.bolumNo}</small></span></button><button class="btn-sec" style="flex:1;height:64px;font-size:17px;border:2px solid var(--sun);color:var(--sun);display:flex;align-items:center;justify-content:center;gap:6px" onclick="duelAc()">${ik('bolt', 20)} Düello</button></div>
       <div style="display:flex;justify-content:center;gap:2px"><button class="chip" style="height:40px;background:transparent;border-color:transparent;color:var(--mute)" onclick="istatAc()">${ik('chart', 16)} İstatistikler</button><button class="chip" style="height:40px;background:transparent;border-color:transparent;color:var(--mute)" onclick="showScreen('rules')">${ik('info', 16)} Kurallar</button></div>
     </div>
     <div id="v11SeriKat" style="display:none;position:absolute;inset:0;z-index:60;background:rgba(13,18,32,.82);align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)v11SeriKapat()">
