@@ -89,13 +89,13 @@
       LED.forEach(l => { const on = ((Math.floor(ts / 420) + l[3]) % 3) !== 0; x.fillStyle = on ? l[2] : '#1f2937'; x.beginPath(); x.arc(l[0], l[1], 1.7, 0, 7); x.fill(); if (on) { x.fillStyle = rad(x, l[0], l[1], 0, 9, [[0, l[2] + 'aa'], [1, l[2] + '00']]); x.beginPath(); x.arc(l[0], l[1], 9, 0, 7); x.fill(); } });
       if (gece) { x.fillStyle = rad(x, 0, -100, 4, 120, [[0, 'rgba(120,180,255,.10)'], [1, 'rgba(120,180,255,0)']]); x.fillRect(-120, -220, 240, 240); }
       // "Rokete Gir" etiketi
-      x.font = '800 11px Figtree,system-ui,sans-serif'; x.textAlign = 'center'; const m = x.measureText(t('Rokete Gir ›', 'Enter Rocket ›')).width + 18, py = -214 - 4 * Math.sin(ts / 600); x.fillStyle = 'rgba(8,14,30,.82)'; x.strokeStyle = 'rgba(94,234,212,.75)'; x.lineWidth = 1.2; rr(x, -m / 2, py - 11, m, 22, 11); x.fill(); x.stroke(); x.fillStyle = '#99f6e4'; x.fillText(t('Rokete Gir ›', 'Enter Rocket ›'), 0, py + 4);
+      x.font = '800 11px Figtree,system-ui,sans-serif'; x.textAlign = 'center'; const m = x.measureText('ÖNCÜ-1').width + 18, py = -214 - 4 * Math.sin(ts / 600); x.fillStyle = 'rgba(8,14,30,.82)'; x.strokeStyle = 'rgba(94,234,212,.75)'; x.lineWidth = 1.2; rr(x, -m / 2, py - 11, m, 22, 11); x.fill(); x.stroke(); x.fillStyle = '#99f6e4'; x.fillText('ÖNCÜ-1', 0, py + 4);
       x.restore();
     } });
   };
   window.rkTikla = function (wx, vy) {
     const p = konum(); if (!p || bil().yapi < 1) return false; const s = (window.__kolSc ? __kolSc(p.y) : 1);
-    if (wx > p.x - 70 && wx < p.x + 74 && vy > p.y - 250 * s && vy < p.y + 14) { rokeGir(); return true; } return false;
+    if (wx > p.x - 70 && wx < p.x + 74 && vy > p.y - 250 * s && vy < p.y + 14) { if (window.kolEylemGoster) kolEylemGoster(p.x, p.y - 232 * s, [[t('ÖNCÜ-1’e gir', 'Enter ÖNCÜ-1'), rokeGir]]); else rokeGir(); return true; } return false;
   };
   function rokeGir() {
     const p = konum(); if (!p) return; if (!window.__kolRoketGir) return;
