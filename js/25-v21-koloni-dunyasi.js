@@ -835,7 +835,7 @@
       if (p.bitis && p.bitis <= t) {
         p.bitis = 0; ch = true;
         if (!p.born) { p.born = performance.now(); try { toastGoster(`${YAPI[p.t].ad} tamamlandı!`, 'emerald'); } catch (e) { hataKaydi(e); } if (kolAcik() && +gi === view) patla(POS[i].x, POS[i].y); try { KM.stinger(2); avSoz('insa'); KolSes.olay('yap', p.t); tabelaIpucu(); } catch (e) { hataKaydi(e); } return; }
-        p.lv = lvOf(p) + 1; try { toastGoster(`${YAPI[p.t].ad} Seviye ${p.lv} oldu`, 'emerald'); } catch (e) { hataKaydi(e); } if (kolAcik() && +gi === view) patla(POS[i].x, POS[i].y); try { avSoz('yuk'); KolSes.olay('yuk'); } catch (e) { hataKaydi(e); }
+        p.lv = lvOf(p) + 1; try { toastGoster(p.t === 'ev' && window.EV_SV && EV_SV[p.lv] ? `Ev Sv ${p.lv}: ${EV_SV[p.lv]}` : `${YAPI[p.t].ad} Seviye ${p.lv} oldu`, 'emerald'); } catch (e) { hataKaydi(e); } if (kolAcik() && +gi === view) patla(POS[i].x, POS[i].y); try { avSoz('yuk'); KolSes.olay('yuk'); } catch (e) { hataKaydi(e); }
       }
     }));
     if (ch) { v3Yaz(); try { tamamKontrol(); } catch (e) { hataKaydi(e); } if (kolAcik()) yenile(); if (oyunDurumu.aktifEkran === 'splash') { try { menuYenile(); } catch (e) { hataKaydi(e); } } }
@@ -883,7 +883,7 @@
       else { const mal = yukMal(p.t, lv), dk = yukDk(lv), var_ = st.depo[y.kat], yeter = var_ >= mal, nok = yeter ? 0 : mal - var_;
         sag = `<button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="${yeter ? '' : 'opacity:.7'}" onclick="kolonYukselt(${view},${i})"><span style="display:block;line-height:1.1">${yeter ? 'Yükselt' : 'Eksik'}</span><span style="display:block;font-size:11px;opacity:.85">${mal} ${kt.ad} + ${ucretYuk(p.t, lv)} altın${dk ? ' • ' + dk + ' dk' : ''}</span></button>`;
         if (nok) alt = `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${nok} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${nok},'altin')">${IC.coin} ${nok * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${nok},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>`; }
-      return `<div class="card kol-yapi" style="margin:0 0 8px"><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span>${pips}</span></div><div class="sub">Seviye ${lv} • ${y.perk(lv)}</div></div>${sag}${alt}</div>`;
+      return `<div class="card kol-yapi" style="margin:0 0 8px"><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span>${pips}</span></div><div class="sub">Seviye ${lv} • ${y.perk(lv)}</div>${p.t === 'ev' && lv < 5 && window.EV_SV ? `<div class="sub" style="color:var(--sun)">Sv ${lv + 1}: ${EV_SV[lv + 1]}</div>` : ''}</div>${sag}${alt}</div>`;
     }
   }
   /* ===== arazide kurma: boş arsadaki ➕ ve kurulu yapıya dokununca pencere açılır (alttaki liste sadeleşti) ===== */

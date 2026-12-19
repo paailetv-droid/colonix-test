@@ -37,6 +37,7 @@
   const gazSeviye = p => p > 35 ? 'normal' : p > 20 ? 'dusuk' : 'kritik';
   window.gazDurum = () => { try { const st = K.S(), ev = st && st.ev; if (!ev || !ev.gaz) return { pct: 100, seviye: 'normal' }; const pct = Math.round(Math.max(0, Math.min(100, ev.gaz.depo))); return { pct, seviye: gazSeviye(pct) }; } catch (e) { return { pct: 100, seviye: 'normal' }; } };
   const gaz = () => { const e = E(); if (!e.gaz) e.gaz = { depo: 100 }; return e.gaz; };
+  window.EV_SV = { 2: 'halı ve perde • uyku +%5', 3: 'avize • uyku +%10', 4: 'parlak duvar, LED şerit • uyku +%15', 5: 'hologram atom • uyku +%20' };
   const evLv = () => { let m = 1; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'ev' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'evlv'); } return m; };
   const seraN = () => { let n = 0; try { Object.values(K.S().gez).forEach(g => g.plots.forEach(p => { if (p && p.t === 'sera' && p.born) n++; })); } catch (e) { hataKaydi(e, 'seran'); } return n; };
   const kutuSayi = () => Math.min(6, 1 + seraN() * 3);
@@ -168,6 +169,14 @@
       const cx = P.x + P.w / 2, cy = P.y - 18, hh = (saat % 24 + 24) % 24; x.save(); x.fillStyle = '#1b1426'; x.beginPath(); x.arc(cx, cy, 14, 0, 7); x.fill(); x.strokeStyle = '#c9a25a'; x.lineWidth = 2.4; x.stroke(); x.fillStyle = '#efe3c9'; x.beginPath(); x.arc(cx, cy, 11.2, 0, 7); x.fill();
       x.strokeStyle = '#6b5a45'; x.lineWidth = 1; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; x.beginPath(); x.moveTo(cx + Math.sin(a) * 9, cy - Math.cos(a) * 9); x.lineTo(cx + Math.sin(a) * 10.6, cy - Math.cos(a) * 10.6); x.stroke(); }
       x.strokeStyle = '#2a1d12'; x.lineCap = 'round'; const ah = (hh % 12) / 12 * Math.PI * 2, am = (hh % 1) * Math.PI * 2; x.lineWidth = 2.2; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.sin(ah) * 5.6, cy - Math.cos(ah) * 5.6); x.stroke(); x.lineWidth = 1.4; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.sin(am) * 8.4, cy - Math.cos(am) * 8.4); x.stroke(); x.restore(); }
+    // EV GELİŞİMİ: her seviye odada yeni bir şey gösterir (Sv2 halı+perde, Sv3 avize, Sv4 parlak duvar+LED şerit, Sv5 hologram atom)
+    if (lv >= 3) { const sw = Math.sin(t * 1.1) * 1.2, ax = 188 + sw; x.save(); x.strokeStyle = '#6b5a45'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(188, 20); x.lineTo(ax, 58); x.stroke();
+      const gl = x.createRadialGradient(ax, 66, 2, ax, 66, 64); gl.addColorStop(0, `rgba(255,214,140,${.5 - .25 * dk * 0 + .12 * Math.sin(t * 2)})`); gl.addColorStop(1, 'rgba(255,214,140,0)'); x.fillStyle = gl; x.fillRect(ax - 70, 20, 140, 120);
+      x.fillStyle = lv >= 5 ? '#d9b04a' : '#b08a3a'; x.beginPath(); x.moveTo(ax - 4, 58); x.lineTo(ax + 4, 58); x.lineTo(ax + 13, 70); x.lineTo(ax - 13, 70); x.closePath(); x.fill(); x.fillStyle = '#fff3c4'; x.beginPath(); x.ellipse(ax, 71, 9, 3, 0, 0, 7); x.fill(); x.restore(); }
+    if (lv >= 4) { const pu = .55 + .25 * Math.sin(t * 1.6); x.save(); x.strokeStyle = `rgba(94,234,212,${pu})`; x.lineWidth = 2.2; x.shadowColor = '#5eead4'; x.shadowBlur = 8; x.beginPath(); x.moveTo(52, 24); x.lineTo(338, 24); x.stroke(); x.restore(); }
+    if (lv >= 5) { const hx = 238, hy = 268, r = 15; x.save(); x.translate(hx, hy); x.globalAlpha = .85; x.fillStyle = 'rgba(94,234,212,.12)'; x.beginPath(); x.moveTo(-9, 34); x.lineTo(9, 34); x.lineTo(r, 6); x.lineTo(-r, 6); x.closePath(); x.fill();
+      x.strokeStyle = '#5eead4'; x.lineWidth = 1.3; for (let i = 0; i < 3; i++) { x.save(); x.rotate(i * Math.PI / 3 + t * .7); x.beginPath(); x.ellipse(0, 0, r, r * .38, 0, 0, 7); x.stroke(); x.restore(); }
+      x.fillStyle = '#fde68a'; x.beginPath(); x.arc(0, 0, 3.2, 0, 7); x.fill(); for (let i = 0; i < 3; i++) { const a2 = t * 1.6 + i * 2.1; x.fillStyle = '#a5f3fc'; x.beginPath(); x.arc(Math.cos(a2) * r, Math.sin(a2) * r * .38, 1.9, 0, 7); x.fill(); } x.restore(); }
     return dk;
   }
   const yg2 = (x0, y0, x1, y1, st) => { const g = A.cx.createLinearGradient(x0, y0, x1, y1); st.forEach((c, i) => g.addColorStop(i / (st.length - 1), c)); return g; };
