@@ -86,7 +86,7 @@
   const HED = {
     mira: { x: 100, y: 292, ad: ['Mira\'nın feneri', "Mira's lantern"], c: '#fbbf24' }, tano: { x: 350, y: 290, ad: ['Tano\'nun küçük robotu', "Tano's little robot"], c: '#94a3b8' },
     sefa: { x: 640, y: 236, ad: ['Sefa\'nın pusulası', "Sefa's compass post"], c: '#38bdf8' }, yuna: { x: 700, y: 290, ad: ['Yuna\'nın ağacı', "Yuna's tree"], c: '#4ade80' },
-    leyla: { x: 930, y: 290, ad: ['Leyla\'nın rüzgâr çanı', "Leyla's wind chime"], c: '#f0abfc' }, bora: { x: 990, y: 236, ad: ['Bora\'nın paratoneri', "Bora's lightning rod"], c: '#facc15' },
+    bora: { x: 990, y: 236, ad: ['Bora\'nın paratoneri', "Bora's lightning rod"], c: '#facc15' },
     zil: { x: 200, y: 212, ad: ['Zil\'in kristali', "Zil's crystal"], c: '#a78bfa' }, orru: { x: 580, y: 212, ad: ['Orru\'nun totemi', "Orru's totem"], c: '#fb923c' }
   };
   const bag = k => { try { return __tls.S().c[k].bag || 0; } catch (e) { return 0; } };
@@ -97,7 +97,6 @@
     else if (k === 'tano') { x.fillRect(-6, -16, 12, 12); x.fillRect(-4, -22, 8, 6); x.fillStyle = '#0f172a'; x.fillRect(-3, -20, 2, 2); x.fillRect(1, -20, 2, 2); x.fillStyle = h.c; x.fillRect(-5, -4, 3, 4); x.fillRect(2, -4, 3, 4); }
     else if (k === 'sefa') { x.fillRect(-1, -24, 2, 24); x.beginPath(); x.moveTo(1, -24); x.lineTo(14, -20); x.lineTo(1, -16); x.fill(); x.beginPath(); x.moveTo(-1, -20); x.lineTo(-12, -16); x.lineTo(-1, -12); x.fill(); }
     else if (k === 'yuna') { x.fillStyle = '#7c4a21'; x.fillRect(-2, -14, 4, 14); x.fillStyle = h.c; x.beginPath(); x.arc(0, -20, 11, 0, 7); x.arc(-8, -14, 7, 0, 7); x.arc(8, -14, 7, 0, 7); x.fill(); x.fillStyle = '#f9a8d4'; if (b >= 6) { x.beginPath(); x.arc(-5, -21, 2, 0, 7); x.arc(6, -17, 2, 0, 7); x.fill(); } }
-    else if (k === 'leyla') { x.fillRect(-9, -26, 18, 2); x.lineWidth = 1; for (let i = -1; i <= 1; i++) { const sw = Math.sin(ts / 500 + i) * 2; x.beginPath(); x.moveTo(i * 6, -24); x.lineTo(i * 6 + sw, -12 + i * 2); x.stroke(); x.beginPath(); x.arc(i * 6 + sw, -10 + i * 2, 2.5, 0, 7); x.fill(); } }
     else if (k === 'bora') { x.fillRect(-1, -28, 2, 28); x.beginPath(); x.moveTo(0, -34); x.lineTo(-4, -26); x.lineTo(4, -26); x.fill(); if (Math.floor(ts / 700) % 6 === 0) { x.strokeStyle = '#fef9c3'; x.beginPath(); x.moveTo(0, -34); x.lineTo(5, -42); x.lineTo(1, -42); x.lineTo(6, -52); x.stroke(); } }
     else if (k === 'zil') { x.globalAlpha = .9; x.beginPath(); x.moveTo(0, -30); x.lineTo(8, -14); x.lineTo(0, 0); x.lineTo(-8, -14); x.closePath(); x.fill(); x.fillStyle = 'rgba(255,255,255,.4)'; x.beginPath(); x.moveTo(0, -30); x.lineTo(3, -14); x.lineTo(0, 0); x.closePath(); x.fill(); }
     else { x.fillRect(-6, -26, 12, 26); x.fillStyle = '#0f172a'; x.fillRect(-4, -22, 3, 3); x.fillRect(1, -22, 3, 3); x.fillRect(-3, -14, 6, 2); x.fillStyle = h.c; x.beginPath(); x.moveTo(-8, -26); x.lineTo(0, -34); x.lineTo(8, -26); x.fill(); }
@@ -124,7 +123,7 @@
   window.khKart = function () {
     if (!acik()) return '';
     const k = KM(), n = (window.__kan ? window.__kan.canlar().length : 0), hs = Object.keys(HED).filter(hedAcik).length;
-    return `<div class="card" style="margin-top:6px" data-noemoji="1"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="display:flex;gap:8px;align-items:center;min-width:0"><span style="flex:none;display:flex">${bayrakSvg(k.bayrak, 34)}</span><div style="min-width:0"><b>${t('Kolonim', 'My colony')}</b><div class="sub">${t('Hediye', 'Gifts')} ${hs}/8 • ${t('Yaratık', 'Creatures')} ${n}</div></div></div><div style="display:flex;gap:6px"><button class="btn" onclick="kimlikAc()">${t('Kimlik', 'Identity')}</button>${kilitAcik('stil') ? `<button class="btn" onclick="stilAc()">${t('Stil', 'Style')}</button>` : ''}<button class="btn" onclick="kolFoto()">${t('Foto', 'Photo')}</button></div></div></div>`;
+    return `<div class="card" style="margin-top:6px" data-noemoji="1"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="display:flex;gap:8px;align-items:center;min-width:0"><span style="flex:none;display:flex">${bayrakSvg(k.bayrak, 34)}</span><div style="min-width:0"><b>${t('Kolonim', 'My colony')}</b><div class="sub">${t('Hediye', 'Gifts')} ${hs}/${Object.keys(HED).length} • ${t('Yaratık', 'Creatures')} ${n}</div></div></div><div style="display:flex;gap:6px"><button class="btn" onclick="kimlikAc()">${t('Kimlik', 'Identity')}</button>${kilitAcik('stil') ? `<button class="btn" onclick="stilAc()">${t('Stil', 'Style')}</button>` : ''}<button class="btn" onclick="kolFoto()">${t('Foto', 'Photo')}</button></div></div></div>`;
   };
 
   /* ---------- 5) Karakterler birbirini bilir ---------- */

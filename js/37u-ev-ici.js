@@ -92,11 +92,12 @@
       pencere: { x: 204, y: 64, w: 78, h: 104, ax: 243, ay: 272 },
       raf: { x: 290, y: 56, w: 56, h: 104, ax: 318, ay: 268 },
       mutfak: { x: 262, y: 166, w: 86, h: 84, ax: 300, ay: 274 },
-      lab: { x: 176, y: 256, w: 104, h: 92, ax: 228, ay: 376 }
+      lab: { x: 176, y: 256, w: 104, h: 92, ax: 228, ay: 376 },
+      masa: { x: 284, y: 300, w: 80, h: 56, ax: 298, ay: 342 }
     };
   }
-  const ETKT = { yatak: 'Yatak', dolap: 'Element dolabı', pencere: 'Pencere: deneme kutusu', recete: 'Tohum reçetesi', lab: 'Laboratuvar tezgâhı', mutfak: 'Mutfak ocağı', lamba: 'Gaz lambası', raf: 'Erzak deposu' };
-  const OB = [[0, 288, 152, 396], [166, 290, 290, 352]]; // engeller (yatak, tezgâh) — pay bırakılmış
+  const ETKT = { yatak: 'Yatak', dolap: 'Element dolabı', pencere: 'Pencere: deneme kutusu', recete: 'Tohum reçetesi', lab: 'Laboratuvar tezgâhı', mutfak: 'Mutfak ocağı', lamba: 'Gaz lambası', raf: 'Erzak deposu', masa: 'Seyyar masa' };
+  const OB = [[0, 288, 152, 396], [166, 290, 290, 352], [313, 326, 359, 348]]; // engeller (yatak, tezgâh) — pay bırakılmış
   const xMin = y => 14 + Math.max(0, 40 - (y - 250) * .2667), xMax = y => W - xMin(y);
   const kisit = (x, y) => { y = cl(y, 264, 392); return { x: cl(x, xMin(y), xMax(y)), y }; };
   const icinde = (p, r) => p.x > r[0] + 1 && p.x < r[2] - 1 && p.y > r[1] + 1 && p.y < r[3] - 1;
@@ -192,9 +193,9 @@
     x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.moveTo(D.x + 7, D.y + 10); x.lineTo(D.x + 30, D.y + 10); x.lineTo(D.x + 7, D.y + 66); x.closePath(); x.fill(); x.strokeStyle = 'rgba(200,225,245,.6)'; x.lineWidth = 1; x.strokeRect(D.x + 5.5, D.y + 8.5, D.w - 11, D.h - 17); rect(x, '#c0c8d6', D.x + D.w - 9, D.y + D.h / 2 - 8, 2.6, 16, 1.3);
     // mutfak: tezgâh, ocak, çaydanlık, dolap kapakları
     const M = L.mutfak; golge(x, M.x + M.w / 2, 251, M.w * .6, 5); rect(x, '#5a4a3a', M.x, M.y + 28, M.w, 56, 3); rect(x, '#a9afbb', M.x - 3, M.y + 22, M.w + 6, 9, 2); rect(x, '#2e2a30', M.x + 8, M.y + 10, 44, 12, 3);
-    for (let i = 0; i < 2; i++) { x.fillStyle = A.pisir ? `rgba(255,${120 + i * 50},40,${.6 + .4 * Math.sin(t * 8 + i)})` : '#555'; x.beginPath(); x.ellipse(M.x + 20 + i * 22, M.y + 16, 8, 2.6, 0, 0, 7); x.fill(); }
+    for (let i = 0; i < 2; i++) { x.fillStyle = (A.pisir || pisiyorMu()) ? `rgba(255,${120 + i * 50},40,${.6 + .4 * Math.sin(t * 8 + i)})` : '#555'; x.beginPath(); x.ellipse(M.x + 20 + i * 22, M.y + 16, 8, 2.6, 0, 0, 7); x.fill(); }
     rect(x, '#3a3340', M.x + 58, M.y + 6, 22, 16, 3); rect(x, '#d1d5db', M.x + 60, M.y + 4, 18, 4, 2);
-    if (A.pisir) { x.fillStyle = 'rgba(255,255,255,.65)'; for (let i = 0; i < 4; i++) { const r = ((t * .8 + i / 4) % 1); x.globalAlpha = 1 - r; x.beginPath(); x.arc(M.x + 22 + Math.sin(t * 2 + i) * 6, M.y + 4 - r * 40, 4 + r * 6, 0, 7); x.fill(); } x.globalAlpha = 1; }
+    if (A.pisir || pisiyorMu()) { x.fillStyle = 'rgba(255,255,255,.65)'; for (let i = 0; i < 4; i++) { const r = ((t * .8 + i / 4) % 1); x.globalAlpha = 1 - r; x.beginPath(); x.arc(M.x + 22 + Math.sin(t * 2 + i) * 6, M.y + 4 - r * 40, 4 + r * 6, 0, 7); x.fill(); } x.globalAlpha = 1; }
     rect(x, '#2a2230', M.x + 5, M.y + 38, 36, 42, 3); rect(x, '#2a2230', M.x + 45, M.y + 38, 36, 42, 3); rect(x, '#c9a15a', M.x + 38, M.y + 52, 3, 10, 1); rect(x, '#c9a15a', M.x + 45, M.y + 52, 3, 10, 1);
     { const fk = fircaDoku(); x.beginPath(); x.rect(M.x - 3, M.y + 22, M.w + 6, 9); dokuBindir(x, fk, .8, 'overlay'); x.beginPath(); x.rect(M.x + 8, M.y + 10, 44, 12); dokuBindir(x, fk, .5, 'overlay'); x.beginPath(); x.rect(M.x + 5, M.y + 38, 36, 42); dokuBindir(x, fk, .35, 'overlay'); x.beginPath(); x.rect(M.x + 45, M.y + 38, 36, 42); dokuBindir(x, fk, .35, 'overlay'); rect(x, 'rgba(255,255,255,.28)', M.x - 3, M.y + 22, M.w + 6, 1.5, 1); }
     // yatak: sade tek kişilik — metal çerçeve, şilte, tek yastık, şilteyi tamamen örten battaniye
@@ -223,7 +224,16 @@
     rect(x, yg(0, 356, 0, 372, [kb[1], kb[2]]), 49, 357, 92, 13, 6);                                                                    // sarkıt
     if (uy) { rect(x, '#e8c9a0', 28, 331, 14, 13, 6.5); rect(x, '#3b2a1a', 28, 330, 14, 6, 3); rect(x, yg(0, 326, 0, 362, kb), 40, 326 - br, 99, 34, 11); rect(x, kb[2], 40, 356, 99, 8, 5); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku || uykuAktif()) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 312 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
     // avatar ve laboratuvar tezgâhı (derinlik sırası)
-    const avCiz = () => { if (uy) return; const a = A.av, sc = 1 + (a.y - 264) / 128 * .3; golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3); K.cizAvatar(x, K.S().avatar, a.x, a.y, sc, a.dir, a.yur, ts, !!A.pisir); };
+    mutKontrol(); if (A.pk === 'mutfak' && !A.yeme && Date.now() - A.pkT > 3000) panel('mutfak');
+    const avCiz = () => { if (uy) return; const a = A.av, sc = 1 + (a.y - 264) / 128 * .3, ye = A.yeme, ay = ye ? a.y + 3 + Math.sin(ts / 260) * .6 : a.y; golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3); K.cizAvatar(x, K.S().avatar, a.x, ay, sc, a.dir, ye ? 0 : a.yur, ts, !!A.pisir);
+      if (ye) { rect(x, '#5b6475', 286, ay - 8 * sc, 24, 6, 3); rect(x, 'rgba(255,255,255,.18)', 287, ay - 8 * sc, 22, 1.4, 1); const u = (ts / 950) % 1, e2 = u < .5 ? u * 2 : (1 - u) * 2, sx = 336 + (a.x + 7 * sc - 336) * e2, sy = 318 + (ay - 31 * sc - 318) * e2 - Math.sin(e2 * Math.PI) * 6; x.strokeStyle = '#e5e7eb'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + 5, sy - 3); x.stroke(); x.fillStyle = '#e5e7eb'; x.beginPath(); x.ellipse(sx - 1, sy + .5, 2.4, 1.6, 0, 0, 7); x.fill(); } };
+    const masaCiz = () => { const tx = 336, tb = 346, m = E().mut || {}, d = m.tabak, ye = A.yeme, kal = ye ? Math.max(0, 1 - (ts - ye.t0) / 3600) : 1;
+      golge(x, tx, tb + 1, 30, 5, .3); [-20, 18].forEach(o => rect(x, yg2(tx + o, 0, tx + o + 3, 0, ['#c3cbd6', '#5d6879']), tx + o, 326, 3, 20, 1)); rect(x, '#47536a', tx - 19, 336, 38, 2, 1);
+      rect(x, 'rgba(0,0,0,.3)', tx - 25, 326, 50, 4, 2); rect(x, yg2(0, 321, 0, 327, ['#d9b27a', '#9c7646']), tx - 26, 321, 52, 6, 2.6); rect(x, 'rgba(255,255,255,.35)', tx - 24, 321.4, 48, 1.2, .6);
+      rect(x, '#3b4252', 286, 314, 3, 28, 1); rect(x, yg2(0, 318, 0, 334, ['#6b7894', '#434d63']), 287, 316, 3, 20, 1.2); rect(x, '#2a303c', 289, 340, 3, 6, 1); rect(x, '#2a303c', 304, 340, 3, 6, 1); rect(x, yg2(0, 336, 0, 342, ['#7d8aa6', '#4d5870']), 286, 335, 24, 5, 2.4);
+      if (d) { const col = { haslama: '#f59e0b', salata: '#4ade80', misir: '#facc15', corba: '#d97706', tatli: '#fb923c', guvec: '#92400e', erzak: '#9ca3af' }[d.id] || '#f59e0b'; rect(x, '#f1f5f9', tx - 14, 318.5, 28, 3.6, 2); x.fillStyle = '#e2e8f0'; x.beginPath(); x.ellipse(tx, 318.6, 14, 3.6, 0, 0, 7); x.fill(); x.fillStyle = col; x.globalAlpha = .35 + .65 * kal; for (let i = 0; i < 5; i++) { x.beginPath(); x.ellipse(tx - 7 + i * 3.6, 317.4 - (i % 2), 3.4 * kal + .6, 1.9 * kal + .4, 0, 0, 7); x.fill(); } x.globalAlpha = 1;
+        if (!ye) { x.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 3; i++) { const r = (t * .6 + i / 3) % 1; x.globalAlpha = (1 - r) * .7; x.beginPath(); x.arc(tx - 5 + i * 5 + Math.sin(t * 2 + i) * 2, 314 - r * 14, 1.8 + r, 0, 7); x.fill(); } x.globalAlpha = 1; } } };
+    
     const lab = () => { const B = L.lab; golge(x, B.x + B.w / 2, 347, B.w * .62, 6, .42);
       [B.x + 7, B.x + B.w - 13].forEach(lx => { rect(x, yg2(lx, 0, lx + 6, 0, ['#c3cbd6', '#5d6879']), lx, B.y + 50, 6, 40, 1.2); rect(x, '#2a303c', lx - 1.5, B.y + 88, 9, 3, 1.2); });
       rect(x, '#3a4252', B.x + 8, B.y + 72, B.w - 16, 4, 1.2); rect(x, yg2(0, B.y + 40, 0, B.y + 52, ['#3d4658', '#1c222d']), B.x + 2, B.y + 42, B.w - 4, 9, 2);
@@ -234,7 +244,7 @@
       cam(B.x + 64, B.y + 4, 26, 32, 13, '#a78bfa', .35); rect(x, '#9aa7b8', B.x + 73, B.y - 6, 8, 11, 1.4);
       rect(x, '#2a303c', B.x + 94, B.y + 31, 6, 5, 1); for (let q = 0; q < 2; q++) { rect(x, 'rgba(190,225,245,.35)', B.x + 94 + q * 3, B.y + 20, 2.4, 12, 1.2); }
       if (A.lab) { const u = A.lab.p; x.save(); x.globalCompositeOperation = 'lighter'; const gg = x.createRadialGradient(B.x + 50, B.y + 28, 4, B.x + 50, B.y + 28, 60 * u + 10); gg.addColorStop(0, A.lab.ok ? 'rgba(134,239,172,.9)' : 'rgba(248,113,113,.7)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gg; x.fillRect(B.x - 20, B.y - 30, B.w + 40, 120); x.restore(); } };
-    if (A.av.y < 330) { avCiz(); lab(); } else { lab(); avCiz(); }
+    if (A.av.y < 330) { avCiz(); lab(); masaCiz(); } else { lab(); masaCiz(); avCiz(); }
     // lamba + ışık, gece örtüsü
     // duvar gaz lambası: malzeme dokulu fener (tavan lambası yok); yakıt azaldıkça alev küçülür
     { const LX = 21, LY = 128, dep = gaz().depo, fl2 = dep > 0 ? .9 + .1 * Math.sin(t * 7) * Math.sin(t * 3.1) : 0, sz = .45 + .55 * dep / 100;
@@ -281,10 +291,10 @@
   function hsKur() {
     const s = G('evSahne'); s.querySelectorAll('.evHs').forEach(b => b.remove());
     Object.entries(A.L).forEach(([k, r]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'evHs'; b.setAttribute('aria-label', ETKT[k]); b.style.cssText = `left:${r.x / W * 100}%;top:${r.y / H * 100}%;width:${r.w / W * 100}%;height:${r.h / H * 100}%`; b.onclick = () => git(k); s.appendChild(b); });
-    G('evCan').onclick = ev => { if (!A || A.uyku || A.yatakta || A.lab) return; if (uykuAktif()) return toastGoster('Uyuyorsun: kalan ' + kalanTxt(E().uy2.bit - Date.now()), 'sky'); const r = G('evCan').getBoundingClientRect(), p = kisit((ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H); if (OB.some(o => icinde(p, o))) return; A.hedef = { x: p.x, y: p.y, t: performance.now() }; yuru(p.x, p.y, konumKaydet); };
+    G('evCan').onclick = ev => { if (!A || A.uyku || A.yatakta || A.lab || A.yeme) return; if (uykuAktif()) return toastGoster('Uyuyorsun: kalan ' + kalanTxt(E().uy2.bit - Date.now()), 'sky'); const r = G('evCan').getBoundingClientRect(), p = kisit((ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H); if (OB.some(o => icinde(p, o))) return; A.hedef = { x: p.x, y: p.y, t: performance.now() }; yuru(p.x, p.y, konumKaydet); };
   }
   function git(k) {
-    if (A.uyku || A.lab || A.yatakta) return; if (uykuAktif() && k !== 'yatak') return toastGoster('Uyuyorsun: kalan ' + kalanTxt(E().uy2.bit - Date.now()), 'sky'); const r = A.L[k]; A.pisir = false; A.hedef = null;
+    if (A.uyku || A.lab || A.yatakta || A.yeme) return; if (uykuAktif() && k !== 'yatak') return toastGoster('Uyuyorsun: kalan ' + kalanTxt(E().uy2.bit - Date.now()), 'sky'); const r = A.L[k]; A.pisir = false; A.hedef = null;
     yuru(r.ax, r.ay, () => { A.av.dir = (k === 'lab' || k === 'yatak') ? (k === 'yatak' ? -1 : 1) : 1; if (k === 'yatak') yatakGir(); else panel(k); });
     sheet(`<div class="evK" style="text-align:center;color:#b9b4f5">${ETKT[k]}…</div>`);
   }
@@ -299,7 +309,7 @@
       + `<button class="evS" style="width:100%;height:42px" onclick="evKalk()">Kalk</button></div>`; g.style.display = 'flex'; A.modal = 1;
   }
   window.evKalk = () => { if (!A) return; G('evModal').style.display = 'none'; A.modal = 0; A.yatakta = false; A.av.x = 158; A.av.y = 374; A.av.dir = 1; konumKaydet(); sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Yürümek için zemine, kullanmak için eşyaya dokun.</div>'); };
-  const sheet = h => { G('evSheet').innerHTML = h; };
+  const sheet = h => { if (A) A.pk = null; G('evSheet').innerHTML = h; };
   /* ---------- uyku: GERÇEK ZAMANLI + koşullu verim (aç: ×0,5/0,8 • gündüz: ×0,6 • ev seviyesi +%5/sv) ---------- */
   const uykuAktif = () => { const u = E().uy2; return !!(u && u.bit > Date.now()); };
   function uykuKalite(e, s0) { let q = 1; const n = []; const ac = C.uykuAclik.find(([es]) => e.tokluk < es); if (ac) { q *= ac[1]; n.push('aç ×' + ac[1]); } const sa = s0 % 24; if (sa >= 8 && sa < 20) { q *= C.uykuGunduz; n.push('gündüz ×' + C.uykuGunduz); } return { q, n }; }
@@ -322,15 +332,18 @@
   const chip = (s, n, ek) => `<button type="button" class="evEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'}" ${ek || ''} aria-label="${s}">${n != null ? `<b>${n}</b>` : ''}</button>`;
   const malHtml = (mal, e) => { const c = {}; mal.forEach(s => c[s] = (c[s] || 0) + 1); return `<span class="evF">${Object.entries(c).map(([s, n]) => `<span style="color:${(e.dolap[s] || 0) >= n ? '#86efac' : '#fca5a5'};font-weight:800">${s}${n > 1 ? '×' + n : ''}</span>`).join(' + ')}</span>`; };
 
-  function panel(k) {
+  function panel(k) { panel0(k); if (A) { A.pk = k; A.pkT = Date.now(); } }
+  function panel0(k) {
     const e = E(); zamanDus();
     if (k === 'yatak') yatakGir();
+    else if (k === 'masa') { const m = mut(); if (m.tabak) yemeyeBasla(); else if (m.pis) sheet(`<div class="evK"><b>Masa</b><div class="sub" style="margin:4px 0;color:#b9b4f5">${m.pis.ad} pişiyor • kalan ${kalanTxt(m.pis.bit - Date.now())}</div>${hizBtn(m)}</div>`); else sheet('<div class="evK"><b>Masa</b><div class="sub" style="margin-top:4px;color:#b9b4f5">Boş. Mutfakta yemek pişir.</div></div>'); }
     else if (k === 'mutfak') {
-      const sb = topla(e.sebze), gz = gaz().depo >= 5;
-      sheet(`<div class="evK"><b>Mutfak</b><div class="sub" style="margin:4px 0 4px;color:#b9b4f5">Erzak: <b style="color:${e.erzak <= 2 ? '#fca5a5' : '#fde68a'}">${e.erzak}/${ERZAK_BASLA}</b> • Sebze: ${sb} • Tuz: ${e.tuz || 0} • Şeker: ${e.seker || 0}</div>${window.bilEtiket ? bilEtiket('sebze, Na+Cl, C+H+O') : ''}
-        <button class="evB" onclick="evYemek('erzak')" style="width:100%;margin-bottom:6px" ${e.erzak < 1 || !gz ? 'disabled' : ''}>Erzaktan yemek (+40 tokluk)</button>
-        ${Object.keys(YEMEK).filter(yemekAcik).map(id => { const y = YEMEK[id], r = yemekHesap(id, e); return `<button class="evB" onclick="evYemek('${id}')" style="width:100%;margin-bottom:6px" ${r.tamam && gz ? '' : 'disabled'}>${y.ad}: ${r.etiket} → +${r.tok}</button>`; }).join('')}
-        <div class="sub" style="margin-top:4px;color:${gz ? '#b9b4f5' : '#fca5a5'}">${gz ? 'Gaz: %' + Math.round(gaz().depo) + ' • yemek %5 harcar.' : 'Gaz yok. Karanlık suda metan topla.'}</div></div>`);
+      const sb = topla(e.sebze), gz = gaz().depo >= 5, m = mut(), mesgul = !!(m.pis || m.tabak);
+      const durum = m.pis ? `<div class="evK" style="border-color:#fbbf24"><b>${m.pis.ad}</b> pişiyor<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin:6px 0"><div style="height:100%;width:${Math.round(100 * (Date.now() - m.pis.bas) / (m.pis.bit - m.pis.bas))}%;background:#fbbf24;border-radius:3px"></div></div><span class="sub" style="color:#b9b4f5">Kalan ${kalanTxt(m.pis.bit - Date.now())}</span>${hizBtn(m)}</div>` : m.tabak ? `<div class="evK" style="border-color:#34d399"><b>${m.tabak.ad} hazır</b><button class="evB" onclick="git('masa')" style="width:100%;margin-top:6px">Masaya otur ve ye</button></div>` : '';
+      sheet(`<div class="evK"><b>Mutfak</b><div class="sub" style="margin:4px 0 4px;color:#b9b4f5">Erzak: <b style="color:${e.erzak <= 2 ? '#fca5a5' : '#fde68a'}">${e.erzak}/${ERZAK_BASLA}</b> • Sebze: ${sb} • Tuz: ${e.tuz || 0} • Şeker: ${e.seker || 0}</div>${window.bilEtiket ? bilEtiket('sebze, Na+Cl, C+H+O') : ''}</div>${durum}
+        <div class="evK"><button class="evB" onclick="evYemek('erzak')" style="width:100%;margin-bottom:6px" ${e.erzak < 1 || !gz || mesgul ? 'disabled' : ''}>Erzak yemeği (+40 tokluk • ${sureDk(40)} dk)</button>
+        ${Object.keys(YEMEK).filter(yemekAcik).map(id => { const y = YEMEK[id], r = yemekHesap(id, e); return `<button class="evB" onclick="evYemek('${id}')" style="width:100%;margin-bottom:6px" ${r.tamam && gz && !mesgul ? '' : 'disabled'}>${y.ad}: ${r.etiket} → +${r.tok} • ${sureDk(r.tok)} dk</button>`; }).join('')}
+        <div class="sub" style="margin-top:4px;color:${gz ? '#b9b4f5' : '#fca5a5'}">${gz ? 'Gaz: %' + Math.round(gaz().depo) + ' • pişirme %5 harcar.' : 'Gaz yok. Karanlık suda metan topla.'}</div></div>`);
     } else if (k === 'lamba') {
       const g = gaz(), d = e.dolap, eks = Object.entries(GAZ_BEDEL).filter(([q, n]) => (d[q] || 0) < n).map(([q, n]) => `${q} ${n - (d[q] || 0)}`);
       sheet(`<div class="evK"><b>Gaz lambası</b>${window.bilEtiket ? bilEtiket('C+H') : ''}<div class="sub" style="margin:4px 0 2px;color:#b9b4f5">Depo: <b style="color:${g.depo < 20 ? '#fca5a5' : '#fde68a'}">%${Math.round(g.depo)}</b> • Bileşke: C 2 · H 3 · O 1</div><div class="sub" style="margin-bottom:8px;color:${eks.length ? '#fca5a5' : '#86efac'}">${eks.length ? 'Eksik: ' + eks.join(', ') + '.' : 'Dolapta yeterli bileşke var.'}</div><button class="evB" onclick="evGazDoldur()" style="width:100%" ${g.depo >= 99 ? 'disabled' : ''}>Depoyu Doldur</button>${g.depo <= 35 && window.adHooks ? '<button class="evB" onclick="adHooks.acilReaktor()" style="width:100%;margin-top:6px;opacity:.9">Acil Reaktör Desteği (reklam)</button>' : ''}</div>`);
@@ -403,12 +416,27 @@
     const tok = Math.round(Object.entries(mal || y.mal || {}).reduce((a, [k, n]) => a + TOHUM[k].tok * n, 0) * (1 + .25 * katki)) || Math.round(3 * 25 * (1 + .25 * katki));
     return { tamam, mal, tok, y, etiket: (y.herhangi ? '3 sebze' : ad(y.mal)) + (y.tuz ? ' + Tuz' : '') + (y.seker ? ' + Şeker' : '') };
   }
+  /* Pişirme: sebze/gaz hemen harcanır; yemek gerçek zamanda pişer (altınla kısalır), tabakta masaya gelir, oyuncu masada yer. */
+  const mut = () => { const e = E(); if (!e.mut) e.mut = { pis: null, tabak: null }; return e.mut; };
+  const sureDk = tok => Math.max(2, Math.round(1 + tok / 20)), HIZ_ALTIN = 3; // dk başına 3 altın
+  const hizBtn = m => { const dk = Math.max(1, Math.ceil((m.pis.bit - Date.now()) / 6e4)), ucret = dk * HIZ_ALTIN; return `<button class="evB" onclick="evHizlandir()" style="width:100%;margin-top:6px" ${oyunDurumu.altin >= ucret ? '' : 'disabled'}>Hızlandır (${ucret} altın)</button>`; };
+  const pisiyorMu = () => { const m = E().mut; return !!(m && m.pis && Date.now() < m.pis.bit); };
+  function mutKontrol() { const m = E().mut; if (m && m.pis && Date.now() >= m.pis.bit) { m.tabak = m.pis; m.pis = null; v3Yaz(); if (A) { try { toastGoster(`${m.tabak.ad} hazır: masaya otur.`, 'emerald'); muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'ev-ses'); } if (A.pk === 'mutfak') panel('mutfak'); } } }
   window.evYemek = tur => {
-    const e = E(); if (gaz().depo < 5) return toastGoster('Gaz yok. Karanlık suda metan topla.', 'amber');
-    if (tur === 'erzak') { if (e.erzak < 1) return; e.erzak--; e.tokluk = cl(e.tokluk + 40, 0, 100); }
-    else { const y = YEMEK[tur]; if (!y) return; const r = yemekHesap(tur, e); if (!r.tamam) return; Object.entries(r.mal).forEach(([k, n]) => { e.sebze[k] -= n; }); if (y.tuz) e.tuz--; if (y.seker) e.seker--; e.tokluk = cl(e.tokluk + r.tok, 0, 100); if (y.enerji) e.enerji = cl(e.enerji + y.enerji, 0, 100); if (y.altin) oyunDurumu.altin += y.altin; }
-    gaz().depo = Math.max(0, gaz().depo - 5); saatEkle(30); v3Yaz(); A.pisir = true; try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'ev-ses'); } setTimeout(() => { if (A) { A.pisir = false; panel('mutfak'); toastGoster(e.erzak <= 2 && tur === 'erzak' ? 'Afiyet olsun. Erzak azalıyor…' : 'Afiyet olsun', 'emerald'); } }, 1800); sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Yemek hazırlanıyor…</div>');
+    const e = E(); if (!A) return; const m = mut(); if (m.pis || m.tabak) return toastGoster(m.tabak ? 'Önce yemeği ye.' : 'Yemek pişiyor.', 'sky');
+    if (gaz().depo < 5) return toastGoster('Gaz yok. Karanlık suda metan topla.', 'amber');
+    let tok, ad, en = 0, altin = 0;
+    if (tur === 'erzak') { if (e.erzak < 1) return; e.erzak--; tok = 40; ad = 'Erzak yemeği'; }
+    else { const y = YEMEK[tur]; if (!y) return; const r = yemekHesap(tur, e); if (!r.tamam) return; Object.entries(r.mal).forEach(([k, n]) => { e.sebze[k] -= n; }); if (y.tuz) e.tuz--; if (y.seker) e.seker--; tok = r.tok; ad = y.ad; en = y.enerji || 0; altin = y.altin || 0; }
+    gaz().depo = Math.max(0, gaz().depo - 5); saatEkle(20); const n = Date.now(); m.pis = { id: tur, ad, tok, en, altin, bas: n, bit: n + sureDk(tok) * 6e4 }; v3Yaz();
+    try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(`${ad}: ${sureDk(tok)} dk`, 'emerald'); panel('mutfak');
   };
+  window.evHizlandir = () => { const m = mut(); if (!m.pis) return; const dk = Math.max(1, Math.ceil((m.pis.bit - Date.now()) / 6e4)), u = dk * HIZ_ALTIN; if (oyunDurumu.altin < u) return toastGoster(`${u} altın gerek`, 'amber'); oyunDurumu.altin -= u; m.pis.bit = Date.now(); try { hudYenile(); } catch (x) { } mutKontrol(); v3Yaz(); if (A && A.pk) panel(A.pk); };
+  function yemeyeBasla() {
+    const m = mut(), d = m.tabak; if (!d || !A || A.yeme) return; A.av.dir = 1; A.yeme = { t0: performance.now(), d }; sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Afiyet olsun…</div>');
+    setTimeout(() => { try { const e = E(); m.tabak = null; e.tokluk = cl(e.tokluk + d.tok, 0, 100); if (d.en) e.enerji = cl(e.enerji + d.en, 0, 100); if (d.altin) oyunDurumu.altin += d.altin; saatEkle(15); v3Yaz(); toastGoster(`Afiyet olsun: +${d.tok} tokluk`, 'emerald'); } catch (x) { hataKaydi(x, 'ev-ye'); } finally { if (A) { A.yeme = null; panel('mutfak'); } } }, 3600);
+  }
+  window.git = k => git(k);
   window.evEsya = () => { try { K.esyaAc(); } catch (x) { hataKaydi(x, 'ev-esya'); } };
 
   window.evIcAc = function (ip) {
@@ -418,7 +446,7 @@
     sheet(`<div class="evK"><b>Evin içi${lv >= 2 ? ' (Seviye ' + lv + ')' : ''}</b><div class="sub" style="color:#b9b4f5;margin-top:4px">Enerji ve tokluk 40 üstündeyse her biri bölüme +8 sn ekler; 20 altındaysa −8 sn alır.<br>Yürümek için zemine, kullanmak için eşyaya dokun.</div><div class="sub" id="evGazSatir" style="margin-top:6px;color:${gazDurum().seviye === 'normal' ? '#b9b4f5' : '#fbbf24'}">Gaz %${gazDurum().pct}${gazDurum().seviye === 'normal' ? '' : ' • Gölette metan dalışı'}</div></div>`);
     A.raf = requestAnimationFrame(dongu); if (window.analitik) analitik('ev_ici', { lv });
   };
-  function kapat() { if (!A) return; if (A.uyku) return; if (A.yatakta) { A.yatakta = false; A.av.x = 158; A.av.y = 374; } konumKaydet(); cancelAnimationFrame(A.raf); A = null; G('evIc').style.display = 'none'; G('evModal').style.display = 'none'; try { K.kapat(); } catch (x) { hataKaydi(x, 'ev-kapat'); } }
+  function kapat() { if (!A) return; if (A.uyku || A.yeme) return; if (A.yatakta) { A.yatakta = false; A.av.x = 158; A.av.y = 374; } konumKaydet(); cancelAnimationFrame(A.raf); A = null; G('evIc').style.display = 'none'; G('evModal').style.display = 'none'; try { K.kapat(); } catch (x) { hataKaydi(x, 'ev-kapat'); } }
   G('evCik').onclick = kapat;
   window.evIcKapat = kapat;
 

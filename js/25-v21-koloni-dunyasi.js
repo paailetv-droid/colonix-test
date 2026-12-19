@@ -11,14 +11,13 @@
   };
   const katBul = s => { for (const k of ['su', 'bitki', 'kristal']) if (KAT[k].el.includes(s)) return k; return 'metal'; };
   const YAPI = {
-    gol: { ad: 'Gölet', kat: 'su', taban: 10, ipucu: 'Hidrojen ve Oksijen topla', grup: 'sure', perk: n => `+${5 * n} saniye her bölüm` },
     kule: { ad: 'Su kulesi', kat: 'su', taban: 12, ipucu: 'Hidrojen ve Oksijen topla', grup: 'sure', perk: n => `+${5 * n} saniye her bölüm` },
     bahce: { ad: 'Meyve bahçesi', kat: 'bitki', taban: 10, ipucu: 'Karbon, Azot, Kalsiyum topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu` },
     sera: { ad: 'Sera', kat: 'bitki', taban: 12, ipucu: 'Karbon, Azot, Kalsiyum topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu` },
     ev: { ad: 'Ev', kat: 'metal', taban: 12, ipucu: 'Demir, Bakır gibi metaller topla', grup: 'kalkan', perk: n => `+${5 * Math.min(3, n)} sn her bölüm` },
     panel: { ad: 'Güneş paneli', kat: 'kristal', taban: 10, ipucu: 'Silisyum, Sodyum, Klor topla', grup: 'kara', perk: n => `+${Math.min(2, n)} kara delik hakkı` }
   };
-  const SIRA = ['gol', 'bahce', 'ev', 'panel', 'sera', 'kule'];
+  const SIRA = ['sera', 'bahce', 'ev', 'panel', 'kule'];
   const t = (tr, en) => (window.dilAl && window.dilAl() === 'en') ? en : tr;
   const KA = ad => kilitAcik(ad); // js/00: kademeli özellik kilidi
   const NP = 8, WW = 1500, VW = 390, VH = 300, YT = 206; let YB = 292, VHD = 300, OY = 0, VB = 300; // VHD: ekran yüksekliği (sanal birim), OY: dünyanın aşağı kayması (gökyüzü uzar), VB: dünya tabanı, YB: yürünebilir alt sınır
@@ -68,6 +67,7 @@
       if (eski) eski.plots.forEach((p, i) => { if (p) kd.gez[0].plots[i] = { t: p.t === 'atolye' ? 'ev' : p.t, born: 1 }; });
       v3.kol3 = kd; v3Yaz();
     }
+    if (!v3.kol3.gm) { v3.kol3.gm = 1; Object.values(v3.kol3.gez || {}).forEach(g => (g.plots || []).forEach(q => { if (q && q.t === 'gol') q.t = 'sera'; })); v3Yaz(); } // Gölet yapısı kaldırıldı: eski gölet → sera
     return v3.kol3;
   };
   let view = 0;
@@ -705,7 +705,7 @@
       x.fillStyle = '#fcd34d'; x.font = '900 20px Inter'; x.fillText('Kolonide yapıya dönüşür', 150, 230);
     } else {
       const pal = PAL[0]; x.fillStyle = '#7a3a2e'; x.beginPath(); x.ellipse(150, 330, 300, 100, 0, 0, 7); x.fill();
-      cizYapi(x, 'gol', 62, 262, .62, false, t * 1000, pal); cizYapi(x, 'ev', 160, 262, .66, false, t * 1000, pal); cizYapi(x, 'bahce', 256, 266, .5, false, t * 1000, pal);
+      cizYapi(x, 'sera', 62, 262, .62, false, t * 1000, pal); cizYapi(x, 'ev', 160, 262, .66, false, t * 1000, pal); cizYapi(x, 'bahce', 256, 266, .5, false, t * 1000, pal);
       cizAvatar(x, 0, 112, 282, 1.3, 1, Math.sin(t) > 0 ? t : 0, t * 1000, false);
       x.fillStyle = '#fcd34d'; x.font = '900 19px Inter'; x.fillText('Gezegeni sen yaşatırsın', 150, 40);
     }
