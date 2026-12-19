@@ -186,7 +186,7 @@
     try {
       const d = oyunDurumu, m = muzikMotoru, oyunda = d.aktifEkran === 'game';
       KM.setMode(oyunda ? 'game' : 'menu'); KM.setDanger(!!(oyunda && (d.kirmiziAlarm || (d.kalanSure > 0 && d.kalanSure <= 20))));
-      KM.setPaused(!!d.duraklatildi); KM.setMuted(!m.ayarlar.muzik); KM.setVolume(m.ses ?? 1);
+      KM.setPaused(!!d.duraklatildi); KM.setMuted(!m.ayarlar.muzik || !!window.__muzikSus); KM.setVolume(m.ses ?? 1);
     } catch (e) { hataKaydi(e); }
   }
   M.donguyuBaslat = function () { if (!this.ayarlar.muzik) { return; } try { KM.start(); } catch (e) { hataKaydi(e); } if (!this.donguNo) this.donguNo = setInterval(kmTik, 150); kmTik(); };
