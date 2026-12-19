@@ -4,7 +4,7 @@
    Tepkimesiz çift harcanmaz. Maliyet: her elementten 2 (içecek 1). */
 (function () {
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
-  const IC = () => window.__evIc, E = () => IC().E(), ADET = 2, SEL = [];
+  const IC = () => window.__evIc, E = () => IC().E(), ADET = 1, SEL = [];
   const gunNo = () => Math.floor(Date.now() / 864e5), bolum = () => IC().bolumNo();
   const tohumAd = id => IC().TOHUM[id].sebze;
   const TARIF = {
@@ -40,7 +40,7 @@
   window.bilesimPanel = () => {
     const e = E(), n = yuva(), k = anahtar(SEL), T = SEL.length >= 2 ? TARIF[k] : null, kl = T && !window.__kademeHepsi && bolum() < kilit(T);
     const mm = T ? (T.mal || ADET) : 0, eks = T && !kl ? SEL.filter(q => (e.dolap[q] || 0) < mm).map(q => '+' + (mm - (e.dolap[q] || 0)) + ' ' + q) : [], eksYazi = eks.length ? t('Eksik: ', 'Missing: ') + eks.join(' • ') + t(' (Tetris\'ten)', ' (from Tetris)') : '';
-    const onizle = eksYazi ? `${SEL.join('+')} → ${ad(T)} • ${t('her biri', 'each')} ${mm}` : SEL.length < 2 ? t('İki tüp seç.', 'Pick two tubes.') : kl ? `${SEL.join('+')} → ${ad(T)} • ${t('Bölüm', 'Level')} ${kilit(T)}` : T ? `${SEL.join('+')} → ${ad(T)} • ${T.yer[L()]}` : `${SEL.join('+')} → ${t('tepkime yok', 'no reaction')}`;
+    const onizle = eksYazi ? `${SEL.join('+')} → ${ad(T)} • ${T.yer[L()]}` : SEL.length < 2 ? t('İki tüp seç.', 'Pick two tubes.') : kl ? `${SEL.join('+')} → ${ad(T)} • ${t('Bölüm', 'Level')} ${kilit(T)}` : T ? `${SEL.join('+')} → ${ad(T)} • ${T.yer[L()]}` : `${SEL.join('+')} → ${t('tepkime yok', 'no reaction')}`;
     sheet(`<div class="evK"><b>${t('Element dolabı', 'Element locker')}</b><div class="evSat" style="margin-top:6px">${tupler().map(s => { const c = e.dolap[s] || 0; return `<button type="button" class="evEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'};${c ? '' : 'opacity:.4'}" data-sec="${SEL.includes(s) ? 1 : 0}" onclick="bilSec('${s}')" aria-label="${s}"><b>${c}</b></button>`; }).join('')}</div></div>`
       + `<div class="evK">${son}<div style="display:flex;align-items:center;gap:8px">${Array.from({ length: n }, (_, i) => `<span class="evSlot">${SEL[i] || '·'}</span>`).join('<b>+</b>')}</div><div class="sub" style="margin:6px 0;color:#e9e6ff">${onizle}</div>${eksYazi ? `<div style="margin:0 0 6px;color:#fbbf24;font:800 13px Figtree,system-ui">${eksYazi}</div>` : ''}`
       + `<button class="evB" onclick="bilKaristir()" style="width:100%${eksYazi ? ';opacity:.5' : ''}" ${T && !kl ? '' : 'disabled'}>${t('Karıştır', 'Mix')}</button></div>`);
