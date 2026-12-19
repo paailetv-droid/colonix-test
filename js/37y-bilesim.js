@@ -39,10 +39,11 @@
   };
   window.bilesimPanel = () => {
     const e = E(), n = yuva(), k = anahtar(SEL), T = SEL.length >= 2 ? TARIF[k] : null, kl = T && !window.__kademeHepsi && bolum() < kilit(T);
-    const onizle = SEL.length < 2 ? t('İki tüp seç.', 'Pick two tubes.') : kl ? `${SEL.join('+')} → ${ad(T)} • ${t('Bölüm', 'Level')} ${kilit(T)}` : T ? `${SEL.join('+')} → ${ad(T)} • ${T.yer[L()]}` : `${SEL.join('+')} → ${t('tepkime yok', 'no reaction')}`;
+    const mm = T ? (T.mal || ADET) : 0, eks = T && !kl ? SEL.filter(q => (e.dolap[q] || 0) < mm).map(q => '+' + (mm - (e.dolap[q] || 0)) + ' ' + q) : [], eksYazi = eks.length ? t('Eksik: ', 'Missing: ') + eks.join(' • ') + t(' (Tetris\'ten)', ' (from Tetris)') : '';
+    const onizle = eksYazi ? `${SEL.join('+')} → ${ad(T)} • ${t('her biri', 'each')} ${mm}` : SEL.length < 2 ? t('İki tüp seç.', 'Pick two tubes.') : kl ? `${SEL.join('+')} → ${ad(T)} • ${t('Bölüm', 'Level')} ${kilit(T)}` : T ? `${SEL.join('+')} → ${ad(T)} • ${T.yer[L()]}` : `${SEL.join('+')} → ${t('tepkime yok', 'no reaction')}`;
     sheet(`<div class="evK"><b>${t('Element dolabı', 'Element locker')}</b><div class="evSat" style="margin-top:6px">${tupler().map(s => { const c = e.dolap[s] || 0; return `<button type="button" class="evEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'};${c ? '' : 'opacity:.4'}" data-sec="${SEL.includes(s) ? 1 : 0}" onclick="bilSec('${s}')" aria-label="${s}"><b>${c}</b></button>`; }).join('')}</div></div>`
-      + `<div class="evK">${son}<div style="display:flex;align-items:center;gap:8px">${Array.from({ length: n }, (_, i) => `<span class="evSlot">${SEL[i] || '·'}</span>`).join('<b>+</b>')}</div><div class="sub" style="margin:6px 0;color:#e9e6ff">${onizle}</div>`
-      + `<button class="evB" onclick="bilKaristir()" style="width:100%" ${T && !kl ? '' : 'disabled'}>${t('Karıştır', 'Mix')}</button></div>`);
+      + `<div class="evK">${son}<div style="display:flex;align-items:center;gap:8px">${Array.from({ length: n }, (_, i) => `<span class="evSlot">${SEL[i] || '·'}</span>`).join('<b>+</b>')}</div><div class="sub" style="margin:6px 0;color:#e9e6ff">${onizle}</div>${eksYazi ? `<div style="margin:0 0 6px;color:#fbbf24;font:800 13px Figtree,system-ui">${eksYazi}</div>` : ''}`
+      + `<button class="evB" onclick="bilKaristir()" style="width:100%${eksYazi ? ';opacity:.5' : ''}" ${T && !kl ? '' : 'disabled'}>${t('Karıştır', 'Mix')}</button></div>`);
   };
   const css = document.createElement('style'); css.textContent = '.evEl[data-sec="1"]{outline:3px solid #fde68a;outline-offset:1px;transform:translateY(-2px)}.evSlot{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:10px;border:2px dashed rgba(255,255,255,.3);font:800 18px Figtree,system-ui;color:#fde68a}'; document.head.appendChild(css);
   /* Bölüm sonu: dolap açık bir tarife yetiyorsa tek satır ipucu. */
