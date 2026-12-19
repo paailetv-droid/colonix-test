@@ -79,7 +79,7 @@
 #evIc .evSat{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}#evIc .evF{display:inline-flex;gap:6px;align-items:center}`;
   document.head.appendChild(st);
   kasa.insertAdjacentHTML('beforeend', '<div id="evIc" data-noemoji="1"><div class="evUst"><button type="button" id="evCik" aria-label="Dışarı çık">‹ Dışarı</button><div class="evBar"><small><span>Enerji</span><span id="evEn">0</span></small><i><b id="evEnB" style="background:#7dd3fc"></b></i></div><div class="evBar"><small><span>Tokluk</span><span id="evTk">0</span></small><i><b id="evTkB" style="background:#fbbf24"></b></i></div></div><div class="evSahne" id="evSahne"><canvas id="evCan" width="780" height="800"></canvas><div class="evSaat" id="evSaat"></div></div><div class="evSheet" id="evSheet"></div><div class="evModal" id="evModal"></div></div>');
-  const W = 390, H = 400;
+  const W = 390, H = 400, AV_OL = 1.9; // oda içi avatar ölçeği (mobilyalara orantılı)
   let A = null; // açık oturum
   /* DÖRT DUVARLI TEK KATLI ODA: arka duvar + iki yan duvar + tavan + zemin (perspektif). Yatak zeminde. Karakter zeminde yürür.
      Zemin: arka kenar y=250 (x 40..350), ön kenar y=400 (x 0..390). Yürünebilir bölge: y 264..392. */
@@ -97,7 +97,7 @@
     };
   }
   const ETKT = { yatak: 'Yatak', dolap: 'Element dolabı', pencere: 'Pencere: deneme kutusu', recete: 'Tohum reçetesi', lab: 'Laboratuvar tezgâhı', mutfak: 'Mutfak ocağı', lamba: 'Gaz lambası', raf: 'Erzak deposu', masa: 'Seyyar masa' };
-  const OB = [[0, 288, 152, 396], [166, 290, 290, 352], [313, 326, 359, 348]]; // engeller (yatak, tezgâh) — pay bırakılmış
+  const OB = [[0, 288, 152, 396], [166, 290, 290, 352], [312, 306, 378, 348]]; // engeller (yatak, tezgâh) — pay bırakılmış
   const xMin = y => 14 + Math.max(0, 40 - (y - 250) * .2667), xMax = y => W - xMin(y);
   const kisit = (x, y) => { y = cl(y, 264, 392); return { x: cl(x, xMin(y), xMax(y)), y }; };
   const icinde = (p, r) => p.x > r[0] + 1 && p.x < r[2] - 1 && p.y > r[1] + 1 && p.y < r[3] - 1;
@@ -225,15 +225,15 @@
     if (uy) { rect(x, '#e8c9a0', 28, 331, 14, 13, 6.5); rect(x, '#3b2a1a', 28, 330, 14, 6, 3); rect(x, yg(0, 326, 0, 362, kb), 40, 326 - br, 99, 34, 11); rect(x, kb[2], 40, 356, 99, 8, 5); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku || uykuAktif()) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 312 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
     // avatar ve laboratuvar tezgâhı (derinlik sırası)
     mutKontrol(); if (A.pk === 'mutfak' && !A.yeme && Date.now() - A.pkT > 3000) panel('mutfak');
-    const avCiz = () => { if (uy) return; const a = A.av, sc = 1 + (a.y - 264) / 128 * .3, ye = A.yeme, ay = ye ? a.y + 3 + Math.sin(ts / 260) * .6 : a.y; golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3); K.cizAvatar(x, K.S().avatar, a.x, ay, sc, a.dir, ye ? 0 : a.yur, ts, !!A.pisir);
-      if (ye) { rect(x, '#5b6475', 286, ay - 8 * sc, 24, 6, 3); rect(x, 'rgba(255,255,255,.18)', 287, ay - 8 * sc, 22, 1.4, 1); const u = (ts / 950) % 1, e2 = u < .5 ? u * 2 : (1 - u) * 2, sx = 336 + (a.x + 7 * sc - 336) * e2, sy = 318 + (ay - 31 * sc - 318) * e2 - Math.sin(e2 * Math.PI) * 6; x.strokeStyle = '#e5e7eb'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + 5, sy - 3); x.stroke(); x.fillStyle = '#e5e7eb'; x.beginPath(); x.ellipse(sx - 1, sy + .5, 2.4, 1.6, 0, 0, 7); x.fill(); } };
-    const masaCiz = () => { const tx = 336, tb = 346, m = E().mut || {}, d = m.tabak, ye = A.yeme, kal = ye ? Math.max(0, 1 - (ts - ye.t0) / 3600) : 1;
-      golge(x, tx, tb + 1, 30, 5, .3); [-20, 18].forEach(o => rect(x, yg2(tx + o, 0, tx + o + 3, 0, ['#c3cbd6', '#5d6879']), tx + o, 326, 3, 20, 1)); rect(x, '#47536a', tx - 19, 336, 38, 2, 1);
-      rect(x, 'rgba(0,0,0,.3)', tx - 25, 326, 50, 4, 2); rect(x, yg2(0, 321, 0, 327, ['#d9b27a', '#9c7646']), tx - 26, 321, 52, 6, 2.6); rect(x, 'rgba(255,255,255,.35)', tx - 24, 321.4, 48, 1.2, .6);
-      rect(x, '#3b4252', 286, 314, 3, 28, 1); rect(x, yg2(0, 318, 0, 334, ['#6b7894', '#434d63']), 287, 316, 3, 20, 1.2); rect(x, '#2a303c', 289, 340, 3, 6, 1); rect(x, '#2a303c', 304, 340, 3, 6, 1); rect(x, yg2(0, 336, 0, 342, ['#7d8aa6', '#4d5870']), 286, 335, 24, 5, 2.4);
-      if (d) { const col = { haslama: '#f59e0b', salata: '#4ade80', misir: '#facc15', corba: '#d97706', tatli: '#fb923c', guvec: '#92400e', erzak: '#9ca3af' }[d.id] || '#f59e0b'; rect(x, '#f1f5f9', tx - 14, 318.5, 28, 3.6, 2); x.fillStyle = '#e2e8f0'; x.beginPath(); x.ellipse(tx, 318.6, 14, 3.6, 0, 0, 7); x.fill(); x.fillStyle = col; x.globalAlpha = .35 + .65 * kal; for (let i = 0; i < 5; i++) { x.beginPath(); x.ellipse(tx - 7 + i * 3.6, 317.4 - (i % 2), 3.4 * kal + .6, 1.9 * kal + .4, 0, 0, 7); x.fill(); } x.globalAlpha = 1;
-        if (!ye) { x.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 3; i++) { const r = (t * .6 + i / 3) % 1; x.globalAlpha = (1 - r) * .7; x.beginPath(); x.arc(tx - 5 + i * 5 + Math.sin(t * 2 + i) * 2, 314 - r * 14, 1.8 + r, 0, 7); x.fill(); } x.globalAlpha = 1; } } };
-    
+    const avCiz = () => { if (uy) return; const a = A.av, sc = AV_OL * (1 + (a.y - 264) / 128 * .14), ye = A.yeme, ay = ye ? 361 + Math.sin(ts / 260) * .6 : a.y; golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3); if (ye) { x.save(); x.beginPath(); x.rect(0, 0, W, 326); x.clip(); }
+      K.cizAvatar(x, K.S().avatar, a.x, ay, sc, a.dir, ye ? 0 : a.yur, ts, !!A.pisir);
+      if (ye) { x.restore(); rect(x, yg2(0, 322, 0, 330, ['#8693b0', '#566179']), 283, 322, 32, 8, 3); rect(x, 'rgba(255,255,255,.25)', 284, 322, 30, 1.4, 1); const u = (ts / 950) % 1, e2 = u < .5 ? u * 2 : (1 - u) * 2, sx = 344 + (a.x + 9 * sc - 344) * e2, sy = 302 + (ay - 41 * sc - 302) * e2 - Math.sin(e2 * Math.PI) * 7; x.strokeStyle = '#e5e7eb'; x.lineWidth = 1.8; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + 6, sy - 3.5); x.stroke(); x.fillStyle = '#e5e7eb'; x.beginPath(); x.ellipse(sx - 1, sy + .6, 2.8, 1.9, 0, 0, 7); x.fill(); } };
+    const masaCiz = () => { const tx = 344, tb = 346, TOP = 307, m = E().mut || {}, d = m.tabak, ye = A.yeme, kal = ye ? Math.max(0, 1 - (ts - ye.t0) / 3600) : 1;
+      golge(x, tx, tb + 1, 36, 5, .3); [-27, 23.4].forEach(o => rect(x, yg2(tx + o, 0, tx + o + 3.6, 0, ['#c3cbd6', '#5d6879']), tx + o, TOP + 7, 3.6, tb - TOP - 7, 1)); rect(x, '#47536a', tx - 25, 330, 50, 2.2, 1);
+      rect(x, 'rgba(0,0,0,.3)', tx - 31, TOP + 7, 62, 4, 2); rect(x, yg2(0, TOP, 0, TOP + 8, ['#e0bb84', '#9c7646']), tx - 32, TOP, 64, 7.5, 3); rect(x, 'rgba(255,255,255,.35)', tx - 30, TOP + .4, 60, 1.3, .6);
+      rect(x, '#3b4252', 283, 280, 3.6, 50, 1.2); rect(x, yg2(0, 282, 0, 322, ['#6b7894', '#434d63']), 284, 282, 3.6, 40, 1.4); rect(x, '#2a303c', 288, 330, 3.6, 16, 1); rect(x, '#2a303c', 307, 330, 3.6, 16, 1); if (!ye) rect(x, yg2(0, 322, 0, 330, ['#8693b0', '#4d5870']), 283, 322, 32, 8, 3);
+      if (d) { const col = { haslama: '#f59e0b', salata: '#4ade80', misir: '#facc15', corba: '#d97706', tatli: '#fb923c', guvec: '#92400e', erzak: '#9ca3af' }[d.id] || '#f59e0b'; x.fillStyle = '#f1f5f9'; x.beginPath(); x.ellipse(tx, TOP - 1.4, 18, 4.6, 0, 0, 7); x.fill(); x.fillStyle = col; x.globalAlpha = .35 + .65 * kal; for (let i = 0; i < 5; i++) { x.beginPath(); x.ellipse(tx - 9.5 + i * 4.7, TOP - 2.6 - (i % 2), 4.2 * kal + .6, 2.4 * kal + .4, 0, 0, 7); x.fill(); } x.globalAlpha = 1;
+        if (!ye) { x.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 3; i++) { const r = (t * .6 + i / 3) % 1; x.globalAlpha = (1 - r) * .7; x.beginPath(); x.arc(tx - 6 + i * 6 + Math.sin(t * 2 + i) * 2, TOP - 6 - r * 16, 2 + r, 0, 7); x.fill(); } x.globalAlpha = 1; } } };
     const lab = () => { const B = L.lab; golge(x, B.x + B.w / 2, 347, B.w * .62, 6, .42);
       [B.x + 7, B.x + B.w - 13].forEach(lx => { rect(x, yg2(lx, 0, lx + 6, 0, ['#c3cbd6', '#5d6879']), lx, B.y + 50, 6, 40, 1.2); rect(x, '#2a303c', lx - 1.5, B.y + 88, 9, 3, 1.2); });
       rect(x, '#3a4252', B.x + 8, B.y + 72, B.w - 16, 4, 1.2); rect(x, yg2(0, B.y + 40, 0, B.y + 52, ['#3d4658', '#1c222d']), B.x + 2, B.y + 42, B.w - 4, 9, 2);
