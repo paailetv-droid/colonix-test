@@ -31,7 +31,7 @@
   const topla = o => Object.values(o).reduce((a, b) => a + b, 0);
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   function zamanDus() { const e = E(), dk = (Date.now() - (e.t || Date.now())) / 6e4; e.t = Date.now(); e.enerji = cl(e.enerji - Math.min(25, dk / 18), 0, 100); e.tokluk = cl(e.tokluk - Math.min(25, dk / 14), 0, 100); }
-  window.__evIc = { TOHUM, SIRA, E, kutuSayi, evLv, seraN, topla, cl, C, senk, ilerlet, kalan, sureTxt, hasatAltin };
+  window.__evIc = { TOHUM, SIRA, E, kutuSayi, evLv, seraN, topla, cl, C, senk, ilerlet, kalan, sureTxt, hasatAltin, av: () => A && A.av };
   window.__evDurum = () => ({ ev: E(), lv: evLv(), kutu: kutuSayi() });
 
   /* ---------- bölüm kancaları: dolap dolar, açlık/yorgunluk, filiz büyür, süre bonusu ---------- */
@@ -270,7 +270,7 @@
     const gun0 = e.gun, en0 = e.enerji, tk0 = e.tokluk; e.enerji = cl(e.enerji + u.gel, 0, 100); e.tokluk = cl(e.tokluk - u.tk, 0, 100); e.uyku = (e.uyku || 0) + 1; saatEkle(u.saat * 60); e.t = Date.now(); senk();
     e.kutu.forEach(k => { if (k) ilerlet(k, u.gel * C.uykuDk); }); v3Yaz();
     try { toastGoster((e.gun !== gun0 ? 'Yeni gün: ' + e.gun + '. ' : '') + `Günaydın! Enerji ${Math.round(en0)} → ${Math.round(e.enerji)}`, 'emerald'); } catch (x) { hataKaydi(x, 'uyku-toast'); }
-    if (A) { A.yatakta = false; A.uyku = null; sheet(`<div class="evK"><b style="color:#fde68a">Günaydın • Gün ${e.gun} • ${saatTxt(e.saat)}</b><div style="margin-top:6px;color:#b9b4f5;font-size:13px">${u.saat} saat uyudun.<br>Enerji ${Math.round(en0)} → <b style="color:#7dd3fc">${Math.round(e.enerji)}</b> • Tokluk ${Math.round(tk0)} → <b style="color:#fbbf24">${Math.round(e.tokluk)}</b>${e.tokluk < 25 ? '<br><span style="color:#fca5a5">Karnın aç: mutfağa git.</span>' : ''}</div></div>`); }
+    if (A) { A.yatakta = false; A.uyku = null; A.av.x = 158; A.av.y = 374; A.av.dir = 1; A.yol = null; konumKaydet(); sheet(`<div class="evK"><b style="color:#fde68a">Günaydın • Gün ${e.gun} • ${saatTxt(e.saat)}</b><div style="margin-top:6px;color:#b9b4f5;font-size:13px">${u.saat} saat uyudun.<br>Enerji ${Math.round(en0)} → <b style="color:#7dd3fc">${Math.round(e.enerji)}</b> • Tokluk ${Math.round(tk0)} → <b style="color:#fbbf24">${Math.round(e.tokluk)}</b>${e.tokluk < 25 ? '<br><span style="color:#fca5a5">Karnın aç: mutfağa git.</span>' : ''}</div></div>`); }
     return true;
   }
   window.__evUykuKontrol = uykuBitir; setInterval(() => { try { uykuBitir(); } catch (x) { hataKaydi(x, 'uyku-kontrol'); } }, 3000);
