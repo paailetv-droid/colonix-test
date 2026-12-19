@@ -30,7 +30,7 @@ function v3Gecis(o) {
   o.puan = say(o.puan, 0); o.kural = say(o.kural, 0); o.gecis = say(o.gecis, 0); o.ilk = say(o.ilk, 0);
   o.kesif = dz(o.kesif); o.sahip = dz(o.sahip);
   o.ek = ob(o.ek, {}); o.kuf = ob(o.kuf, {}); o.seri = ob(o.seri, { t: '', n: 0 }); o.rek = ob(o.rek, { t: '', n: 0 });
-  o.su = ob(o.su, {}); o.rk = ob(o.rk, {}); o.dg = ob(o.dg, {}); o.zirve = say(o.zirve, 0);
+  o.su = ob(o.su, {}); o.rk = ob(o.rk, {}); o.dg = ob(o.dg, {}); o.bil = ob(o.bil, {}); o.zirve = say(o.zirve, 0);
   o.s = KAYIT_SURUMU; return o;
 }
 try {
