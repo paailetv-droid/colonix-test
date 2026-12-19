@@ -7,11 +7,15 @@
   'use strict';
   const K = window.__kolIc; if (!K) return;
   const G = id => document.getElementById(id), kasa = G('kozmosKasa');
-  /* 3 SABİT TARİF (her biri 2 element × TARIF_ADET → 2 tohum): C+O Kızıl Kök • H+N Mavi Yosun • P+K Kehribar Yosunu */
+  /* 6 SEBZE (her tarif 2 element × TARIF_ADET → 2 tohum). Dahili kimlikler eski kayıtlarla uyumlu: filiz=Havuç, golet=Marul, isik=Domates.
+     bolum = açılış bölümü, tok = sebzenin temel tokluk değeri (yemek hesabı). C+O Havuç • H+N Marul • K+N Domates • C+N Mısır • O+P Patates • H+P Kabak */
   const TOHUM = {
-    filiz: { ad: 'Kızıl Kök tohumu', sebze: 'Kızıl Kök', mal: ['C', 'O'], bolum: 1, tok: 40, not: 'Karbon ve oksijen: erzak ve tokluk.' },
-    golet: { ad: 'Mavi Yosun tohumu', sebze: 'Mavi Yosun', mal: ['H', 'N'], bolum: 1, tok: 50, not: 'Hidrojen ve azot: gölet ve denge.' },
-    isik: { ad: 'Kehribar Yosunu tohumu', sebze: 'Kehribar Yosunu', mal: ['P', 'K'], bolum: 1, tok: 55, not: 'Fosfor ve potasyum: enerji ve sera.' }
+    filiz: { ad: 'Havuç tohumu', sebze: 'Havuç', mal: ['C', 'O'], bolum: 1, tok: 15, not: 'Karbon ve oksijen: ilk sebze, hızlı büyür.' },
+    golet: { ad: 'Marul tohumu', sebze: 'Marul', mal: ['H', 'N'], bolum: 1, tok: 10, not: 'Hidrojen ve azot: hafif, altın getirir.' },
+    isik: { ad: 'Domates tohumu', sebze: 'Domates', mal: ['K', 'N'], bolum: 6, tok: 20, not: 'Potasyum ve azot: salata ve enerji.' },
+    misir: { ad: 'Mısır tohumu', sebze: 'Mısır', mal: ['C', 'N'], bolum: 12, tok: 25, not: 'Karbon ve azot: doyurucu.' },
+    patates: { ad: 'Patates tohumu', sebze: 'Patates', mal: ['O', 'P'], bolum: 20, tok: 30, not: 'Oksijen ve fosfor: çorbanın temeli.' },
+    kabak: { ad: 'Kabak tohumu', sebze: 'Kabak', mal: ['H', 'P'], bolum: 30, tok: 35, not: 'Hidrojen ve fosfor: tatlı ve altın.' }
   };
   const TARIF_ADET = 2; // her elementten gereken miktar
   const ESKI_ID = { yaprak: 'filiz', temel: 'filiz', domates: 'golet', biber: 'isik', havuc: 'isik' };
@@ -23,7 +27,7 @@
   const ilerlet = (k, dk) => { if (k && k.buy < k.gerek) k.buy = Math.min(k.gerek, k.buy + dk); };
   const kalan = k => Math.max(0, k.gerek - k.buy);
   const hasatAltin = (id, sera, lv) => Math.round(TOHUM[id].altin * (sera ? (C.seraLv[Math.min(4, (lv || 1) - 1)] || 1) : C.kutuCarpan));
-  const bolumNo = () => (v3.zirve || 0) + 1;
+  const bolumNo = () => (v3.zirve || 0) + 1, acik = id => !!window.__kademeHepsi || bolumNo() >= (TOHUM[id] ? TOHUM[id].bolum : 1);
   const E = () => { const st = K.S(); if (!st.ev) st.ev = { enerji: 70, tokluk: 60, t: Date.now(), erzak: ERZAK_BASLA, sebze: {}, dolap: { C: 3, O: 3, H: 4, N: 2, P: 1, K: 1 }, tohum: {}, kutu: [], uyku: 0, rec: {}, gun: 1, saat: 8, konum: null }; const e = st.ev; if (e.gun == null) { e.gun = 1; e.saat = 8; } if (!e.s3) { e.s3 = 1; const m = (o, f) => { Object.keys(o).forEach(k => { if (ESKI_ID[k]) { o[ESKI_ID[k]] = (o[ESKI_ID[k]] || 0) + o[k]; delete o[k]; } }); }; m(e.tohum || {}); m(e.sebze || {}); (e.kutu || []).forEach(q => { if (q && ESKI_ID[q.id]) { q.gerek = (ZORLUK.ciftlik.bitki[ESKI_ID[q.id]] || {}).dk || q.gerek; q.id = ESKI_ID[q.id]; } }); } return e; };
   document.head.insertAdjacentHTML('beforeend', '<style>#evCik{position:relative}#evCik.gazK::after{content:"";position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:#fbbf24;box-shadow:0 0 7px rgba(251,191,36,.85);animation:evGazN 2.6s ease-in-out infinite}@keyframes evGazN{0%,100%{opacity:.4}50%{opacity:1}}</style>');
   const GAZ_BEDEL = { C: 2, H: 3, O: 1 }; // lamba deposunu %100 yapan bileşke (karbon-hidrojen odaklı, az oksijen)
@@ -38,7 +42,7 @@
   const topla = o => Object.values(o).reduce((a, b) => a + b, 0);
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   function zamanDus() { const e = E(), dk = (Date.now() - (e.t || Date.now())) / 6e4; e.t = Date.now(); e.enerji = cl(e.enerji - Math.min(25, dk / 18), 0, 100); e.tokluk = cl(e.tokluk - Math.min(25, dk / 14), 0, 100); }
-  window.__evIc = { ICECEK, gaz, GAZ_BEDEL, TOHUM, SIRA, E, kutuSayi, evLv, seraN, topla, cl, C, senk, ilerlet, kalan, sureTxt, hasatAltin, av: () => A && A.av };
+  window.__evIc = { acik, bolumNo, ICECEK, gaz, GAZ_BEDEL, TOHUM, SIRA, E, kutuSayi, evLv, seraN, topla, cl, C, senk, ilerlet, kalan, sureTxt, hasatAltin, av: () => A && A.av };
   window.__evDurum = () => ({ ev: E(), lv: evLv(), kutu: kutuSayi() });
 
   /* ---------- bölüm kancaları: dolap dolar, açlık/yorgunluk, filiz büyür, süre bonusu ---------- */
@@ -174,7 +178,7 @@
     // reçete kâğıdı (duvarda asılı)
     const R = L.recete; x.save(); x.translate(R.x, R.y); golge(x, R.w / 2 + 2, R.h + 3, R.w * .6, 4, .3); rect(x, '#11161f', 0, 0, R.w, R.h, 4); rect(x, yg2(0, 0, R.w, R.h, ['#58657a', '#2b3446']), 0, 0, R.w, 2.4, 1.2); rect(x, '#070b12', 3, 3, R.w - 6, R.h - 6, 3); x.strokeStyle = 'rgba(140,200,230,.5)'; x.lineWidth = 1; x.strokeRect(3.5, 3.5, R.w - 7, R.h - 7);
     x.fillStyle = '#7dd3fc'; x.font = '800 6px Figtree'; x.textAlign = 'center'; x.fillText('TOHUM REÇETESİ', R.w / 2, 13); rect(x, 'rgba(125,211,252,.45)', 8, 16, R.w - 16, 1, 0);
-    SIRA.forEach((k, i) => { const yy = 22 + i * 18; rect(x, 'rgba(255,255,255,.05)', 6, yy, R.w - 12, 15, 2); x.fillStyle = '#fef3c7'; x.font = '800 8.5px Figtree'; x.fillText(TOHUM[k].mal.join('+'), R.w / 2, yy + 7); x.fillStyle = '#fbbf24'; x.font = '700 5.8px Figtree'; x.fillText(TOHUM[k].sebze, R.w / 2, yy + 13.3); }); x.restore();
+    SIRA.forEach((k, i) => { const yy = 20 + i * 10, ac = acik(k); rect(x, 'rgba(255,255,255,.05)', 5, yy, R.w - 10, 9, 2); x.globalAlpha = ac ? 1 : .4; x.fillStyle = '#fef3c7'; x.font = '800 6.2px Figtree'; x.textAlign = 'left'; x.fillText(TOHUM[k].mal.join('+'), 8, yy + 6.6); x.fillStyle = '#fbbf24'; x.font = '700 5.6px Figtree'; x.textAlign = 'right'; x.fillText(TOHUM[k].sebze, R.w - 8, yy + 6.6); x.globalAlpha = 1; x.textAlign = 'center'; }); x.restore();
     // erzak deposu (duvar rafı)
     const F = L.raf; [F.y + 36, F.y + 90].forEach(yy => { rect(x, 'rgba(0,0,0,.28)', F.x, yy + 3, F.w, 5, 2); rect(x, '#7a5636', F.x, yy, F.w, 6, 2); });
     for (let i = 0; i < ERZAK_BASLA; i++) { const var_ = i < e.erzak, cx = F.x + 5 + (i % 3) * 17, cy = i < 3 ? F.y + 36 : F.y + 90; if (var_) { rect(x, ['#c0562b', '#4a8f5a', '#b8932b'][i % 3], cx, cy - 24, 13, 24, 2); rect(x, '#e8e0cf', cx + 1, cy - 15, 11, 7, 1); } else { x.strokeStyle = 'rgba(255,255,255,.14)'; x.setLineDash([2, 3]); x.strokeRect(cx, cy - 24, 13, 24); x.setLineDash([]); } }
@@ -322,11 +326,11 @@
     const e = E(); zamanDus();
     if (k === 'yatak') yatakGir();
     else if (k === 'mutfak') {
-      const sb = topla(e.sebze);
-      sheet(`<div class="evK"><b>Mutfak</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Erzak: <b style="color:${e.erzak <= 2 ? '#fca5a5' : '#fde68a'}">${e.erzak}/${ERZAK_BASLA}</b>${e.erzak <= 2 ? ' Azalıyor; laboratuvarda tohum üret.' : '.'} Taze sebze: ${sb}.</div>${window.bilEtiket ? bilEtiket('C+O') : ''}
-        <button class="evB" onclick="evYemek('erzak')" style="width:100%;margin-bottom:6px" ${e.erzak < 1 || gaz().depo < 5 ? 'disabled' : ''}>Erzaktan yemek hazırla (+40 tokluk)</button>
-        <button class="evB" onclick="evYemek('taze')" style="width:100%" ${sb < 2 || gaz().depo < 5 ? 'disabled' : ''}>Taze yemek hazırla (2 sebze → +65 tokluk, +10 enerji)</button>
-        <div class="sub" style="margin-top:8px;color:${gaz().depo < 5 ? '#fca5a5' : '#b9b4f5'}">${gaz().depo < 5 ? 'Gaz yok. Karanlık suda metan topla.' : 'Gaz: %' + Math.round(gaz().depo) + ' • yemek %5 harcar.'}</div></div>`);
+      const sb = topla(e.sebze), gz = gaz().depo >= 5;
+      sheet(`<div class="evK"><b>Mutfak</b><div class="sub" style="margin:4px 0 4px;color:#b9b4f5">Erzak: <b style="color:${e.erzak <= 2 ? '#fca5a5' : '#fde68a'}">${e.erzak}/${ERZAK_BASLA}</b> • Sebze: ${sb} • Tuz: ${e.tuz || 0} • Şeker: ${e.seker || 0}</div>${window.bilEtiket ? bilEtiket('sebze, Na+Cl, C+H+O') : ''}
+        <button class="evB" onclick="evYemek('erzak')" style="width:100%;margin-bottom:6px" ${e.erzak < 1 || !gz ? 'disabled' : ''}>Erzaktan yemek (+40 tokluk)</button>
+        ${Object.keys(YEMEK).filter(yemekAcik).map(id => { const y = YEMEK[id], r = yemekHesap(id, e); return `<button class="evB" onclick="evYemek('${id}')" style="width:100%;margin-bottom:6px" ${r.tamam && gz ? '' : 'disabled'}>${y.ad}: ${r.etiket} → +${r.tok}</button>`; }).join('')}
+        <div class="sub" style="margin-top:4px;color:${gz ? '#b9b4f5' : '#fca5a5'}">${gz ? 'Gaz: %' + Math.round(gaz().depo) + ' • yemek %5 harcar.' : 'Gaz yok. Karanlık suda metan topla.'}</div></div>`);
     } else if (k === 'lamba') {
       const g = gaz(), d = e.dolap, eks = Object.entries(GAZ_BEDEL).filter(([q, n]) => (d[q] || 0) < n).map(([q, n]) => `${q} ${n - (d[q] || 0)}`);
       sheet(`<div class="evK"><b>Gaz lambası</b>${window.bilEtiket ? bilEtiket('C+H') : ''}<div class="sub" style="margin:4px 0 2px;color:#b9b4f5">Depo: <b style="color:${g.depo < 20 ? '#fca5a5' : '#fde68a'}">%${Math.round(g.depo)}</b> • Bileşke: C 2 · H 3 · O 1</div><div class="sub" style="margin-bottom:8px;color:${eks.length ? '#fca5a5' : '#86efac'}">${eks.length ? 'Eksik: ' + eks.join(', ') + '.' : 'Dolapta yeterli bileşke var.'}</div><button class="evB" onclick="evGazDoldur()" style="width:100%" ${g.depo >= 99 ? 'disabled' : ''}>Depoyu Doldur</button>${g.depo <= 35 && window.adHooks ? '<button class="evB" onclick="adHooks.acilReaktor()" style="width:100%;margin-top:6px;opacity:.9">Acil Reaktör Desteği (reklam)</button>' : ''}</div>`);
@@ -335,7 +339,7 @@
     } else if (k === 'dolap') {
       if (window.bilesimPanel) bilesimPanel();
     } else if (k === 'recete') {
-      sheet(`<div class="evK"><b>Tohum reçetesi</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Her tarif iki elementten ${TARIF_ADET}'şer ister ve 2 tohum verir. Üretim tezgâhta yapılır.</div>${SIRA.map(id => { const T = TOHUM[id]; return `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.1)"><b>${T.mal.join(' + ')} → ${T.sebze}</b><div class="sub" style="color:#fbbf24">Büyüme ${sureTxt(T.dk)} • hasat ${hasatAltin(id, false)} altın (sera ${hasatAltin(id, true, 1)}+)</div><div class="sub" style="color:#b9b4f5">${T.not}</div></div>`; }).join('')}</div>`);
+      sheet(`<div class="evK"><b>Tohum reçetesi</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Her sebze iki elementten ${TARIF_ADET}'şer ister, 2 tohum verir.</div>${SIRA.map(id => { const T = TOHUM[id]; if (!acik(id)) return `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.1);opacity:.55"><b>${T.sebze}</b> <span class="sub">Bölüm ${T.bolum}</span></div>`; return `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.1)"><b>${T.mal.join(' + ')} → ${T.sebze}</b><div class="sub" style="color:#fbbf24">Büyüme ${sureTxt(T.dk)} • hasat ${hasatAltin(id, false)} altın (sera ${hasatAltin(id, true, 1)}+)</div><div class="sub" style="color:#b9b4f5">${T.not}</div></div>`; }).join('')}</div>`);
     } else if (k === 'lab') labPanel();
     else if (k === 'pencere') kutuPanel();
   }
@@ -345,8 +349,8 @@
   const eksik = (id, e) => TOHUM[id].mal.map(s => [s, Math.max(0, TARIF_ADET - (e.dolap[s] || 0))]).filter(a => a[1] > 0);
   function labPanel() {
     const e = E();
-    sheet(`<div class="evK"><b>Laboratuvar tezgâhı</b><div class="sub" style="margin:4px 0 6px;color:#b9b4f5">Her tarif ${TARIF_ADET} + ${TARIF_ADET} element ister ve 2 tohum verir.</div></div>`
-      + SIRA.map(id => { const T = TOHUM[id], ek = eksik(id, e), var_ = ek.length === 0; return `<div class="evK"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><b>${T.sebze}</b><div class="sub" style="color:#b9b4f5">${T.mal.map(s => `${s} ${e.dolap[s] || 0}/${TARIF_ADET}`).join(' • ')}</div></div><button class="evB" style="flex:none;min-width:84px" onclick="evUret('${id}')" ${var_ ? '' : 'disabled'}>Üret</button></div>${var_ ? '' : `<div class="sub" style="margin-top:4px;color:#fbbf24">Tetris'te ${ek.map(([s, n]) => '+' + n + ' ' + s).join(' • ')}</div>`}</div>`; }).join('')
+    sheet(`<div class="evK"><b>Laboratuvar tezgâhı</b><div class="sub" style="margin:4px 0 6px;color:#b9b4f5">Her sebze ${TARIF_ADET} + ${TARIF_ADET} element ister ve 2 tohum verir.</div></div>`
+      + SIRA.map(id => { if (!acik(id)) return `<div class="evK" style="opacity:.55"><b>${TOHUM[id].sebze}</b> <span class="sub">Bölüm ${TOHUM[id].bolum}</span></div>`; const T = TOHUM[id], ek = eksik(id, e), var_ = ek.length === 0; return `<div class="evK"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><b>${T.sebze}</b><div class="sub" style="color:#b9b4f5">${T.mal.map(s => `${s} ${e.dolap[s] || 0}/${TARIF_ADET}`).join(' • ')}</div></div><button class="evB" style="flex:none;min-width:84px" onclick="evUret('${id}')" ${var_ ? '' : 'disabled'}>Üret</button></div>${var_ ? '' : `<div class="sub" style="margin-top:4px;color:#fbbf24">Tetris'te ${ek.map(([s, n]) => '+' + n + ' ' + s).join(' • ')}</div>`}</div>`; }).join('')
       + (() => { const ek = icEksik(e), bu = e.icecek === icBugun(), dolu = e.enerji >= 99, off = bu || dolu || ek.length > 0; return `<div class="evK"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><b>Enerji İçeceği</b><div class="sub" style="color:#b9b4f5">${Object.keys(ICECEK).map(q => `${q} ${e.dolap[q] || 0}/${ICECEK[q]}`).join(' • ')} • enerji %100</div></div><button class="evB" style="flex:none;min-width:84px" onclick="evIcecek()" ${off ? 'disabled' : ''}>Hazırla</button></div><div class="sub" style="margin-top:4px;color:${bu || dolu ? '#93c5fd' : '#fbbf24'}">${bu ? 'Bugün içtin. Yarın yine.' : dolu ? 'Enerjin zaten dolu.' : ek.length ? "Tetris'te " + ek.map(([q, n]) => '+' + n + ' ' + q).join(' • ') : 'Günde 1 kez.'}</div></div>`; })()
       + `<div class="evK"><button class="evB" onclick="bilesimPanel()" style="width:100%">Bileşim tezgâhı</button></div><div class="evK"><b>Tohumların</b><div class="sub" style="color:#b9b4f5">${Object.entries(e.tohum).filter(([, n]) => n > 0).map(([id, n]) => `${TOHUM[id].sebze} ×${n}`).join(' • ') || 'Henüz tohum yok.'}</div></div>`);
   }
@@ -357,7 +361,7 @@
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 30, 20]); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(`Enerji içeceği: ${en0} → 100`, 'emerald'); labPanel();
   };
   window.evUret = id => {
-    const e = E(), T = TOHUM[id]; if (!T || !A || A.lab) return;
+    const e = E(), T = TOHUM[id]; if (!T || !A || A.lab) return; if (!acik(id)) return toastGoster(`${T.sebze}: Bölüm ${T.bolum}`, 'sky');
     const ek = eksik(id, e); if (ek.length) { A.lab = { p: 0, ok: false }; try { muzikMotoru.titret(30); } catch (x) { hataKaydi(x, 'ev-tit'); } labPanel(); return toastGoster(`Tetris'te ${ek.map(([s, n]) => '+' + n + ' ' + s).join(' • ')}`, 'amber'); }
     T.mal.forEach(s => { e.dolap[s] -= TARIF_ADET; }); saatEkle(20); e.tohum[id] = (e.tohum[id] || 0) + (window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2); e.rec[id] = 1; A.lab = { p: 0, ok: true }; v3Yaz();
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 30, 20]); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(`${T.ad} ×2 elde edildi`, 'emerald'); labPanel();
@@ -381,9 +385,28 @@
     A.uyku = { p: 0, h: Math.min(saat, 3), s0: e.saat, bitti: () => { A.yatakta = false; A.av.x = 158; A.av.y = 374; A.av.dir = 1; A.yol = null; konumKaydet(); uykuSheet(); } };
   };
   window.evGazDoldur = () => { if (!A) return; const e = E(), g = gaz(), d = e.dolap; if (g.depo >= 99) return toastGoster('Depo zaten dolu', 'sky'); const eks = Object.entries(GAZ_BEDEL).filter(([q, n]) => (d[q] || 0) < n).map(([q, n]) => `${q} ${n - (d[q] || 0)}`); if (eks.length) { panel('lamba'); return toastGoster('Eksik: ' + eks.join(', '), 'amber'); } Object.entries(GAZ_BEDEL).forEach(([q, n]) => { d[q] -= n; }); g.depo = 100; A.alevT = performance.now(); try { v3Yaz(); muzikMotoru.efektCal('saf'); } catch (er) { hataKaydi(er, 'ev-gaz'); } toastGoster('Lamba doldu', 'emerald'); panel('lamba'); };
+  /* Yemekler: tokluk = sebzelerin temel tokluk toplamı × (1 + 0,25 × katkı sayısı). Katkı: tuz, şeker. */
+  const YEMEK = {
+    haslama: { ad: 'Haşlanmış havuç', mal: { filiz: 1 } },
+    salata: { ad: 'Salata', mal: { golet: 1, isik: 1 }, enerji: 5 },
+    misir: { ad: 'Közlenmiş mısır', mal: { misir: 1 }, tuz: 1 },
+    corba: { ad: 'Sebze çorbası', mal: { filiz: 1, patates: 1 }, tuz: 1 },
+    tatli: { ad: 'Kabak tatlısı', mal: { kabak: 1 }, seker: 1, altin: 10 },
+    guvec: { ad: 'Güveç', herhangi: 3, tuz: 1 }
+  };
+  const yemekAcik = id => { const y = YEMEK[id]; return y.herhangi ? acik('misir') : Object.keys(y.mal).every(acik) && (!y.tuz || bolumNo() >= 10) && (!y.seker || bolumNo() >= 15); };
+  function yemekHesap(id, e) {
+    const y = YEMEK[id], sb = e.sebze || {}; let mal = y.mal;
+    if (y.herhangi) { mal = {}; let n = y.herhangi; Object.keys(sb).filter(k => sb[k] > 0 && TOHUM[k]).sort((a, b) => TOHUM[b].tok - TOHUM[a].tok).forEach(k => { const al = Math.min(n, sb[k]); if (al > 0) { mal[k] = al; n -= al; } }); if (n > 0) mal = null; }
+    const katki = (y.tuz ? 1 : 0) + (y.seker ? 1 : 0), ad = o => Object.entries(o || {}).map(([k, n]) => TOHUM[k].sebze + (n > 1 ? ' ×' + n : '')).join(' + ');
+    const tamam = !!mal && Object.entries(mal).every(([k, n]) => (sb[k] || 0) >= n) && (!y.tuz || (e.tuz || 0) >= 1) && (!y.seker || (e.seker || 0) >= 1);
+    const tok = Math.round(Object.entries(mal || y.mal || {}).reduce((a, [k, n]) => a + TOHUM[k].tok * n, 0) * (1 + .25 * katki)) || Math.round(3 * 25 * (1 + .25 * katki));
+    return { tamam, mal, tok, y, etiket: (y.herhangi ? '3 sebze' : ad(y.mal)) + (y.tuz ? ' + Tuz' : '') + (y.seker ? ' + Şeker' : '') };
+  }
   window.evYemek = tur => {
-    const e = E(); if (gaz().depo < 5) return toastGoster('Gaz yok. Karanlık suda metan topla.', 'amber'); if (tur === 'erzak') { if (e.erzak < 1) return; e.erzak--; e.tokluk = cl(e.tokluk + 40, 0, 100); }
-    else { const ids = Object.keys(e.sebze).filter(k => e.sebze[k] > 0); let al = 2; if (topla(e.sebze) < 2) return; ids.forEach(k => { while (al > 0 && e.sebze[k] > 0) { e.sebze[k]--; al--; } }); e.tokluk = cl(e.tokluk + 65, 0, 100); e.enerji = cl(e.enerji + 10, 0, 100); }
+    const e = E(); if (gaz().depo < 5) return toastGoster('Gaz yok. Karanlık suda metan topla.', 'amber');
+    if (tur === 'erzak') { if (e.erzak < 1) return; e.erzak--; e.tokluk = cl(e.tokluk + 40, 0, 100); }
+    else { const y = YEMEK[tur]; if (!y) return; const r = yemekHesap(tur, e); if (!r.tamam) return; Object.entries(r.mal).forEach(([k, n]) => { e.sebze[k] -= n; }); if (y.tuz) e.tuz--; if (y.seker) e.seker--; e.tokluk = cl(e.tokluk + r.tok, 0, 100); if (y.enerji) e.enerji = cl(e.enerji + y.enerji, 0, 100); if (y.altin) oyunDurumu.altin += y.altin; }
     gaz().depo = Math.max(0, gaz().depo - 5); saatEkle(30); v3Yaz(); A.pisir = true; try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'ev-ses'); } setTimeout(() => { if (A) { A.pisir = false; panel('mutfak'); toastGoster(e.erzak <= 2 && tur === 'erzak' ? 'Afiyet olsun. Erzak azalıyor…' : 'Afiyet olsun', 'emerald'); } }, 1800); sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Yemek hazırlanıyor…</div>');
   };
   window.evEsya = () => { try { K.esyaAc(); } catch (x) { hataKaydi(x, 'ev-esya'); } };

@@ -24,7 +24,7 @@ const ZORLUK_VARSAYILAN = {
     uykuDk: 0.5, uykuEsik: 75, uykuDkSaat: 4, uykuAclik: [[30, .5], [50, .8]], uykuGunduz: .6, uykuReklamDk: 15,                    // uyku: geri gelen her enerji puanı için 0,5 dk atlatır; enerji ≥90 iken uyunmaz
     sulamaOran: 0.1, sulamaEng: 2, suMal: 4,      // sula: süre %10 kısalır, bitki başına ≤2, 4 su
     kutuCarpan: 0.7, seraLv: [1, 1, 1.15, 1.3, 1.5], // hasat altını: deneme kutusu ×0,7; sera seviyesine göre ×1…1,5
-    bitki: { filiz: { dk: 30, altin: 4 }, golet: { dk: 120, altin: 12 }, isik: { dk: 480, altin: 30 } }, // süre (dk) ve hasat altını
+    bitki: { filiz: { dk: 30, altin: 4 }, golet: { dk: 120, altin: 12 }, isik: { dk: 480, altin: 30 }, misir: { dk: 600, altin: 40 }, patates: { dk: 720, altin: 50 }, kabak: { dk: 960, altin: 70 } }, // süre (dk) ve hasat altını
   },
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
     iscilik: 3,                                  // yapı kurma/yükseltme işçilik ücreti = malzeme × 3 altın (kolonide altın harcama kolu)
