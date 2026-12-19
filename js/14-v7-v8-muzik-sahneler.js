@@ -49,7 +49,7 @@ mzSentez = function (mod) {
   /* iOS dokunsal vuruşu yalnızca kullanıcı dokunuşunun hemen ardından çalışır: son dokunuştan >1,2 sn geçtiyse vuruşu sıraya al, sonraki dokunuşta ver */
   let sonJest = 0, bekleyen = null; const jest = () => { sonJest = performance.now(); if (bekleyen) { const k = bekleyen; bekleyen = null; muzikMotoru.titret(k); } };
   ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click', 'keydown'].forEach(o => document.addEventListener(o, jest, { capture: true, passive: true }));
-  const iosVur = a => { let t = 0; a.forEach((d, i) => { if (i % 2 === 0) { setTimeout(tikla, t); if (d >= 25) setTimeout(tikla, t + 55); if (d >= 70) setTimeout(tikla, t + d * .5); } t += d; }); };
+  const iosVur = a => { let t = 0; a.forEach((d, i) => { if (i % 2 === 0) { if (t === 0) tikla(); else setTimeout(tikla, t); if (d >= 25) setTimeout(tikla, t + 55); if (d >= 70) setTimeout(tikla, t + d * .5); } t += d; }); };
   window.__titreCoz = { iosVur, bekleyen: () => bekleyen };
   P.titret = function (k) {
     if (!this.ayarlar.titresim) return;
