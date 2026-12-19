@@ -43,8 +43,8 @@ mzSentez = function (mod) {
   document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('button')) muzikMotoru.efektCal('tik'); }, { passive: true });
 
   /* iOS Safari navigator.vibrate desteklemez: gizli "switch" checkbox hilesiyle haptik tık (iOS 17.4+) */
-  const lab = document.createElement('label'); lab.setAttribute('aria-hidden', 'true'); lab.style.display = 'none';
-  const inp = document.createElement('input'); inp.type = 'checkbox'; inp.setAttribute('switch', ''); lab.appendChild(inp); (document.head || document.body).appendChild(lab);
+  const lab = document.createElement('label'); lab.setAttribute('aria-hidden', 'true'); lab.style.cssText = 'position:fixed;left:0;top:0;opacity:.01;pointer-events:none;z-index:-1;transform:scale(.5);transform-origin:0 0';
+  const inp = document.createElement('input'); inp.type = 'checkbox'; inp.setAttribute('switch', ''); lab.appendChild(inp); const ekle = () => { if (!lab.isConnected && document.body) document.body.appendChild(lab); }; ekle(); document.addEventListener('DOMContentLoaded', ekle); ['pointerdown', 'touchstart', 'click'].forEach(o => document.addEventListener(o, ekle, { capture: true, passive: true }));
   const tikla = () => { try { lab.click(); } catch (e) { hataKaydi(e); } };
   /* iOS dokunsal vuruşu yalnızca kullanıcı dokunuşunun hemen ardından çalışır: son dokunuştan >1,2 sn geçtiyse vuruşu sıraya al, sonraki dokunuşta ver */
   let sonJest = 0, bekleyen = null; const jest = () => { sonJest = performance.now(); if (bekleyen) { const k = bekleyen; bekleyen = null; muzikMotoru.titret(k); } };
