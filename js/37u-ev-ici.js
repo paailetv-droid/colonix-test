@@ -313,9 +313,9 @@
     else if (k === 'mutfak') {
       const sb = topla(e.sebze);
       sheet(`<div class="evK"><b>Mutfak</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Erzak: <b style="color:${e.erzak <= 2 ? '#fca5a5' : '#fde68a'}">${e.erzak}/${ERZAK_BASLA}</b>${e.erzak <= 2 ? ' Azalıyor; laboratuvarda tohum üret.' : '.'} Taze sebze: ${sb}.</div>
-        <button class="evB" onclick="evYemek('erzak')" style="width:100%;margin-bottom:6px" ${e.erzak < 1 ? 'disabled' : ''}>Erzaktan yemek hazırla (+40 tokluk)</button>
-        <button class="evB" onclick="evYemek('taze')" style="width:100%" ${sb < 2 ? 'disabled' : ''}>Taze yemek hazırla (2 sebze → +65 tokluk, +10 enerji)</button>
-        <div class="sub" style="margin-top:8px;color:#b9b4f5">Tok ve dinçsen bölüm süresi uzar.</div></div>`);
+        <button class="evB" onclick="evYemek('erzak')" style="width:100%;margin-bottom:6px" ${e.erzak < 1 || gaz().depo < 5 ? 'disabled' : ''}>Erzaktan yemek hazırla (+40 tokluk)</button>
+        <button class="evB" onclick="evYemek('taze')" style="width:100%" ${sb < 2 || gaz().depo < 5 ? 'disabled' : ''}>Taze yemek hazırla (2 sebze → +65 tokluk, +10 enerji)</button>
+        <div class="sub" style="margin-top:8px;color:${gaz().depo < 5 ? '#fca5a5' : '#b9b4f5'}">${gaz().depo < 5 ? 'Gaz yok. Karanlık suda metan topla.' : 'Gaz: %' + Math.round(gaz().depo) + ' • yemek %5 harcar.'}</div></div>`);
     } else if (k === 'lamba') {
       const g = gaz(), d = e.dolap, eks = Object.entries(GAZ_BEDEL).filter(([q, n]) => (d[q] || 0) < n).map(([q, n]) => `${q} ${n - (d[q] || 0)}`);
       sheet(`<div class="evK"><b>Gaz lambası</b><div class="sub" style="margin:4px 0 2px;color:#b9b4f5">Depo: <b style="color:${g.depo < 20 ? '#fca5a5' : '#fde68a'}">%${Math.round(g.depo)}</b> • Bileşke: C 2 · H 3 · O 1</div><div class="sub" style="margin-bottom:8px;color:${eks.length ? '#fca5a5' : '#86efac'}">${eks.length ? 'Eksik: ' + eks.join(', ') + '.' : 'Dolapta yeterli bileşke var.'}</div><button class="evB" onclick="evGazDoldur()" style="width:100%" ${g.depo >= 99 ? 'disabled' : ''}>Depoyu Doldur</button></div>`);
@@ -363,9 +363,9 @@
   };
   window.evGazDoldur = () => { if (!A) return; const e = E(), g = gaz(), d = e.dolap; if (g.depo >= 99) return toastGoster('Depo zaten dolu', 'sky'); const eks = Object.entries(GAZ_BEDEL).filter(([q, n]) => (d[q] || 0) < n).map(([q, n]) => `${q} ${n - (d[q] || 0)}`); if (eks.length) { panel('lamba'); return toastGoster('Eksik: ' + eks.join(', '), 'amber'); } Object.entries(GAZ_BEDEL).forEach(([q, n]) => { d[q] -= n; }); g.depo = 100; A.alevT = performance.now(); try { v3Yaz(); muzikMotoru.efektCal('saf'); } catch (er) { hataKaydi(er, 'ev-gaz'); } toastGoster('Lamba doldu', 'emerald'); panel('lamba'); };
   window.evYemek = tur => {
-    const e = E(); if (tur === 'erzak') { if (e.erzak < 1) return; e.erzak--; e.tokluk = cl(e.tokluk + 40, 0, 100); }
+    const e = E(); if (gaz().depo < 5) return toastGoster('Gaz yok. Karanlık suda metan topla.', 'amber'); if (tur === 'erzak') { if (e.erzak < 1) return; e.erzak--; e.tokluk = cl(e.tokluk + 40, 0, 100); }
     else { const ids = Object.keys(e.sebze).filter(k => e.sebze[k] > 0); let al = 2; if (topla(e.sebze) < 2) return; ids.forEach(k => { while (al > 0 && e.sebze[k] > 0) { e.sebze[k]--; al--; } }); e.tokluk = cl(e.tokluk + 65, 0, 100); e.enerji = cl(e.enerji + 10, 0, 100); }
-    saatEkle(30); v3Yaz(); A.pisir = true; try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'ev-ses'); } setTimeout(() => { if (A) { A.pisir = false; panel('mutfak'); toastGoster(e.erzak <= 2 && tur === 'erzak' ? 'Afiyet olsun. Erzak azalıyor…' : 'Afiyet olsun', 'emerald'); } }, 1800); sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Yemek hazırlanıyor…</div>');
+    gaz().depo = Math.max(0, gaz().depo - 5); saatEkle(30); v3Yaz(); A.pisir = true; try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'ev-ses'); } setTimeout(() => { if (A) { A.pisir = false; panel('mutfak'); toastGoster(e.erzak <= 2 && tur === 'erzak' ? 'Afiyet olsun. Erzak azalıyor…' : 'Afiyet olsun', 'emerald'); } }, 1800); sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Yemek hazırlanıyor…</div>');
   };
   window.evEsya = () => { try { K.esyaAc(); } catch (x) { hataKaydi(x, 'ev-esya'); } };
 

@@ -145,15 +145,17 @@
         <button id="suCik" aria-label="${t('Yüzeye çık', 'Surface')}" style="pointer-events:auto;min-width:46px;min-height:46px;border-radius:23px;border:1.5px solid rgba(94,234,212,.7);background:rgba(4,12,24,.8);color:#bff7e8;font:800 18px Figtree">✕</button>
         <div style="flex:1;text-align:center"><b id="suDer" style="color:#e0f2fe;font:800 20px Figtree;text-shadow:0 2px 6px #000">0 m</b></div>
         <div id="suSay" style="min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid rgba(255,255,255,.25);background:rgba(4,12,24,.8);color:#e0f2fe;font:800 13px Figtree;display:flex;align-items:center">🐙 0/${TUR.length}</div></div>
-      <div style="position:absolute;left:12px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;pointer-events:none"><span style="font-size:17px">🫧</span><div style="width:110px;height:10px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden"><i id="suHava" style="display:block;height:100%;width:100%;background:#5eead4"></i></div><b id="suCam" style="color:#e0f2fe;font:800 13px Figtree">🧪 0</b></div>
+      <div style="position:absolute;left:12px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;pointer-events:none"><span style="font-size:17px">🫧</span><div style="width:110px;height:10px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden"><i id="suHava" style="display:block;height:100%;width:100%;background:#5eead4"></i></div><b id="suCam" style="color:#e0f2fe;font:800 13px Figtree">🧪 0</b><b id="suGaz" style="color:#fde68a;font:800 13px Figtree">⛽ %0</b></div>
       <div id="suMsj" style="position:absolute;left:14px;right:14px;bottom:max(44px,calc(env(safe-area-inset-bottom) + 30px));text-align:center;pointer-events:none;opacity:0;transition:opacity .3s"><span style="display:inline-block;max-width:100%;padding:8px 14px;border-radius:16px;background:rgba(4,12,24,.85);border:1px solid rgba(94,234,212,.5);color:#e0f2fe;font:700 14px/1.35 Figtree"></span></div>`;
     document.body.appendChild(el);
     const cv = el.querySelector('#suCv'), W0 = window.v3 && v3.zirve, bolum = (oyunDurumu && oyunDurumu.bolumNo) || 1;
-    const D = { el, cv, T: 0, son: performance.now(), x: 700, y: SURF + 14, vx: 0, vy: 0, dir: 1, hava: 100, tut: null, cam: { x: 0, y: -60 }, kb: [], par: [], kan: [], tup: [], uc: [], flora: [], kaya: [], kar: [], zorla: false, msj: 0, dc: document.createElement('canvas'), bolum };
+    const D = { el, cv, T: 0, son: performance.now(), x: 700, y: SURF + 14, vx: 0, vy: 0, dir: 1, hava: 100, tut: null, cam: { x: 0, y: -60 }, kb: [], par: [], kan: [], tup: [], uc: [], flora: [], kaya: [], kar: [], vent: [], zorla: false, msj: 0, dc: document.createElement('canvas'), bolum };
     /* canlılar */
     TUR.forEach((a, i) => { const n = a[0] === 'ucayak' ? 2 : (a[0] === 'dev' ? 1 : 2); for (let k = 0; k < n; k++) { const hx = 160 + r() * (WW - 320), hy = a[0] === 'ucayak' ? 0 : a[3] + r() * (a[4] - a[3]); D.kan.push({ k: a[0], i, hx, hy, x: hx, y: hy, A: 50 + r() * 80, B: 20 + r() * 40, sp: .12 + r() * .12, sp2: .2 + r() * .2, ph: r() * 6.28, dir: 1, px: 0, py: 0, vis: 0, s: a[5], rad: a[6], lx: 0, ly: 0 }); } });
     /* element tüpleri: her dalışta 2; her 3. bölümde 6 (bol) */
     const nt = bolum % 3 === 0 ? 6 : 2; for (let k = 0; k < nt; k++) { const x0 = 180 + r() * (WW - 360); D.tup.push({ x: x0, y: 500 + r() * (Math.min(2400, fl(x0) - 120) - 500), el: EL6[Math.floor(r() * 6)], ph: r() * 6, al: false }); }
+    /* metan bacaları: dipte kabarcık sütunu; içinden geçince ev gaz deposu +%25 */
+    for (let k = 0; k < 5; k++) { const vx = 220 + r() * (WW - 440); D.vent.push({ x: vx, y: fl(vx) + 2, ph: r() * 6, p: 0, al: false }); }
     /* günlük sandık */
     { const sx = 300 + r() * (WW - 600); D.sandik = { x: sx, y: fl(sx) - 16, ac: S0.sandik === gn, a: 0 }; }
     for (let k = 0; k < 90; k++) { const x0 = r() * WW; D.flora.push({ x: x0, h: 24 + r() * 60, ph: r() * 6, c: [`rgba(110,255,200,A)`, `rgba(255,130,190,A)`, `rgba(130,170,255,A)`, `rgba(255,210,120,A)`][Math.floor(r() * 4)], e: r() }); }
@@ -214,6 +216,9 @@
     });
     /* tüp toplama + sandık */
     D.tup.forEach(q => { if (!q.al && Math.hypot(D.x - q.x, D.y - (q.y + Math.sin(T * 1.5 + q.ph) * 5)) < 36) { q.al = true; odulElement(D, q.el, 1); D.msjGoster(`🧪 +1 <b>${q.el}</b>`, 1800); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (e) { } D.el.querySelector('#suCam').textContent = '🧪 ' + D.tup.filter(u => u.al).length; } });
+    D.vent.forEach(v => { if (v.al) return; const ic = Math.abs(D.x - v.x) < 55 && D.y < v.y - 6 && D.y > v.y - 190; v.p = ic ? v.p + dt / .9 : Math.max(0, v.p - dt);
+      if (v.p >= 1) { const g = window.__evIc && __evIc.gaz && __evIc.gaz(); if (!g) { v.p = 0; return; } if (g.depo >= 99) { v.p = 0; D.msjGoster(t('Gaz deposu dolu.', 'Gas tank is full.'), 2200); return; } g.depo = Math.min(100, g.depo + 25); v.al = true; try { v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (e) { } D.msjGoster(`⛽ ${t('Metan toplandı: +%25 gaz', 'Methane collected: +25% gas')}`, 2600); } });
+    { const g = window.__evIc && __evIc.gaz && __evIc.gaz(), e = D.el.querySelector('#suGaz'); if (e && g) e.textContent = '⛽ %' + Math.round(g.depo); }
     { const s = D.sandik; if (!s.ac && Math.hypot(D.x - s.x, D.y - s.y) < 60) { s.ac = true; s.a = T; const S0 = SU(); S0.sandik = gunNo(); const g = []; for (let k = 0; k < 3; k++) g.push(EL6[Math.floor(Math.random() * 6)]); g.forEach(e => odulElement(D, e, 1)); oyunDurumu.altin += 20; try { hudYenile(); v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret([30, 40, 30]); } catch (e) { }
       g.forEach((e, k) => D.uc.push({ x: s.x + (k - 1) * 14, y: s.y - 20, el: e, t0: T + k * .15 })); D.msjGoster(`🧰 ${t('Derin Sandık açıldı', 'Deep Chest opened')}: <b>${g.join(' ')}</b> +20 ${t('altın', 'gold')}`, 3800); } }
     /* --- çizim: su --- */
@@ -229,6 +234,7 @@
     /* deniz karı */
     x.fillStyle = 'rgba(200,230,255,.35)'; D.kar.forEach(p => { const X = ((p.x - cx * (.7 + p.s * .15) + Math.sin(T * .4 + p.p) * 10) % WW + WW) % WW, Y = sy(p.y + Math.sin(T * .3 + p.p) * 10); if (X < W && Y > 0 && Y < H) x.fillRect(X, Y, p.s, p.s); });
     /* sandık + tüpler + canlılar (gövde) */
+    D.vent.forEach(v => bacaCiz(x, D, sx(v.x), sy(v.y), v, T, 0));
     sandikCiz(x, D, sx(D.sandik.x), sy(D.sandik.y), T, 0);
     D.tup.forEach(q => { if (!q.al) tupCiz(x, sx(q.x), sy(q.y + Math.sin(T * 1.5 + q.ph) * 5), q.el, T, 0); });
     const gorunur = c => { const X = sx(c.x), Y = sy(c.y); return X > -260 && X < W + 260 && Y > -200 && Y < H + 200; };
@@ -244,6 +250,7 @@
     /* --- ışık katmanı (karanlıkta da parlar) --- */
     x.save(); x.globalCompositeOperation = 'lighter';
     D.flora.forEach(f => { if (f._X === undefined || f._X < -30 || f._X > W + 30 || f._Y < -30 || f._Y > H + 30) return; glow(x, f._X, f._Y, 11 + f.e * 6, f.c, .5 + .35 * Math.sin(T * 2 + f.ph)); });
+    D.vent.forEach(v => bacaCiz(x, D, sx(v.x), sy(v.y), v, T, 1));
     sandikCiz(x, D, sx(D.sandik.x), sy(D.sandik.y), T, 1);
     D.tup.forEach(q => { if (!q.al) tupCiz(x, sx(q.x), sy(q.y + Math.sin(T * 1.5 + q.ph) * 5), q.el, T, 1); });
     kanDraw(1);
@@ -255,6 +262,12 @@
     const vg = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); x.fillStyle = vg; x.fillRect(0, 0, W, H);
   }
 
+  function bacaCiz(x, D, X, Y, v, T, P) {
+    if (X < -90 || X > 1e4 || Y < -260 || Y > 1e4) return; const on = !v.al;
+    if (!P) { const g = x.createLinearGradient(X - 16, 0, X + 16, 0); g.addColorStop(0, '#2a2236'); g.addColorStop(.5, '#4a3d5c'); g.addColorStop(1, '#17111f'); x.fillStyle = g; x.beginPath(); x.moveTo(X - 20, Y + 6); x.lineTo(X - 9, Y - 12); x.lineTo(X + 9, Y - 12); x.lineTo(X + 20, Y + 6); x.closePath(); x.fill(); x.fillStyle = on ? '#fcd34d' : '#3a3046'; x.fillRect(X - 5, Y - 12, 10, 2.4);
+      if (on) for (let k = 0; k < 14; k++) { const u = ((T * .35 + k / 14 + v.ph) % 1), by = Y - 14 - u * 170, bx = X + Math.sin(T * 2 + k * 1.7) * (6 + u * 14), r = 1.6 + (k % 4) * .9; x.strokeStyle = `rgba(255,236,170,${.75 * (1 - u * .7)})`; x.lineWidth = 1; x.beginPath(); x.arc(bx, by, r, 0, 7); x.stroke(); x.fillStyle = `rgba(255,246,200,${.12 * (1 - u)})`; x.fill(); } return; }
+    if (on) { glow(x, X, Y - 10, 34, 'rgba(255,214,110,A)', .45 + .15 * Math.sin(T * 3 + v.ph)); glow(x, X, Y - 90, 60, 'rgba(255,225,140,A)', .09); if (v.p > 0) { x.strokeStyle = '#fde68a'; x.lineWidth = 3; x.beginPath(); x.arc(X, Y - 200, 14, -Math.PI / 2, -Math.PI / 2 + v.p * 6.283); x.stroke(); } }
+  }
   function tupCiz(x, X, Y, el, T, P) {
     if (X < -40 || X > 1e4) return; const c = ELC[el];
     if (P) { glow(x, X, Y, 24, c.length === 7 ? `rgba(${parseInt(c.slice(1, 3), 16)},${parseInt(c.slice(3, 5), 16)},${parseInt(c.slice(5, 7), 16)},A)` : 'rgba(255,255,255,A)', .5 + .25 * Math.sin(T * 3 + X)); return; }
