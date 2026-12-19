@@ -316,18 +316,19 @@
         if (oyunDurumu.kirmiziAlarm || oyunDurumu.sera >= 65) {
           tahtaCerceve.classList.add('cerceve-tehlike');
           kasaEl.classList.add('kirmizi-alarm-ekran');
-          seraMetin.textContent = 'Tehlike!';
+          seraMetin.textContent = `${window.dilAl && dilAl() === 'en' ? 'Danger!' : 'Tehlike!'} %${Math.max(0, Math.round(100 - oyunDurumu.sera))}`;
           seraMetin.style.color = 'var(--neb)';
         } else if (oyunDurumu.sera >= 35) {
           tahtaCerceve.classList.add('cerceve-uyari');
-          seraMetin.textContent = `Dengesiz %${Math.round(oyunDurumu.sera)}`;
+          seraMetin.textContent = `${window.dilAl && dilAl() === 'en' ? 'Unstable' : 'Dengesiz'} %${Math.round(100 - oyunDurumu.sera)}`;
           seraMetin.style.color = 'var(--sun)';
         } else {
           tahtaCerceve.classList.add('cerceve-guvenli');
-          seraMetin.textContent = 'Güvenli';
+          seraMetin.textContent = `${window.dilAl && dilAl() === 'en' ? 'Safe' : 'Güvenli'} %${Math.round(100 - oyunDurumu.sera)}`;
           seraMetin.style.color = 'var(--ion)';
         }
 
+        { const sb = document.querySelector('.sera-bar'); if (sb) sb.classList.toggle('sera-kritik', oyunDurumu.sera >= 70); }
         const kalkanYazi = document.getElementById('txtKalkan');
         if (oyunDurumu.kalkanAktif) {
           kalkanYazi.textContent = 'Kalkan KURULU';
@@ -406,3 +407,17 @@
         }
       } catch (e) { hataKaydi(e); }
     }
+
+/* Sera dengesi: yabancı madde uyarısı (kırmızı çentik + sarsıntı + kısa etiket) */
+(function () {
+  document.head.insertAdjacentHTML('beforeend', '<style>.sera-bar.sera-sars{animation:seraSars .4s}@keyframes seraSars{0%,100%{transform:none}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}.sera-bar.sera-kritik{animation:seraKrit .8s infinite}@keyframes seraKrit{50%{box-shadow:0 0 10px 2px rgba(248,113,113,.85)}}.sera-bar .sera-iz{position:absolute;top:0;bottom:0;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;pointer-events:none;animation:seraIz 1.3s forwards}@keyframes seraIz{0%,40%{opacity:1}100%{opacity:0}}.sera-et{position:absolute;right:0;top:-16px;font:800 12px Figtree,system-ui;color:#fecaca;text-shadow:0 1px 4px #000;pointer-events:none;animation:seraEt 1.5s forwards}@keyframes seraEt{0%{opacity:0;transform:translateY(6px)}15%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}</style>');
+  window.seraBozuldu = function (d) {
+    try {
+      const sb = document.querySelector('.sera-bar'); if (!sb || d < 1) return;
+      const yeni = Math.min(100, Math.max(0, oyunDurumu.sera)), iz = document.createElement('div'); iz.className = 'sera-iz'; iz.style.left = Math.max(0, yeni - d) + '%'; iz.style.width = Math.max(2, d) + '%'; sb.appendChild(iz); setTimeout(() => iz.remove(), 1400);
+      sb.classList.remove('sera-sars'); void sb.offsetWidth; sb.classList.add('sera-sars');
+      const kap = sb.parentElement; kap.style.position = 'relative'; const et = document.createElement('div'); et.className = 'sera-et'; et.textContent = `−%${d} ${window.dilAl && dilAl() === 'en' ? 'Foreign matter' : 'Yabancı madde'}`; kap.appendChild(et); setTimeout(() => et.remove(), 1600);
+      muzikMotoru.titret([30, 30, 30]);
+    } catch (e) { hataKaydi(e); }
+  };
+})();

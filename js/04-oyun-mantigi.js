@@ -250,7 +250,7 @@
         if (yabanciElementler.length > 0) {
           const yabanciAdet = yabanciElementler.reduce((acc, el) => acc + (sayim[el] || 0), 0);
           oyunDurumu.farkliPatlamaSayisi += yabanciElementler.length;
-          oyunDurumu.sera = Math.min(100, oyunDurumu.sera + yabanciAdet * ZORLUK.sera.yabanciBasina);
+          { const s0 = oyunDurumu.sera; oyunDurumu.sera = Math.min(100, oyunDurumu.sera + yabanciAdet * ZORLUK.sera.yabanciBasina); if (window.seraBozuldu) seraBozuldu(Math.round(oyunDurumu.sera - s0)); }
 
           muzikMotoru.efektCal('alarm');
           muzikMotoru.titret([25, 20]);
