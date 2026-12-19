@@ -115,6 +115,7 @@
       oyunDurumu.gezegenIdx = (oyunDurumu.gezegenIdx + 1) % GEZEGENLER.length;
       gezegenSecimYap(oyunDurumu.gezegenIdx);
       ayarlariYaz(muzikMotoru.ayarlar);
+      if (window.gezegenGecisMi && gezegenGecisMi(oyunDurumu.bolumNo) && !window.__duel && !window.__gecisAtla) return gezegenGecisSinema(oyunuHemenBaslat);
       oyunuHemenBaslat();
     }
 
