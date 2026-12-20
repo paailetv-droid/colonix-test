@@ -50,7 +50,7 @@ Object.assign(DIL_EN.tam, {
   'Havuç': 'Carrot', 'Marul': 'Lettuce', 'Domates': 'Tomato', 'Mısır': 'Corn', 'Patates': 'Potato', 'Kabak': 'Pumpkin',
   'Havuç tohumu': 'Carrot seed', 'Marul tohumu': 'Lettuce seed', 'Domates tohumu': 'Tomato seed', 'Mısır tohumu': 'Corn seed', 'Patates tohumu': 'Potato seed', 'Kabak tohumu': 'Pumpkin seed',
   'Erzaktan yemek (+40 tokluk)': 'Cook from supplies (+40 fullness)', 'Haşlanmış havuç': 'Boiled carrot', 'Salata': 'Salad', 'Közlenmiş mısır': 'Roasted corn', 'Sebze çorbası': 'Vegetable soup', 'Kabak tatlısı': 'Pumpkin dessert', 'Güveç': 'Stew',
-  'Her sebze 2 + 2 element ister ve 2 tohum verir.': 'Each vegetable needs 2 + 2 elements and gives 2 seeds.', 'Bileşim tezgâhı': 'Compound bench', 'Serbest bileşim': 'Compound bench'
+  'Her sebze 1 + 1 element ister ve 2 tohum verir.': 'Each vegetable needs 1 + 1 elements and gives 2 seeds.', 'Bileşim tezgâhı': 'Compound bench', 'Serbest bileşim': 'Compound bench'
 });
 DIL_EN.kalip.push([/^(.+): (.+) → \+(\d+)$/, '$1: $2 → +$3'], [/^Bölüm (\d+)$/, 'Level $1'], [/^Sebze: (\d+) • Tuz: (\d+) • Şeker: (\d+)$/, 'Veg: $1 • Salt: $2 • Sugar: $3'], [/^Erzak: (\d+)\/(\d+) • Sebze: (\d+) • Tuz: (\d+) • Şeker: (\d+)$/, 'Supplies: $1/$2 • Veg: $3 • Salt: $4 • Sugar: $5']);
 /* EN: pişirme, masa, yeme */
@@ -72,3 +72,6 @@ Object.assign(DIL_EN.tam, { '🌱 Tohum üretebilirsin': '🌱 You can make seed
 
 DIL_EN.kalip.push([/^🌱 (.+) tohumu hazır!$/, '🌱 $1 seed ready!']);
 Object.assign(DIL_EN.tam, { 'Tohum ekle • Yapı kur': 'Plant seed • Build', '🌱 Tohum ekmeye git': '🌱 Go plant the seed', 'Yeni yapı kur': 'Build something new' });
+
+DIL_EN.kalip.push([/^🌱 (.+) tohumu üretilebilir$/, '🌱 $1 seed can be made']);
+Object.assign(DIL_EN.tam, { '🧪 Laboratuvara git': '🧪 Go to the lab' });

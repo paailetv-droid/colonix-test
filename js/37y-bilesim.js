@@ -54,5 +54,7 @@
   });
   /* Dolapta (açık) bir TOHUM tarifine yetecek element var mı? Bölüm sonu bannerı bunu söyler. */
   window.bilTohumHazir = ek => { try { const e = E(), pg = ek ? (oyunDurumu.ilerleme || {}) : {}, say = q => (e.dolap[q] || 0) + (pg[q] || 0); return Object.entries(TARIF).filter(([k, T]) => T.tohum && (window.__kademeHepsi || bolum() >= kilit(T)) && k.split('+').every(q => say(q) >= (T.mal || ADET))).map(([k, T]) => ({ k, ad: ad(T) })); } catch (x) { return []; } };
+  /* Bölüm sonu bannerı: koloniyi aç → eve gir → laboratuvar paneli (sıra: ev laboratuvarı = TOHUM ÜRET, sonra sera = EK) */
+  window.bilLabaGit = () => { try { kolonAc(); setTimeout(() => { try { const K = window.__kolIc, g = K.GZ(K.S().cur), i = g.plots.findIndex(q => q && q.t === 'ev' && q.born); if (i >= 0 && window.evIcAc) { evIcAc(i); setTimeout(() => { try { window.git && git('lab'); } catch (x) { hataKaydi(x, 'bil-laba'); } }, 700); } } catch (x) { hataKaydi(x, 'bil-laba'); } }, 500); } catch (x) { hataKaydi(x, 'bil-laba'); } };
   window.__bil = { TARIF, SEL };
 })();

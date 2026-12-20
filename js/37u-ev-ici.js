@@ -17,7 +17,7 @@
     patates: { ad: 'Patates tohumu', sebze: 'Patates', mal: ['O', 'P'], bolum: 20, tok: 30, not: 'Oksijen ve fosfor: çorbanın temeli.' },
     kabak: { ad: 'Kabak tohumu', sebze: 'Kabak', mal: ['H', 'P'], bolum: 30, tok: 35, not: 'Hidrojen ve fosfor: tatlı ve altın.' }
   };
-  const TARIF_ADET = 2; // her elementten gereken miktar
+  const TARIF_ADET = 1; // her elementten gereken miktar
   const ESKI_ID = { yaprak: 'filiz', temel: 'filiz', domates: 'golet', biber: 'isik', havuc: 'isik' };
   const C = ZORLUK.ciftlik; Object.keys(TOHUM).forEach(k => { TOHUM[k].dk = C.bitki[k].dk; TOHUM[k].n = C.bitki[k].n || 3; TOHUM[k].altin = C.bitki[k].altin; });
   const SIRA = Object.keys(TOHUM), ERZAK_BASLA = 6;
