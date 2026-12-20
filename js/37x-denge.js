@@ -35,8 +35,8 @@
       const e = ev(); if (!e) return { taraf: null, metin: '' };
       const g = window.gazDurum ? gazDurum() : { pct: 100, seviye: 'normal' };
       if (g.seviye !== 'normal') return { taraf: 'koloni', metin: t(`Gaz %${g.pct}: gölette metan dalışı.`, `Gas ${g.pct}%: methane dive in the pond.`) };
-      const tam = Object.values(e.dolap || {}).some(n => n >= kap());
-      if (tam) return { taraf: 'koloni', metin: t('Element dolabı dolu: elementleri kullan.', 'Element locker is full: use your elements.') };
+      const tamS = Object.keys(e.dolap || {}).find(k => (e.dolap[k] || 0) >= kap()), tam = !!tamS;
+      if (tam) return { taraf: 'koloni', metin: t(`${tamS} dolu (${kap()}): kullan.`, `${tamS} full (${kap()}): use it.`) };
       if ((e.enerji || 0) < 25 && !(e.icecek === gunNo())) return { taraf: 'koloni', metin: t('Enerji düşük: laboratuvarda içecek hazırla.', 'Low energy: brew a drink in the lab.') };
       if (verim() < 1) return { taraf: 'tetris', metin: t(`Tetris bekleniyor: bugün ${DG().satir}/${HEDEF} satır.`, `Tetris needed: ${DG().satir}/${HEDEF} lines today.`) };
       return { taraf: null, metin: '' };
@@ -55,7 +55,9 @@
     try {
       donemKontrol(); const d = dengeDurum(), b = document.getElementById('kolBant'), ip = document.getElementById('kolIp'), k = document.getElementById('kolKart');
       if (b) { if (d.taraf) b.dataset.dg = d.taraf; else delete b.dataset.dg; }
-      if (ip && d.metin && /^(Koloni Tetris ile yaşar|Kaynak yeterli|Sıradaki yapı|Tüm arsalar dolu)/.test(ip.textContent)) ip.textContent = d.metin;
+      if (ip) { const bayat = ip.dataset.dgM && ip.textContent === ip.dataset.dgM;
+        if (d.metin && (bayat || /^(Koloni Tetris ile yaşar|Kaynak yeterli|Sıradaki yapı|Tüm arsalar dolu|Koloni güçlendi)/.test(ip.textContent))) { ip.textContent = d.metin; ip.dataset.dgM = d.metin; }
+        else if (!d.metin && bayat) { ip.textContent = t('Koloni Tetris ile yaşar.', 'The colony lives on Tetris.'); delete ip.dataset.dgM; } }
       if (k) { if (d.taraf) { k.dataset.dg = d.taraf; if (!k.querySelector('.kk-nokta')) k.insertAdjacentHTML('beforeend', '<i class="kk-nokta"></i>'); const al = k.querySelector('.kk-alt'); if (al && d.metin && /^(Koloni Tetris ile yaşar|Bir ziyaretçi|Koloni Tetris bekliyor|)$/.test(al.textContent.trim()) ) al.textContent = d.metin; } else delete k.dataset.dg; }
     } catch (e) { hataKaydi(e, 'denge-tazele'); }
   };
