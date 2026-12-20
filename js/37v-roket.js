@@ -25,7 +25,7 @@
 
   /* ================= DIŞ SAHNE ================= */
   const F = { x: 0, y: 0 }; // roketin dünya konumu (her karede evin yanına göre)
-  function konum() { const b = bil(); if (!b.ev || !b.evPos) return null; return { x: b.evPos.x + 138, y: b.evPos.y + 8 }; }
+  function konum() { const b = bil(); if (!b.ev || !b.evPos) return null; return { x: b.evPos.x + 30, y: b.evPos.y - 64 }; }
   function govde(g) {
     const W = 23; g.lineCap = 'round';
     // arka bacaklar + dişli teleskopik destekler

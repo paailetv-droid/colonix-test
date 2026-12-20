@@ -626,7 +626,7 @@
   window.kolonKur = function (t, pi) {
     const st = S(), gez = GZ(st.cur), y = YAPI[t], c = sayi(t), mal = maliyet(t, c);
     let i = -1, md = 1e9; const ie = t === 'bahce' ? gez.plots.findIndex(q => q && q.t === 'ev') : -1;
-    if (ie >= 0) { gez.plots.forEach((p, k) => { if (!p && plotAcikMi(k)) { const dd = Math.hypot(POS[k].x - POS[ie].x, (POS[k].y - POS[ie].y) * 2); if (dd < md) { md = dd; i = k; } } }); if (i >= 0 && pi != null && i !== pi) toastGoster('⚡ Evin yanına kuruldu', 'emerald'); }
+    if (ie >= 0) { gez.plots.forEach((p, k) => { if (!p && plotAcikMi(k)) { const dd = Math.hypot(POS[k].x - POS[ie].x, (POS[k].y - POS[ie].y) * 2) + (POS[k].x > POS[ie].x ? 0 : 600); if (dd < md) { md = dd; i = k; } } }); if (i >= 0 && pi != null && i !== pi) toastGoster('⚡ Evin yanına kuruldu', 'emerald'); }
     else if (pi != null && !gez.plots[pi]) i = pi; else gez.plots.forEach((p, k) => { if (!p) { const dd = Math.abs(POS[k].x - av.x); if (dd < md) { md = dd; i = k; } } });
     if (turDolu(t)) return toastGoster(`${y.ad}: bu gezegende zaten var. Yükseltmeyi dene.`, 'amber');
     if (i < 0) return toastGoster('Tüm arsalar dolu', 'amber');
