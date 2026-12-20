@@ -8,7 +8,7 @@
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
   const $ = id => document.getElementById(id);
-  const AD = { koloni: ['Koloni', 'Colony'], yapi_ev: ['Ev', 'House'], yapi_bahce: ['Rüzgâr türbini', 'Wind turbine'], gunluk: ['Günün Meydan Okuması', 'Daily Challenge'], sir: ['Bugünün Sırrı', "Today's Secret"], yapi_panel: ['Güneş paneli', 'Solar panel'], kolonim: ['Bayrak ve fotoğraf', 'Flag and photo'], mekik: ['Mekik ziyareti', 'Shuttle visits'], stil: ['Stil', 'Style'], arsiv: ['Su altı arşivi', 'Undersea archive'], etkinlik: ['Gökyüzü etkinliği', 'Sky events'], yapi_kule: ['Su kulesi', 'Water tower'], yapi_sera: ['Sera', 'Greenhouse'], teleskop: ['Teleskop', 'Telescope'] };
+  const AD = { dus: ['Duşakabin', 'Shower'], koloni: ['Koloni', 'Colony'], yapi_ev: ['Ev', 'House'], yapi_bahce: ['Rüzgâr türbini', 'Wind turbine'], gunluk: ['Günün Meydan Okuması', 'Daily Challenge'], sir: ['Bugünün Sırrı', "Today's Secret"], yapi_panel: ['Güneş paneli', 'Solar panel'], kolonim: ['Bayrak ve fotoğraf', 'Flag and photo'], mekik: ['Mekik ziyareti', 'Shuttle visits'], stil: ['Stil', 'Style'], arsiv: ['Su altı arşivi', 'Undersea archive'], etkinlik: ['Gökyüzü etkinliği', 'Sky events'], yapi_kule: ['Su kulesi', 'Water tower'], yapi_sera: ['Sera', 'Greenhouse'], teleskop: ['Teleskop', 'Telescope'] };
   const ad = k => t(AD[k][0], AD[k][1]);
   const zirve = () => v3.zirve || 0;
   const acik = k => kilitAcik(k);
