@@ -122,11 +122,8 @@
   kasa.insertAdjacentHTML('beforeend', `<div id="rkIc" data-noemoji="1"><div class="rkUst"><button type="button" id="rkCik" aria-label="Dışarı çık">‹ ${t('Dışarı Çık', 'Exit')}</button><div><b>ÖNCÜ-1</b><small>${t('KOKPİT • KONTROL GÜVERTESİ', 'COCKPIT • CONTROL DECK')}</small></div></div><div class="rkSahne" id="rkSahne"><canvas id="rkCan" width="${W * 2}" height="${H * 2}"></canvas></div><div class="rkAl" id="rkAl"></div><div class="rkMd" id="rkMd"></div></div>`);
   let A = null;
   const ST = {
-    tup: { x: 0, y: 62, w: 66, h: 232, ax: 96, ay: 404, ad: ['Element tüpleri', 'Element tubes'] },
-    reak: { x: 68, y: 212, w: 252, h: 76, ax: 195, ay: 412, ad: ['Element reaktörü', 'Element reactor'] },
     tara: { x: 150, y: 296, w: 92, h: 84, ax: 195, ay: 404, ad: ['Pilot koltuğu', 'Pilot seat'] },
     iletisim: { x: 330, y: 62, w: 60, h: 144, ax: 300, ay: 396, ad: ['İletişim paneli', 'Comms panel'] },
-    donus: { x: 322, y: 212, w: 68, h: 186, ax: 296, ay: 420, ad: ['Element dönüştürücü', 'Element converter'] },
     cikis: { x: 0, y: 300, w: 66, h: 150, ax: 92, ay: 420, ad: ['Çıkış kapağı', 'Exit hatch'] }
   };
   const kisit = (px, py) => ({ x: cl(px, 74, 318), y: cl(py, 384, 446) });
@@ -214,9 +211,8 @@
       const a = ts / 1400; g.fillStyle = '#fff'; g.beginPath(); g.arc(w / 2 + 6 + Math.cos(a) * 30 * Math.cos(-.35) - Math.sin(a) * 12 * Math.sin(-.35), h / 2 + 8 + Math.cos(a) * 30 * Math.sin(-.35) + Math.sin(a) * 12 * Math.cos(-.35), 2, 0, 7); g.fill();
       g.fillStyle = '#94a3b8'; g.fillText('412 km  •  12.4°', 5, h - 4);
     });
-    ekran(x, 156, 230, 78, 56, ts, (g, w, h) => { // TETRİS ELEMENT REAKTÖRÜ
-      g.fillStyle = '#fbbf24'; g.font = '700 6px ui-monospace,Menlo,monospace'; g.textAlign = 'left'; g.fillText(t('TETRİS ELEMENT', 'TETRIS ELEMENT'), 4, 7); g.fillText(t('REAKTÖRÜ', 'REACTOR'), 4, 13.5); const D = dolap();
-      EL6.forEach((s, i) => { const y = 16 + i * 6.6, f = cl((D[s] || 0) / 20, 0, 1); g.fillStyle = ELR[s]; g.font = '800 6px ui-monospace,Menlo,monospace'; g.fillText(s, 4, y + 5); g.fillStyle = 'rgba(255,255,255,.09)'; g.fillRect(13, y, 46, 5); g.fillStyle = ELR[s]; g.fillRect(13, y, 46 * f, 5); g.fillStyle = '#cbd5e1'; g.fillText(String(D[s] || 0), 62, y + 5); });
+    ekran(x, 156, 230, 78, 56, ts, (g, w, h) => { // yakıt / yörünge durumu (element yok)
+      g.fillStyle = '#fbbf24'; g.font = '700 6px ui-monospace,Menlo,monospace'; g.textAlign = 'left'; g.fillText(t('YÖRÜNGE', 'ORBIT'), 4, 7); g.fillText(t('KİLİDİ', 'LOCK'), 4, 13.5); g.fillStyle = '#34d399'; g.fillRect(4, 22, 70 * (.7 + .1 * Math.sin(ts / 900)), 5); g.strokeStyle = 'rgba(255,255,255,.2)'; g.strokeRect(4, 22, 70, 5); g.fillStyle = '#cbd5e1'; g.fillText(t('Hazır', 'Ready'), 4, 40);
     });
     ekran(x, 242, 236, 74, 50, ts, (g, w, h) => { // radar + sistem
       g.fillStyle = '#34d399'; g.font = MONO; g.textAlign = 'left'; g.fillText(t('SİSTEM SAĞLAM', 'SYSTEM NOMINAL'), 5, 10); const cx = 20, cy = 28, r = 12;
@@ -245,16 +241,6 @@
     x.fillStyle = '#0a0d12'; for (let i = 0; i < 5; i++) { x.fillRect(338, 116 + i * 3.4, 38, 1.6); } x.fillStyle = '#1f2937'; for (let i = 0; i < 5; i++) x.fillRect(338, 117.4 + i * 3.4, 38, .6);
     yuvarla(x, 343, 140, 30, 14, 3, '#0a0d12'); x.strokeStyle = '#374151'; x.lineWidth = 3; x.beginPath(); x.moveTo(344, 148); x.bezierCurveTo(330, 160, 350, 176, 340, 196); x.stroke(); yuvarla(x, 352, 148, 6, 30, 3, '#111827'); yuvarla(x, 349, 144, 12, 8, 3, '#1f2937'); yuvarla(x, 349, 174, 12, 7, 3, '#1f2937');
     const on = Math.floor(ts / 700) % 2; x.fillStyle = on ? '#34d399' : '#14532d'; x.beginPath(); x.arc(340, 128, 1.8, 0, 7); x.fill(); x.fillStyle = Math.floor(ts / 1300) % 2 ? '#fbbf24' : '#78350f'; x.beginPath(); x.arc(347, 128, 1.8, 0, 7); x.fill();
-    // element dönüştürücü (sağ duvar altı): cam hazneli makine
-    yuvarla(x, 326, 214, 62, 190, 8, lin(x, 326, 214, 388, 404, [[0, '#3a4352'], [.5, '#232a35'], [1, '#12161d']])); x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 1; rr(x, 326.5, 214.5, 61, 189, 8); x.stroke();
-    x.fillStyle = '#9fb0c6'; x.font = '800 6.2px ui-monospace,Menlo,monospace'; x.textAlign = 'center'; x.fillText(t('DÖNÜŞTÜRÜCÜ', 'CONVERTER'), 357, 226);
-    yuvarla(x, 334, 232, 46, 74, 10, '#04070b'); x.save(); rr(x, 336, 234, 42, 70, 8); x.clip(); const ph = ts / 900; x.fillStyle = rad(x, 357, 270, 2, 38, [[0, 'rgba(120,200,255,.55)'], [.5, 'rgba(80,120,255,.22)'], [1, 'rgba(40,40,120,0)']]); x.fillRect(336, 234, 42, 70);
-    for (let i = 0; i < 3; i++) { x.strokeStyle = ['rgba(125,211,252,.7)', 'rgba(251,191,36,.6)', 'rgba(244,114,182,.55)'][i]; x.lineWidth = 1.1; x.beginPath(); x.ellipse(357, 270, 14 + i * 4, 5 + i * 2, ph * (i % 2 ? -1 : 1) + i, 0, Math.PI * 1.3); x.stroke(); } x.fillStyle = '#e0f2fe'; x.beginPath(); x.arc(357, 270, 3 + Math.sin(ts / 300), 0, 7); x.fill(); x.restore();
-    x.fillStyle = lin(x, 334, 232, 380, 306, [[0, 'rgba(255,255,255,.3)'], [.3, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,.08)']]); rr(x, 334, 232, 46, 74, 10); x.fill(); x.strokeStyle = 'rgba(200,215,235,.45)'; x.lineWidth = 1; x.stroke();
-    ['#f87171', '#34d399', '#60a5fa'].forEach((c, i) => { x.fillStyle = (Math.floor(ts / 500) + i) % 3 ? c : c + '55'; x.beginPath(); x.arc(342 + i * 15, 318, 3, 0, 7); x.fill(); });
-    yuvarla(x, 334, 330, 46, 16, 3, '#05080c'); x.fillStyle = '#34d399'; x.font = '700 7px ui-monospace,Menlo,monospace'; x.fillText('3 → 1', 357, 342);
-    for (let i = 0; i < 3; i++) { yuvarla(x, 336 + i * 15, 356, 11, 22, 3, '#111827'); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(338 + i * 15, 358, 2, 18); }
-    yuvarla(x, 330, 392, 54, 8, 2, '#05080c');
   }
   function cizZemin(x, ts, gece) {
     // güverte zemini: perspektifli ızgara
@@ -302,7 +288,7 @@
   }
   function sahneCiz(x, ts) {
     const gece = karanlik(saat()), g = Math.round(gece * 100) / 100;
-    cizKabuk(x, ts, g); cizTup(x, ts); cizSag(x, ts); cizKonsol(x, ts, g); cizZemin(x, ts, g); cizKoltuk(x, ts); kullanici(x, ts); cizGunes(x, ts, g);
+    cizKabuk(x, ts, g); cizSag(x, ts); cizKonsol(x, ts, g); cizZemin(x, ts, g); cizKoltuk(x, ts); kullanici(x, ts); cizGunes(x, ts, g);
     if (A.tara > 0) { const u = 1 - A.tara / 3.2; x.save(); x.globalCompositeOperation = 'lighter'; x.strokeStyle = `rgba(94,234,212,${.6 * (1 - u)})`; x.lineWidth = 3; x.beginPath(); x.ellipse(195, 120, 20 + u * 150, 8 + u * 42, 0, 0, 7); x.stroke(); x.fillStyle = `rgba(94,234,212,${.12 * (1 - u)})`; x.fillRect(34, 10, 322, 205); x.restore(); }
     if (A.flas > 0) { x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = rad(x, 357, 270, 0, 80, [[0, `rgba(160,220,255,${.5 * A.flas})`], [1, 'rgba(160,220,255,0)']]); x.fillRect(280, 200, 110, 140); x.restore(); }
     // vinyet
@@ -317,7 +303,7 @@
   const yuru = (px, py, bitir) => { const h = kisit(px, py); A.yol = { x: h.x, y: h.y }; A.bitir = bitir || null; };
   function git(k) {
     if (!A || A.tara > 0) return; const r = ST[k]; G('rkMd').style.display = 'none'; A.modal = 0; if (k === 'iletisim') radyoHazir();
-    yuru(r.ax, r.ay, () => { A.av.dir = k === 'cikis' ? -1 : k === 'donus' || k === 'iletisim' ? 1 : 1; if (k === 'cikis') return kapat(); if (k === 'tup' || k === 'reak') return panel('reak'); if (k === 'tara') return panel('tara'); panel(k); });
+    yuru(r.ax, r.ay, () => { A.av.dir = k === 'cikis' ? -1 : k === 'donus' || k === 'iletisim' ? 1 : 1; if (k === 'cikis') return kapat(); if (k === 'tara') return panel('tara'); panel(k); });
   }
   /* --- paneller --- */
   const md = h => { const m = G('rkMd'); m.innerHTML = `<div class="rkMc">${h}</div>`; m.style.display = 'flex'; A.modal = 1; };
@@ -443,7 +429,7 @@
     const s = G('rkSahne'); s.querySelectorAll('.rkHs').forEach(b => b.remove());
     Object.entries(ST).forEach(([k, r]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'rkHs'; b.setAttribute('aria-label', t(r.ad[0], r.ad[1])); b.style.cssText = `left:${r.x / W * 100}%;top:${r.y / H * 100}%;width:${r.w / W * 100}%;height:${r.h / H * 100}%`; b.onclick = e => { e.stopPropagation(); git(k); }; s.appendChild(b); });
     G('rkCan').onclick = ev => { if (!A || A.tara > 0 || A.modal) return; const r = G('rkCan').getBoundingClientRect(), p = kisit((ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H); yuru(p.x, p.y, null); };
-    G('rkAl').innerHTML = `<button class="rkB" onclick="rkGit('tara')">${t('Yörüngeyi Tara', 'Scan Orbit')}</button><button class="rkB" onclick="rkGit('iletisim')">${t('İletişim Paneli', 'Comms Panel')}</button><button class="rkB" onclick="rkGit('donus')">${t('Element Dönüştürücü', 'Element Converter')}</button><button class="rkB cik" onclick="rkGit('cikis')">${t('Aşağı İn / Dışarı Çık', 'Descend / Exit')}</button>`;
+    G('rkAl').innerHTML = `<button class="rkB" onclick="rkGit('tara')">${t('Yörüngeyi Tara', 'Scan Orbit')}</button><button class="rkB" onclick="rkGit('iletisim')">${t('İletişim Paneli', 'Comms Panel')}</button><button class="rkB cik" onclick="rkGit('cikis')">${t('Aşağı İn / Dışarı Çık', 'Descend / Exit')}</button>`;
   }
   window.rkGit = k => git(k);
   function icAc() {
