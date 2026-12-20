@@ -13,7 +13,8 @@
   let karsila = false, hizli = false;
   const SUR = { in: 3200, kapi: 1100, yuru: 1500, git: 1200, kalk: 2600 };
   const api = () => window.__tls;
-  const kolAcik = () => { const e = document.getElementById('kolEkran'); return !!e && e.style.display !== 'none'; };
+  const icerde = () => ['evIc', 'seraIc', 'suEkran'].some(id => { const q = document.getElementById(id); return !!q && getComputedStyle(q).display !== 'none'; }); // evde/serada/suda iken ziyaretçi sohbeti açılmaz: dışarıda karşılaşınca başlar
+  const kolAcik = () => { const e = document.getElementById('kolEkran'); return !!e && e.style.display !== 'none' && !icerde(); };
   function baslat(k, atla) {
     const z = ZY(); z.bek = { k, gun: bugun(), ind: 1 }; A = { k, ph: atla ? 'bekle' : 'in', t0: performance.now() }; if (hizli) A.ph = 'bekle'; v3Yaz();
     if (!atla) { try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([30, 60, 30]); } catch (e) { hataKaydi(e, 'zy-ses'); } try { toastGoster(t('🛸 Gökyüzünden bir uzay mekiği iniyor!', '🛸 A spaceship shuttle is descending!'), 'sky'); } catch (e) { hataKaydi(e, 'zy-toast'); } }
