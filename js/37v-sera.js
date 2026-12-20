@@ -64,7 +64,7 @@
     if (!A) return; A.raf = requestAnimationFrame(dongu); const dt = Math.min(.05, (ts - (A.son || ts)) / 1000); A.son = ts; I.senk(); if (A.su) { A.su.p += dt / 1.1; if (A.su.p >= 1) A.su = null; }
     const c = G('seraCan'), x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, W, H); ciz(x, ts);
   }
-  function bas() { const e = E(), n = kutuSayi(), dolu = e.kutu.filter(Boolean).length; G('seraBas').innerHTML = `Sera • Seviye ${seraLv()}<small>${dolu}/${n} yuva dolu • 💧 ${SU()}/100${SU() < SU_MAL ? ' • H+O su gerekli' : ''}</small>`; }
+  function bas() { const e = E(), n = kutuSayi(), dolu = e.kutu.filter(Boolean).length; G('seraBas').innerHTML = `Sera • Seviye ${seraLv()}<small>${dolu}/${n} yuva dolu • 💧 ${SU()}/${window.evSuCap ? evSuCap() : 100}${SU() < SU_MAL ? ' • H+O su gerekli' : ''}</small>`; }
   function hs() { const s = G('seraSahne'); s.querySelectorAll('.sHs').forEach(b => b.remove()); YER.forEach(([cx, cy], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sHs'; b.setAttribute('aria-label', 'Yatak ' + (i + 1)); b.style.cssText = `left:${(cx - 50) / W * 100}%;top:${(cy - 70) / H * 100}%;width:${100 / W * 100}%;height:${98 / H * 100}%`; b.onclick = () => { sec = i; panel(); }; s.appendChild(b); }); }
   function panel() {
     I.senk(); const e = E(), n = kutuSayi(), i = sec, k = e.kutu[i]; bas();

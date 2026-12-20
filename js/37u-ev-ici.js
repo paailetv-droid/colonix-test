@@ -37,10 +37,12 @@
   const gazSeviye = p => p > 35 ? 'normal' : p > 20 ? 'dusuk' : 'kritik';
   window.gazDurum = () => { try { const st = K.S(), ev = st && st.ev; if (!ev || !ev.gaz) return { pct: 100, seviye: 'normal' }; const pct = Math.round(Math.max(0, Math.min(100, ev.gaz.depo))); return { pct, seviye: gazSeviye(pct) }; } catch (e) { return { pct: 100, seviye: 'normal' }; } };
   const gaz = () => { const e = E(); if (!e.gaz) e.gaz = { depo: 100 }; return e.gaz; };
-  const dusGor = () => bolum0() >= 6, panelVar = () => { try { return K.GZ(K.S().cur).plots.some(p => p && p.t === 'panel' && p.born); } catch (e) { return false; } }, hotGor = k => k === 'dus' ? dusGor() : k === 'minibar' ? mbGorunur() : true;
+  const dusGor = () => bolum0() > (ZORLUK.kilit.yapi_kule || 8), panelVar = () => { try { return K.GZ(K.S().cur).plots.some(p => p && p.t === 'panel' && p.born); } catch (e) { return false; } }, hotGor = k => k === 'dus' ? dusGor() : k === 'minibar' ? mbGorunur() : true;
   const mbGorunur = () => { const e = E(); return !!(e.mb || topla(e.sebze || {}) > 0); };
   window.EV_SV = { 2: 'halı ve perde • uyku +%5', 3: 'yaşam destek monitörü • uyku +%10', 4: 'parlak duvar, LED şerit • uyku +%15', 5: 'hologram atom • uyku +%20' };
   const turbLv = () => { let m = 0; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'bahce' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'turbLv'); } return m; };
+  const depoLv = () => { let m = 0; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'kule' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { } return m; };
+  window.evSuCap = () => { const l = depoLv(); return l ? 60 + 40 * l : 40; };
   const bolum0 = () => { try { return (v3.zirve || 0) + 1; } catch (e) { return 1; } };
   const evLv = () => { let m = 1; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'ev' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'evlv'); } return m; };
   const seraN = () => { let n = 0; try { Object.values(K.S().gez).forEach(g => g.plots.forEach(p => { if (p && p.t === 'sera' && p.born) n++; })); } catch (e) { hataKaydi(e, 'seran'); } return n; };
@@ -474,7 +476,7 @@
   function dusPanel() {
     const e = E(), su = e.su | 0, isi = panelVar(), ok = su >= DUS_SU && isi;
     sheet(`<div class="evK"><b>Duşakabin</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Su ve sıcak su: tazelen, enerji kazan.</div>
-      <div class="sub" style="color:${su >= DUS_SU ? '#86efac' : '#fca5a5'}">💧 Su deposu ${su}/100${su >= DUS_SU ? '' : ' • H+O su gerekli'}</div>
+      <div class="sub" style="color:${su >= DUS_SU ? '#86efac' : '#fca5a5'}">💧 Su deposu ${su}/${evSuCap()}${su >= DUS_SU ? '' : ' • H+O su gerekli'}</div>
       <div class="sub" style="color:${isi ? '#86efac' : '#fca5a5'};margin-bottom:8px">☀️ ${isi ? 'Isı hazır' : 'Güneş paneli kur: sıcak su'}</div>
       <button class="evB" onclick="evDusAl()" style="width:100%;${ok ? '' : 'opacity:.6'}">🚿 Duş Al</button></div>`);
   }

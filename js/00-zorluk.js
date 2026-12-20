@@ -39,7 +39,7 @@ const ZORLUK_VARSAYILAN = {
     hedefAltin: 2, seri: [10, 15, 20, 25, 30, 40, 75],
     devamAltin: [100, 200, 300], devamCeza: 0.2, devamTaban: 0.4, // altınla devam: 1.=100, 2.=200, 3.=300 (en çok 3); her devam (altın ya da reklam) bölüm ödülünü %20 düşürür, en az %40 kalır
   },
-  kilit: { koloni: 1, yapi_ev: 1, yapi_bahce: 2, gunluk: 6, sir: 7, yapi_sera: 4, yapi_panel: 5, kolonim: 9, mekik: 3, stil: 10, arsiv: 12, etkinlik: 12, yapi_kule: 12, teleskop: 1 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
+  kilit: { koloni: 1, yapi_ev: 1, yapi_bahce: 3, gunluk: 6, sir: 7, yapi_sera: 7, yapi_panel: 5, kolonim: 9, mekik: 3, stil: 10, arsiv: 12, etkinlik: 12, yapi_kule: 8, teleskop: 1 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
   meteor: { ilk: 4, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 3, ilkBekle: [0, 0, 0, 0, 40, 50], tekBolum: 6 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum bölümde en çok 1 meteor
   baslangic: { kalkan: 2, kara: 2 },                    // her bölümün başlangıç Kalkan / Kara Delik hakkı (SABİT; koloni/ödül/mağaza eklemez). Biterse: envanter → 30 altın → reklam
   sera: { yabanciBasina: 3 },                           // yabancı element patlayınca sera +yabanciBasina (hücre başına)
