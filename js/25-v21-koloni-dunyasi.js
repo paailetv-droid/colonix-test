@@ -12,7 +12,7 @@
   const katBul = s => { for (const k of ['su', 'bitki', 'kristal']) if (KAT[k].el.includes(s)) return k; return 'metal'; };
   const YAPI = {
     kule: { ad: 'Su kulesi', kat: 'su', taban: 12, ipucu: 'Hidrojen ve Oksijen topla', grup: 'sure', perk: n => `+${5 * n} saniye her bölüm` },
-    bahce: { ad: 'Rüzgâr türbini', kat: 'metal', taban: 10, ipucu: 'Evine elektrik verir. Metal topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu • Evde enerji +%${5 * n}` },
+    bahce: { ad: 'Rüzgâr türbini', kat: 'metal', taban: 10, ipucu: 'Evine elektrik verir. Metal topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu • Ev enerjisi +%${5 * n}` },
     sera: { ad: 'Sera', kat: 'bitki', taban: 12, ipucu: 'Karbon, Azot, Kalsiyum topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu` },
     ev: { ad: 'Ev', kat: 'metal', taban: 12, ipucu: 'Demir, Bakır gibi metaller topla', grup: 'kalkan', perk: n => `+${5 * Math.min(3, n)} sn her bölüm` },
     panel: { ad: 'Güneş paneli', kat: 'kristal', taban: 10, ipucu: 'Silisyum, Sodyum, Klor topla', grup: 'kara', perk: n => `+${Math.min(2, n)} kara delik hakkı` }
@@ -889,9 +889,9 @@
         alt = `<div class="kol-al"><button class="btn-sec" onclick="kolonHizla(${view},${i},'altin')">${IC.coin} ${c ? c + ' altın: bitir' : 'Ücretsiz bitir'}</button><button class="btn-ion" onclick="kolonHizla(${view},${i},'reklam')">${IC.ad} −15 dk</button></div>`;
       } else if (lv >= 5) sag = '<span class="sub" style="color:var(--sun);flex:none">En üst seviye</span>';
       else { const mal = yukMal(p.t, lv), dk = yukDk(lv), var_ = st.depo[y.kat], yeter = var_ >= mal, nok = yeter ? 0 : mal - var_;
-        sag = `<button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="${yeter ? '' : 'opacity:.7'}" onclick="kolonYukselt(${view},${i})"><span style="display:block;line-height:1.1">${yeter ? 'Yükselt' : 'Eksik'}</span><span style="display:block;font-size:11px;opacity:.85">${mal} ${kt.ad} + ${ucretYuk(p.t, lv)} altın${dk ? ' • ' + dk + ' dk' : ''}</span></button>`;
+        sag = `<div class="sub" style="margin-top:6px">Sv ${lv + 1}: ${mal} ${kt.ad} • ${ucretYuk(p.t, lv)} altın${dk ? ' • ' + dk + ' dk' : ''}</div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:44px;margin-top:6px;font-size:17px;${yeter ? '' : 'opacity:.7'}" onclick="kolonYukselt(${view},${i})">Yükselt</button>`;
         if (nok) alt = `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${nok} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${nok},'altin')">${IC.coin} ${nok * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${nok},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>`; }
-      return `<div class="card kol-yapi" style="margin:0 0 8px"><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span>${pips}</span></div><div class="sub">Seviye ${lv} • ${y.perk(lv)}</div>${p.t === 'ev' && lv < 5 && window.EV_SV ? `<div class="sub" style="color:var(--sun)">Sv ${lv + 1}: ${EV_SV[lv + 1]}</div>` : ''}</div>${sag}${alt}</div>`;
+      return `<div class="card kol-yapi" style="margin:0 0 8px;display:block"><div style="min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span>${pips}</span></div><div class="sub">Seviye ${lv}</div><div class="sub" style="color:#86efac">${y.perk(lv)}</div>${p.t === 'ev' && lv < 5 && window.EV_SV ? `<div class="sub" style="color:var(--sun)">Sv ${lv + 1}: ${EV_SV[lv + 1]}</div>` : ''}</div>${sag}${alt}</div>`;
     }
   }
   /* ===== arazide kurma: boş arsadaki ➕ ve kurulu yapıya dokununca pencere açılır (alttaki liste sadeleşti) ===== */
