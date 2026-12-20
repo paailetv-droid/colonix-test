@@ -128,8 +128,7 @@ navRota('magaza', function (k) { // Mağaza paneli (v11 'Özel teklifler' eklent
 document.getElementById('karaDelikDugmeleri').insertAdjacentHTML('afterbegin', '<button type="button" onclick="altinlaDevam()" class="lingo-btn lingo-altin w-full py-3.5 px-3 rounded-2xl font-black text-sm">🪙 Altınla Devam Et (100)</button>');
 function altinlaDevam() {
   const d = oyunDurumu, E = ZORLUK.ekonomi, n = d.devamAlt || 0;
-  if (n >= E.devamAltin.length) return toastGoster('Bu oyunda altınla devam hakkın bitti', 'rose');
-  const bedel = E.devamAltin[n]; if (d.altin < bedel) return toastGoster(`Yetersiz altın: ${bedel - d.altin} altın eksik. Mağazadan alabilirsin`, 'rose');
+  const bedel = E.devamAltin[Math.min(n, E.devamAltin.length - 1)]; // sınırsız: 4. ve sonrası 300 if (d.altin < bedel) return toastGoster(`Yetersiz altın: ${bedel - d.altin} altın eksik. Mağazadan alabilirsin`, 'rose');
   d.altin -= bedel; d.devamAlt = n + 1; ayarlariYaz(muzikMotoru.ayarlar); const sil = Math.floor(SATIR / 2); d.izgara.splice(0, sil); for (let i = 0; i < sil; i++) d.izgara.unshift(Array(SUTUN).fill(null));
   d.sera = 0; d.farkliPatlamaSayisi = 0; d.kirmiziAlarm = false; kasaEl.classList.remove('kirmizi-alarm-ekran'); d.kalanSure = d.kalanSure > 0 ? d.kalanSure : 30; showScreen('game'); hudYenile(); toastGoster('🪙 Devam! Kaldığın süreden');
 }

@@ -195,7 +195,7 @@
     const d = D();
     const b = document.querySelector('#karaDelikDugmeleri button[onclick="ikinciSansBaslat()"]');
     if (b) b.textContent = (d.devam || 0) >= 2 ? '🎬 Reklam hakkın bitti' : d.bitis === 'sure' ? '🎬 Reklam izle → +2 DAKİKA kazan' : '🎬 Reklam izle → İkinci şans';
-    { const ga = document.querySelector('#karaDelikDugmeleri button[onclick="altinlaDevam()"]'), E = ZORLUK.ekonomi, n = d.devamAlt || 0; if (ga) { ga.textContent = n >= E.devamAltin.length ? '🪙 Altınla devam hakkı bitti' : `🪙 Altınla Devam Et (${E.devamAltin[n]})`; ga.style.opacity = n >= E.devamAltin.length ? .5 : 1; } }
+    { const ga = document.querySelector('#karaDelikDugmeleri button[onclick="altinlaDevam()"]'), E = ZORLUK.ekonomi, n = d.devamAlt || 0; if (ga) { ga.textContent = `🪙 Altınla Devam Et (${E.devamAltin[Math.min(n, E.devamAltin.length - 1)]})`; ga.style.opacity = 1; } }
     const nd = $('karaDelikNeden'); if (nd) nd.innerHTML += `<br><b style="color:#fde68a">⭐ ${d.oyunPuan || 0} puan • 🔥 en iyi kombo x${d.maxKombo || 0}</b>`;
   });
   ikinciSansBaslat = function () {
