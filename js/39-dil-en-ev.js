@@ -128,3 +128,5 @@ Object.assign(DIL_EN.parca, { '🚀 Sıralama': '🚀 Ranking', '📊 İstatisti
 // Minibar
 Object.assign(DIL_EN.tam, { 'Minibar': 'Minibar', 'Hasat ettiğin sebzeler burada durur.': 'Your harvest is kept here.', 'Çiğ ye': 'Eat raw', 'Yemek planı': 'Meal plan', 'Mutfağa git': 'Go to kitchen', 'Tokluk dolu.': 'Already full.', 'Yağ': 'Oil' });
 DIL_EN.kalip.push([/^Bölüm (\d+)'de açılır$/, 'Unlocks at level $1'], [/^Yağ: (\d+)$/, 'Oil: $1'], [/^(.+): \+(\d+) tokluk\. Yemekte daha çok doyurur\.$/, '$1: +$2 fullness. More filling cooked.'], [/^(.+) ×(\d+) → Minibar \((\d+)\) • \+tohum • \+(\d+) altın$/, '$1 ×$2 → Minibar ($3) • +seed • +$4 gold'], [/^Tokluk \+(\d+) \(çiğ \+(\d+)\)$/, 'Fullness +$1 (raw +$2)']);
+Object.assign(DIL_EN.tam, { 'Demir, Bakır gibi metaller topla': 'Collect metals like iron and copper' });
+DIL_EN.kalip.push([/^\+(\d+) altın bölüm sonu • Evde enerji \+%(\d+)$/, '+$1 gold per level • Home energy +$2%'], [/^⚡ Türbin: uyku enerjisi \+%(\d+)$/, '⚡ Turbine: sleep energy +$1%'], [/^⚡ Rüzgâr türbini kurarsan uyku enerjisi artar$/, '⚡ Build a wind turbine for more sleep energy']);

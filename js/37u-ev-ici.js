@@ -39,6 +39,7 @@
   const gaz = () => { const e = E(); if (!e.gaz) e.gaz = { depo: 100 }; return e.gaz; };
   const mbGorunur = () => { const e = E(); return !!(e.mb || topla(e.sebze || {}) > 0); };
   window.EV_SV = { 2: 'halı ve perde • uyku +%5', 3: 'yaşam destek monitörü • uyku +%10', 4: 'parlak duvar, LED şerit • uyku +%15', 5: 'hologram atom • uyku +%20' };
+  const turbLv = () => { let m = 0; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'bahce' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'turbLv'); } return m; };
   const evLv = () => { let m = 1; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'ev' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'evlv'); } return m; };
   const seraN = () => { let n = 0; try { Object.values(K.S().gez).forEach(g => g.plots.forEach(p => { if (p && p.t === 'sera' && p.born) n++; })); } catch (e) { hataKaydi(e, 'seran'); } return n; };
   const kutuSayi = () => Math.min(6, 1 + seraN() * 3);
@@ -314,10 +315,10 @@
   /* ---------- yatak: yürü → yatağa gir → süre seç ---------- */
   function yatakGir() { if (uykuAktif()) { uykuSheet(); return toastGoster('Zaten uyuyorsun', 'sky'); } yuru(96, 352, () => { A.yatakta = true; yatakModal(); }, true); }
   function yatakModal() {
-    const e = E(), g = G('evModal'), yorgun = e.enerji < C.uykuEsik, sa = e.saat, L2 = evLv(), kon = 1 + .05 * (L2 - 1);
+    const e = E(), g = G('evModal'), yorgun = e.enerji < C.uykuEsik, sa = e.saat, L2 = evLv(), kon = 1 + .05 * (L2 - 1) + .05 * turbLv();
     const hSabah = (() => { let h = 7 - sa; if (h < 1) h += 24; return Math.round(Math.min(12, h) * 2) / 2; })();
     const sec = [[2, '2 saat'], [4, '4 saat'], [6, '6 saat'], [8, '8 saat'], [hSabah, 'Sabaha kadar (07:00)']], kal = uykuKalite(e, sa);
-    g.innerHTML = `<div class="evMc"><b style="font-size:17px;color:#fde68a">Yatak</b><div style="margin:4px 0 10px;color:#b9b4f5;font-size:13px">Şimdi ${saatTxt(sa)} • Enerji ${Math.round(e.enerji)} • Tokluk ${Math.round(e.tokluk)}.${yorgun ? ' Süreyi seç.' : ' Enerji yeterli. Önce bölüm oyna.'}<br>Uyku verimi: <b style="color:${kal.q < 1 ? '#fca5a5' : '#86efac'}">%${Math.round(kal.q * 100)}</b>${kal.n.length ? ' (' + kal.n.join(', ') + ')' : ''} • Uyku ${Math.ceil(2 * C.uykuDkSaat)}–${Math.ceil(8 * C.uykuDkSaat)} dk sürer</div>`
+    g.innerHTML = `<div class="evMc"><b style="font-size:17px;color:#fde68a">Yatak</b><div style="margin:4px 0 10px;color:#b9b4f5;font-size:13px">Şimdi ${saatTxt(sa)} • Enerji ${Math.round(e.enerji)} • Tokluk ${Math.round(e.tokluk)}.${yorgun ? ' Süreyi seç.' : ' Enerji yeterli. Önce bölüm oyna.'}${turbLv() ? `<br>⚡ Türbin: uyku enerjisi +%${5 * turbLv()}` : '<br>⚡ Rüzgâr türbini kurarsan uyku enerjisi artar'}<br>Uyku verimi: <b style="color:${kal.q < 1 ? '#fca5a5' : '#86efac'}">%${Math.round(kal.q * 100)}</b>${kal.n.length ? ' (' + kal.n.join(', ') + ')' : ''} • Uyku ${Math.ceil(2 * C.uykuDkSaat)}–${Math.ceil(8 * C.uykuDkSaat)} dk sürer</div>`
       + sec.map(([h, ad]) => { const gel = Math.round(Math.min(100 - e.enerji, h * 12.5 * kon * kal.q)); return `<button class="evB" style="width:100%;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;padding:0 14px" onclick="evUyuSec(${h})" ${yorgun ? '' : 'disabled'}><span>${ad} • ${Math.ceil(h * C.uykuDkSaat)} dk</span><small style="font-weight:700">+${gel} enerji</small></button>`; }).join('')
       + `<button class="evS" style="width:100%;height:42px" onclick="evKalk()">Kalk</button></div>`; g.style.display = 'flex'; A.modal = 1;
   }
@@ -406,7 +407,7 @@
   window.evUyu = () => { if (!A) return; if (uykuAktif()) return uykuSheet(); if (!A.yatakta) { A.av.x = 96; A.av.y = 352; A.yatakta = true; } yatakModal(); }; // yatağa gir + süre seçici
   window.evUyuSec = saat => {
     const e = E(); if (!A || A.uyku || uykuAktif()) return; if (e.enerji >= C.uykuEsik) return toastGoster('Enerji yeterli. Önce bölüm oyna.', 'amber');
-    saat = cl(+saat || 0, 1, 12); G('evModal').style.display = 'none'; A.modal = 0; senk(); const kon = 1 + .05 * (evLv() - 1), kal = uykuKalite(e, e.saat), gel = Math.round(Math.min(100 - e.enerji, saat * 12.5 * kon * kal.q));
+    saat = cl(+saat || 0, 1, 12); G('evModal').style.display = 'none'; A.modal = 0; senk(); const kon = 1 + .05 * (evLv() - 1) + .05 * turbLv(), kal = uykuKalite(e, e.saat), gel = Math.round(Math.min(100 - e.enerji, saat * 12.5 * kon * kal.q));
     try { muzikMotoru.titret(15); } catch (x) { hataKaydi(x, 'ev-tit'); }
     e.uy2 = { bit: Date.now() + Math.ceil(saat * C.uykuDkSaat) * 60000, saat, gel, tk: saat * 2 }; e.pijama = 1; v3Yaz(); try { toastGoster('Pijamanı giydin.', 'sky'); } catch (x2) { hataKaydi(x2); }
     sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Zzz…</div>');
@@ -490,7 +491,7 @@
       if (t === 'gol') { x.strokeStyle = 'rgba(190,230,255,.8)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -2); x.quadraticCurveTo(-6, -34 - 3 * Math.sin(ts / 300), -16, -6); x.moveTo(0, -2); x.quadraticCurveTo(6, -34 - 3 * Math.sin(ts / 300 + 1), 16, -6); x.stroke(); }
       if (t === 'sera') { x.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 3; i++) { const r = ((ts / 2200 + i / 3) % 1); x.globalAlpha = 1 - r; x.beginPath(); x.arc(30 + w * 3 * r, -74 - r * 26, 3 + r * 5, 0, 7); x.fill(); } x.globalAlpha = 1; }
       if (t === 'panel') { x.save(); x.translate(-62, -26); x.fillStyle = gece ? '#1b3270' : '#3f86ef'; x.fillRect(-12, -10, 24, 20); x.strokeStyle = '#dfe6f2'; x.strokeRect(-12, -10, 24, 20); x.restore(); }
-      if (t === 'bahce') { x.fillStyle = '#ef4444'; [[-30, -50], [-24, -60], [32, -48], [26, -62], [4, -84]].forEach(([ax, ay]) => { x.beginPath(); x.arc(ax, ay, 3.2, 0, 7); x.fill(); }); }
+      if (t === 'bahce') { x.fillStyle = Math.sin(ts / 400) > 0 ? '#ef4444' : '#7f1d1d'; x.beginPath(); x.arc(0, -96, 3, 0, 7); x.fill(); }
       if (t === 'kule') { x.strokeStyle = 'rgba(125,211,252,.8)'; x.lineWidth = 2; x.beginPath(); x.ellipse(0, -130, 32, 8, 0, 0, 7); x.stroke(); }
     }
     if (lv >= 4) { x.strokeStyle = '#8a8f9c'; x.lineWidth = 2; x.beginPath(); x.moveTo(off + 14, 4); x.lineTo(off + 14, -84); x.stroke(); x.fillStyle = '#e24a4a'; x.beginPath(); x.moveTo(off + 14, -84); x.quadraticCurveTo(off + 28, -80 + w * 3, off + 38, -76); x.lineTo(off + 14, -68); x.closePath(); x.fill(); if (t === 'ev') { x.fillStyle = gece ? '#2b3a78' : '#3b82f6'; x.beginPath(); x.moveTo(8, -86); x.lineTo(36, -72); x.lineTo(36, -66); x.lineTo(8, -80); x.closePath(); x.fill(); } }

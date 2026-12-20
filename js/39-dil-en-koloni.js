@@ -8,7 +8,7 @@ Object.assign(DIL_EN.tam, {
   '🤿 Dal': '🤿 Dive', '🤿 Dalış yap': '🤿 Dive', '🏺 Arşiv': '🏺 Archive',
   'Teleskoba dokun': 'Tap the telescope', '🔭 Uzaya bak': '🔭 Look into space', 'Teleskop': 'Telescope',
   '119. Kapı: “Kapıyı aç. Biz bekliyoruz.”': '119th Door: “Open the door. We are waiting.”',
-  'Gölet': 'Pond', 'Meyve bahçesi': 'Orchard', 'Demir, Bakır gibi metaller topla': 'Collect metals like iron and copper', 'Güneş paneli': 'Solar panel', 'Kızıl Vadi': 'Red Valley', 'Turkuaz Kıyı': 'Turquoise Shore', 'Mor Çöl': 'Purple Desert', 'Altın Kum': 'Golden Sands', 'Buz Havzası': 'Ice Basin',
+  'Gölet': 'Pond', 'Rüzgâr türbini': 'Wind turbine', 'Demir, Bakır gibi metaller topla': 'Collect metals like iron and copper', 'Güneş paneli': 'Solar panel', 'Kızıl Vadi': 'Red Valley', 'Turkuaz Kıyı': 'Turquoise Shore', 'Mor Çöl': 'Purple Desert', 'Altın Kum': 'Golden Sands', 'Buz Havzası': 'Ice Basin',
   'İnşa ediliyor...': 'Under construction…', 'yaşam buldu!': 'found life!', 'Bu koloni tamamlandı. Gezegenini buradan izleyebilirsin.': 'This colony is complete. You can watch your planet from here.',
   'Bir ziyaretçi seni bekliyor': 'A visitor is waiting for you', 'Keşif ekibi döndü: teslim al': 'Expedition team returned: collect',  'Yeni yapı kurabilirsin': 'You can build a new structure', 'ELEMENT → KOLONİ': 'ELEMENT → COLONY',
   'Bölümde topladığın elementler su, bitki, metal ve kristal olur. Onlarla gezegeninde yapılar kurarsın.': 'The elements you collect in a level become water, plants, metal and crystal. Use them to build structures on your planet.',

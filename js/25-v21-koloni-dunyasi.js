@@ -12,7 +12,7 @@
   const katBul = s => { for (const k of ['su', 'bitki', 'kristal']) if (KAT[k].el.includes(s)) return k; return 'metal'; };
   const YAPI = {
     kule: { ad: 'Su kulesi', kat: 'su', taban: 12, ipucu: 'Hidrojen ve Oksijen topla', grup: 'sure', perk: n => `+${5 * n} saniye her bölüm` },
-    bahce: { ad: 'Meyve bahçesi', kat: 'bitki', taban: 10, ipucu: 'Karbon, Azot, Kalsiyum topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu` },
+    bahce: { ad: 'Rüzgâr türbini', kat: 'metal', taban: 10, ipucu: 'Demir, Bakır gibi metaller topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu • Evde enerji +%${5 * n}` },
     sera: { ad: 'Sera', kat: 'bitki', taban: 12, ipucu: 'Karbon, Azot, Kalsiyum topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu` },
     ev: { ad: 'Ev', kat: 'metal', taban: 12, ipucu: 'Demir, Bakır gibi metaller topla', grup: 'kalkan', perk: n => `+${5 * Math.min(3, n)} sn her bölüm` },
     panel: { ad: 'Güneş paneli', kat: 'kristal', taban: 10, ipucu: 'Silisyum, Sodyum, Klor topla', grup: 'kara', perk: n => `+${Math.min(2, n)} kara delik hakkı` }
@@ -154,13 +154,16 @@
       for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283; const rx = Math.cos(a) * 58, ry = Math.sin(a) * 19; x.fillStyle = rgb(koyu([150, 150, 160], gece ? .5 : (i % 3) * .12)); x.beginPath(); x.ellipse(rx, ry + 1, 6, 3.6, 0, 0, 7); x.fill(); }
       x.fillStyle = '#3f9a55'; [[-22, 2], [8, -3], [26, 4]].forEach(([lx, ly]) => { x.beginPath(); x.ellipse(lx, ly, 7, 3, 0, 0, 7); x.fill(); }); x.fillStyle = '#ffb3d1'; x.beginPath(); x.arc(8, -4, 2, 0, 7); x.fill();
       x.strokeStyle = '#3a8a4c'; x.lineWidth = 2; [[-50, 1.3], [-44, 1], [49, 1.2], [44, 1.5]].forEach(([rx, h]) => { x.beginPath(); x.moveTo(rx, 3); x.quadraticCurveTo(rx + w * 2, -10 * h, rx + w * 4, -26 * h); x.stroke(); x.fillStyle = '#7a4a28'; x.fillRect(rx + w * 4 - 2, -33 * h, 4, 9 * h); });
-    } else if (t === 'bahce') {
-      golge(x, 70, 16, .15);
-      x.fillStyle = rgb(koyu(pal.yer, .45)); x.beginPath(); x.ellipse(0, 3, 64, 14, 0, 0, 7); x.fill();
-      x.fillStyle = rgb(koyu(pal.ot, gece ? .55 : .1)); x.beginPath(); x.ellipse(0, 1, 58, 11, 0, 0, 7); x.fill();
-      [[-38, 4, .75, 1], [36, 5, .72, 2]].forEach(([ax, ay, as, ph]) => { x.save(); x.translate(ax, ay); golge(x, 16, 5, .2); agac(x, as, gece, ts, pal, ph); x.restore(); });
-      agac(x, 1, gece, ts, pal, 0);
-      for (let i = -2; i <= 2; i++) { x.fillStyle = rgb(pal.cic, .9); x.beginPath(); x.arc(i * 18 + w, 8, 2.4, 0, 7); x.fill(); x.fillStyle = '#4fae62'; x.fillRect(i * 18 + w - .5, 8, 1, 5); }
+    } else if (t === 'bahce') { // rüzgâr türbini: beton taban, konik direk, dönen 3 kanat; gece uyarı ışığı
+      golge(x, 40, 11, .2);
+      x.fillStyle = rgb(koyu(pal.yer, .4)); x.beginPath(); x.ellipse(0, 3, 30, 8, 0, 0, 7); x.fill();
+      x.fillStyle = gece ? '#4a505e' : '#8d939f'; x.fillRect(-9, -2, 18, 5);
+      const dg = x.createLinearGradient(-4, 0, 4, 0); dg.addColorStop(0, gece ? '#59617a' : '#ffffff'); dg.addColorStop(1, gece ? '#303649' : '#aab0bb'); x.fillStyle = dg;
+      x.beginPath(); x.moveTo(-4, -2); x.lineTo(-1.6, -92); x.lineTo(1.6, -92); x.lineTo(4, -2); x.closePath(); x.fill();
+      x.fillStyle = gece ? '#454c62' : '#d4d8df'; x.beginPath(); x.roundRect(-5, -98, 14, 8, 3); x.fill();
+      const ang = ts / 380 * (1 + 0.15 * w); x.save(); x.translate(0, -94);
+      for (let i = 0; i < 3; i++) { x.save(); x.rotate(ang + i * 2.0944); x.fillStyle = gece ? '#9aa3b8' : '#f4f6fa'; x.strokeStyle = 'rgba(40,46,62,.45)'; x.lineWidth = .8; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(3.5, -22, 0, -50); x.quadraticCurveTo(-3, -22, 0, 0); x.fill(); x.stroke(); x.restore(); }
+      x.fillStyle = '#e24a4a'; x.beginPath(); x.arc(0, 0, 3.4, 0, 7); x.fill(); x.restore();
     } else if (t === 'ev') { // basınçlı yaşam modülü: regolit siperi, kompozit gövde, hava kilidi, güneş paneli, anten
       golge(x, 74, 15, .26);
       const bg = x.createLinearGradient(0, -20, 0, 6); bg.addColorStop(0, rgb(koyu(pal.yer, gece ? .55 : .18))); bg.addColorStop(1, rgb(koyu(pal.yer, .5)));
