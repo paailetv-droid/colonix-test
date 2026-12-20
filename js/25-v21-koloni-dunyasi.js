@@ -19,7 +19,7 @@
   const t = (tr, en) => (window.dilAl && window.dilAl() === 'en') ? en : tr;
   const KA = ad => kilitAcik(ad); // js/00: kademeli özellik kilidi
   const NP = 12, NP0 = 8, WW = 2200, VW = 390, VH = 300, YT = 206; let YB = 292, VHD = 300, OY = 0, VB = 300; // VHD: ekran yüksekliği (sanal birim), OY: dünyanın aşağı kayması (gökyüzü uzar), VB: dünya tabanı, YB: yürünebilir alt sınır
-  const POS = [{ x: 260, y: 274 }, { x: 560, y: 276 }, { x: 860, y: 274 }, { x: 1108, y: 272 }, { x: 140, y: 226 }, { x: 430, y: 224 }, { x: 740, y: 226 }, { x: 1040, y: 224 }, { x: 1790, y: 274 }, { x: 2050, y: 276 }, { x: 1750, y: 226 }, { x: 2010, y: 224 }];
+  const POS = [{ x: 260, y: 274 }, { x: 405, y: 276 }, { x: 860, y: 274 }, { x: 1108, y: 272 }, { x: 140, y: 226 }, { x: 430, y: 224 }, { x: 740, y: 226 }, { x: 1040, y: 224 }, { x: 1790, y: 274 }, { x: 2050, y: 276 }, { x: 1750, y: 226 }, { x: 2010, y: 224 }];
   /* ---- arazide eylem balonu: nesneye dokununca üstünde seçenek çıkar (ayrı ekran yok) ---- */
   let eylem = null;
   window.kolEylemGoster = function (wx, wy, items) { const el = document.getElementById('kolEylem'); if (!el) return; eylem = { wx, wy, bit: Date.now() + 9000 }; el.innerHTML = ''; items.forEach(([ad, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = ad; b.onclick = e => { e.stopPropagation(); window.kolEylemKapat(); try { fn(); } catch (er) { hataKaydi(er, 'kol-eylem'); } }; el.appendChild(b); }); el.style.display = 'flex'; };
@@ -1302,10 +1302,10 @@
     if (window.zyCiz && gi === st.cur) { try { window.zyCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     if (window.rkCiz && gi === st.cur) { try { window.rkCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     { const pl = GZ(gi).plots, ie = pl.findIndex(q => q && q.t === 'ev' && q.born), it = pl.findIndex(q => q && q.t === 'bahce' && q.born);
-      if (ie >= 0 && it >= 0) N.push({ y: -4, c: () => { // türbin → ev elektrik hattı: yerde kablo + akan ışık noktaları
-        const a = { x: POS[it].x, y: POS[it].y + 6 }, b = { x: POS[ie].x, y: POS[ie].y + 6 }, my = Math.max(a.y, b.y) + 14, mx = (a.x + b.x) / 2;
+      if (ie >= 0 && it >= 0) N.push({ y: Math.max(POS[it].y, POS[ie].y) + 12, c: () => { // türbin → ev elektrik hattı: yerde kablo + akan ışık noktaları
+        const a = { x: POS[it].x, y: POS[it].y + 6 }, b = { x: POS[ie].x, y: POS[ie].y + 6 }, my = Math.max(a.y, b.y) + 8, mx = (a.x + b.x) / 2;
         x.save(); x.lineCap = 'round'; x.strokeStyle = gece ? '#2b2f3c' : '#3a3f4c'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(a.x, a.y); x.quadraticCurveTo(mx, my, b.x, b.y); x.stroke();
-        x.strokeStyle = gece ? 'rgba(253,224,71,.55)' : 'rgba(253,224,71,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(a.x, a.y); x.quadraticCurveTo(mx, my, b.x, b.y); x.stroke();
+        x.strokeStyle = gece ? 'rgba(253,224,71,.95)' : 'rgba(250,204,21,.9)'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(a.x, a.y); x.quadraticCurveTo(mx, my, b.x, b.y); x.stroke();
         for (let k = 0; k < 4; k++) { const u = ((ts / 1600) + k / 4) % 1, px = (1 - u) * (1 - u) * a.x + 2 * u * (1 - u) * mx + u * u * b.x, py = (1 - u) * (1 - u) * a.y + 2 * u * (1 - u) * my + u * u * b.y; x.fillStyle = '#fde047'; x.shadowColor = '#fde047'; x.shadowBlur = 6; x.beginPath(); x.arc(px, py, 2.2, 0, 7); x.fill(); }
         x.shadowBlur = 0; const ez = Math.sin(ts / 500) * .5 + .5; x.font = '700 13px Figtree,sans-serif'; x.textAlign = 'center'; x.fillStyle = 'rgba(253,224,71,' + (.65 + .35 * ez) + ')'; x.fillText('⚡', b.x - 6, b.y - 84); x.restore(); } });
     }
