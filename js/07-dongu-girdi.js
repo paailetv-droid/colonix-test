@@ -226,6 +226,7 @@
       tahtaKanvas.addEventListener('pointercancel', pointerBirak);
 
       window.addEventListener('keydown', (e) => {
+        const hd = e.target && e.target.tagName; if (hd === 'INPUT' || hd === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return; // yazı yazarken oyun tuşları karışmasın
         if (['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', 'Space'].includes(e.code)) {
           e.preventDefault();
         }
