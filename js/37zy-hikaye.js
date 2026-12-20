@@ -67,7 +67,68 @@
   /* Yakıt ve final */
   window.hkYakit = () => HK().yakit | 0;
   window.hkYakitEkle = n => { const h = HK(); if (h.yakit >= 100) return 'dolu'; h.yakit = Math.min(100, h.yakit + n); v3Yaz(); toastGoster(t(`Yakıt %${h.yakit}`, `Fuel ${h.yakit}%`), 'emerald'); };
-  window.hkKalkis = () => { const h = HK(); if (h.bit || h.yakit < 100 || Z() < 60) return; h.bit = 1; push('sis', 'Öncü-1 gökyüzüne yükseldi. 119. Kapı açılıyor…', 'Pioneer-1 rose into the sky. The 119th Gate is opening…'); v3Yaz(); try { muzikMotoru.efektCal('saf'); toastGoster(t('Galaksi tamam! Yeni bölümler yakında.', 'Galaxy complete! New levels coming soon.'), 'emerald'); } catch (e) { } if (window.rkTelsiz) rkTelsiz(); };
+  window.hkKalkis = () => { const h = HK(); if (h.bit || h.yakit < 100 || Z() < 60) return; h.bit = 1; push('sis', 'Öncü-1 gökyüzüne yükseldi. 119. Kapı açıldı.', 'Pioneer-1 rose into the sky. The 119th Gate opened.'); v3Yaz(); try { rkModalKapat(); } catch (e) { } kalkisAnim(() => { try { toastGoster(t('Galaksi tamam! Yeni bölümler yakında.', 'Galaxy complete! New levels coming soon.'), 'emerald'); } catch (e) { } if (window.rkTelsiz) rkTelsiz(); }); };
+
+  /* ---- Kalkış animasyonu (~11 sn): geri sayım → ateşleme → yükseliş → Kapı → beyaz ışık. Dokununca (2 sn sonra) atlanır. ---- */
+  function kalkisAnim(bitti) {
+    const W = Math.min(innerWidth, 520), H = innerHeight, d = document.createElement('div');
+    d.id = 'hkKalkis'; d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#05060f;display:flex;align-items:center;justify-content:center';
+    const cv = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = `width:${W}px;height:${H}px`; d.appendChild(cv); document.body.appendChild(d);
+    const x = cv.getContext('2d'); x.scale(dpr, dpr);
+    const T0 = performance.now(), DUR = 11000, yer = H * .78, st = Array.from({ length: 90 }, (_, i) => ({ x: ((i * 97) % 100) / 100 * W, y: ((i * 53) % 100) / 100 * H, r: .4 + (i % 4) * .35 })), duman = [];
+    let bit = false, son = 0, ses = {};
+    const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k)), rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`, cl = (v, a, b) => Math.max(a, Math.min(b, v)), ease = u => u * u * (3 - 2 * u);
+    const bip = k => { if (ses[k]) return; ses[k] = 1; try { muzikMotoru.efektCal('saf'); } catch (e) { } };
+    function roket(cx, cy, sc, alev) {
+      x.save(); x.translate(cx, cy); x.scale(sc, sc);
+      if (alev > 0) { const g = x.createLinearGradient(0, 0, 0, 90 * alev); g.addColorStop(0, 'rgba(255,250,200,.95)'); g.addColorStop(.35, 'rgba(255,170,60,.85)'); g.addColorStop(1, 'rgba(255,80,20,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(-9, 0); x.quadraticCurveTo(-3 + Math.sin(performance.now() / 40) * 3, 55 * alev, 0, 95 * alev); x.quadraticCurveTo(3, 55 * alev, 9, 0); x.closePath(); x.fill(); }
+      const bg = x.createLinearGradient(-16, 0, 16, 0); bg.addColorStop(0, '#9aa4b4'); bg.addColorStop(.5, '#f4f6fa'); bg.addColorStop(1, '#8793a6');
+      x.fillStyle = '#c0392b'; x.beginPath(); x.moveTo(-16, -20); x.lineTo(-30, 8); x.lineTo(-16, 2); x.closePath(); x.fill(); x.beginPath(); x.moveTo(16, -20); x.lineTo(30, 8); x.lineTo(16, 2); x.closePath(); x.fill();
+      x.fillStyle = bg; x.beginPath(); x.moveTo(-16, 4); x.lineTo(-16, -70); x.quadraticCurveTo(0, -125, 16, -70); x.lineTo(16, 4); x.closePath(); x.fill();
+      x.fillStyle = '#c0392b'; x.beginPath(); x.moveTo(-15, -72); x.quadraticCurveTo(0, -122, 15, -72); x.quadraticCurveTo(0, -80, -15, -72); x.fill();
+      x.fillStyle = '#0b1b33'; x.beginPath(); x.arc(0, -52, 7, 0, 7); x.fill(); x.strokeStyle = '#cfd8e6'; x.lineWidth = 2; x.stroke(); x.fillStyle = 'rgba(120,200,255,.5)'; x.beginPath(); x.arc(-2, -54, 3, 0, 7); x.fill();
+      x.fillStyle = '#566170'; x.fillRect(-16, -22, 32, 3); x.fillRect(-16, -8, 32, 3);
+      x.restore();
+    }
+    function kare(now) {
+      if (bit) return; const t = now - T0, u = cl(t / DUR, 0, 1), dt = Math.min(50, now - (son || now)); son = now;
+      const yuks = ease(cl((t - 3400) / 4600, 0, 1)), uzay = ease(cl((t - 4200) / 3000, 0, 1)), sar = t > 3000 && t < 8200 ? (1 - cl((t - 7000) / 1200, 0, 1)) * Math.min(1, (t - 3000) / 400) * 5 : 0;
+      x.save(); if (sar > 0) x.translate((Math.random() - .5) * sar, (Math.random() - .5) * sar);
+      const gok = mix(mix([120, 60, 80], [250, 170, 130], .5), [4, 6, 20], uzay); const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, rgb(mix([20, 14, 50], [2, 3, 12], uzay))); g.addColorStop(1, rgb(gok)); x.fillStyle = g; x.fillRect(-10, -10, W + 20, H + 20);
+      st.forEach(s => { x.globalAlpha = (.15 + .85 * uzay) * (.6 + .4 * Math.sin(now / 400 + s.x)); x.fillStyle = '#fff'; const hiz = uzay * yuks * 26 * s.r; x.fillRect(s.x, (s.y + (yuks > 0 ? t * .03 * s.r * 4 : 0)) % H, s.r, s.r + hiz); }); x.globalAlpha = 1;
+      const kayma = yuks * H * 1.3;
+      if (yuks < 1) { // dağlar + zemin + rampa
+        x.fillStyle = rgb(mix([70, 36, 60], [4, 6, 20], uzay)); x.beginPath(); x.moveTo(0, yer + kayma * .5); for (let i = 0; i <= 8; i++) x.lineTo(i * W / 8, yer - 50 - (i % 2) * 40 - ((i * 37) % 30) + kayma * .5); x.lineTo(W, yer + kayma * .5); x.fill();
+        x.fillStyle = rgb(mix([150, 70, 50], [8, 8, 20], uzay)); x.fillRect(0, yer + kayma, W, H - yer);
+        x.fillStyle = '#2a2e3a'; x.fillRect(W / 2 - 46, yer - 4 + kayma, 92, 10); x.fillRect(W / 2 - 60, yer - 70 + kayma, 6, 70); x.fillRect(W / 2 + 54, yer - 70 + kayma, 6, 70);
+      }
+      let rx = W / 2, ry = yer - 6, sc = 1.25, alev = 0;
+      if (t > 2600) alev = cl((t - 2600) / 800, 0, 1) * (1 + .3 * yuks);
+      ry = yer - 6 - ease(cl((t - 3000) / 4800, 0, 1)) * H * .7; if (t > 7800) { const k = ease(cl((t - 7800) / 2200, 0, 1)); sc = 1.25 - k * 1.0; ry -= k * H * .08; }
+      // Kapı: üstte açılan ışık halkası
+      const kapi = ease(cl((t - 6200) / 2000, 0, 1));
+      if (kapi > 0) { const kx = W / 2, ky = H * .2, r = 18 + kapi * 70; for (let i = 3; i >= 0; i--) { const gr = x.createRadialGradient(kx, ky, 0, kx, ky, r * (1 + i * .5)); gr.addColorStop(0, `rgba(255,255,255,${.9 * kapi})`); gr.addColorStop(.5, `rgba(125,211,252,${.35 * kapi / (i + 1)})`); gr.addColorStop(1, 'rgba(125,211,252,0)'); x.fillStyle = gr; x.beginPath(); x.arc(kx, ky, r * (1 + i * .5), 0, 7); x.fill(); } x.strokeStyle = `rgba(255,255,255,${kapi})`; x.lineWidth = 3; x.beginPath(); x.ellipse(kx, ky, r, r * 1.5, 0, 0, 7); x.stroke(); }
+      // duman
+      if (alev > 0 && yuks < .9) for (let i = 0; i < 3; i++) duman.push({ x: rx + (Math.random() - .5) * 26, y: ry + 8, vx: (Math.random() - .5) * 90, vy: 20 + Math.random() * 40, r: 6, a: .7 });
+      for (let i = duman.length - 1; i >= 0; i--) { const q = duman[i]; q.x += q.vx * dt / 1000; q.y += (q.vy + yuks * 220) * dt / 1000; q.r += dt * .03; q.a -= dt * .0005; if (q.a <= 0) { duman.splice(i, 1); continue; } x.fillStyle = `rgba(230,225,235,${q.a})`; x.beginPath(); x.arc(q.x, q.y, q.r, 0, 7); x.fill(); }
+      roket(rx, ry, sc, alev);
+      x.restore();
+      // geri sayım
+      if (t < 3000) { const n = 3 - Math.floor(t / 1000), f = (t % 1000) / 1000; x.fillStyle = `rgba(255,255,255,${1 - f * .7})`; x.font = '900 84px Figtree,system-ui'; x.textAlign = 'center'; x.fillText(String(n), W / 2, H * .3 + f * 10); if (f < .05) try { muzikMotoru.titret(30); } catch (e) { } bip('c' + n); }
+      if (t > 2600) { bip('ates'); try { if (t < 8000 && Math.floor(t / 300) !== ses.tit) { ses.tit = Math.floor(t / 300); muzikMotoru.titret(25); } } catch (e) { } }
+      if (t > 6200) bip('kapi');
+      // beyaz ışık + yazı
+      const fl = ease(cl((t - 9200) / 1200, 0, 1)); if (fl > 0) { x.fillStyle = `rgba(255,255,255,${fl})`; x.fillRect(0, 0, W, H); }
+      if (t > 10000) { const a = cl((t - 10000) / 700, 0, 1); x.fillStyle = `rgba(20,30,60,${a})`; x.font = '800 24px Figtree,system-ui'; x.textAlign = 'center'; x.fillText(t_('119. Kapı açıldı', 'The 119th Gate opened'), W / 2, H * .46); x.font = '600 15px Figtree,system-ui'; x.fillText(t_('Galaksi tamam! Yeni bölümler yakında.', 'Galaxy complete! New levels coming soon.'), W / 2, H * .46 + 30); }
+      if (t >= DUR + 1500) return son_();
+      requestAnimationFrame(kare);
+    }
+    const t_ = t;
+    function son_() { if (bit) return; bit = true; d.remove(); try { bitti && bitti(); } catch (e) { hataKaydi(e, 'hk-anim'); } }
+    d.addEventListener('click', () => { if (performance.now() - T0 > 2000) son_(); });
+    requestAnimationFrame(kare);
+  }
+  window.hkKalkisAnim = kalkisAnim;
   window.hkHtml = function () {
     const h = HK(), c = bek(), log = h.log.slice(-6);
     const bub = log.map(m => m.kim === 'sis' ? `<div style="text-align:center;color:#94a3b8;font-size:12px;margin:6px 0">${t(m.tr, m.en)}</div>` : `<div style="margin:6px 0;text-align:${m.kim === 'ben' ? 'right' : 'left'}"><div style="font-size:11px;color:${KIM[m.kim][2]};font-weight:800">${kimAd(m.kim)}</div><div style="display:inline-block;max-width:88%;padding:7px 10px;border-radius:12px;background:${m.kim === 'ben' ? 'rgba(45,212,191,.2)' : 'rgba(255,255,255,.1)'};font-size:14px;line-height:1.35;text-align:left">${t(m.tr, m.en)}</div></div>`).join('');
