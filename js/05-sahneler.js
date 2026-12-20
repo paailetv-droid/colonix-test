@@ -111,6 +111,7 @@
     }
 
     function sonrakiGezegeneCekirdek() {
+      if (ZORLUK.sonBolum && oyunDurumu.bolumNo >= ZORLUK.sonBolum && !window.__duel) { try { toastGoster('Galaksi tamam! Yeni bölümler yakında.', 'emerald'); } catch (e) { } return oyunuHemenBaslat(); }
       oyunDurumu.bolumNo += 1;
       oyunDurumu.gezegenIdx = (oyunDurumu.gezegenIdx + 1) % GEZEGENLER.length;
       gezegenSecimYap(oyunDurumu.gezegenIdx);

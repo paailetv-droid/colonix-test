@@ -137,3 +137,4 @@ DIL_EN.kalip.push([/^💧 Su deposu (\d+)\/(\d+)( • H\+O su gerekli)?$/, '💧
 
 Object.assign(DIL_EN.tam, { 'Seraya su verir': 'Waters the greenhouse', 'Su deposu': 'Water tank', 'Fazla yapılar kaldırıldı': 'Extra structures removed' });
 DIL_EN.kalip.push([/^Sera suyu • \+(\d+) sn her bölüm$/, 'Greenhouse water • +$1 s per level'], [/^Fazla yapılar kaldırıldı: \+(\d+) altın iade$/, 'Extra structures removed: +$1 gold refund']);
+Object.assign(DIL_EN.tam,{'Galaksi tamam! Yeni bölümler yakında.':'Galaxy complete! New levels coming soon.'});

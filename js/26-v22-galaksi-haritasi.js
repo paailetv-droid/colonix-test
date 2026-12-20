@@ -3,7 +3,7 @@
 /* ===== v22: GALAKSİ HARİTASI ===== */
 (function () {
   const G = id => document.getElementById(id);
-  const KB = 10, PG = 6, NG = 8, W = 390, GH = 700, HD = 84;
+  const KB = 10, PG = 6, NG = 1, W = 390, GH = 700, HD = 84;
   const GAL = ['Samanyolu', 'Andromeda', 'Üçgen', 'Girdap', 'Sombrero', 'Fındık', 'Kedi Gözü', 'Kuğu'], HUE = [205, 285, 25, 150, 335, 50, 180, 255];
   const AD = ['Kepler', 'Titan', 'Europa', 'Mira', 'Lyra', 'Vega', 'Aster', 'Orion', 'Helios', 'Nova', 'Zeta', 'Ceres'];
   const RENK = [['#38bdf8', '#34d399'], ['#f472b6', '#fbbf24'], ['#60a5fa', '#bae6fd'], ['#fb923c', '#fde047'], ['#a78bfa', '#f0abfc'], ['#f87171', '#fdba74'], ['#2dd4bf', '#a7f3d0'], ['#facc15', '#fb7185'], ['#93c5fd', '#c4b5fd'], ['#86efac', '#fde68a'], ['#fca5a5', '#fcd34d'], ['#7dd3fc', '#f9a8d4']];
