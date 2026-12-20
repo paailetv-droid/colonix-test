@@ -154,3 +154,4 @@ Object.assign(DIL_EN.tam,{'Duşakabin kur':'Build shower','Enerji yenile. Su dep
 Object.assign(DIL_EN.tam,{'Uyuyorsun: Tetris oyna':'Sleeping: play Tetris','Dışarı çıkmak için Tetris oyna.':'Play Tetris to go out.'});
 Object.assign(DIL_EN.tam,{'Yemeğe katkı: +%25 tokluk.':'Adds +25% fullness to a meal.','Tatlıya katkı: +%25 tokluk.':'Adds +25% fullness to a dessert.','Laboratuvarda karıştır. Yemeğe katkı: +%25 tokluk.':'Mix in the lab. Adds +25% fullness to a meal.'});
 Object.assign(DIL_EN.tam,{'Yemeklik yağ':'Cooking oil','Yağlı yemeğe katkı: +%25 tokluk.':'Adds +25% fullness to oily dishes.'});
+Object.assign(DIL_EN.tam,{'Çiğ kombinasyon':'Raw combos','Salata pişmez: hemen ye.':'Salads are not cooked: eat now.','Ye':'Eat'});
