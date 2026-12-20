@@ -4,8 +4,8 @@
 (function () {
   const G = id => document.getElementById(id);
   const KAT = {
-    su: { ad: 'Madde', renk: '#38bdf8', el: [] },
-    kristal: { ad: 'Kristal', renk: '#c084fc', el: ['Si', 'Na', 'Cl', 'B', 'F', 'Li', 'Mg', 'Al'] }
+    su: { ad: 'Altın', renk: '#fbbf24', el: [] },
+    kristal: { ad: 'Altın', renk: '#fbbf24', el: ['Si', 'Na', 'Cl', 'B', 'F', 'Li', 'Mg', 'Al'] }
   };
   const katBul = s => KAT.kristal.el.includes(s) ? 'kristal' : 'su';
   const YAPI = {
@@ -68,6 +68,7 @@
     if (!v3.kol3.gm) { v3.kol3.gm = 1; Object.values(v3.kol3.gez || {}).forEach(g => (g.plots || []).forEach(q => { if (q && q.t === 'gol') q.t = 'sera'; })); v3Yaz(); } // Gölet yapısı kaldırıldı: eski gölet → sera
     if (v3.kol3.depo && v3.kol3.depo.metal != null) { v3.kol3.depo.su = (v3.kol3.depo.su || 0) + (v3.kol3.depo.metal || 0); delete v3.kol3.depo.metal; }
     if (v3.kol3.depo && v3.kol3.depo.bitki != null) { v3.kol3.depo.su = (v3.kol3.depo.su || 0) + (v3.kol3.depo.bitki || 0); delete v3.kol3.depo.bitki; }
+    { const d0 = v3.kol3.depo || (v3.kol3.depo = {}); ['su', 'kristal'].forEach(k => { const c = Object.getOwnPropertyDescriptor(d0, k); if (c && c.get) return; Object.defineProperty(d0, k, { configurable: true, enumerable: false, get: () => 1e6, set: v => { if (v > 1e6) { try { oyunDurumu.altin += Math.round(v - 1e6); } catch (e) { } } } }); }); } // kaynak çubuğu kalktı: depo sonsuz; "+= n" ödülü altın olur
     { const g0 = v3.kol3.gez; Object.keys(g0 || {}).forEach(k => { (g0[k].plots || []).forEach((p, i) => { if (p && p.t === 'kule') g0[k].plots[i] = null; }); }); }
     return v3.kol3;
   };
@@ -343,14 +344,14 @@
   window.kolonKatBul = katBul;
   window.kolonOnar = function (gi, i) {
     const st = S(), p = st.gez[gi] && st.gez[gi].plots[i]; if (!p || !p.hasar) return;
-    const y = YAPI[p.t], mal = onarMal(p.t); if (st.depo[y.kat] < mal) return toastGoster(`${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik`, 'amber');
-    st.depo[y.kat] -= mal; p.hasar = 0; v3Yaz(); try { KM.stinger(2); } catch (e) { hataKaydi(e); } if (+gi === view) patla(POS[i].x, POS[i].y);
+    const y = YAPI[p.t], mal = onarMal(p.t) * 3; if (oyunDurumu.altin < mal) return toastGoster(`${mal - oyunDurumu.altin} altın eksik`, 'amber');
+    oyunDurumu.altin -= mal; p.hasar = 0; v3Yaz(); try { KM.stinger(2); } catch (e) { hataKaydi(e); } if (+gi === view) patla(POS[i].x, POS[i].y);
     toastGoster(`${y.ad} onarıldı: bonus geri geldi`, 'emerald'); yenile(); try { menuYenile(); } catch (e) { hataKaydi(e); }
   };
   function onarHtml() {
     const h = hasarlar(); if (!h.length) return '';
-    return h.map(q => { const y = YAPI[q.t], kt = KAT[y.kat], mal = onarMal(q.t), var_ = S().depo[y.kat], yeter = var_ >= mal, nok = yeter ? 0 : mal - var_;
-      return `<div class="card kol-yapi" style="border-color:#EF4444!important"><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad} hasarlı</b><span class="sub">${ad(q.gi)}</span></div><div class="sub" style="color:#FCA5A5">Bonusu durdu. Onarınca geri gelir.</div></div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="${yeter ? '' : 'opacity:.7'}" onclick="kolonOnar(${q.gi},${q.i})"><span style="display:block;line-height:1.1">Onar</span><span style="display:block;font-size:11px;opacity:.85">${mal} ${kt.ad}</span></button>${nok ? `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${nok} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${nok},'altin')">${IC.coin} ${nok * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${nok},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>` : ''}</div>`; }).join('');
+    return h.map(q => { const y = YAPI[q.t], kt = KAT[y.kat], mal = onarMal(q.t), var_ = oyunDurumu.altin, yeter = var_ >= mal * 3, nok = 0;
+      return `<div class="card kol-yapi" style="border-color:#EF4444!important"><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad} hasarlı</b><span class="sub">${ad(q.gi)}</span></div><div class="sub" style="color:#FCA5A5">Bonusu durdu. Onarınca geri gelir.</div></div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="${yeter ? '' : 'opacity:.7'}" onclick="kolonOnar(${q.gi},${q.i})"><span style="display:block;line-height:1.1">Onar</span><span style="display:block;font-size:11px;opacity:.85">${mal * 3} altın</span></button>${nok ? `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${nok} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${nok},'altin')">${IC.coin} ${nok * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${nok},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>` : ''}</div>`; }).join('');
   }
 
   /* ---------- Görsel katmanlar: zemin dokusu, çok katmanlı gökyüzü ---------- */
@@ -483,13 +484,13 @@
     return { altin, kay, n };
   }
   window.kolonHasat = function () {
-    const st = S(), h = pasifHesap(); if (!h.altin && !Object.values(h.kay).some(v => v)) return; oyunDurumu.altin += h.altin; Object.keys(h.kay).forEach(k => { st.depo[k] += h.kay[k]; }); const now = Date.now(); Object.keys(st.gez).forEach(gi => { if (st.gez[gi].tamam) st.gez[gi].hasat = now; }); v3Yaz(); try { altinYaz(); } catch (e) { hataKaydi(e); }
-    toastGoster(`Tamamlanan gezegenlerden +${h.altin} altın` + Object.keys(h.kay).filter(k => h.kay[k]).map(k => `, +${h.kay[k]} ${KAT[k].ad}`).join(''), 'emerald'); yenile();
+    const st = S(), h = pasifHesap(); if (!h.altin && !Object.values(h.kay).some(v => v)) return; oyunDurumu.altin += h.altin;  const now = Date.now(); Object.keys(st.gez).forEach(gi => { if (st.gez[gi].tamam) st.gez[gi].hasat = now; }); v3Yaz(); try { altinYaz(); } catch (e) { hataKaydi(e); }
+    toastGoster(`Tamamlanan gezegenlerden +${h.altin} altın` , 'emerald'); yenile();
   };
   function pasifHtml() {
     const h = pasifHesap(); if (!h.n || h.altin < 5) return '';
     const ek = Object.keys(h.kay).filter(k => h.kay[k]).map(k => `+${h.kay[k]} ${KAT[k].ad}`).join(' ');
-    return `<div class="card" style="margin-top:6px;border-color:#fbbf24"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0"><b>Tamamlanan gezegenler çalışıyor</b><div class="sub">${h.n} gezegenden ${h.altin} altın birikti${ek ? ' • ' + ek : ''}</div></div><button class="btn-pri" style="width:auto;padding:0 14px;height:40px" onclick="kolonHasat()">Topla</button></div></div>`;
+    return `<div class="card" style="margin-top:6px;border-color:#fbbf24"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0"><b>Tamamlanan gezegenler çalışıyor</b><div class="sub">${h.n} gezegenden ${h.altin} altın birikti</div></div><button class="btn-pri" style="width:auto;padding:0 14px;height:40px" onclick="kolonHasat()">Topla</button></div></div>`;
   }
   window.kolonGoc = function () { const st = S(); st.cur++; view = st.cur; GZ(st.cur); v3Yaz(); const m = G('kolTam'); if (m) m.style.display = 'none'; av = { x: 200, y: 262, tx: 200, ty: 262, dir: 1, yur: 0, ins: 0, hedefPlot: -1 }; cam = 0; toastGoster(`Yeni gezegen: ${ad(st.cur)}`, 'sky'); yenile(); };
   window.kolonGez = function (d) { const st = S(), n = cl(view + d, 0, st.cur); if (n === view) return; view = n; cam = 0; GZ(view); yenile(); };
@@ -497,7 +498,7 @@
   /* ---------- Arayüz ---------- */
   const KAYNAK_BILGI = { su: ['Ev, sera, türbin için. Tetris\'te her element madde olur.', 'For home, greenhouse, turbine. Every Tetris element becomes matter.'], kristal: ['Güneş paneli (sıcak su) için. Tetris\'te Si, Na, Cl topla.', 'For the solar panel (hot water). Collect Si, Na, Cl in Tetris.'] };
   window.kaynakBilgi = k => { try { toastGoster(t(KAYNAK_BILGI[k][0], KAYNAK_BILGI[k][1]), 'sky'); } catch (e) { } };
-  const resHtml = () => Object.keys(KAT).map(k => `<div class="kr" style="cursor:pointer" onclick="kaynakBilgi('${k}')"><i style="background:${KAT[k].renk}"></i><b>${S().depo[k]}</b><span>${KAT[k].ad}</span></div>`).join('');
+  const resHtml = () => ''; const _resHtmlEski = () => Object.keys(KAT).map(k => `<div class="kr" style="cursor:pointer" onclick="kaynakBilgi('${k}')"><i style="background:${KAT[k].renk}"></i><b>${S().depo[k]}</b><span>${KAT[k].ad}</span></div>`).join('');
   /* Hayat desteği: koloni Tetris ile yaşar. Her bölüm sonu %100'e döner, 48 saatte sıfıra iner (yalnız mesaj; ceza yok). */
   window.__kolHayat = function () { const h = v3.hd = v3.hd || { t: Date.now() }; return Math.max(0, Math.min(100, Math.round(100 - (Date.now() - h.t) / 36e5 / 48 * 100))); };
   function mesaj() {
@@ -536,7 +537,7 @@
     if (view !== st.cur) return onar + yapilarimHtml() + '<div class="sub" style="text-align:center;padding:16px">Yeni yapılar için güncel gezegene dön.</div>';
     return dincHtml() + (window.telKart ? window.telKart() : '') + (window.iaKart ? window.iaKart() : '') + (window.kilitKart ? window.kilitKart() : '') + onar + pasifHtml() + (window.zyKart ? window.zyKart() : '') + (window.evKart ? window.evKart() : '') + (window.gsKart ? window.gsKart() : '') + (window.khKart ? window.khKart() : '') + zvHtml() + kisayolHtml();
   }
-  function dukkan() { return `<div class="card" style="margin-top:4px"><b>Malzeme dükkânı</b><div class="sub" style="margin:2px 0 8px">Eksik malzemeyi altınla al ya da reklam izle (bugün ${rekKalan()} hak).</div>${Object.keys(KAT).map(k => `<div class="rowx" style="justify-content:space-between;margin:6px 0;gap:6px"><b style="color:${KAT[k].renk};min-width:54px">${KAT[k].ad}</b><button class="btn-sec kol-mk" onclick="kolonAl('${k}',10,'altin')">${IC.coin} ${10 * FIYAT} • +10</button><button class="btn-ion kol-mk" onclick="kolonAl('${k}',${REKL},'reklam')">${IC.ad} +${REKL}</button></div>`).join('')}</div>`; }
+  function dukkan() { return ''; const _x = `<div class="card" style="margin-top:4px"><b>Malzeme dükkânı</b><div class="sub" style="margin:2px 0 8px">Eksik malzemeyi altınla al ya da reklam izle (bugün ${rekKalan()} hak).</div>${Object.keys(KAT).map(k => `<div class="rowx" style="justify-content:space-between;margin:6px 0;gap:6px"><b style="color:${KAT[k].renk};min-width:54px">${KAT[k].ad}</b><button class="btn-sec kol-mk" onclick="kolonAl('${k}',10,'altin')">${IC.coin} ${10 * FIYAT} • +10</button><button class="btn-ion kol-mk" onclick="kolonAl('${k}',${REKL},'reklam')">${IC.ad} +${REKL}</button></div>`).join('')}</div>`; }
   function minikBir(c, x) { const pal = palOf(S().cur); const g = x.createLinearGradient(0, 0, 0, 112); g.addColorStop(0, rgb(mix(pal.gu, pal.ga, .5), .5)); g.addColorStop(1, rgb(pal.yer, .8)); x.fillStyle = g; x.fillRect(0, 0, 112, 112); const t = c.dataset.t, k = t === 'kule' ? .42 : t === 'bahce' ? .46 : .52; cizYapi(x, t, 56, 96, k, false, 1e9, pal); }
   function minik() { document.querySelectorAll('#kolListe canvas[data-t]').forEach(c => { const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 112, 112); minikBir(c, x); }); }
   window.__kolYenile = () => yenile();
@@ -674,13 +675,13 @@
     const st = S(), alt = Math.round(Math.min(150, 10 * grupSayi('altin')) * (S().avatar === 2 ? 1.2 : 1)); if (alt) d.altin += alt; const sfk = SEF(); const yk0 = sfk.yakit; sfk.yakit = Math.min(3, sfk.yakit + 1); const yakitEk = sfk.yakit > yk0;
     const gelen = { su: 0, kristal: 0 }, det = {};
     Object.entries(d.ilerleme || {}).forEach(([s, n]) => { if (n > 0 && ELEMENTLER[s]) { gelen[katBul(s)] += n; (det[katBul(s)] = det[katBul(s)] || []).push(`${s} ×${n}`); } });
-    const ih0 = ihtiyac(); let ihEk = 0; if (ih0 && gelen[ih0.kat] > 0) { ihEk = Math.ceil(gelen[ih0.kat] * .5); gelen[ih0.kat] += ihEk; } // koloninin beklediği malzeme +%50
-    Object.keys(gelen).forEach(k => st.depo[k] += gelen[k]); v3Yaz();
-    const satirlar = Object.keys(gelen).filter(k => gelen[k] > 0).map(k => `<div class="kol-gel"><span>${det[k].join(' + ')}</span><b style="color:${KAT[k].renk}">→ ${KAT[k].ad} +${gelen[k]}</b></div>`).join('');
+    const ih0 = ihtiyac(); let ihEk = 0;  // koloninin beklediği malzeme +%50
+    v3Yaz();
+    const satirlar = '';
     let b = G('kolBanner'); if (!b) { kasaEl.insertAdjacentHTML('beforeend', '<div id="kolBanner" class="card"></div>'); b = G('kolBanner'); }
     const topEl = Object.values(gelen).reduce((a, c) => a + c, 0), insDk = insaatGucu(topEl);
     const yeni = yapilabilir().length > 0, toh = window.bilTohumHazir ? bilTohumHazir(1) : [];
-    b.innerHTML = `<div class="h2" style="margin:0 0 6px;font-size:16px">Elementlerin koloniye gönderildi</div>${satirlar || '<div class="sub">Bu bölümde kaynak toplanmadı.</div>'}${ihEk ? `<div class="kol-gel"><span>Koloninin talebi (${ih0.ad})</span><b style="color:#5eead4">+${ihEk} ${ih0.katAd}</b></div>` : ''}${alt ? `<div class="kol-gel"><span>Meyve bahçesi ve sera</span><b style="color:var(--sun)">+${alt} altın</b></div>` : ''}${yakitEk ? '<div class="kol-gel"><span>Keşif seferi için</span><b style="color:#5eead4">+1 yakıt</b></div>' : ''}${insDk ? `<div class="kol-gel"><span>🔨 İnşaat ekibi çalıştı</span><b style="color:#fbbf24">−${insDk} dk</b></div>` : ''}${toh.length ? `<div class="kol-gel" style="border-color:#86efac"><span>🌱 ${toh[0].ad} tohumu üretilebilir</span><b style="color:#86efac">${toh[0].k}</b></div>` : ''}<button class="btn-pri" style="width:100%;margin-top:8px;height:46px" onclick="${toh.length ? 'bilLabaGit()' : 'kolonAc()'}">${toh.length ? '🧪 Laboratuvara git' : yeni ? 'Yeni yapı kur' : 'Koloniye git'}</button>`;
+    b.innerHTML = `<div class="h2" style="margin:0 0 6px;font-size:16px">Koloni güçlendi</div>${satirlar}${false ? `<div class="kol-gel"><span>Koloninin talebi (${ih0.ad})</span><b style="color:#5eead4">+${ihEk} ${ih0.katAd}</b></div>` : ''}${alt ? `<div class="kol-gel"><span>Meyve bahçesi ve sera</span><b style="color:var(--sun)">+${alt} altın</b></div>` : ''}${yakitEk ? '<div class="kol-gel"><span>Keşif seferi için</span><b style="color:#5eead4">+1 yakıt</b></div>' : ''}${insDk ? `<div class="kol-gel"><span>🔨 İnşaat ekibi çalıştı</span><b style="color:#fbbf24">−${insDk} dk</b></div>` : ''}${toh.length ? `<div class="kol-gel" style="border-color:#86efac"><span>🌱 ${toh[0].ad} tohumu üretilebilir</span><b style="color:#86efac">${toh[0].k}</b></div>` : ''}<button class="btn-pri" style="width:100%;margin-top:8px;height:46px" onclick="${toh.length ? 'bilLabaGit()' : 'kolonAc()'}">${toh.length ? '🧪 Laboratuvara git' : yeni ? 'Yeni yapı kur' : 'Koloniye git'}</button>`;
     b.style.display = 'block';
   });
   ekranKanca('koloni-banner', _sg => function (h) { if (h !== 'life') { const b = G('kolBanner'); if (b) b.style.display = 'none'; } return _sg.apply(this, arguments); });
@@ -892,7 +893,7 @@
         alt = `<div class="kol-al"><button class="btn-sec" onclick="kolonHizla(${view},${i},'altin')">${IC.coin} ${c ? c + ' altın: bitir' : 'Ücretsiz bitir'}</button><button class="btn-ion" onclick="kolonHizla(${view},${i},'reklam')">${IC.ad} −15 dk</button></div>`;
       } else if (lv >= 5) sag = '<span class="sub" style="color:var(--sun);flex:none">En üst seviye</span>';
       else { const mal = yukMal(p.t, lv), dk = yukDk(lv), var_ = st.depo[y.kat], yeter = var_ >= mal, nok = yeter ? 0 : mal - var_;
-        sag = `<div class="sub" style="margin-top:6px">Sv ${lv + 1}: ${mal} ${kt.ad} • ${ucretYuk(p.t, lv)} altın${dk ? ' • ' + dk + ' dk' : ''}</div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:44px;margin-top:6px;font-size:17px;${yeter ? '' : 'opacity:.7'}" onclick="kolonYukselt(${view},${i})">Yükselt</button>`;
+        sag = `<div class="sub" style="margin-top:6px">Sv ${lv + 1}: ${ucretYuk(p.t, lv)} altın${dk ? ' • ' + dk + ' dk' : ''}</div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:44px;margin-top:6px;font-size:17px;${yeter ? '' : 'opacity:.7'}" onclick="kolonYukselt(${view},${i})">Yükselt</button>`;
         if (nok) alt = `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${nok} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${nok},'altin')">${IC.coin} ${nok * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${nok},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>`; }
       return `<div class="card kol-yapi" style="margin:0 0 8px;display:block"><div style="min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span>${pips}</span></div><div class="sub">Seviye ${lv}</div><div class="sub" style="color:#86efac">${y.perk(lv)}</div>${p.t === 'ev' && lv < 5 && window.EV_SV ? `<div class="sub" style="color:var(--sun)">Sv ${lv + 1}: ${EV_SV[lv + 1]}</div>` : ''}</div>${sag}${alt}</div>`;
     }
@@ -901,13 +902,13 @@
   let plotModal = null; // {tip:'bos'|'yapi', i}
   function yapiKarti(t, pi) {
     const st = S(), y = YAPI[t], c = sayi(t), mal = maliyet(t, c), var_ = st.depo[y.kat], yeter = var_ >= mal, kt = KAT[y.kat], noksan = yeter ? 0 : mal - var_;
-    return `<div class="card kol-yapi" style="margin:0 0 8px"><div class="kol-mini"><canvas width="112" height="112" data-t="${t}"></canvas></div><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span class="sub">${c ? c + ' adet' : ''}</span></div><div class="sub">${y.perk(c + 1)}</div><div class="sub" style="color:${kt.renk}">${y.ipucu}</div></div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="${yeter ? '' : 'opacity:.7'}" onclick="kolonKurPlot('${t}',${pi})"><span style="display:block;line-height:1.1">${yeter ? 'Kur' : 'Eksik'}</span><span style="display:block;font-size:11px;opacity:.85">${mal} ${kt.ad} + ${ucretKur(t, c)} altın</span></button><div class="sub" style="width:100%;margin-top:2px">⏱ İnşaat süresi: ${fmtDk(Math.max(1, Math.round(insaatDk(GZ(S().cur).plots.filter(Boolean).length) * (st.avatar === 3 ? .8 : 1))))}</div>${noksan ? `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${noksan} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${noksan},'altin')">${IC.coin} ${noksan * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${noksan},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>` : ''}</div>`;
+    return `<div class="card kol-yapi" style="margin:0 0 8px"><div class="kol-mini"><canvas width="112" height="112" data-t="${t}"></canvas></div><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span class="sub">${c ? c + ' adet' : ''}</span></div><div class="sub">${y.perk(c + 1)}</div><div class="sub" style="color:${kt.renk}">${y.ipucu}</div></div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="${yeter ? '' : 'opacity:.7'}" onclick="kolonKurPlot('${t}',${pi})"><span style="display:block;line-height:1.1">${yeter ? 'Kur' : 'Eksik'}</span><span style="display:block;font-size:11px;opacity:.85">${ucretKur(t, c)} altın</span></button><div class="sub" style="width:100%;margin-top:2px">⏱ İnşaat süresi: ${fmtDk(Math.max(1, Math.round(insaatDk(GZ(S().cur).plots.filter(Boolean).length) * (st.avatar === 3 ? .8 : 1))))}</div>${noksan ? `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${noksan} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${noksan},'altin')">${IC.coin} ${noksan * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${noksan},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>` : ''}</div>`;
   }
   const siradakiYapi = () => SIRA.map(t => [t, ZORLUK.kilit['yapi_' + t]]).filter(a => a[1] && !KA('yapi_' + a[0])).sort((a, b) => a[1] - b[1])[0];
   const ekipBanner = () => { const n = aktifInsaat(), e = ekipSayisi(); return `<div class="sub" style="margin:4px 0 8px;color:${n >= e ? '#fca5a5' : '#86efac'}">🔨 İnşaat ekibi: ${n}/${e} çalışıyor${n >= e ? ' • yeni iş için birini hızlandır ya da bir bölüm oyna (her bölüm inşaatları kısaltır)' : ''}</div>`; };
   function plotIcerik() {
     if (!plotModal) return ''; const st = S(), gez = GZ(st.cur);
-    if (plotModal.tip === 'bos') { if (gez.plots[plotModal.i]) { plotModal = null; return ''; } return `<div class="h2" style="margin:0 0 2px">Ne kuralım?</div>${ekipBanner()}<div class="sub" style="margin-bottom:8px">Bu arsaya bir yapı seç. Karakterin gidip kurar. Elinde: ${Object.keys(KAT).map(k => `<b style="color:${KAT[k].renk}">${st.depo[k]} ${KAT[k].ad}</b>`).join(' • ')}</div><div id="plotMsj" class="sub" style="color:#fca5a5;min-height:0"></div>` + SIRA.filter(t => KA('yapi_' + t) && !turDolu(t)).map(t => yapiKarti(t, plotModal.i)).join('') + SIRA.filter(t => !KA('yapi_' + t)).map(t => `<div class="card" data-noemoji="1" style="opacity:.55;margin:4px 0;display:flex;align-items:center;gap:8px">${window.svgIk ? svgIk('lock', 18) : ''}<span><b>${YAPI[t].ad}</b> <span class="sub">• Bölüm ${ZORLUK.kilit['yapi_' + t]} bitince açılır</span></span></div>`).join('') + `<button class="btn-sec" style="width:100%;height:42px" onclick="kolModalKapat()">Kapat</button>`; }
+    if (plotModal.tip === 'bos') { if (gez.plots[plotModal.i]) { plotModal = null; return ''; } return `<div class="h2" style="margin:0 0 2px">Ne kuralım?</div>${ekipBanner()}<div class="sub" style="margin-bottom:8px">Bu arsaya bir yapı seç. Karakterin gidip kurar.</div><div id="plotMsj" class="sub" style="color:#fca5a5;min-height:0"></div>` + SIRA.filter(t => KA('yapi_' + t) && !turDolu(t)).map(t => yapiKarti(t, plotModal.i)).join('') + SIRA.filter(t => !KA('yapi_' + t)).map(t => `<div class="card" data-noemoji="1" style="opacity:.55;margin:4px 0;display:flex;align-items:center;gap:8px">${window.svgIk ? svgIk('lock', 18) : ''}<span><b>${YAPI[t].ad}</b> <span class="sub">• Bölüm ${ZORLUK.kilit['yapi_' + t]} bitince açılır</span></span></div>`).join('') + `<button class="btn-sec" style="width:100%;height:42px" onclick="kolModalKapat()">Kapat</button>`; }
     if (plotModal.tip === 'kart') { const K = { sefer: ['🧭 Keşif seferleri', seferHtml], olay: ['🎁 Olay', olayHtml], dukkan: ['🛒 Malzeme dükkânı', dukkan], eylem: ['🕊 Sessiz köşe', eylemHtml] }[plotModal.f]; if (!K) { plotModal = null; return ''; } return `<div class="h2" style="margin:0 0 8px">${K[0]}</div>${K[1]()}<button class="btn-sec" style="width:100%;height:42px;margin-top:10px" onclick="kolModalKapat()">Kapat</button>`; }
     const p = gez.plots[plotModal.i]; if (!p || (!p.born && !p.bitis)) { plotModal = null; return ''; }
     return `<div class="h2" style="margin:0 0 6px">${YAPI[p.t].ad}${p.born ? '' : ' (inşaat)'}</div>${ekipBanner()}${yapiSatirHtml(plotModal.i)}${p.t === 'ev' && p.born ? `<button class="btn-pri" style="width:100%;height:44px;margin-bottom:8px" onclick="evGir(${plotModal.i})">🏠 Eve gir</button>` : ''}${p.t === 'sera' && p.born ? `<button class="btn-pri" style="width:100%;height:44px;margin-bottom:8px" onclick="seraGir(${plotModal.i})">Sera içine gir</button>` : ''}<button class="btn-sec" style="width:100%;height:42px" onclick="kolModalKapat()">Kapat</button>`;
@@ -920,6 +921,7 @@
   window.kolonKurPlot = function (t, pi) {
     const st = S(), y = YAPI[t], mal = maliyet(t, sayi(t));
     if (st.depo[y.kat] < mal) { const e = G('plotMsj'); if (e) e.textContent = `${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik. Aşağıdaki "altınla al" ya da reklamla tamamla.`; return; }
+    { const uc = ucretKur(t, sayi(t)); if (oyunDurumu.altin < uc) { const e = G('plotMsj'); if (e) e.textContent = `${uc - oyunDurumu.altin} altın eksik. Bölüm oyna.`; return; } }
     if (ekipMesgul()) { const e = G('plotMsj'); if (e) e.textContent = `İnşaat ekibi meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır ya da bir bölüm oyna.`; return; }
     plotModal = null; kolModalKapat(); window.kolonKur(t, pi);
   };
@@ -928,7 +930,7 @@
   }
   function barHtml() { // alt çubuk: Sefer, Olay, Dükkân, Hatıralar, Kayıt (Teleskop ve Tabela sahnedeki nesnelerinden açılır)
     const sef = seferHtml(), olay = olayHtml(), ik = n => window.svgIk ? svgIk(n, 18) : '';
-    const T = [['compass', 'Sefer', "kartAc('sefer')", /Sefer döndü/.test(sef)], ...(olay ? [['gift', 'Olay', "kartAc('olay')", true]] : []), ['cart', 'Dükkân', "kartAc('dukkan')", false], ['heart', 'Hatıralar', 'hatiraAc()', !!(window.hatiraYeni && window.hatiraYeni())], ['scroll', 'Kayıt', 'kayitAc()', hasarlar().length > 0]];
+    const T = [['compass', 'Sefer', "kartAc('sefer')", /Sefer döndü/.test(sef)], ...(olay ? [['gift', 'Olay', "kartAc('olay')", true]] : []), ['heart', 'Hatıralar', 'hatiraAc()', !!(window.hatiraYeni && window.hatiraYeni())], ['scroll', 'Kayıt', 'kayitAc()', hasarlar().length > 0]];
     return T.map(([i, ad, fn, nk]) => `<button type="button" data-noemoji="1" onclick="${fn}">${ik(i)}<span style="max-width:100%;overflow:hidden;text-overflow:ellipsis">${ad}</span>${nk ? '<i></i>' : ''}</button>`).join('');
   }
   window.kolCekmeceAc = () => { const c = G('kolCek'); if (c) { c.classList.add('ac'); yenile(); } };
@@ -991,13 +993,13 @@
   const gunNo = () => Math.floor(Date.now() / 864e5);
   function olayHtml() {
     const st = S(); if (!st.olay || st.olay.g !== gunNo()) st.olay = { g: gunNo(), al: 0 };
-    const t = gunNo() % 3, kt = Object.keys(KAT)[gunNo() % Object.keys(KAT).length];
+    const t = gunNo() % 2, kt = Object.keys(KAT)[gunNo() % Object.keys(KAT).length];
     const A = [{ ad: 'Göktaşı düştü', m: 'Dün gece vadiye bir göktaşı düştü. İçi metal ve kristal dolu.', b: 'Topla' }, { ad: 'Telsiz sinyali', m: '119 saniyelik düzenli bir sinyal yakalandı. Ekip dinlemeye hazır.', b: 'Dinle' }, { ad: 'Gezgin tüccar', m: `Bir tüccar indirimli ${KAT[kt].ad.toLowerCase()} sunuyor: 12 birim yalnızca 60 altın.`, b: '60 altına al' }][t];
     if (st.olay.al) return `<div class="card" style="margin-top:6px;opacity:.75"><b>Günün olayı alındı</b><div class="sub">Yarın yeni bir olay olacak.</div></div>`;
     return `<div class="card" style="margin-top:6px;border-color:#38bdf8"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0"><b>${A.ad}</b><div class="sub">${A.m}</div></div><button class="btn-pri" onclick="kolonOlay()">${A.b}</button></div></div>`;
   }
   window.kolonOlay = function () {
-    const st = S(); if (!st.olay || st.olay.al) return; const t = gunNo() % 3, kt = Object.keys(KAT)[gunNo() % Object.keys(KAT).length];
+    const st = S(); if (!st.olay || st.olay.al) return; const t = gunNo() % 2, kt = Object.keys(KAT)[gunNo() % Object.keys(KAT).length];
     if (t === 0) { st.depo.su += 15; st.depo.kristal += 8; toastGoster('+15 Madde, +8 Kristal', 'emerald'); }
     else if (t === 1) { const sf = SEF(); sf.yakit = Math.min(3, sf.yakit + 1); const p = parcaVer(); toastGoster('Sinyal çözüldü: +1 sefer yakıtı', 'emerald'); if (p >= 0) { st.olay.al = 1; v3Yaz(); yenile(); hikayeModal(p, true); return; } }
     else { if (oyunDurumu.altin < 60) return toastGoster(`${60 - oyunDurumu.altin} altın eksik`, 'amber'); oyunDurumu.altin -= 60; st.depo[kt] += 12; toastGoster(`+12 ${KAT[kt].ad}`, 'emerald'); altinYaz(); }

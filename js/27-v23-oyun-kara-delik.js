@@ -331,7 +331,7 @@
     meteorSisi();
     if (h <= GUVENLI) {                                    // temiz iniş
       sil();
-      d.altin += 25; try { v3.kol3 && (v3.kol3.depo.su += 4); v3Yaz(); } catch (e) { hataKaydi(e); }
+      d.altin += 25; v3Yaz();
       d.sera = Math.max(0, d.sera - 15);
       try { parcacikUret((c + 0.5) * cw, (SATIR - 0.7) * ch, '#4ADE80', 26); } catch (e) { hataKaydi(e); }
       toastGoster('☄️ Meteor temiz indi: +25 altın, +4 maden', 'emerald');
@@ -354,7 +354,7 @@
     if (c < c0 || c >= c0 + 4 || L < r0 || L >= r0 + 4) return false;
     d.meteorUyari = null; try { tahtaCerceve.style.transform = ''; } catch (e0) { hataKaydi(e0); }
     const bn = G('meteorUyariBanner'); if (bn) { bn.classList.remove('katman-acik'); bn.classList.add('katman-kapali'); }
-    d.altin += 40; try { v3.kol3 && (v3.kol3.depo.su += 6); v3Yaz(); } catch (e) { hataKaydi(e); }
+    d.altin += 40; v3Yaz();
     toastGoster('🕳️ Meteor yutuldu: +40 altın, +6 maden', 'violet');
     d.mtGeri = aralik(d.bolumNo || 1);
     return true;
