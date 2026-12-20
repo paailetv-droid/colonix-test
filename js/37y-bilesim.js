@@ -8,10 +8,10 @@
   const gunNo = () => Math.floor(Date.now() / 864e5), bolum = () => IC().bolumNo();
   const tohumAd = id => IC().TOHUM[id].sebze;
   const TARIF = {
-    'C+O': { tohum: 'filiz', yer: ['Mutfak', 'Kitchen'] }, 'H+N': { tohum: 'golet', yer: ['Mutfak', 'Kitchen'] }, 'K+N': { tohum: 'isik', yer: ['Mutfak', 'Kitchen'] },
-    'C+N': { tohum: 'misir', yer: ['Mutfak', 'Kitchen'] }, 'O+P': { tohum: 'patates', yer: ['Mutfak', 'Kitchen'] }, 'H+P': { tohum: 'kabak', yer: ['Mutfak', 'Kitchen'] },
-    'C+P': { tohum: 'turp', yer: ['Mutfak', 'Kitchen'] }, 'H+K': { tohum: 'salatalik', yer: ['Mutfak', 'Kitchen'] }, 'N+P': { tohum: 'fasulye', yer: ['Mutfak', 'Kitchen'] }, 'N+O': { tohum: 'ispanak', yer: ['Mutfak', 'Kitchen'] },
-    'N+Na': { tohum: 'patlican', yer: ['Mutfak', 'Kitchen'] }, 'K+Na': { tohum: 'sogan', yer: ['Mutfak', 'Kitchen'] }, 'Cl+K': { tohum: 'acibiber', yer: ['Mutfak', 'Kitchen'] }, 'Cl+H': { tohum: 'brokoli', yer: ['Mutfak', 'Kitchen'] },
+    'C+O': { tohum: 'filiz', yer: ['Deneme kutusu', 'Seed box'] }, 'H+N': { tohum: 'golet', yer: ['Deneme kutusu', 'Seed box'] }, 'K+N': { tohum: 'isik', yer: ['Deneme kutusu', 'Seed box'] },
+    'C+N': { tohum: 'misir', yer: ['Deneme kutusu', 'Seed box'] }, 'O+P': { tohum: 'patates', yer: ['Deneme kutusu', 'Seed box'] }, 'H+P': { tohum: 'kabak', yer: ['Deneme kutusu', 'Seed box'] },
+    'C+P': { tohum: 'turp', yer: ['Deneme kutusu', 'Seed box'] }, 'H+K': { tohum: 'salatalik', yer: ['Deneme kutusu', 'Seed box'] }, 'N+P': { tohum: 'fasulye', yer: ['Deneme kutusu', 'Seed box'] }, 'N+O': { tohum: 'ispanak', yer: ['Deneme kutusu', 'Seed box'] },
+    'N+Na': { tohum: 'patlican', yer: ['Deneme kutusu', 'Seed box'] }, 'K+Na': { tohum: 'sogan', yer: ['Deneme kutusu', 'Seed box'] }, 'Cl+K': { tohum: 'acibiber', yer: ['Deneme kutusu', 'Seed box'] }, 'Cl+H': { tohum: 'brokoli', yer: ['Deneme kutusu', 'Seed box'] },
     'H+O': { ad: ['Su Deposu', 'Water Tank'], yer: ['Duş • Sera', 'Shower • Greenhouse'], b: 8, f: () => { const e = E(), cap = window.evSuCap ? evSuCap() : 100; if ((e.su | 0) >= cap) return 'dolu'; e.su = Math.min(cap, (e.su | 0) + 40); } },
     'C+H': { ad: ['Gaz +%25', 'Gas +25%'], yer: ['Lamba', 'Lamp'], f: () => { const g = IC().gaz(); if (g.depo >= 99) return 'dolu'; g.depo = Math.min(100, g.depo + 25); } },
     'K+O': { ad: ['Frekans Bandı', 'Frequency Band'], yer: ['Öncü-1', 'Pioneer-1'], f: () => { const R = (v3.rk = v3.rk || { tarGun: -1, n: 0 }); R.bant = gunNo(); } },
@@ -38,7 +38,7 @@
     if (T.tohum) { const n = window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2; ev.tohum[T.tohum] = (ev.tohum[T.tohum] || 0) + n; ev.rec[T.tohum] = 1; }
     l.forEach(s => { ev.dolap[s] -= m; }); try { IC().saatEkle(15); } catch (x) { } v3Yaz(); SEL.length = 0;
     const nm = T.tohum ? t(`${ad(T)} tohumu`, `${ad(T)} seed`) : ad(T);
-    son = `<div class="sub" style="color:#86efac;margin-bottom:6px">${nm} ✓</div>`;
+    son = `<div class="sub" style="color:#86efac;margin-bottom:6px">${nm} ✓</div>` + (T.tohum ? `<button class="evB" style="width:100%;margin-bottom:8px" onclick="git('pencere')">${t('Deneme kutusuna git', 'Go to the seed box')}</button>` : '');
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 30, 20]); toastGoster(`${nm} • ${T.yer[L()]}`, 'emerald'); } catch (x) { hataKaydi(x, 'bil-ses'); }
     bilesimPanel();
   };
