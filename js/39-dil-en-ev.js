@@ -67,3 +67,5 @@ DIL_EN.kalip.push([/^☄️ Meteor satırı ve sütunu sildi: (\d+) blok$/, '☄
 
 Object.assign(DIL_EN.tam, { 'Yeni gezegen! Tetris burada sürer. Koloni yeni arsa ve yapı kazandı.': 'New planet! Tetris continues here. Your colony gains new plots and buildings.', 'Koloni büyüdü!': 'Colony grew!', 'Koloni tamamlandı!': 'Colony complete!', 'Gelişim hedefi tamam. +150 altın. Yeni gezegen, yeni arsa açar.': 'Growth goal reached. +150 gold. Each new planet opens new plots.' });
 DIL_EN.kalip.push([/^(\d+)\. gezegen$/, 'Planet $1'], [/^Bu arsa (\d+)\. gezegende açılır\.$/, 'This plot opens on planet $1.'], [/İstediğin bölüme dokun\. Her yeni gezegen kolonine arsa açar\./, 'Tap any level. Each new planet opens colony plots.']);
+
+Object.assign(DIL_EN.tam, { '🌱 Tohum üretebilirsin': '🌱 You can make seeds', 'Koloniye git: yapı kur, tohum üret': 'Go to colony: build, make seeds', 'Koloniye git: tohum üret': 'Go to colony: make seeds' });

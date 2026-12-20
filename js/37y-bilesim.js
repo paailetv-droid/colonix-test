@@ -52,5 +52,7 @@
     try { const e = E(), hz = Object.entries(TARIF).find(([k, T]) => bolum() >= kilit(T) && k.split('+').every(s => (e.dolap[s] || 0) >= (T.mal || ADET)));
       if (hz) setTimeout(() => { try { toastGoster(t(`Laboratuvarda dene: ${hz[0]} → ${ad(hz[1])}.`, `Try in the lab: ${hz[0]} → ${ad(hz[1])}.`), 'sky'); } catch (x) { } }, 2800); } catch (x) { hataKaydi(x, 'bil-ipucu'); }
   });
+  /* Dolapta (açık) bir TOHUM tarifine yetecek element var mı? Bölüm sonu bannerı bunu söyler. */
+  window.bilTohumHazir = ek => { try { const e = E(), pg = ek ? (oyunDurumu.ilerleme || {}) : {}, say = q => (e.dolap[q] || 0) + (pg[q] || 0); return Object.entries(TARIF).filter(([k, T]) => T.tohum && (window.__kademeHepsi || bolum() >= kilit(T)) && k.split('+').every(q => say(q) >= (T.mal || ADET))).map(([k, T]) => ({ k, ad: ad(T) })); } catch (x) { return []; } };
   window.__bil = { TARIF, SEL };
 })();
