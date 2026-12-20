@@ -45,7 +45,7 @@
   const gazSeviye = p => p > 35 ? 'normal' : p > 20 ? 'dusuk' : 'kritik';
   window.gazDurum = () => { try { const st = K.S(), ev = st && st.ev; if (!ev || !ev.gaz) return { pct: 100, seviye: 'normal' }; const pct = Math.round(Math.max(0, Math.min(100, ev.gaz.depo))); return { pct, seviye: gazSeviye(pct) }; } catch (e) { return { pct: 100, seviye: 'normal' }; } };
   const gaz = () => { const e = E(); if (!e.gaz) e.gaz = { depo: 100 }; return e.gaz; };
-  const dusGor = () => bolum0() > (ZORLUK.kilit.dus || 12), panelVar = () => { try { return K.GZ(K.S().cur).plots.some(p => p && p.t === 'panel' && p.born); } catch (e) { return false; } }, hotGor = k => k === 'dus' ? dusGor() : k === 'minibar' ? mbGorunur() : true;
+  const dusGor = () => bolum0() > (ZORLUK.kilit.dus || 12), panelVar = () => { try { return K.GZ(K.S().cur).plots.some(p => p && p.t === 'panel' && p.born); } catch (e) { return false; } }, dusKur = () => !!E().dusK, hotGor = k => k === 'dus' ? dusGor() : k === 'minibar' ? mbGorunur() : true;
   const mbGorunur = () => { const e = E(); return !!(e.mb || topla(e.sebze || {}) > 0); };
   window.EV_SV = { 2: 'halı ve perde • uyku +%5', 3: 'yaşam destek monitörü • uyku +%10', 4: 'parlak duvar, LED şerit • uyku +%15', 5: 'hologram atom • uyku +%20' };
   const turbLv = () => { let m = 0; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'bahce' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'turbLv'); } return m; };
@@ -217,7 +217,8 @@
       rect(x, '#9aa7b8', cx - 4.5, cy - 3, 9, 3, 1.2); rect(x, 'rgba(190,225,245,.2)', cx - 4.5, cy, 9, 48, 4.5); if (h) { rect(x, col, cx - 3.6, cy + 47 - h, 7.2, h, 3.6); rect(x, 'rgba(255,255,255,.45)', cx - 2.2, cy + 49 - h, 1.6, Math.max(2, h - 6), .8); } x.strokeStyle = 'rgba(220,240,255,.85)'; x.lineWidth = 1; x.beginPath(); x.roundRect(cx - 4.5, cy, 9, 48, 4.5); x.stroke(); rect(x, '#e2e8f0', cx - 5.5, cy + 53, 11, 8, 1.6); x.fillStyle = '#0b1220'; x.font = '800 7px Figtree'; x.textAlign = 'center'; x.fillText(s2, cx, cy + 59.6); });
     x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.moveTo(D.x + 7, D.y + 10); x.lineTo(D.x + 30, D.y + 10); x.lineTo(D.x + 7, D.y + 66); x.closePath(); x.fill(); x.strokeStyle = 'rgba(200,225,245,.6)'; x.lineWidth = 1; x.strokeRect(D.x + 5.5, D.y + 8.5, D.w - 11, D.h - 17); rect(x, '#c0c8d6', D.x + D.w - 9, D.y + D.h / 2 - 8, 2.6, 16, 1.3);
     // duşakabin: metal çerçeve, buzlu cam kapı, yağmurlama başlığı; duş sırasında su damlaları + buhar
-    if (dusGor()) { const D = L.dus, su = E().su | 0, don = A.dus && performance.now() - A.dus < DUS_MS; golge(x, D.x + D.w / 2, D.y + D.h - 1, D.w * .62, 4);
+    if (dusGor() && !dusKur()) { const D = L.dus, cx = D.x + D.w / 2, cy = D.y + D.h / 2; x.save(); x.setLineDash([5, 4]); x.strokeStyle = 'rgba(190,215,240,.65)'; x.lineWidth = 1.5; x.strokeRect(D.x, D.y, D.w, D.h - 4); x.setLineDash([]); x.fillStyle = 'rgba(15,23,42,.55)'; x.beginPath(); x.arc(cx, cy, 13, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(cx - 6, cy); x.lineTo(cx + 6, cy); x.moveTo(cx, cy - 6); x.lineTo(cx, cy + 6); x.stroke(); x.restore(); }
+    if (dusGor() && dusKur()) { const D = L.dus, su = E().su | 0, don = A.dus && performance.now() - A.dus < DUS_MS; golge(x, D.x + D.w / 2, D.y + D.h - 1, D.w * .62, 4);
       rect(x, yg2(D.x, 0, D.x + D.w, 0, ['#8e97a8', '#d7dce6', '#8e97a8']), D.x - 3, D.y - 4, D.w + 6, D.h + 4, 3);
       rect(x, yg2(0, D.y, 0, D.y + D.h, ['rgba(160,205,235,.55)', 'rgba(110,170,215,.38)']), D.x, D.y, D.w, D.h - 4, 2);
       if (don) { const cx = D.x + D.w / 2, by = D.y + D.h - 10, sw = Math.sin(ts / 500) * 1.2; x.save(); x.filter = 'blur(2.6px)'; x.fillStyle = '#d9a07c';
@@ -267,7 +268,7 @@
     rect(x, yg(0, 356, 0, 372, [kb[1], kb[2]]), 49, 357, 92, 13, 6);                                                                    // sarkıt
     if (uy) { rect(x, '#e8c9a0', 28, 331, 14, 13, 6.5); rect(x, '#3b2a1a', 28, 330, 14, 6, 3); rect(x, yg(0, 326, 0, 362, kb), 40, 326 - br, 99, 34, 11); rect(x, kb[2], 40, 356, 99, 8, 5); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku || uykuAktif()) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 312 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
     // avatar ve laboratuvar tezgâhı (derinlik sırası)
-    { const hk = (mbGorunur() ? 1 : 0) + '' + (dusGor() ? 1 : 0); if (A.hk !== hk) { A.hk = hk; hsKur(); } } // minibar/duş sonradan görünür olunca dokunma düğmesi de oluşsun
+    { const hk = (mbGorunur() ? 1 : 0) + '' + (dusGor() ? 1 : 0) + (dusKur() ? 1 : 0); if (A.hk !== hk) { A.hk = hk; hsKur(); } } // minibar/duş sonradan görünür olunca dokunma düğmesi de oluşsun
     mutKontrol(); if (A.pk === 'mutfak' && !A.yeme && Date.now() - A.pkT > 3000) panel('mutfak');
     const avCiz = () => { if (uy || (A.dus && performance.now() - A.dus < DUS_MS)) return; const a = A.av, sc = AV_OL * (1 + (a.y - 264) / 128 * .14), ye = A.yeme, ay = ye ? 361 + Math.sin(ts / 260) * .6 : a.y; golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3); if (ye) { x.save(); x.beginPath(); x.rect(0, 0, W, 326); x.clip(); }
       window.__avPijama = !!E().pijama; try { K.cizAvatar(x, K.S().avatar, a.x, ay, sc, a.dir, ye ? 0 : a.yur, ts, !!A.pisir); } finally { window.__avPijama = false; }
@@ -499,12 +500,14 @@
     else Object.entries(y.mal).forEach(([k, n]) => p.push(`${TOHUM[k].sebze} ${(sb[k] || 0) >= n ? '✓' : '✗'}`));
     if (y.tuz) p.push(`Tuz ${(e.tuz || 0) >= 1 ? '✓' : '✗'}`); if (y.seker) p.push(`Şeker ${(e.seker || 0) >= 1 ? '✓' : '✗'}`); return p.join(' • '); }
   function dusPanel() {
+    if (!dusKur()) return sheet(`<div class="evK"><b>Duşakabin</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Enerji yenile. Su deposu ve panel ister.</div><button class="evB" onclick="evDusKur()" style="width:100%" ${oyunDurumu.altin >= DUS_FIYAT ? '' : 'disabled'}>Duşakabin kur (${DUS_FIYAT} altın)</button></div>`);
     const e = E(), su = e.su | 0, isi = panelVar(), ok = su >= DUS_SU && isi;
     sheet(`<div class="evK"><b>Duşakabin</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Su ve sıcak su: tazelen, enerji kazan.</div>
       <div class="sub" style="color:${su >= DUS_SU ? '#86efac' : '#fca5a5'}">💧 Su deposu ${su}/${evSuCap()}${su >= DUS_SU ? '' : ' • H+O su gerekli'}</div>
       <div class="sub" style="color:${isi ? '#86efac' : '#fca5a5'};margin-bottom:8px">☀️ ${isi ? 'Isı hazır' : 'Güneş paneli kur: sıcak su'}</div>
       <button class="evB" onclick="evDusAl()" style="width:100%;${ok ? '' : 'opacity:.6'}">🚿 Duş Al</button></div>`);
   }
+  window.evDusKur = () => { if (!A || dusKur()) return; if (oyunDurumu.altin < DUS_FIYAT) return toastGoster(`${DUS_FIYAT} altın gerek`, 'amber'); oyunDurumu.altin -= DUS_FIYAT; E().dusK = 1; try { hudYenile(); v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret(15); } catch (x) { hataKaydi(x, 'dus-kur'); } toastGoster('Duşakabin kuruldu', 'emerald'); hsKur(); dusPanel(); };
   window.evDusAl = () => {
     const e = E(); if (!A || A.dus && performance.now() - A.dus < DUS_MS) return;
     if ((e.su | 0) < DUS_SU) { try { muzikMotoru.titret(30); } catch (x) { } return toastGoster('💧 H+O su gerekli', 'amber'); }
@@ -514,7 +517,7 @@
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([15, 20, 15]); } catch (x) { hataKaydi(x, 'dus-ses'); }
     toastGoster(`🚿 Tazelendin +${Math.round(e.enerji - once)} enerji`, 'emerald'); dusPanel(); senk();
   };
-  const DUS_MS = 10000, DUS_SU = 20, gunNoE = () => Math.floor(Date.now() / 864e5);
+  const DUS_MS = 10000, DUS_SU = 20, DUS_FIYAT = 60, gunNoE = () => Math.floor(Date.now() / 864e5);
   function minibarPanel() {
     const e = E(), sb = e.sebze || {};
     const satir = SIRA.map(id => { const T = TOHUM[id]; if (!acik(id)) return `<div class="evK" style="opacity:.5"><b>${T.sebze}</b> <span class="sub">Bölüm ${T.bolum}'de açılır</span></div>`; const n = sb[id] || 0;
