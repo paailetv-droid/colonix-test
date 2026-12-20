@@ -138,3 +138,11 @@ DIL_EN.kalip.push([/^💧 Su deposu (\d+)\/(\d+)( • H\+O su gerekli)?$/, '💧
 Object.assign(DIL_EN.tam, { 'Seraya su verir': 'Waters the greenhouse', 'Su deposu': 'Water tank', 'Fazla yapılar kaldırıldı': 'Extra structures removed' });
 DIL_EN.kalip.push([/^Sera suyu • \+(\d+) sn her bölüm$/, 'Greenhouse water • +$1 s per level'], [/^Fazla yapılar kaldırıldı: \+(\d+) altın iade$/, 'Extra structures removed: +$1 gold refund']);
 Object.assign(DIL_EN.tam,{'Galaksi tamam! Yeni bölümler yakında.':'Galaxy complete! New levels coming soon.'});
+Object.assign(DIL_EN.tam,{'Turp tohumu':'Radish seed','Turp':'Radish','Karbon ve fosfor: çabuk büyür.':'Carbon and phosphorus: grows fast.',
+'Salatalık tohumu':'Cucumber seed','Salatalık':'Cucumber','Hidrojen ve potasyum: serin ve sulu.':'Hydrogen and potassium: cool and juicy.',
+'Fasulye tohumu':'Bean seed','Fasulye':'Bean','Azot ve fosfor: güçlü yemek.':'Nitrogen and phosphorus: a strong meal.',
+'Ispanak tohumu':'Spinach seed','Ispanak':'Spinach','Azot ve oksijen: yeşil ve güçlü.':'Nitrogen and oxygen: green and strong.',
+'Patlıcan tohumu':'Eggplant seed','Patlıcan':'Eggplant','Azot ve sodyum: közde lezzetli.':'Nitrogen and sodium: tasty roasted.',
+'Soğan tohumu':'Onion seed','Soğan':'Onion','Potasyum ve sodyum: yemeğe tat verir.':'Potassium and sodium: adds flavor.',
+'Biber tohumu':'Pepper seed','Biber':'Pepper','Potasyum ve klor: acı ve baharlı.':'Potassium and chlorine: hot and spicy.',
+'Brokoli tohumu':'Broccoli seed','Brokoli':'Broccoli','Hidrojen ve klor: en doyurucu yeşil.':'Hydrogen and chlorine: the most filling green.'});

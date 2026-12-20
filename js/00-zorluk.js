@@ -24,7 +24,7 @@ const ZORLUK_VARSAYILAN = {
     uykuDk: 0.5, uykuEsik: 75, uykuDkSaat: 4, uykuAclik: [[30, .5], [50, .8]], uykuGunduz: .6, uykuReklamDk: 15,                    // uyku: geri gelen her enerji puanı için 0,5 dk atlatır; enerji ≥90 iken uyunmaz
     sulamaOran: 0.1, sulamaEng: 2, suMal: 4,      // sula: süre %10 kısalır, bitki başına ≤2, 4 su
     kutuCarpan: 0.7, seraLv: [1, 1, 1.15, 1.3, 1.5], // hasat altını: deneme kutusu ×0,7; sera seviyesine göre ×1…1,5
-    bitki: { filiz: { dk: 30, altin: 4, n: 3 }, golet: { dk: 120, altin: 12, n: 3 }, isik: { dk: 480, altin: 40, n: 4 }, misir: { dk: 600, altin: 52, n: 4 }, patates: { dk: 720, altin: 70, n: 5 }, kabak: { dk: 960, altin: 95, n: 5 } }, // süre (dk), hasat altını, kutu hasadında sebze adedi (sera +1, sera sv4 +1); altın/dk ≈ .13 .10 .083 .087 .097 .099
+    bitki: { filiz: { dk: 30, altin: 4, n: 3 }, golet: { dk: 120, altin: 12, n: 3 }, isik: { dk: 480, altin: 40, n: 4 }, misir: { dk: 600, altin: 52, n: 4 }, patates: { dk: 720, altin: 70, n: 5 }, kabak: { dk: 960, altin: 95, n: 5 }, turp: { dk: 90, altin: 9, n: 3 }, salatalik: { dk: 300, altin: 30, n: 4 }, fasulye: { dk: 420, altin: 45, n: 4 }, ispanak: { dk: 540, altin: 58, n: 4 }, patlican: { dk: 780, altin: 78, n: 5 }, sogan: { dk: 840, altin: 85, n: 5 }, acibiber: { dk: 1020, altin: 100, n: 5 }, brokoli: { dk: 1200, altin: 115, n: 5 } }, // süre (dk), hasat altını, kutu hasadında sebze adedi (sera +1, sera sv4 +1); altın/dk ≈ .13 .10 .083 .087 .097 .099
     buyutOran: 0.6,                               // altınla hemen büyütme: ceil(kalan dk × altın/dk × 0.6) altın (hasat değerinin en çok %60'ı)
   },
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)

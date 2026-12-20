@@ -12,10 +12,18 @@
   const TOHUM = {
     filiz: { ad: 'Havuç tohumu', sebze: 'Havuç', mal: ['C', 'O'], bolum: 1, tok: 15, not: 'Karbon ve oksijen: ilk sebze, hızlı büyür.' },
     golet: { ad: 'Marul tohumu', sebze: 'Marul', mal: ['H', 'N'], bolum: 1, tok: 10, not: 'Hidrojen ve azot: hafif, altın getirir.' },
+    turp: { ad: 'Turp tohumu', sebze: 'Turp', mal: ['C', 'P'], bolum: 3, tok: 12, not: 'Karbon ve fosfor: çabuk büyür.' },
     isik: { ad: 'Domates tohumu', sebze: 'Domates', mal: ['K', 'N'], bolum: 6, tok: 20, not: 'Potasyum ve azot: salata ve enerji.' },
+    salatalik: { ad: 'Salatalık tohumu', sebze: 'Salatalık', mal: ['H', 'K'], bolum: 8, tok: 18, not: 'Hidrojen ve potasyum: serin ve sulu.' },
+    fasulye: { ad: 'Fasulye tohumu', sebze: 'Fasulye', mal: ['N', 'P'], bolum: 10, tok: 22, not: 'Azot ve fosfor: güçlü yemek.' },
     misir: { ad: 'Mısır tohumu', sebze: 'Mısır', mal: ['C', 'N'], bolum: 12, tok: 25, not: 'Karbon ve azot: doyurucu.' },
+    ispanak: { ad: 'Ispanak tohumu', sebze: 'Ispanak', mal: ['N', 'O'], bolum: 15, tok: 24, not: 'Azot ve oksijen: yeşil ve güçlü.' },
     patates: { ad: 'Patates tohumu', sebze: 'Patates', mal: ['O', 'P'], bolum: 20, tok: 30, not: 'Oksijen ve fosfor: çorbanın temeli.' },
-    kabak: { ad: 'Kabak tohumu', sebze: 'Kabak', mal: ['H', 'P'], bolum: 30, tok: 35, not: 'Hidrojen ve fosfor: tatlı ve altın.' }
+    patlican: { ad: 'Patlıcan tohumu', sebze: 'Patlıcan', mal: ['N', 'Na'], bolum: 24, tok: 32, not: 'Azot ve sodyum: közde lezzetli.' },
+    sogan: { ad: 'Soğan tohumu', sebze: 'Soğan', mal: ['K', 'Na'], bolum: 27, tok: 28, not: 'Potasyum ve sodyum: yemeğe tat verir.' },
+    kabak: { ad: 'Kabak tohumu', sebze: 'Kabak', mal: ['H', 'P'], bolum: 30, tok: 35, not: 'Hidrojen ve fosfor: tatlı ve altın.' },
+    acibiber: { ad: 'Biber tohumu', sebze: 'Biber', mal: ['K', 'Cl'], bolum: 36, tok: 34, not: 'Potasyum ve klor: acı ve baharlı.' },
+    brokoli: { ad: 'Brokoli tohumu', sebze: 'Brokoli', mal: ['H', 'Cl'], bolum: 40, tok: 38, not: 'Hidrojen ve klor: en doyurucu yeşil.' }
   };
   const TARIF_ADET = 1; // her elementten gereken miktar
   const ESKI_ID = { yaprak: 'filiz', temel: 'filiz', domates: 'golet', biber: 'isik', havuc: 'isik' };
@@ -196,7 +204,7 @@
     // reçete kâğıdı (duvarda asılı)
     const R = L.recete; x.save(); x.translate(R.x, R.y); golge(x, R.w / 2 + 2, R.h + 3, R.w * .6, 4, .3); rect(x, '#11161f', 0, 0, R.w, R.h, 4); rect(x, yg2(0, 0, R.w, R.h, ['#58657a', '#2b3446']), 0, 0, R.w, 2.4, 1.2); rect(x, '#070b12', 3, 3, R.w - 6, R.h - 6, 3); x.strokeStyle = 'rgba(140,200,230,.5)'; x.lineWidth = 1; x.strokeRect(3.5, 3.5, R.w - 7, R.h - 7);
     x.fillStyle = '#7dd3fc'; x.font = '800 6px Figtree'; x.textAlign = 'center'; x.fillText('TOHUM REÇETESİ', R.w / 2, 13); rect(x, 'rgba(125,211,252,.45)', 8, 16, R.w - 16, 1, 0);
-    SIRA.forEach((k, i) => { const yy = 20 + i * 10, ac = acik(k); rect(x, 'rgba(255,255,255,.05)', 5, yy, R.w - 10, 9, 2); x.globalAlpha = ac ? 1 : .4; x.fillStyle = '#fef3c7'; x.font = '800 6.2px Figtree'; x.textAlign = 'left'; x.fillText(TOHUM[k].mal.join('+'), 8, yy + 6.6); x.fillStyle = '#fbbf24'; x.font = '700 5.6px Figtree'; x.textAlign = 'right'; x.fillText(TOHUM[k].sebze, R.w - 8, yy + 6.6); x.globalAlpha = 1; x.textAlign = 'center'; }); x.restore();
+    { const acL = SIRA.filter(acik), gos = acL.slice(-4).concat(SIRA.filter(q => !acik(q)).slice(0, 6 - Math.min(4, acL.length))).slice(0, 6); gos.forEach((k, i) => { const yy = 20 + i * 10, ac = acik(k); rect(x, 'rgba(255,255,255,.05)', 5, yy, R.w - 10, 9, 2); x.globalAlpha = ac ? 1 : .4; x.fillStyle = '#fef3c7'; x.font = '800 6.2px Figtree'; x.textAlign = 'left'; x.fillText(TOHUM[k].mal.join('+'), 8, yy + 6.6); x.fillStyle = '#fbbf24'; x.font = '700 5.6px Figtree'; x.textAlign = 'right'; x.fillText(TOHUM[k].sebze, R.w - 8, yy + 6.6); x.globalAlpha = 1; x.textAlign = 'center'; }); } x.restore();
     // erzak deposu (duvar rafı)
     const F = L.raf; [F.y + 36, F.y + 90].forEach(yy => { rect(x, 'rgba(0,0,0,.28)', F.x, yy + 3, F.w, 5, 2); rect(x, '#7a5636', F.x, yy, F.w, 6, 2); });
     for (let i = 0; i < ERZAK_BASLA; i++) { const var_ = i < e.erzak, cx = F.x + 5 + (i % 3) * 17, cy = i < 3 ? F.y + 36 : F.y + 90; if (var_) { rect(x, ['#c0562b', '#4a8f5a', '#b8932b'][i % 3], cx, cy - 24, 13, 24, 2); rect(x, '#e8e0cf', cx + 1, cy - 15, 11, 7, 1); } else { x.strokeStyle = 'rgba(255,255,255,.14)'; x.setLineDash([2, 3]); x.strokeRect(cx, cy - 24, 13, 24); x.setLineDash([]); } }
@@ -344,7 +352,7 @@
       + `<button class="evS" style="width:100%;height:42px" onclick="evKalk()">Kalk</button></div>`; g.style.display = 'flex'; A.modal = 1;
   }
   window.evKalk = () => { if (!A) return; G('evModal').style.display = 'none'; A.modal = 0; A.yatakta = false; A.av.x = 158; A.av.y = 374; A.av.dir = 1; konumKaydet(); sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Yürümek için zemine, kullanmak için eşyaya dokun.</div>'); };
-  const sheet = h => { if (A) A.pk = null; G('evSheet').innerHTML = h; };
+  const sheet = h => { if (A) A.pk = null; const sh = G('evSheet'); sh.innerHTML = h; sh.scrollTop = 0; };
   /* ---------- uyku: GERÇEK ZAMANLI + koşullu verim (aç: ×0,5/0,8 • gündüz: ×0,6 • ev seviyesi +%5/sv) ---------- */
   const uykuAktif = () => { const u = E().uy2; return !!(u && u.bit > Date.now()); };
   function uykuKalite(e, s0) { let q = 1; const n = []; const ac = C.uykuAclik.find(([es]) => e.tokluk < es); if (ac) { q *= ac[1]; n.push('aç ×' + ac[1]); } const sa = s0 % 24; if (sa >= 8 && sa < 20) { q *= C.uykuGunduz; n.push('gündüz ×' + C.uykuGunduz); } return { q, n }; }

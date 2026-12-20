@@ -10,6 +10,8 @@
   const TARIF = {
     'C+O': { tohum: 'filiz', yer: ['Mutfak', 'Kitchen'] }, 'H+N': { tohum: 'golet', yer: ['Mutfak', 'Kitchen'] }, 'K+N': { tohum: 'isik', yer: ['Mutfak', 'Kitchen'] },
     'C+N': { tohum: 'misir', yer: ['Mutfak', 'Kitchen'] }, 'O+P': { tohum: 'patates', yer: ['Mutfak', 'Kitchen'] }, 'H+P': { tohum: 'kabak', yer: ['Mutfak', 'Kitchen'] },
+    'C+P': { tohum: 'turp', yer: ['Mutfak', 'Kitchen'] }, 'H+K': { tohum: 'salatalik', yer: ['Mutfak', 'Kitchen'] }, 'N+P': { tohum: 'fasulye', yer: ['Mutfak', 'Kitchen'] }, 'N+O': { tohum: 'ispanak', yer: ['Mutfak', 'Kitchen'] },
+    'N+Na': { tohum: 'patlican', yer: ['Mutfak', 'Kitchen'] }, 'K+Na': { tohum: 'sogan', yer: ['Mutfak', 'Kitchen'] }, 'Cl+K': { tohum: 'acibiber', yer: ['Mutfak', 'Kitchen'] }, 'Cl+H': { tohum: 'brokoli', yer: ['Mutfak', 'Kitchen'] },
     'H+O': { ad: ['Su Deposu', 'Water Tank'], yer: ['Duş • Sera', 'Shower • Greenhouse'], b: 8, f: () => { const e = E(), cap = window.evSuCap ? evSuCap() : 100; if ((e.su | 0) >= cap) return 'dolu'; e.su = Math.min(cap, (e.su | 0) + 40); } },
     'C+H': { ad: ['Gaz +%25', 'Gas +25%'], yer: ['Lamba', 'Lamp'], f: () => { const g = IC().gaz(); if (g.depo >= 99) return 'dolu'; g.depo = Math.min(100, g.depo + 25); } },
     'K+O': { ad: ['Frekans Bandı', 'Frequency Band'], yer: ['Öncü-1', 'Pioneer-1'], f: () => { const R = (v3.rk = v3.rk || { tarGun: -1, n: 0 }); R.bant = gunNo(); } },
@@ -17,6 +19,7 @@
     'K+P': { ad: ['Enerji içeceği', 'Energy drink'], yer: ['Enerji', 'Energy'], mal: 1, f: () => { const e = E(); if (e.icecek === gunNo()) return 'bugun'; if (e.enerji >= 99) return 'dolu'; e.enerji = 100; e.icecek = gunNo(); } },
     'Cl+Na': { ad: ['Tuz', 'Salt'], yer: ['Mutfak', 'Kitchen'], b: 10, f: () => { const e = E(); e.tuz = (e.tuz || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
     'C+H+P': { ad: ['Yağ', 'Oil'], yer: ['Mutfak', 'Kitchen'], b: 18, f: () => { const e = E(); e.yag = (e.yag || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
+    'H+N+O': { ad: ['Roket yakıtı', 'Rocket fuel'], yer: ['Öncü-1', 'Pioneer-1'], b: 50, f: () => window.hkYakitEkle ? hkYakitEkle(10) : 'dolu' },
     'C+H+O': { ad: ['Şeker', 'Sugar'], yer: ['Mutfak', 'Kitchen'], b: 15, f: () => { const e = E(); e.seker = (e.seker || 0) + (window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2); } }
   };
   const ad = T => T.tohum ? tohumAd(T.tohum) : T.ad[EN() ? 1 : 0], L = () => EN() ? 1 : 0;

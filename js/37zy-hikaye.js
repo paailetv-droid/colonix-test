@@ -1,0 +1,95 @@
+/* ColoniX — 60 bölümlük hikâye: Öncü-1 telsizi.
+   Akış: Bölüm 5'te oyuncu çağrı yapar → 8'de cevap gelir → seçenekli sohbet sürer → 50–60 arası yakıt (H+N+O) → 60'ta kalkış.
+   Durum: v3.hk = { log[], i (sıradaki bölüm), bek (cevap bekleyen id), cagri, yakit, bit, bild }. Panel: Öncü-1 kokpiti → Telsiz. */
+(function () {
+  'use strict';
+  const EN = () => window.dilAl && window.dilAl() === 'en', t = (a, b) => EN() ? b : a;
+  const HK = () => (v3.hk = v3.hk || { log: [], i: 0, bek: null, cagri: 0, yakit: 0, bit: 0, bild: null }), Z = () => v3.zirve || 0;
+  const KIM = { ben: ['Sen', 'You', '#5eead4'], mira: ['Mira', 'Mira', '#8fd0ff'], tano: ['Tano-9', 'Tano-9', '#c4b5fd'], yuna: ['Yuna', 'Yuna', '#86efac'], sefa: ['Sefa', 'Sefa', '#fbbf24'], bora: ['Bora', 'Bora', '#fb923c'], leyla: ['Leyla', 'Leyla', '#67e8f9'] };
+  /* b: bu bölüm bitince gelir. sec: seçenekler {tr,en, ode:{altin,el}, yt:{tr,en} anında gelen karşılık} */
+  const CH = [
+    { id: 'c0', b: 5, kim: 'ben', cagri: 1, tr: 'Öncü-1’den arıyorum. Kızıl Vadi’deyim, tek başımayım. Beni duyan var mı?', en: 'Calling from Pioneer-1. I am in Red Valley, alone. Can anyone hear me?' },
+    { id: 'c1', b: 8, kim: 'mira', tr: 'Sesin geldi! Ben Mira, Buz Havzası’ndan. Yalnız değilsin. Ne istersin?', en: 'We hear you! I am Mira, from Ice Basin. You are not alone. What do you need?',
+      sec: [{ tr: 'Yardım et, tek başımayım.', en: 'Help me, I am alone.', ode: { altin: 80 }, yt: { tr: 'Buradayız. Önce güvende ol, sonra kur.', en: 'We are here. Stay safe first, build next.' } },
+            { tr: 'Koloniler birleşsin.', en: 'Let the colonies unite.', ode: { altin: 80 }, yt: { tr: 'Güzel fikir. Hepimiz konuşalım.', en: 'Good idea. Let us all talk.' } }] },
+    { id: 'c2', b: 11, kim: 'tano', tr: 'Ben Tano-9, Pembe Ova’nın onarım robotu. Onarım verimi gönderebilirim.', en: 'I am Tano-9, repair robot of Pink Plain. I can send repair data.',
+      sec: [{ tr: 'Gönder.', en: 'Send it.', ode: { altin: 100 }, yt: { tr: 'Paket gönderildi. Bip.', en: 'Packet sent. Beep.' } },
+            { tr: 'Kendim öğrenirim.', en: 'I will learn myself.', ode: { el: { K: 3 } }, yt: { tr: 'Anlaşıldı. Yine de bir kutu K gönderdim.', en: 'Understood. I still sent a box of K.' } }] },
+    { id: 'c3', b: 15, kim: 'yuna', tr: 'Ben Yuna, Kök Şehir’den. Tohum paylaşmak isterim. Hangisi?', en: 'I am Yuna, from Root City. I want to share seeds. Which one?',
+      sec: [{ tr: 'Havuç ve marul.', en: 'Carrot and lettuce.', ode: { el: { C: 3, O: 3 } }, yt: { tr: 'Güzel seçim. Sabırla büyür.', en: 'Nice pick. It grows with patience.' } },
+            { tr: 'Domates.', en: 'Tomato.', ode: { el: { K: 3, N: 3 } }, yt: { tr: 'Domates enerji verir. Afiyet olsun.', en: 'Tomatoes give energy. Enjoy.' } }] },
+    { id: 'c4', b: 19, kim: 'sefa', tr: 'Ben Sefa. Kıyıya toz fırtınası yaklaşıyor. Yapılarını kontrol et.', en: 'Sefa here. A dust storm is nearing the shore. Check your structures.',
+      sec: [{ tr: 'Hazırım.', en: 'I am ready.', ode: { altin: 60 }, yt: { tr: 'Aferin evlat.', en: 'Well done, kid.' } },
+            { tr: 'Nereden biliyorsun?', en: 'How do you know?', ode: { altin: 60 }, yt: { tr: 'Denizci burnu. Bir de rüzgâr.', en: 'Sailor’s nose. And the wind.' } }] },
+    { id: 'c5', b: 23, kim: 'bora', tr: 'Bora Tek, gezgin tüccar. Söylentiye göre gökte “119. Kapı” diye bir geçit var.', en: 'Bora Tek, wandering trader. Rumor says there is a gate in the sky: the “119th Gate”.',
+      sec: [{ tr: 'Kapı mı? Anlat.', en: 'A gate? Tell me.', ode: { altin: 90 }, yt: { tr: 'Işıktan bir kapı derler. Kimse geçmedi.', en: 'They say a gate of light. No one passed.' } },
+            { tr: 'Söylenti işte.', en: 'Just a rumor.', ode: { altin: 90 }, yt: { tr: 'Belki. Ama sinyal gerçek.', en: 'Maybe. But the signal is real.' } }] },
+    { id: 'c6', b: 28, kim: 'leyla', tr: 'Dr. Leyla. Kapının sinyalini yakaladım. Düzenli, mors gibi. Çağrın senden gelmiş olabilir.', en: 'Dr. Leyla. I caught the gate signal. Regular, like Morse. It may answer your call.',
+      sec: [{ tr: 'Çağrıyı ben yaptım.', en: 'I made that call.', ode: { altin: 100 }, yt: { tr: 'O zaman seni bekliyor.', en: 'Then it waits for you.' } },
+            { tr: 'Korkuyorum.', en: 'I am scared.', ode: { altin: 100 }, yt: { tr: 'Normal. Biz yanındayız.', en: 'Normal. We are with you.' } }] },
+    { id: 'c7', b: 34, kim: 'mira', tr: 'Tüm koloniler seni dinliyor. Kapı seni çağırıyor ama Öncü-1 yakıtsız kalkamaz.', en: 'All colonies are listening. The gate calls you, but Pioneer-1 cannot lift off without fuel.',
+      sec: [{ tr: 'Yakıtı nasıl yaparım?', en: 'How do I make fuel?', ode: { altin: 100 }, yt: { tr: 'Tano sana formülü verecek.', en: 'Tano will give you the formula.' } },
+            { tr: 'Gitmek istemiyorum.', en: 'I do not want to go.', ode: { altin: 100 }, yt: { tr: 'Karar senin. Ama kapı beklemez.', en: 'Your call. But the gate will not wait.' } }] },
+    { id: 'c8', b: 40, kim: 'tano', tr: 'Yakıt formülü: Hidrojen + Azot + Oksijen. Bileşim tezgâhında üçünü birleştir: her biri %10 yakıt. 50. bölümden sonra bu elementler bol.', en: 'Fuel formula: Hydrogen + Nitrogen + Oxygen. Combine all three at the lab: each is 10% fuel. After level 50 these elements are plentiful.',
+      sec: [{ tr: 'Anladım.', en: 'Got it.', ode: { altin: 150 }, yt: { tr: 'Bip. Başarılar.', en: 'Beep. Good luck.' } },
+            { tr: 'Yetmezse?', en: 'What if it is not enough?', ode: { altin: 150 }, yt: { tr: 'Bölümler sana hep H, N ve O verecek. Söz.', en: 'Levels will keep giving you H, N and O. Promise.' } }] },
+    { id: 'c9', b: 46, kim: 'sefa', tr: 'Giderken bizi unutma evlat. Kapının ardında ne varsa bize anlat.', en: 'Do not forget us when you go, kid. Tell us what lies beyond the gate.',
+      sec: [{ tr: 'Söz veriyorum.', en: 'I promise.', ode: { altin: 120 }, yt: { tr: 'Rüzgâr arkandan olsun.', en: 'Fair winds.' } },
+            { tr: 'Hepinizi alırım.', en: 'I will take you all.', ode: { altin: 120 }, yt: { tr: 'Ha ha! Tekne fazla büyük olmalı.', en: 'Ha ha! The boat must be huge.' } }] },
+    { id: 'c10', b: 50, kim: 'leyla', tr: 'Yakıt zamanı! Bileşim tezgâhına H+N+O koy. Her tarif %10 yakıt. Bölümler artık bu elementleri verir.', en: 'Fuel time! Put H+N+O on the lab bench. Each batch is 10% fuel. Levels now give these elements.', ode: { el: { H: 3, N: 3, O: 3 } } },
+    { id: 'c11', b: 55, kim: 'yuna', tr: 'Neredeyse hazırsın. Yolculuk için yemek sakla.', en: 'Almost ready. Keep some food for the journey.',
+      sec: [{ tr: 'Saklarım.', en: 'I will.', ode: { altin: 150 }, yt: { tr: 'Tokluk yolun yarısı.', en: 'A full belly is half the road.' } },
+            { tr: 'Bir tohum da alırım.', en: 'I will take a seed too.', ode: { altin: 150 }, yt: { tr: 'Yeni gezegende ek.', en: 'Plant it on the new world.' } }] },
+    { id: 'c12', b: 60, kim: 'mira', tr: 'Yakıt tamam mı? Öncü-1’e bin ve Kapı’ya git. Hepimiz izliyoruz.', en: 'Is the fuel ready? Board Pioneer-1 and go to the gate. We are all watching.',
+      sec: [{ tr: 'Kalkışa hazırım.', en: 'Ready for launch.', yt: { tr: 'Güle güle, yoldaş.', en: 'Farewell, comrade.' } }] }
+  ];
+  const kimAd = k => t(KIM[k][0], KIM[k][1]);
+  const push = (kim, tr, en) => { const h = HK(); h.log.push({ kim, tr, en }); if (h.log.length > 60) h.log.shift(); };
+  const ode = o => { if (!o) return; if (o.altin) oyunDurumu.altin += o.altin; if (o.el) { try { const d = window.__evIc.E().dolap; Object.keys(o.el).forEach(k => { d[k] = (d[k] || 0) + o.el[k]; }); } catch (e) { hataKaydi(e, 'hk-ode'); } } try { hudYenile(); } catch (e) { } };
+  function ilerle() {
+    const h = HK(); if (h.bek) return;
+    while (CH[h.i] && Z() >= CH[h.i].b) {
+      const c = CH[h.i]; if (c.cagri) { h.bek = c.id; return; }
+      push(c.kim, c.tr, c.en); if (c.ode) ode(c.ode);
+      if (c.sec) { h.bek = c.id; return; }
+      h.i++;
+    }
+  }
+  const bek = () => { ilerle(); const h = HK(); return h.bek ? CH.find(c => c.id === h.bek) : null; };
+  window.hkBekle = () => { try { return !!bek(); } catch (e) { return false; } };
+  window.hkSec = k => {
+    const h = HK(), c = bek(); if (!c) return;
+    if (c.cagri) { push('ben', c.tr, c.en); h.cagri = 1; push('sis', 'Sinyal gönderildi. Cevap bekleniyor…', 'Signal sent. Waiting for a reply…'); h.bek = null; h.i++; }
+    else { const s = c.sec[k]; if (!s) return; push('ben', s.tr, s.en); if (s.yt) push(c.kim, s.yt.tr, s.yt.en); ode(s.ode); h.bek = null; h.i++; }
+    v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (e) { }
+    ilerle(); v3Yaz(); if (window.rkTelsiz) rkTelsiz();
+  };
+  /* Yakıt ve final */
+  window.hkYakit = () => HK().yakit | 0;
+  window.hkYakitEkle = n => { const h = HK(); if (h.yakit >= 100) return 'dolu'; h.yakit = Math.min(100, h.yakit + n); v3Yaz(); toastGoster(t(`Yakıt %${h.yakit}`, `Fuel ${h.yakit}%`), 'emerald'); };
+  window.hkKalkis = () => { const h = HK(); if (h.bit || h.yakit < 100 || Z() < 60) return; h.bit = 1; push('sis', 'Öncü-1 gökyüzüne yükseldi. 119. Kapı açılıyor…', 'Pioneer-1 rose into the sky. The 119th Gate is opening…'); v3Yaz(); try { muzikMotoru.efektCal('saf'); toastGoster(t('Galaksi tamam! Yeni bölümler yakında.', 'Galaxy complete! New levels coming soon.'), 'emerald'); } catch (e) { } if (window.rkTelsiz) rkTelsiz(); };
+  window.hkHtml = function () {
+    const h = HK(), c = bek(), log = h.log.slice(-6);
+    const bub = log.map(m => m.kim === 'sis' ? `<div style="text-align:center;color:#94a3b8;font-size:12px;margin:6px 0">${t(m.tr, m.en)}</div>` : `<div style="margin:6px 0;text-align:${m.kim === 'ben' ? 'right' : 'left'}"><div style="font-size:11px;color:${KIM[m.kim][2]};font-weight:800">${kimAd(m.kim)}</div><div style="display:inline-block;max-width:88%;padding:7px 10px;border-radius:12px;background:${m.kim === 'ben' ? 'rgba(45,212,191,.2)' : 'rgba(255,255,255,.1)'};font-size:14px;line-height:1.35;text-align:left">${t(m.tr, m.en)}</div></div>`).join('');
+    let alt = '';
+    if (c && c.cagri) alt = `<button class="rkB" style="width:100%" onclick="hkSec(0)">${t('Çağrıyı gönder', 'Send the call')}</button><div style="color:#94a3b8;font-size:12px;margin-top:6px">${t(c.tr, c.en)}</div>`;
+    else if (c) alt = c.sec.map((s, i) => `<button class="rkB" style="width:100%;margin-top:6px" onclick="hkSec(${i})">${t(s.tr, s.en)}</button>`).join('');
+    else if (Z() >= 50 && !h.bit) alt = `<div style="color:#fbbf24;font-size:13px">${t('Yakıt', 'Fuel')} %${h.yakit}${h.yakit >= 100 ? '' : t(' • Tezgâhta H+N+O birleştir', ' • Combine H+N+O at the lab')}</div>` + (h.yakit >= 100 && Z() >= 60 ? `<button class="rkB" style="width:100%;margin-top:8px" onclick="hkKalkis()">🚀 ${t('Kalkış', 'Launch')}</button>` : '');
+    else if (!log.length) alt = `<div style="color:#94a3b8;font-size:13px">${t('Bölüm 5’ten sonra çağrı yapabilirsin.', 'After level 5 you can make a call.')}</div>`;
+    else if (!h.bit) alt = `<div style="color:#94a3b8;font-size:13px">${t('Yeni mesaj için bölüm oyna.', 'Play a level for new messages.')}</div>`;
+    return `<h3>${t('Telsiz', 'Radio')}</h3><div style="max-height:46vh;overflow:auto">${bub}</div>${alt}<button class="rkB" style="width:100%;margin-top:10px" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`;
+  };
+  /* Koloniye girince bildirim */
+  (function () {
+    const _ka = window.kolonAc; if (typeof _ka !== 'function') return;
+    window.kolonAc = function () { const r = _ka.apply(this, arguments); try { const c = bek(), h = HK(); if (c && h.bild !== c.id) { h.bild = c.id; v3Yaz(); setTimeout(() => toastGoster(t('📡 Telsizde mesaj var: Öncü-1’e gir', '📡 Radio message: enter Pioneer-1'), 'sky'), 1200); } } catch (e) { hataKaydi(e, 'hk-bildir'); } return r; };
+  })();
+  /* 50–60. bölümler: hedef elementler yakıt elementleri (H, N, O) */
+  const _bes = bolumElSec;
+  bolumElSec = function (b) {
+    const e = _bes(b); if (b < 50 || b > 60 || e._hk) return e; e._hk = 1;
+    const P = [['H', 'N'], ['N', 'O'], ['H', 'O']], c = P[(b - 50) % 3], kalan = TUM_EL.filter(x => !c.includes(x)), n = e.havuz.length, yab = Math.min(5, Math.max(3, Math.round(n * .25)));
+    e.cift = c.slice(); const hv = []; for (let i = 0; i < n - yab; i++) hv.push(c[i % 2]); for (let i = 0; i < yab; i++) hv.push(kalan[(i * 7 + b) % kalan.length]); e.havuz = hv; return e;
+  };
+  window.__hkTest = { CH, HK, ilerle, bek };
+})();

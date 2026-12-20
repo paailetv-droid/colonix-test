@@ -89,7 +89,7 @@
       LED.forEach(l => { const on = ((Math.floor(ts / 420) + l[3]) % 3) !== 0; x.fillStyle = on ? l[2] : '#1f2937'; x.beginPath(); x.arc(l[0], l[1], 1.7, 0, 7); x.fill(); if (on) { x.fillStyle = rad(x, l[0], l[1], 0, 9, [[0, l[2] + 'aa'], [1, l[2] + '00']]); x.beginPath(); x.arc(l[0], l[1], 9, 0, 7); x.fill(); } });
       if (gece) { x.fillStyle = rad(x, 0, -100, 4, 120, [[0, 'rgba(120,180,255,.10)'], [1, 'rgba(120,180,255,0)']]); x.fillRect(-120, -220, 240, 240); }
       // "Rokete Gir" etiketi
-      x.font = '800 11px Figtree,system-ui,sans-serif'; x.textAlign = 'center'; const m = x.measureText('ÖNCÜ-1').width + 18, py = -214 - 4 * Math.sin(ts / 600); x.fillStyle = 'rgba(8,14,30,.82)'; x.strokeStyle = 'rgba(94,234,212,.75)'; x.lineWidth = 1.2; rr(x, -m / 2, py - 11, m, 22, 11); x.fill(); x.stroke(); x.fillStyle = '#99f6e4'; x.fillText('ÖNCÜ-1', 0, py + 4);
+      x.font = '800 11px Figtree,system-ui,sans-serif'; x.textAlign = 'center'; const m = x.measureText('ÖNCÜ-1').width + 18, py = -214 - 4 * Math.sin(ts / 600); x.fillStyle = 'rgba(8,14,30,.82)'; x.strokeStyle = 'rgba(94,234,212,.75)'; x.lineWidth = 1.2; rr(x, -m / 2, py - 11, m, 22, 11); x.fill(); x.stroke(); x.fillStyle = '#99f6e4'; x.fillText('ÖNCÜ-1', 0, py + 4); if (window.hkBekle && hkBekle()) { const bp = .6 + .4 * Math.sin(ts / 260); x.fillStyle = `rgba(251,191,36,${bp})`; x.beginPath(); x.arc(m / 2 + 4, py - 9, 6, 0, 7); x.fill(); x.fillStyle = '#1f1300'; x.font = '800 9px Figtree,system-ui'; x.fillText('!', m / 2 + 4, py - 6); }
       x.restore();
     } });
   };
@@ -123,6 +123,7 @@
   let A = null;
   const ST = {
     tara: { x: 150, y: 296, w: 92, h: 84, ax: 195, ay: 404, ad: ['Pilot koltuğu', 'Pilot seat'] },
+    telsiz: { x: 330, y: 62, w: 60, h: 144, ax: 300, ay: 396, ad: ['Telsiz', 'Radio'] },
     iletisim: { x: 330, y: 62, w: 60, h: 144, ax: 300, ay: 396, ad: ['İletişim paneli', 'Comms panel'] },
     cikis: { x: 0, y: 300, w: 66, h: 150, ax: 92, ay: 420, ad: ['Çıkış kapağı', 'Exit hatch'] }
   };
@@ -212,7 +213,7 @@
       g.fillStyle = '#94a3b8'; g.fillText('412 km  •  12.4°', 5, h - 4);
     });
     ekran(x, 156, 230, 78, 56, ts, (g, w, h) => { // yakıt / yörünge durumu (element yok)
-      g.fillStyle = '#fbbf24'; g.font = '700 6px ui-monospace,Menlo,monospace'; g.textAlign = 'left'; g.fillText(t('YÖRÜNGE', 'ORBIT'), 4, 7); g.fillText(t('KİLİDİ', 'LOCK'), 4, 13.5); g.fillStyle = '#34d399'; g.fillRect(4, 22, 70 * (.7 + .1 * Math.sin(ts / 900)), 5); g.strokeStyle = 'rgba(255,255,255,.2)'; g.strokeRect(4, 22, 70, 5); g.fillStyle = '#cbd5e1'; g.fillText(t('Hazır', 'Ready'), 4, 40);
+      g.fillStyle = '#fbbf24'; g.font = '700 6px ui-monospace,Menlo,monospace'; g.textAlign = 'left'; g.fillText(t('ROKET', 'ROCKET'), 4, 7); g.fillText(t('YAKITI', 'FUEL'), 4, 13.5); const yk = window.hkYakit ? hkYakit() : 0; g.fillStyle = yk >= 100 ? '#34d399' : '#f59e0b'; g.fillRect(4, 22, 70 * yk / 100, 7); g.strokeStyle = 'rgba(255,255,255,.3)'; g.strokeRect(4, 22, 70, 7); g.fillStyle = '#cbd5e1'; g.font = '800 9px ui-monospace,Menlo,monospace'; g.fillText('%' + yk, 4, 42);
     });
     ekran(x, 242, 236, 74, 50, ts, (g, w, h) => { // radar + sistem
       g.fillStyle = '#34d399'; g.font = MONO; g.textAlign = 'left'; g.fillText(t('SİSTEM SAĞLAM', 'SYSTEM NOMINAL'), 5, 10); const cx = 20, cy = 28, r = 12;
@@ -316,6 +317,7 @@
     } else if (k === 'tara') {
       const bitti = R.tarGun === gunNo();
       md(`<h3>${t('Yörüngeyi Tara', 'Scan Orbit')}</h3><p>${bitti ? t('Bugünkü tarama tamam. Yarın yeniden dene.', 'Today’s scan is done. Try again tomorrow.') : t('Tarama 3 saniye sürer ve element toplar.', 'The scan takes 3 seconds and finds elements.')}</p><button class="rkB" style="width:100%;margin-bottom:8px" ${bitti ? 'disabled style="opacity:.4;width:100%;margin-bottom:8px"' : ''} onclick="rkTaraBasla()">${t('Taramayı başlat', 'Start scan')}</button>${window.bilEtiket ? bilEtiket('O+K') : ''}<button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
+    } else if (k === 'telsiz') { md(window.hkHtml ? hkHtml() : '');
     } else if (k === 'iletisim') { radyoAc();
     } else if (k === 'donus') { A.src = A.src || 'H'; A.hdf = A.hdf || 'O'; donusPanel(); }
   }
@@ -429,9 +431,9 @@
     const s = G('rkSahne'); s.querySelectorAll('.rkHs').forEach(b => b.remove());
     Object.entries(ST).forEach(([k, r]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'rkHs'; b.setAttribute('aria-label', t(r.ad[0], r.ad[1])); b.style.cssText = `left:${r.x / W * 100}%;top:${r.y / H * 100}%;width:${r.w / W * 100}%;height:${r.h / H * 100}%`; b.onclick = e => { e.stopPropagation(); git(k); }; s.appendChild(b); });
     G('rkCan').onclick = ev => { if (!A || A.tara > 0 || A.modal) return; const r = G('rkCan').getBoundingClientRect(), p = kisit((ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H); yuru(p.x, p.y, null); };
-    G('rkAl').innerHTML = `<button class="rkB" onclick="rkGit('tara')">${t('Yörüngeyi Tara', 'Scan Orbit')}</button><button class="rkB" onclick="rkGit('iletisim')">${t('İletişim Paneli', 'Comms Panel')}</button><button class="rkB cik" onclick="rkGit('cikis')">${t('Aşağı İn / Dışarı Çık', 'Descend / Exit')}</button>`;
+    G('rkAl').innerHTML = `<button class="rkB" onclick="rkGit('tara')">${t('Yörüngeyi Tara', 'Scan Orbit')}</button><button class="rkB" onclick="rkGit('iletisim')">${t('İletişim Paneli', 'Comms Panel')}</button><button class="rkB" onclick="rkGit('telsiz')">${window.hkBekle && hkBekle() ? '📡 ' : ''}${t('Telsiz', 'Radio')}</button><button class="rkB cik" onclick="rkGit('cikis')">${t('Aşağı İn / Dışarı Çık', 'Descend / Exit')}</button>`;
   }
-  window.rkGit = k => git(k);
+  window.rkGit = k => git(k); window.rkTelsiz = () => { if (A) { panel('telsiz'); G('rkAl').querySelectorAll('button')[2] && (G('rkAl').querySelectorAll('button')[2].innerHTML = (window.hkBekle && hkBekle() ? '📡 ' : '') + t('Telsiz', 'Radio')); } };
   function icAc() {
     if (A) return; zamanSenk(); yeniGelis(); A = { av: { x: 92, y: 420, dir: 1, yur: 0 }, yol: null, son: 0, raf: 0, tara: 0, flas: 0 };
     G('rkIc').style.display = 'flex'; G('rkMd').style.display = 'none'; alanKur(); A.raf = requestAnimationFrame(dongu); try { window.analitik && analitik('roket_gir', {}); } catch (e) { hataKaydi(e, 'rk-an'); }
