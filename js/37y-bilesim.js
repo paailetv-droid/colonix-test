@@ -10,6 +10,7 @@
   const TARIF = {
     'C+O': { tohum: 'filiz', yer: ['Mutfak', 'Kitchen'] }, 'H+N': { tohum: 'golet', yer: ['Mutfak', 'Kitchen'] }, 'K+N': { tohum: 'isik', yer: ['Mutfak', 'Kitchen'] },
     'C+N': { tohum: 'misir', yer: ['Mutfak', 'Kitchen'] }, 'O+P': { tohum: 'patates', yer: ['Mutfak', 'Kitchen'] }, 'H+P': { tohum: 'kabak', yer: ['Mutfak', 'Kitchen'] },
+    'H+O': { ad: ['Su Deposu', 'Water Tank'], yer: ['Duş • Sera', 'Shower • Greenhouse'], b: 4, f: () => { const e = E(); if ((e.su | 0) >= 99) return 'dolu'; e.su = Math.min(100, (e.su | 0) + 40); } },
     'C+H': { ad: ['Gaz +%25', 'Gas +25%'], yer: ['Lamba', 'Lamp'], f: () => { const g = IC().gaz(); if (g.depo >= 99) return 'dolu'; g.depo = Math.min(100, g.depo + 25); } },
     'K+O': { ad: ['Frekans Bandı', 'Frequency Band'], yer: ['Öncü-1', 'Pioneer-1'], f: () => { const R = (v3.rk = v3.rk || { tarGun: -1, n: 0 }); R.bant = gunNo(); } },
     'C+K': { ad: ['Kalkan İzi', 'Shield Trace'], yer: ['Tetris', 'Tetris'], f: () => { v3.ek = v3.ek || {}; v3.ek.kalkan = (v3.ek.kalkan || 0) + 1; } },

@@ -7,7 +7,7 @@
   const G = id => document.getElementById(id), kasa = G('kozmosKasa'), W = 390, H = 330, { TOHUM, E, kutuSayi, cl } = I;
   const SU_MAL = I.C.suMal, SULAMA_ENG = I.C.sulamaEng;
   const seraLv = () => { let m = 1; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'sera' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'seralv'); } return m; };
-  const SU = () => { const d = K.S().depo; return d.su | 0; };
+  const SU = () => E().su | 0;
   const YER = [[78, 150], [195, 150], [312, 150], [78, 262], [195, 262], [312, 262]];
   let A = null, sec = 0;
   const st = document.createElement('style'); st.textContent = `#seraIc{position:absolute;inset:0;z-index:100;background:#06100d;display:none;flex-direction:column;color:#e8fff3;font-family:Figtree,system-ui,sans-serif}
@@ -64,7 +64,7 @@
     if (!A) return; A.raf = requestAnimationFrame(dongu); const dt = Math.min(.05, (ts - (A.son || ts)) / 1000); A.son = ts; I.senk(); if (A.su) { A.su.p += dt / 1.1; if (A.su.p >= 1) A.su = null; }
     const c = G('seraCan'), x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, W, H); ciz(x, ts);
   }
-  function bas() { const e = E(), n = kutuSayi(), dolu = e.kutu.filter(Boolean).length; G('seraBas').innerHTML = `Sera • Seviye ${seraLv()}<small>${dolu}/${n} yuva dolu • Su: ${SU()}</small>`; }
+  function bas() { const e = E(), n = kutuSayi(), dolu = e.kutu.filter(Boolean).length; G('seraBas').innerHTML = `Sera • Seviye ${seraLv()}<small>${dolu}/${n} yuva dolu • 💧 ${SU()}/100${SU() < SU_MAL ? ' • H+O su gerekli' : ''}</small>`; }
   function hs() { const s = G('seraSahne'); s.querySelectorAll('.sHs').forEach(b => b.remove()); YER.forEach(([cx, cy], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sHs'; b.setAttribute('aria-label', 'Yatak ' + (i + 1)); b.style.cssText = `left:${(cx - 50) / W * 100}%;top:${(cy - 70) / H * 100}%;width:${100 / W * 100}%;height:${98 / H * 100}%`; b.onclick = () => { sec = i; panel(); }; s.appendChild(b); }); }
   function panel() {
     I.senk(); const e = E(), n = kutuSayi(), i = sec, k = e.kutu[i]; bas();
@@ -78,7 +78,7 @@
     sheet(h);
   }
   window.seraEk = id => { const e = E(); if ((e.tohum[id] || 0) < 1 || e.kutu[sec]) return; if (sec >= kutuSayi()) return; e.tohum[id]--; e.kutu[sec] = { id, buy: 0, gerek: TOHUM[id].dk, s: 0, t: Date.now() }; for (let i = 0; i < sec; i++) if (e.kutu[i] === undefined) e.kutu[i] = null; v3Yaz(); try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'sera-ses'); } toastGoster(TOHUM[id].ad + ' ekildi', 'emerald'); panel(); };
-  window.seraSula = i => { const e = E(), k = e.kutu[i]; if (!k || (k.s || 0) >= SULAMA_ENG || SU() < SU_MAL || k.buy >= k.gerek) return; K.S().depo.su -= SU_MAL; k.s = (k.s || 0) + 1; I.senk(); I.ilerlet(k, k.gerek * I.C.sulamaOran); A.su = { i, p: 0 }; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(12); } catch (x) { hataKaydi(x, 'sera-ses'); } panel(); };
+  window.seraSula = i => { const e = E(), k = e.kutu[i]; if (!k || (k.s || 0) >= SULAMA_ENG || k.buy >= k.gerek) return; if (SU() < SU_MAL) { try { toastGoster('💧 H+O su gerekli', 'amber'); } catch (x) { } return; } e.su -= SU_MAL; k.s = (k.s || 0) + 1; I.senk(); I.ilerlet(k, k.gerek * I.C.sulamaOran); A.su = { i, p: 0 }; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(12); } catch (x) { hataKaydi(x, 'sera-ses'); } panel(); };
   function hasat(i) { const e = E(), k = e.kutu[i]; if (!k || k.buy < k.gerek) return 0; const n = TOHUM[k.id].n + 1 + (seraLv() >= 4 ? 1 : 0); e.sebze[k.id] = (e.sebze[k.id] || 0) + n; e.tohum[k.id] = (e.tohum[k.id] || 0) + 1; oyunDurumu.altin += I.hasatAltin(k.id, true, seraLv()); e.kutu[i] = null; return n; }
   window.seraBuyut = i => { I.senk(); const e = E(), k = e.kutu[i], u = I.buyutUcret(k); if (!k || !u) return; if (oyunDurumu.altin < u) return toastGoster(`${u} altın gerek`, 'amber'); oyunDurumu.altin -= u; k.buy = k.gerek; try { hudYenile(); v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret(15); } catch (x) { hataKaydi(x, 'sera-buyut'); } toastGoster(`${TOHUM[k.id].sebze} büyüdü (−${u} altın)`, 'emerald'); panel(); };
   window.seraHasat = i => { const k0 = E().kutu[i], altinSon = k0 ? I.hasatAltin(k0.id, true, seraLv()) : 0; const n = hasat(i); if (!n) return; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (x) { hataKaydi(x, 'sera-ses'); } { const e0 = E(); e0.mb = 1; v3Yaz(); toastGoster(`${k0 ? I.TOHUM[k0.id].sebze : 'Sebze'} ×${n} → Minibar (${k0 ? e0.sebze[k0.id] : n}) • +tohum • +${altinSon} altın`, 'emerald'); } panel(); };

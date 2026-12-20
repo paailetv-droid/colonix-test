@@ -13,9 +13,9 @@
     bahce: { ad: 'Rüzgâr türbini', kat: 'su', taban: 10, ipucu: 'Evine elektrik verir. Element topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu • Ev enerjisi +%${5 * n}` },
     sera: { ad: 'Sera', kat: 'su', taban: 12, ipucu: 'Karbon, Azot, Kalsiyum topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu` },
     ev: { ad: 'Ev', kat: 'su', taban: 12, ipucu: 'Element topla', grup: 'kalkan', perk: n => `+${5 * Math.min(3, n)} sn her bölüm` },
-    panel: { ad: 'Güneş paneli', kat: 'kristal', taban: 10, ipucu: 'Silisyum, Sodyum, Klor topla', grup: 'kara', perk: n => `+${Math.min(2, n)} kara delik hakkı` }
+    panel: { ad: 'Güneş paneli', kat: 'kristal', taban: 10, ipucu: 'Evine sıcak su verir. Kristal topla', grup: 'kara', perk: n => `Sıcak su • +${Math.min(2, n)} kara delik hakkı` }
   };
-  const SIRA = ['sera', 'bahce', 'ev', 'panel', 'kule'];
+  const SIRA = ['sera', 'bahce', 'ev', 'panel'];
   const t = (tr, en) => (window.dilAl && window.dilAl() === 'en') ? en : tr;
   const KA = ad => kilitAcik(ad); // js/00: kademeli özellik kilidi
   const NP = 12, NP0 = 8, WW = 2200, VW = 390, VH = 300, YT = 206; let YB = 292, VHD = 300, OY = 0, VB = 300; // VHD: ekran yüksekliği (sanal birim), OY: dünyanın aşağı kayması (gökyüzü uzar), VB: dünya tabanı, YB: yürünebilir alt sınır
@@ -68,6 +68,7 @@
     if (!v3.kol3.gm) { v3.kol3.gm = 1; Object.values(v3.kol3.gez || {}).forEach(g => (g.plots || []).forEach(q => { if (q && q.t === 'gol') q.t = 'sera'; })); v3Yaz(); } // Gölet yapısı kaldırıldı: eski gölet → sera
     if (v3.kol3.depo && v3.kol3.depo.metal != null) { v3.kol3.depo.su = (v3.kol3.depo.su || 0) + (v3.kol3.depo.metal || 0); delete v3.kol3.depo.metal; }
     if (v3.kol3.depo && v3.kol3.depo.bitki != null) { v3.kol3.depo.su = (v3.kol3.depo.su || 0) + (v3.kol3.depo.bitki || 0); delete v3.kol3.depo.bitki; }
+    { const g0 = v3.kol3.gez; Object.keys(g0 || {}).forEach(k => { (g0[k].plots || []).forEach((p, i) => { if (p && p.t === 'kule') g0[k].plots[i] = null; }); }); }
     return v3.kol3;
   };
   let view = 0;
@@ -494,7 +495,7 @@
   window.kolonGez = function (d) { const st = S(), n = cl(view + d, 0, st.cur); if (n === view) return; view = n; cam = 0; GZ(view); yenile(); };
 
   /* ---------- Arayüz ---------- */
-  const KAYNAK_BILGI = { su: ['Ev, sera, türbin, su kulesi için. Tetris\'te her element madde olur.', 'For home, greenhouse, turbine, tower. Every Tetris element becomes matter.'], kristal: ['Güneş paneli için. Tetris\'te Si, Na, Cl topla.', 'For the solar panel. Collect Si, Na, Cl in Tetris.'] };
+  const KAYNAK_BILGI = { su: ['Ev, sera, türbin için. Tetris\'te her element madde olur.', 'For home, greenhouse, turbine. Every Tetris element becomes matter.'], kristal: ['Güneş paneli (sıcak su) için. Tetris\'te Si, Na, Cl topla.', 'For the solar panel (hot water). Collect Si, Na, Cl in Tetris.'] };
   window.kaynakBilgi = k => { try { toastGoster(t(KAYNAK_BILGI[k][0], KAYNAK_BILGI[k][1]), 'sky'); } catch (e) { } };
   const resHtml = () => Object.keys(KAT).map(k => `<div class="kr" style="cursor:pointer" onclick="kaynakBilgi('${k}')"><i style="background:${KAT[k].renk}"></i><b>${S().depo[k]}</b><span>${KAT[k].ad}</span></div>`).join('');
   /* Hayat desteği: koloni Tetris ile yaşar. Her bölüm sonu %100'e döner, 48 saatte sıfıra iner (yalnız mesaj; ceza yok). */
@@ -541,7 +542,7 @@
   window.__kolYenile = () => yenile();
   window.__kolAv = () => av; window.__kolGit = (gx, gy) => { av.tx = cl(gx, 24, WW - 24); av.ty = cl(gy, YT, YB); av.hedefPlot = -1; av.ins = 0; };
   window.__kolOy = () => ({ OY, VHD, YB });
-  window.__tbP = () => tbP(GZ(S().cur).tabela); window.__kolTest = { ekran: (wx, wy) => { const r = G('kolCv').getBoundingClientRect(); return [r.left + (wx - cam) / VW * r.width, r.top + (wy + OY) / VHD * r.height]; }, turDolu, bosHak, insaatDk, hizlaAltin, bosPlotAcik, av: () => av, TEL, GOL, yakin: () => telYakin, golYakin: () => golYakin, golSecili: () => !!golSecili, plotTik: (i) => plotAc(i), yapiTik: (i) => yapiAc(i) };
+  window.__tbP = () => tbP(GZ(S().cur).tabela); window.__kolTest = { plotAcik: plotAcikMi, ekran: (wx, wy) => { const r = G('kolCv').getBoundingClientRect(); return [r.left + (wx - cam) / VW * r.width, r.top + (wy + OY) / VHD * r.height]; }, turDolu, bosHak, insaatDk, hizlaAltin, bosPlotAcik, av: () => av, TEL, GOL, yakin: () => telYakin, golYakin: () => golYakin, golSecili: () => !!golSecili, plotTik: (i) => plotAc(i), yapiTik: (i) => yapiAc(i) };
   window.__kolBilgi = () => { const g = GZ(S().cur); return { cur: S().cur, ad: ad(S().cur), kol: (g.tabela && g.tabela.m) || '', yapi: yapiSay(), gece: geceMi(), ev: g.plots.some(q => q && q.born && q.t === 'ev'), evPos: (i => i >= 0 ? { x: POS[i].x, y: POS[i].y } : null)(g.plots.findIndex(q => q && q.born && q.t === 'ev')) }; }; // arşiv/teleskop gibi dış modüller için
   function yenile() {
     const l = G('kolListe'); if (!l) return; l.innerHTML = listeHtml(); minik();
