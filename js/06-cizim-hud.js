@@ -294,7 +294,7 @@
     function hudYenile() {
       try {
         const { gezegen, hedefler } = aktifGezegenVeHedefleriAl();
-        document.getElementById('hudGezegenAd').textContent = `${gezegen.ad} • B${oyunDurumu.bolumNo}`;
+        document.getElementById('hudGezegenAd').textContent = `Bölüm ${oyunDurumu.bolumNo}${ZORLUK.sonBolum ? '/' + ZORLUK.sonBolum : ''}`;
         document.getElementById('hudAltin').textContent = oyunDurumu.altin;
         document.getElementById('splashAltin').textContent = oyunDurumu.altin;
         document.getElementById('splashBolum').textContent = oyunDurumu.bolumNo;

@@ -155,3 +155,4 @@ Object.assign(DIL_EN.tam,{'Uyuyorsun: Tetris oyna':'Sleeping: play Tetris','Dı�
 Object.assign(DIL_EN.tam,{'Yemeğe katkı: +%25 tokluk.':'Adds +25% fullness to a meal.','Tatlıya katkı: +%25 tokluk.':'Adds +25% fullness to a dessert.','Laboratuvarda karıştır. Yemeğe katkı: +%25 tokluk.':'Mix in the lab. Adds +25% fullness to a meal.'});
 Object.assign(DIL_EN.tam,{'Yemeklik yağ':'Cooking oil','Yağlı yemeğe katkı: +%25 tokluk.':'Adds +25% fullness to oily dishes.'});
 Object.assign(DIL_EN.tam,{'Çiğ kombinasyon':'Raw combos','Salata pişmez: hemen ye.':'Salads are not cooked: eat now.','Ye':'Eat'});
+DIL_EN.kalip.push([/^Bölüm (\d+)\/(\d+)$/, "Level $1/$2"]);
