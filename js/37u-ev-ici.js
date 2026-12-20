@@ -372,7 +372,8 @@
   window.__evUykuKontrol = uykuBitir; setInterval(() => { try { uykuBitir(); } catch (x) { hataKaydi(x, 'uyku-kontrol'); } }, 3000);
   const kalanTxt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   function uykuSheet() { const u = E().uy2; if (!u) return; const kalan = u.bit - Date.now(), alt = Math.ceil(ZORLUK.ekonomi.hizK * Math.pow(Math.max(1, Math.ceil(kalan / 60000)), ZORLUK.ekonomi.hizUs));
-    sheet(`<div class="evK"><b style="color:#fde68a">Uyuyorsun • ${u.saat} saat</b><div style="margin-top:6px;color:#b9b4f5;font-size:13px">Kalan <b id="evUyS" style="color:#fff">${kalanTxt(kalan)}</b> • Uyanınca <b style="color:#7dd3fc">+${u.gel} enerji</b>. Bu sürede Tetris oynayabilirsin.</div><div style="display:flex;gap:8px;margin-top:8px"><button class="evB" style="flex:1" onclick="evUyan('altin')">${alt} altın: uyan</button><button class="evS" style="flex:1" onclick="evUyan('reklam')">Reklam: −${C.uykuReklamDk} dk</button></div></div>`); }
+    sheet(`<div class="evK"><b style="color:#fde68a">Uyuyorsun • ${u.saat} saat</b><div style="margin-top:6px;color:#b9b4f5;font-size:13px">Kalan <b id="evUyS" style="color:#fff">${kalanTxt(kalan)}</b> • Uyanınca <b style="color:#7dd3fc">+${u.gel} enerji</b>. Dışarı çıkmak için Tetris oyna.</div><button class="evB" style="width:100%;margin-top:8px" onclick="evTetris()">Tetris oyna • Bölüm ${(v3.zirve || 0) + 1}</button><div style="display:flex;gap:8px;margin-top:8px"><button class="evB" style="flex:1" onclick="evUyan('altin')">${alt} altın: uyan</button><button class="evS" style="flex:1" onclick="evUyan('reklam')">Reklam: −${C.uykuReklamDk} dk</button></div></div>`); }
+  window.evTetris = () => { if (!A) return; kapat(true); setTimeout(() => { try { oynaBasla(); } catch (x) { hataKaydi(x, 'ev-tetris'); } }, 250); };
   window.evUyan = mod => { const e = E(), u = e.uy2; if (!u) return;
     if (mod === 'altin') { const alt = Math.ceil(ZORLUK.ekonomi.hizK * Math.pow(Math.max(1, Math.ceil((u.bit - Date.now()) / 60000)), ZORLUK.ekonomi.hizUs)); if (oyunDurumu.altin < alt) return toastGoster(`${alt - oyunDurumu.altin} altın eksik`, 'amber'); oyunDurumu.altin -= alt; try { hudYenile(); } catch (x) { hataKaydi(x, 'uyan-hud'); } u.bit = Date.now(); uykuBitir(); }
     else reklamGoster('UYKUYU KISALT', () => { u.bit -= C.uykuReklamDk * 60000; v3Yaz(); if (!uykuBitir()) uykuSheet(); }); };
@@ -536,9 +537,9 @@
     sheet(`<div class="evK"><b>Evin içi${lv >= 2 ? ' (Seviye ' + lv + ')' : ''}</b><div class="sub" style="color:#b9b4f5;margin-top:4px">Enerji ve tokluk 40 üstündeyse her biri bölüme +8 sn ekler; 20 altındaysa −8 sn alır.<br>Yürümek için zemine, kullanmak için eşyaya dokun.</div><div class="sub" id="evGazSatir" style="margin-top:6px;color:${gazDurum().seviye === 'normal' ? '#b9b4f5' : '#fbbf24'}">Gaz %${gazDurum().pct}${gazDurum().seviye === 'normal' ? '' : ' • Gölette metan dalışı'}</div></div>`);
     A.raf = requestAnimationFrame(dongu); if (window.analitik) analitik('ev_ici', { lv });
   };
-  function kapat() { if (!A) return; if (A.uyku || A.yeme || (A.dus && performance.now() - A.dus < DUS_MS)) return; if (A.yatakta) { A.yatakta = false; A.av.x = 158; A.av.y = 374; } { const e0 = E(); if (e0.pijama) { e0.pijama = 0; v3Yaz(); } } konumKaydet(); cancelAnimationFrame(A.raf); A = null; G('evIc').style.display = 'none'; G('evModal').style.display = 'none'; try { K.kapat(); } catch (x) { hataKaydi(x, 'ev-kapat'); } }
-  G('evCik').onclick = kapat;
-  window.evIcKapat = kapat;
+  function kapat(izin) { if (!A) return; if (!izin && uykuAktif()) { try { muzikMotoru.titret(25); } catch (x) { } return toastGoster('Uyuyorsun: Tetris oyna', 'sky'); } if (A.uyku || A.yeme || (A.dus && performance.now() - A.dus < DUS_MS)) return; if (A.yatakta) { A.yatakta = false; A.av.x = 158; A.av.y = 374; } { const e0 = E(); if (e0.pijama) { e0.pijama = 0; v3Yaz(); } } konumKaydet(); cancelAnimationFrame(A.raf); A = null; G('evIc').style.display = 'none'; G('evModal').style.display = 'none'; try { K.kapat(); } catch (x) { hataKaydi(x, 'ev-kapat'); } }
+  G('evCik').onclick = () => kapat();
+  window.evIcKapat = () => kapat();
 
   /* ---------- yapı seviye görünümleri (tüm yapılar): 2 çiçek/çit, 3 fener + tür eki, 4 bayrak, 5 altın ışıltı ---------- */
   window.yapiLvDekor = function (x, t, px, py, s, lv, gece, ts) {
