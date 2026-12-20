@@ -680,7 +680,7 @@
     const once = oyunDurumu.aktifEkran === 'life', d = oyunDurumu;
     _y.apply(this, arguments); if (once || window.__duel) return;
     { const h0 = window.__kolHayat(); v3.hd = { t: Date.now() }; if (h0 < 100) setTimeout(() => { try { toastGoster('Koloni nefes aldı: hayat desteği %100', 'emerald'); } catch (er) { hataKaydi(er, 'hayat'); } }, 1500); }
-    const st = S(), alt = Math.round(Math.min(150, 10 * grupSayi('altin')) * (S().avatar === 2 ? 1.2 : 1)); if (alt) d.altin += alt; const sfk = SEF(); const yk0 = sfk.yakit; sfk.yakit = Math.min(3, sfk.yakit + 1); const yakitEk = sfk.yakit > yk0;
+    const st = S(), alt = Math.round(Math.min(60, 4 * grupSayi('altin')) * (S().avatar === 2 ? 1.2 : 1)); if (alt) d.altin += alt; const sfk = SEF(); const yk0 = sfk.yakit; sfk.yakit = Math.min(3, sfk.yakit + 1); const yakitEk = sfk.yakit > yk0;
     const gelen = { su: 0, kristal: 0 }, det = {};
     Object.entries(d.ilerleme || {}).forEach(([s, n]) => { if (n > 0 && ELEMENTLER[s]) { gelen[katBul(s)] += n; (det[katBul(s)] = det[katBul(s)] || []).push(`${s} ×${n}`); } });
     const ih0 = ihtiyac(); let ihEk = 0;  // koloninin beklediği malzeme +%50

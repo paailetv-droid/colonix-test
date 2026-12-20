@@ -32,11 +32,11 @@ const ZORLUK_VARSAYILAN = {
     insaatDk: [4, 8, 15, 30, 55, 90, 150, 240], // n. yapının inşaat süresi (dk)
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok
     bolumMin: 1, bolumK: 0.25, bolumMax: 4,      // bölüm sonu: her inşaattan clamp(1 + 0.25 × element, 1, 4) dk düşer
-    bolumAltin: 25, ilkGunAltin: 30,             // bölüm kazancı round(25 × (sıraÇarpanı − 1)); günün ilk galibiyeti +30
-    tamam: { taban: 30, artis: 1, ust: 60 }, sureBolu: 6, sureUst: 40, // bölüm tamamlama: min(60, 30 + bölüm); kalan süre: ⌊sn/6⌋ (≤40)
-    komboAltin: 1, komboTavan: 3,                // kombo ≥3: +1…+3 altın
+    bolumAltin: 15, ilkGunAltin: 20,             // bölüm kazancı round(25 × (sıraÇarpanı − 1)); günün ilk galibiyeti +30
+    tamam: { taban: 15, artis: 0.5, ust: 40 }, sureBolu: 12, sureUst: 20, // bölüm tamamlama: min(60, 30 + bölüm); kalan süre: ⌊sn/6⌋ (≤40)
+    komboAltin: 1, komboTavan: 2,                // kombo ≥3: +1…+3 altın
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
-    hedefAltin: 2, seri: [10, 15, 20, 25, 30, 40, 75],
+    hedefAltin: 1, seri: [10, 15, 20, 25, 30, 40, 75],
     devamAltin: [100, 200, 300], devamCeza: 0.2, devamTaban: 0.4, // altınla devam: 1.=100, 2.=200, 3.=300 (en çok 3); her devam (altın ya da reklam) bölüm ödülünü %20 düşürür, en az %40 kalır
   },
   sonBolum: 60, // ilk sürüm: 1 galaksi (6 gezegen × 10 bölüm). Oyuncu gelirse artırılır (harita NG'si de).

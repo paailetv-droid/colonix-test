@@ -26,7 +26,7 @@
   const kay = () => { try { kaydet(); } catch (e) { v3Yaz(); } };
 
   /* ---------- Görev havuzu ---------- */
-  const HAV = { play: ['3 oyun başlat', 3, 40], win: ['1 bölümü bitir', 1, 60], lines: ['20 satır veya sütun temizle', 20, 50], combo: ['3\'lü kombo yap', 1, 60], ad: ['1 ödüllü reklam izle', 1, 40], elem: ['1 yeni element keşfet', 1, 60] };
+  const HAV = { play: ['3 oyun başlat', 3, 25], win: ['1 bölümü bitir', 1, 35], lines: ['20 satır veya sütun temizle', 20, 30], combo: ['3\'lü kombo yap', 1, 35], ad: ['1 ödüllü reklam izle', 1, 25], elem: ['1 yeni element keşfet', 1, 35] };
   function gunGorevleri() {
     const seed = parseInt(iso().replace(/-/g, ''), 10); const idler = ['play', 'lines', 'combo', 'ad', 'elem']; const a = [];
     a.push({ id: 'win', have: 0, claimed: 0 });
@@ -62,7 +62,7 @@
 
   /* ---------- Görev / sandık ödülleri ---------- */
   window.gorevAl = function (i) { const v = V(), q = v.q.a[i], h = HAV[q.id]; if (q.claimed) return toastGoster('Bu ödülü zaten aldın', 'amber'); if (q.have < h[1]) return toastGoster(`Görev sürüyor: ${q.have}/${h[1]}`, 'amber'); q.claimed = 1; oyunDurumu.altin += h[2]; v11Xp(20); toastGoster('+' + h[2] + ' altın'); kay(); gorevYenile(); };
-  window.sandikAl = function () { const v = V(); if (v.q.chest) return toastGoster('Günlük sandığı zaten aldın', 'amber'); if (!v.q.a.every(q => q.claimed)) return toastGoster('Önce 3 görevi bitirip ödüllerini al', 'amber'); v.q.chest = 1; oyunDurumu.altin += 60; v3.ek.kalkan += 1; v11Xp(30); toastGoster('Günlük sandık: 60 altın + Kalkan'); kay(); gorevYenile(); };
+  window.sandikAl = function () { const v = V(); if (v.q.chest) return toastGoster('Günlük sandığı zaten aldın', 'amber'); if (!v.q.a.every(q => q.claimed)) return toastGoster('Önce 3 görevi bitirip ödüllerini al', 'amber'); v.q.chest = 1; oyunDurumu.altin += 40; v3.ek.kalkan += 1; v11Xp(30); toastGoster('Günlük sandık: 40 altın + Kalkan'); kay(); gorevYenile(); };
   window.haftaAl = function () { const v = V(); if (v.wk.ok || v.wk.n < 10) return; v.wk.ok = 1; oyunDurumu.altin += 300; v.freeze = Math.min(3, v.freeze + 1); v11Xp(60); toastGoster('Haftalık görev: 300 altın + seri koruma'); kay(); gorevYenile(); };
 
   /* ---------- Seri koruma / kurtarma ---------- */
@@ -202,7 +202,7 @@
     const koleksiyon = SETS.map((s, i) => { const var_ = s[1].filter(e => v3.kesif.includes(e)).length, tam = var_ === s[1].length, al = v.sets.includes(i); return `<div class="card" style="margin-bottom:8px"><div class="rowx" style="justify-content:space-between"><div><b>${s[0]}</b><div class="sub">${var_}/${s[1].length} element • ${s[2]} altın</div></div>${al ? `<span class="sub" style="color:var(--ion)">${ik('check')} Alındı</span>` : tam ? `<button class="btn-sec" onclick="setAl(${i})">Al</button>` : ''}</div><div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap">${s[1].map(e => `<span style="opacity:${v3.kesif.includes(e) ? 1 : .3}">${tileHtml(e, 30)}</span>`).join('')}</div></div>`; }).join('');
     return `<h2 class="h1" style="text-align:center;margin-bottom:12px">Görevler</h2>
     <div class="h2">Bugün</div>${v.q.a.map(satir).join('')}
-    <div class="card" style="margin-bottom:8px;border-color:${tumu && !v.q.chest ? 'var(--sun)' : 'var(--line)'}"><div class="rowx" style="justify-content:space-between"><div><b>Günlük sandık</b><div class="sub">3 görevi bitir: 60 altın + Kalkan</div></div>${v.q.chest ? `<span class="sub" style="color:var(--ion)">${ik('check')} Alındı</span>` : `<button class="${tumu ? 'btn-sec' : 'btn-ion btn-dis'}" onclick="sandikAl()">${ik('gift')} Aç</button>`}</div></div>
+    <div class="card" style="margin-bottom:8px;border-color:${tumu && !v.q.chest ? 'var(--sun)' : 'var(--line)'}"><div class="rowx" style="justify-content:space-between"><div><b>Günlük sandık</b><div class="sub">3 görevi bitir: 40 altın + Kalkan</div></div>${v.q.chest ? `<span class="sub" style="color:var(--ion)">${ik('check')} Alındı</span>` : `<button class="${tumu ? 'btn-sec' : 'btn-ion btn-dis'}" onclick="sandikAl()">${ik('gift')} Aç</button>`}</div></div>
     <div class="h2">Bu hafta</div><div class="card"><div class="rowx" style="justify-content:space-between"><div><b>10 bölüm bitir</b><div class="sub">${v.wk.n}/10 • 300 altın + seri koruma</div></div>${v.wk.ok ? `<span class="sub" style="color:var(--ion)">${ik('check')} Alındı</span>` : v.wk.n >= 10 ? `<button class="btn-sec" onclick="haftaAl()">Al</button>` : ''}</div><div class="bar" style="margin-top:8px"><i style="width:${v.wk.n * 10}%"></i></div></div>
     <div class="h2">Kozmik sezon: ${AYLAR[new Date().getMonth()]}</div>
     <div class="card"><div class="rowx" style="justify-content:space-between;margin-bottom:8px"><b>${basamak}. basamak</b><span class="sub tabular-nums">${xp}/1000 puan</span></div><div class="bar"><i style="width:${xp / 10}%"></i></div><div class="sub" style="margin:8px 0">Görev, bölüm ve yeni element sezon puanı verir. Ücretsiz ödüller solda${prem ? '' : '; sağdaki ödüller Kozmik Geçiş ile açılır'}.</div>${sezon}${prem ? '' : `<button class="btn-ion" style="width:100%;margin-top:10px" onclick="navGit('magaza')">Kozmik Geçiş'i gör</button>`}</div>
