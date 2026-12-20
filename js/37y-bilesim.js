@@ -15,6 +15,7 @@
     'C+K': { ad: ['Kalkan İzi', 'Shield Trace'], yer: ['Tetris', 'Tetris'], f: () => { v3.ek = v3.ek || {}; v3.ek.kalkan = (v3.ek.kalkan || 0) + 1; } },
     'K+P': { ad: ['Enerji içeceği', 'Energy drink'], yer: ['Enerji', 'Energy'], mal: 1, f: () => { const e = E(); if (e.icecek === gunNo()) return 'bugun'; if (e.enerji >= 99) return 'dolu'; e.enerji = 100; e.icecek = gunNo(); } },
     'Cl+Na': { ad: ['Tuz', 'Salt'], yer: ['Mutfak', 'Kitchen'], b: 10, f: () => { const e = E(); e.tuz = (e.tuz || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
+    'C+H+P': { ad: ['Yağ', 'Oil'], yer: ['Mutfak', 'Kitchen'], b: 18, f: () => { const e = E(); e.yag = (e.yag || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
     'C+H+O': { ad: ['Şeker', 'Sugar'], yer: ['Mutfak', 'Kitchen'], b: 15, f: () => { const e = E(); e.seker = (e.seker || 0) + (window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2); } }
   };
   const ad = T => T.tohum ? tohumAd(T.tohum) : T.ad[EN() ? 1 : 0], L = () => EN() ? 1 : 0;
@@ -56,5 +57,31 @@
   window.bilTohumHazir = ek => { try { const e = E(), pg = ek ? (oyunDurumu.ilerleme || {}) : {}, say = q => (e.dolap[q] || 0) + (pg[q] || 0); return Object.entries(TARIF).filter(([k, T]) => T.tohum && (window.__kademeHepsi || bolum() >= kilit(T)) && k.split('+').every(q => say(q) >= (T.mal || ADET))).map(([k, T]) => ({ k, ad: ad(T) })); } catch (x) { return []; } };
   /* Bölüm sonu bannerı: koloniyi aç → eve gir → laboratuvar paneli (sıra: ev laboratuvarı = TOHUM ÜRET, sonra sera = EK) */
   window.bilLabaGit = () => { try { kolonAc(); setTimeout(() => { try { const K = window.__kolIc, g = K.GZ(K.S().cur), i = g.plots.findIndex(q => q && q.t === 'ev' && q.born); if (i >= 0 && window.evIcAc) { evIcAc(i); setTimeout(() => { try { window.git && git('lab'); } catch (x) { hataKaydi(x, 'bil-laba'); } }, 700); } } catch (x) { hataKaydi(x, 'bil-laba'); } }, 500); } catch (x) { hataKaydi(x, 'bil-laba'); } };
+
+  /* Akıllı hedef: 4. bölümden itibaren (her 4. bölüm hariç) hedef çifti, açık tohum tarifleri arasından dolabı en boş olandan seçilir → laboratuvar elementi düzenli gelir */
+  (function () {
+    const _b = bolumElSec;
+    bolumElSec = function (b) {
+      const var_ = !!bolumEl[b], e = _b(b);
+      if (var_ || e._ak) return e; e._ak = 1;
+      try {
+        if (window.__duel || b < 4 || b % 4 === 0) return e;
+        const d = E().dolap, adaylar = [];
+        Object.entries(TARIF).forEach(([k, T]) => { const el = k.split('+'); if (el.length === 2 && (T.tohum || k === 'Cl+Na') && b >= kilit(T)) adaylar.push({ el, T, az: Math.min(d[el[0]] || 0, d[el[1]] || 0) }); });
+        if (!adaylar.length) return e;
+        const en = Math.min(...adaylar.map(a => a.az)), enler = adaylar.filter(a => a.az === en), sec = enler[b % enler.length];
+        const eski = e.cift, yeni = sec.el; if (yeni.every(x => eski.includes(x))) return e;
+        const dis = TUM_EL.filter(x => !yeni.includes(x) && !eski.includes(x));
+        let di = 0; e.havuz = e.havuz.map(x => x === eski[0] ? '\u0001' : x === eski[1] ? '\u0002' : x).map(x => x === '\u0001' ? yeni[0] : x === '\u0002' ? yeni[1] : (yeni.includes(x) ? dis[di++ % dis.length] : x));
+        e.cift = yeni.slice(); e._tohum = sec.T.tohum || 'tuz';
+      } catch (x) { hataKaydi(x, 'akilli-hedef'); }
+      return e;
+    };
+    baslatKanca('akilli-hedef-ipucu', _ob => function () {
+      const r = _ob.apply(this, arguments);
+      try { const s = bolumElSec(oyunDurumu.bolumNo); if (s._tohum && !window.__duel) setTimeout(() => { try { const c = s.cift.join('+'); toastGoster(s._tohum === 'tuz' ? t('🧂 Tuz için ' + c + ' topla', '🧂 Collect ' + c + ' for salt') : t('🌱 ' + tohumAd(s._tohum) + ' için ' + c + ' topla', '🌱 Collect ' + c + ' for ' + tohumAd(s._tohum)), 'emerald'); } catch (x) { } }, 1200); } catch (x) { }
+      return r;
+    });
+  })();
   window.__bil = { TARIF, SEL };
 })();

@@ -75,3 +75,56 @@ Object.assign(DIL_EN.tam, { 'Tohum ekle • Yapı kur': 'Plant seed • Build', 
 
 DIL_EN.kalip.push([/^🌱 (.+) tohumu üretilebilir$/, '🌱 $1 seed can be made']);
 Object.assign(DIL_EN.tam, { '🧪 Laboratuvara git': '🧪 Go to the lab' });
+
+// Kapsam: NPC (Vael) replikleri + kalan arayüz metinleri
+Object.assign(DIL_EN.tam, {
+  'Yıldızlar Arası': 'Interstellar', 'Yumuşak pad, cam gibi yavaş arpej, derin pedal; dinlendirici': 'Soft pad, glassy slow arpeggio, deep pedal; calming',
+  'Bu ödülü zaten aldın': 'Reward already claimed', 'Bu koleksiyon ödülünü zaten aldın': 'Collection reward already claimed', 'Günlük sandığı zaten aldın': 'Daily chest already claimed',
+  'Önce 3 görevi bitirip ödüllerini al': 'Finish 3 missions and claim first', 'Kodu arkadaşına gönder. Aynı parçalarla oynayıp seni geçmeye çalışsın.': 'Send the code to a friend. Same pieces, beat your score.',
+  'Kod kopyalandı:': 'Code copied:', '• Paylaş': '• Share', 'Bölüm': 'Level', 'Metan Dalışı': 'Methane Dive', 'Yönet': 'Manage', '• ✓ Kullanımda': '• ✓ In use',
+  'Adımız sizin dillerinizde yok. Vael dedin, o kaldı. Biz izleriz, beklemeyi biliriz.': "We have no name in your tongues. You said Vael, so it stays. We watch; we know how to wait.",
+  'Ben bu gezegenin sessizliğinden geliyorum. Daha fazlasını söylesem sır bozulur.': 'I come from this planet\'s silence. Say more and the secret breaks.',
+  'Kim olduğumu sorman güzel. Çoğu kişi önce ne istediğimi sorar.': 'Good that you ask who I am. Most ask what I want first.',
+  'Su hafıza taşır. Her damlası bir yerden geçmiştir.': 'Water carries memory. Every drop has passed through somewhere.',
+  'Suyun sesi, bizim dilimize en yakın şey. Dinledin mi hiç?': 'The sound of water is closest to our language. Ever listened?',
+  'Bu gezegende su, yıldızlardan önce konuşur.': 'On this planet, water speaks before the stars.',
+  'Gökyüzündeki ışık aynı aralıkla gelir. Saymayı bırakma, sayılar sabırlıdır.': 'The light in the sky comes at fixed intervals. Keep counting; numbers are patient.',
+  'Yüz on dokuz. O sayıyı kolonin da duyuyor, fark etmesen de.': 'One hundred nineteen. The colony hears that number too, even if you don\'t notice.',
+  'Gece geldiğinde ufka bak. Orada her zaman biri bakıyordur.': 'When night falls, watch the horizon. Someone is always watching there.',
+  'Kurduklarında bir düzen görüyorum. Acele etmiyorsun, bu iyi.': 'I see order in what you build. You don\'t rush; that\'s good.',
+  'Bir ev yalnızca duvar değildir. İçinde yaşayan bekleyiş de onun parçasıdır.': 'A home is not only walls. The waiting inside is part of it.',
+  'Korku, bilmenin kapısıdır. Kapıyı kapatma, aralık bırak.': 'Fear is the door to knowing. Don\'t shut it; leave it ajar.',
+  'Yalnız hissetmek, bir yerde birinin seni beklediğinin işareti olabilir.': 'Feeling alone may be a sign someone is waiting for you.',
+  'Anlıyorum. Burada acele yok, istersen yalnızca yanında dururum.': 'I understand. No rush here; I can simply stand beside you.',
+  'Her gezegen bir cümle gibi. Sizin ki henüz yazılıyor.': 'Every planet is like a sentence. Yours is still being written.',
+  'Gezegenler birbirini duyar. Sinyaller yalnızca ışıkla gitmez.': 'Planets hear each other. Signals travel by more than light.',
+  'Bu gezegen hazırlanmıştı. Neden sizin için olduğunu zamanla anlarsın.': 'This planet was prepared. You will learn why it was for you.',
+  'Güven, bir seferde kurulmaz. Ama sen her gelişinde bir taş koyuyorsun.': 'Trust isn\'t built at once. But each visit, you lay a stone.',
+  'Barış bir söz değil, tekrar eden bir davranıştır.': 'Peace is not a word, but a repeated act.',
+  'Yoldan dönen kişi, yolun bir parçasını yanında getirir. Ne buldun?': 'One who returns from the road brings part of it back. What did you find?',
+  'Sefer sırasında gördüklerini bana da anlat, kayıtları dinlemeyi severim.': 'Tell me what you saw on the expedition; I like listening to records.',
+  'Müzik, titreşimin sana ait kısmı. Biz de titreşimle konuşuruz.': 'Music is your share of vibration. We speak through vibration too.',
+  'Bazı sesler düşünceden önce gelir. Onları dinle.': 'Some sounds come before thought. Listen to them.',
+  'Sessizim, ama iyiyim. Sen geldin, ritim biraz değişti.': 'I\'m quiet, but well. You came; the rhythm shifted a little.',
+  'Bekliyorum. Beklemek bizde bir yetenektir. Sen nasılsın?': 'Waiting. For us, waiting is a skill. How are you?',
+  'Karşılığı gerekmez. Yeter ki devam et.': 'No return needed. Just keep going.',
+  'Teşekkürün duyuldu. Sessizlikte de duyulur.': 'Your thanks were heard. Even in silence.',
+  'Git, ama dönmeyi unutma. Burası seni bekler.': 'Go, but don\'t forget to return. This place waits for you.',
+  'Ritim seninle kalsın. Tekrar geleceğiz.': 'May the rhythm stay with you. We will come again.',
+  'Bunu düşünmem gerek. Başka bir yönden anlatabilir misin?': 'I need to think on this. Can you put it another way?',
+  'Tam anlayamadım, ama dinliyorum. Biraz daha anlat.': 'I didn\'t fully get it, but I\'m listening. Tell me more.',
+  'Bazı şeyler kelimeye sığmaz. Yine de dene, kelimeler iz bırakır.': 'Some things don\'t fit in words. Try anyway; words leave traces.',
+  'Hmm. Bu soruya şimdi cevap veremem, ama aklımda tutarım.': 'Hmm. I can\'t answer that now, but I\'ll keep it in mind.',
+  'Geçen sefer cömertçe karşılık verdin. Bunu unutmadım.': 'Last time you gave generously. I haven\'t forgotten.',
+  'Aramızdaki güven artık kolay kolay sarsılmaz.': 'The trust between us is not easily shaken now.',
+  'Henüz birbirimizi tam tanımıyoruz. Acele yok.': 'We don\'t know each other well yet. No hurry.',
+  'Bu konuya sık dönüyoruz. Demek ki önemli.': 'We keep returning to this. It must matter.',
+  'Aynı yere üçüncü kez geliyoruz; belki cevap orada saklıdır.': 'Third time at the same place; maybe the answer hides there.',
+  'En üst seviye': 'Max level', 'Özel teklifler': 'Special offers', 'Başlangıç paketi': 'Starter pack', 'Alındı • teşekkürler': 'Claimed • thanks',
+  'Sıralama': 'Ranking', 'OYNA VE YÜKSEL': 'PLAY AND RISE', 'İstatistik': 'Stats', 'AdMob TEST kimlikleri kullanılıyor': 'Using AdMob TEST ids',
+  'Seranı dengede tut, koloniden onar': 'Keep your greenhouse balanced, repair from the colony', 'Bak': 'Look'
+});
+Object.assign(DIL_EN.parca, { '🚀 Sıralama': '🚀 Ranking', '📊 İstatistik': '📊 Stats', 'Gece olunca takımyıldızlar belirir.': 'Constellations appear at night.', 'Seranı dengede tut, koloniden onar': 'Keep your greenhouse balanced, repair from the colony', 'OYNA VE YÜKSEL': 'PLAY AND RISE', '✓ Kullanımda': '✓ In use', 'Özel teklifler': 'Special offers', 'Başlangıç paketi': 'Starter pack', 'Alındı • teşekkürler': 'Claimed • thanks', 'En üst seviye': 'Max level' });
+// Minibar
+Object.assign(DIL_EN.tam, { 'Minibar': 'Minibar', 'Hasat ettiğin sebzeler burada durur.': 'Your harvest is kept here.', 'Çiğ ye': 'Eat raw', 'Yemek planı': 'Meal plan', 'Mutfağa git': 'Go to kitchen', 'Tokluk dolu.': 'Already full.', 'Yağ': 'Oil' });
+DIL_EN.kalip.push([/^Bölüm (\d+)'de açılır$/, 'Unlocks at level $1'], [/^Yağ: (\d+)$/, 'Oil: $1'], [/^(.+): \+(\d+) tokluk\. Yemekte daha çok doyurur\.$/, '$1: +$2 fullness. More filling cooked.'], [/^(.+) ×(\d+) → Minibar \((\d+)\) • \+tohum • \+(\d+) altın$/, '$1 ×$2 → Minibar ($3) • +seed • +$4 gold'], [/^Tokluk \+(\d+) \(çiğ \+(\d+)\)$/, 'Fullness +$1 (raw +$2)']);
