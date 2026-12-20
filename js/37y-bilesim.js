@@ -23,7 +23,8 @@
     'C+H+O': { ad: ['Şeker', 'Sugar'], yer: ['Mutfak', 'Kitchen'], b: 15, f: () => { const e = E(); e.seker = (e.seker || 0) + (window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2); } }
   };
   const seraVar = () => { try { const K = window.__kolIc; return K.GZ(K.S().cur).plots.some(p => p && p.t === 'sera' && p.born); } catch (e) { return false; } };
-  const yerOf = T => T.tohum && seraVar() ? (EN() ? 'Seed box • Greenhouse' : 'Deneme kutusu • Sera') : T.yer[EN() ? 1 : 0];
+  const seraOz = T => !!(T.tohum && window.__seraOzel && __seraOzel(T.tohum));
+  const yerOf = T => seraOz(T) ? (EN() ? 'Greenhouse' : 'Sera') : T.tohum && seraVar() ? (EN() ? 'Seed box • Greenhouse' : 'Deneme kutusu • Sera') : T.yer[EN() ? 1 : 0];
   const ad = T => T.tohum ? tohumAd(T.tohum) : T.ad[EN() ? 1 : 0], L = () => EN() ? 1 : 0;
   const anahtar = l => l.slice().sort().join('+'), yuva = () => bolum() >= 15 ? 3 : 2;
   const tupler = () => ['H', 'C', 'O', 'N', 'P', 'K'].concat(bolum() >= 10 ? ['Na', 'Cl'] : []);
@@ -40,7 +41,7 @@
     if (T.tohum) { const n = window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2; ev.tohum[T.tohum] = (ev.tohum[T.tohum] || 0) + n; ev.rec[T.tohum] = 1; }
     l.forEach(s => { ev.dolap[s] -= m; }); try { IC().saatEkle(15); } catch (x) { } v3Yaz(); SEL.length = 0;
     const nm = T.tohum ? t(`${ad(T)} tohumu`, `${ad(T)} seed`) : ad(T);
-    son = `<div class="sub" style="color:#86efac;margin-bottom:6px">${nm} ✓</div>` + (T.tohum ? `<button class="evB" style="width:100%;margin-bottom:8px" onclick="git('pencere')">${t('Deneme kutusuna git', 'Go to the seed box')}</button>` : '');
+    son = `<div class="sub" style="color:#86efac;margin-bottom:6px">${nm} ✓</div>` + (T.tohum && !seraOz(T) ? `<button class="evB" style="width:100%;margin-bottom:8px" onclick="git('pencere')">${t('Deneme kutusuna git', 'Go to the seed box')}</button>` : '');
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 30, 20]); toastGoster(`${nm} • ${yerOf(T)}`, 'emerald'); } catch (x) { hataKaydi(x, 'bil-ses'); }
     bilesimPanel();
   };

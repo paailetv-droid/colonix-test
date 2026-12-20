@@ -148,3 +148,4 @@ Object.assign(DIL_EN.tam,{'Turp tohumu':'Radish seed','Turp':'Radish','Karbon ve
 'Brokoli tohumu':'Broccoli seed','Brokoli':'Broccoli','Hidrojen ve klor: en doyurucu yeşil.':'Hydrogen and chlorine: the most filling green.'});
 Object.assign(DIL_EN.tam,{'Deneme kutusu':'Seed box','Deneme kutusuna git':'Go to the seed box'});
 Object.assign(DIL_EN.tam,{'Deneme kutusu • Sera':'Seed box • Greenhouse'});
+Object.assign(DIL_EN.tam,{'Bu tohum yalnız seraya ekilir.':'This seed can only be planted in the greenhouse.','Bazı tohumlar yalnız seraya ekilir.':'Some seeds can only be planted in the greenhouse.'});
