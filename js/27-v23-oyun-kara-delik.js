@@ -383,7 +383,7 @@
 /* ---------- 3) Sera evreleri ve koloni hasarı ---------- */
 (function () {
   const G = id => document.getElementById(id);
-  const KATEL = { su: ['H', 'O'], bitki: ['C', 'N', 'P', 'S', 'K', 'Ca'], kristal: ['Si', 'Na', 'Cl', 'B', 'F', 'Li', 'Mg', 'Al'] };
+  const KATEL = { su: ['H', 'O', 'C', 'N', 'P', 'S', 'K', 'Ca'], kristal: ['Si', 'Na', 'Cl', 'B', 'F', 'Li', 'Mg', 'Al'] };
   const katBul = s => { for (const k of Object.keys(KATEL)) if (KATEL[k].includes(s)) return k; return 'metal'; };
   const KATAD = { su: 'su', bitki: 'bitki', metal: 'metal', kristal: 'kristal' };
   const BEKLEME = 18000, EN_COK = 2;   // iki hasar arası en az 18 sn, bölümde en çok 2 hasar
