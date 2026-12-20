@@ -12,6 +12,7 @@
   window.svgIk = (n, s) => `<svg width="${s || 20}" height="${s || 20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKP[n] || ''}</svg>`;
   /* oyuncu avatarları: kask rengi (emoji yok, her cihazda aynı) */
   const KASK = ['#4aa3df', '#34d399', '#f59e0b', '#f472b6', '#a78bfa', '#f87171', '#22d3ee', '#a3e635', '#fde047', '#fb7185', '#2dd4bf', '#e879f9', '#fbbf24']; // 0-7 ücretsiz, 8-11 Stil dükkânı, 12 aylık Pas kaskı
+  window.__KASK = KASK;
   const kaskAcik = n => n < 8 || !!(v3.stil && (v3.stil.kask || []).includes(n));
   window.__kasklar = KASK; window.pfSvgDis = (i, px) => pfSvg(i, px);
   const pfSvg = (i, px) => `<svg width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#1b1f4d"/><path d="M12 64q2-14 20-14t20 14z" fill="${KASK[i % KASK.length]}"/><circle cx="32" cy="29" r="16" fill="${KASK[i % KASK.length]}"/><ellipse cx="32" cy="30" rx="11" ry="9" fill="#0b1630"/><ellipse cx="28" cy="27" rx="4" ry="2.4" fill="#8fd0ff" opacity=".7"/><circle cx="32" cy="9" r="2.4" fill="#fde68a"/><path d="M32 11v4" stroke="#fde68a" stroke-width="1.6"/></svg>`;
