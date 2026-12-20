@@ -252,10 +252,11 @@
     x.fillStyle = P2; x.beginPath(); x.moveTo(-6.2, -42.5); x.quadraticCurveTo(-1, -50, 6, -43); x.lineTo(6, -41.6); x.lineTo(-6.2, -41.6); x.closePath(); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(6.2, -42, 1.6, 0, 7); x.fill(); // uyku takkesi
     x.restore();
   }
+  const cizAvatarOrj = (...a) => { window.__avOrj = true; try { return cizAvatar(...a); } finally { window.__avOrj = false; } }; // karakter seçimi / komutan: kendi özgün renkleri (profil rengi uygulanmaz)
   function cizAvatar(x, av, px, py, s, dir, yur, ts, calis) { // dengeli oranlı keşif kıyafetli figür: ~6,5 baş boyu, sırt çantası, bot, kemer, kask + vizör
     const PJ = !!window.__avPijama; if (PJ) { const A0 = AV[av >= 0 ? av : 0]; return cizPijama(x, A0, px, py, s, dir, yur, ts, calis); }
     const A = AV[av >= 0 ? av : 0], b = Math.sin(yur * 9), bacak = yur ? b * 5.2 : 0, zip = yur ? Math.abs(b) * 1.1 : Math.sin(ts / 700) * .35;
-    const pk = window.__KASK && window.__KASK[+v3.pfAv || 0], hx = (h, k) => '#' + tonHex(h, k).match(/\d+/g).map(v => (+v).toString(16).padStart(2, '0')).join(''), su = pk ? hx(pk, 1.12) : A.suit, kol = tonHex(su, .78), acc = pk ? hx(pk, .55) : A.acc; // profilde seçilen renk = kıyafet rengi
+    const pk = !window.__avOrj && window.__KASK && window.__KASK[+v3.pfAv || 0], hx = (h, k) => '#' + tonHex(h, k).match(/\d+/g).map(v => (+v).toString(16).padStart(2, '0')).join(''), su = pk ? hx(pk, 1.12) : A.suit, kol = tonHex(su, .78), acc = pk ? hx(pk, .55) : A.acc; // profilde seçilen renk = kıyafet rengi
     x.save(); x.translate(px, py); x.scale(s * dir, s); golge(x, 13, 3.8, .3); x.translate(0, -zip);
     const bacakCiz = (ox, ph, koyu2) => { const fx = ox + ph, kx = ox + ph * .45; x.strokeStyle = koyu2 ? tonHex(acc, .7) : tonHex(acc, .95); x.lineWidth = 4.3; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(ox, -17); x.lineTo(kx, -9); x.lineTo(fx, -2.4); x.stroke(); x.fillStyle = koyu2 ? '#23262f' : '#30343f'; x.beginPath(); x.roundRect(fx - 3.4, -3.6, 8.2, 4.4, 1.8); x.fill(); };
     // sırt çantası (yaşam destek)
@@ -658,7 +659,7 @@
       <button class="btn-pri" style="width:100%;max-width:340px;height:54px;margin-top:auto" id="avTamam">Bu karakterle başla</button></div>`);
     const iz = G('avIzgara');
     iz.innerHTML = AV.map((a, i) => `<button data-i="${i}" class="card" style="margin:0;padding:6px;display:flex;flex-direction:column;align-items:center;cursor:pointer"><canvas width="120" height="140" style="width:100%;height:auto;display:block"></canvas><span class="sub">${a.ad}</span><span class="sub" style="font-size:10px;text-align:center;line-height:1.2;color:#5eead4">${a.p}</span></button>`).join('');
-    const ciz = () => { iz.querySelectorAll('button').forEach((b, i) => { const c = b.querySelector('canvas'), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 120, 140); const g = x.createLinearGradient(0, 0, 0, 140); g.addColorStop(0, '#2b2a7a'); g.addColorStop(1, '#3a2c5e'); x.fillStyle = g; x.beginPath(); x.roundRect(0, 0, 120, 140, 12); x.fill(); cizAvatar(x, i, 60, 120, 2.2, 1, 0, performance.now(), false); b.style.borderColor = i === secim ? 'var(--sun)' : 'var(--line)'; b.style.borderWidth = i === secim ? '2px' : '1px'; }); G('avAd').innerHTML = AV[secim].ad + '<div class="sub" style="color:#5eead4">' + AV[secim].p + '</div>'; };
+    const ciz = () => { iz.querySelectorAll('button').forEach((b, i) => { const c = b.querySelector('canvas'), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 120, 140); const g = x.createLinearGradient(0, 0, 0, 140); g.addColorStop(0, '#2b2a7a'); g.addColorStop(1, '#3a2c5e'); x.fillStyle = g; x.beginPath(); x.roundRect(0, 0, 120, 140, 12); x.fill(); cizAvatarOrj(x, i, 60, 120, 2.2, 1, 0, performance.now(), false); b.style.borderColor = i === secim ? 'var(--sun)' : 'var(--line)'; b.style.borderWidth = i === secim ? '2px' : '1px'; }); G('avAd').innerHTML = AV[secim].ad + '<div class="sub" style="color:#5eead4">' + AV[secim].p + '</div>'; };
     ciz(); iz.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { secim = +b.dataset.i; ciz(); } });
     G('avTamam').onclick = () => { st.avatar = secim; v3Yaz(); G('avSec').remove(); avKucuk(); if (sonra) sonra(); else if (degis) yenile(); };
   };
@@ -748,7 +749,7 @@
     } else {
       const pal = PAL[0]; x.fillStyle = '#7a3a2e'; x.beginPath(); x.ellipse(150, 330, 300, 100, 0, 0, 7); x.fill();
       cizYapi(x, 'sera', 62, 262, .62, false, t * 1000, pal); cizYapi(x, 'ev', 160, 262, .66, false, t * 1000, pal); cizYapi(x, 'bahce', 256, 266, .5, false, t * 1000, pal);
-      cizAvatar(x, 0, 112, 282, 1.3, 1, Math.sin(t) > 0 ? t : 0, t * 1000, false);
+      cizAvatarOrj(x, 0, 112, 282, 1.3, 1, Math.sin(t) > 0 ? t : 0, t * 1000, false);
       x.fillStyle = '#fcd34d'; x.font = '900 19px Inter'; x.fillText('Gezegeni sen yaşatırsın', 150, 40);
     }
   };
@@ -1146,7 +1147,7 @@
     const e = G('kolEkran'); if (!e || !kolAcik()) return; const a = S().avatar; if (a < 0) return; const L = SOZ[a] && SOZ[a][ev]; if (!L) return;
     let b = G('kolSoz'); if (!b) { e.insertAdjacentHTML('beforeend', '<div id="kolSoz" style="position:absolute;left:12px;right:12px;top:64px;z-index:20;pointer-events:none;transition:opacity .4s;opacity:0"></div>'); b = G('kolSoz'); }
     b.innerHTML = `<div class="card" style="padding:7px 10px;display:flex;gap:8px;align-items:center;margin:0;border-color:#5eead4"><canvas id="kolSozAv" width="44" height="44" style="width:34px;height:34px;flex:none"></canvas><div style="min-width:0"><div class="sub" style="color:#5eead4;line-height:1.1">${esc(AV[a].ad)}</div><div style="font-weight:700;line-height:1.25">${esc(L[Math.floor(Math.random() * L.length)])}</div></div></div>`;
-    const c = G('kolSozAv'); if (c) { const x = c.getContext('2d'); cizAvatar(x, a, 22, 41, 1, 1, 0, 0, false); }
+    const c = G('kolSozAv'); if (c) { const x = c.getContext('2d'); cizAvatarOrj(x, a, 22, 41, 1, 1, 0, 0, false); }
     b.style.opacity = 1; clearTimeout(sozT); sozT = setTimeout(() => { b.style.opacity = 0; }, 3600);
   }
   AV.forEach((a, i) => { a.p = ['+4 sn her bölüm', 'Seferler %15 kısa', 'Bölüm sonu altın +%20', 'İnşaat %20 kısa', 'Sefer kaynağı +%15', 'Yükseltme %10 ucuz'][i]; });
