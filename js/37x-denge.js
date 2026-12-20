@@ -35,7 +35,7 @@
       const e = ev(); if (!e) return { taraf: null, metin: '' };
       const g = window.gazDurum ? gazDurum() : { pct: 100, seviye: 'normal' };
       if (g.seviye !== 'normal') return { taraf: 'koloni', metin: t(`Gaz %${g.pct}: gölette metan dalışı.`, `Gas ${g.pct}%: methane dive in the pond.`) };
-      const tamS = Object.keys(e.dolap || {}).find(k => (e.dolap[k] || 0) >= kap()), tam = !!tamS;
+      const tamS = Object.keys(e.dolap || {}).filter(k => ['H','C','O','N','P','K','Na','Cl'].includes(k)).find(k => (e.dolap[k] || 0) >= kap()), tam = !!tamS;
       if (tam) return { taraf: 'koloni', metin: t(`${tamS} dolu (${kap()}): kullan.`, `${tamS} full (${kap()}): use it.`) };
       if ((e.enerji || 0) < 25 && !(e.icecek === gunNo())) return { taraf: 'koloni', metin: t('Enerji düşük: laboratuvarda içecek hazırla.', 'Low energy: brew a drink in the lab.') };
       if (verim() < 1) return { taraf: 'tetris', metin: t(`Tetris bekleniyor: bugün ${DG().satir}/${HEDEF} satır.`, `Tetris needed: ${DG().satir}/${HEDEF} lines today.`) };

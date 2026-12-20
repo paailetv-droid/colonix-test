@@ -17,7 +17,7 @@
   const acik = () => bilgi().yapi >= 1 && kilitAcik('kolonim');
 
   /* ---------- 1) Bayrak + marş ---------- */
-  const FL = { x: 500, y: 250 };
+  const FL = { x: 735, y: 258 };
   const RENK = [['#ef4444', '#fde68a'], ['#3b82f6', '#ffffff'], ['#10b981', '#fef08a'], ['#a855f7', '#fde68a'], ['#f59e0b', '#1e293b'], ['#06b6d4', '#ffffff'], ['#ec4899', '#ffffff'], ['#64748b', '#fde68a']];
   const AMBLEM = ['yildiz', 'daire', 'elmas', 'serit', 'ucgen', 'ay', 'hac', 'dalga'];
   const MARS = [[['Güneş Marşı', 'Sun Anthem'], [262, 330, 392, 523, 392, 330, 392, 523]], [['Gece Türküsü', 'Night Song'], [220, 262, 330, 294, 262, 220, 196, 220]], [['Yolcu Havası', "Traveller's Air"], [330, 392, 440, 392, 330, 294, 330, 392]], [['Su Altı Uvertürü', 'Undersea Overture'], [196, 247, 294, 392, 349, 294, 247, 294]]];
