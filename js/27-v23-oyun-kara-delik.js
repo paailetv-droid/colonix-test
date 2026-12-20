@@ -329,7 +329,11 @@
     tahtaCerceve.classList.add('kasa-sars'); setTimeout(() => tahtaCerceve.classList.remove('kasa-sars'), 420);
     d.sonMeteorMs = performance.now();
     meteorSisi();
-    if (h <= GUVENLI) {                                    // temiz iniş
+    if (d.kalkanAktif) {                                    // kalkan her durumda durdurur: hiçbir şey silinmez
+      d.kalkanAktif = false;
+      try { parcacikUret((c + 0.5) * cw, top * ch, '#34D399', 24); } catch (e) { hataKaydi(e); }
+      toastGoster('🛡️ Kalkan meteoru durdurdu', 'emerald');
+    } else if (h <= GUVENLI) {                                    // temiz iniş
       sil();
       d.altin += 25; v3Yaz();
       d.sera = Math.max(0, d.sera - 15);
