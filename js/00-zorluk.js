@@ -28,7 +28,7 @@ const ZORLUK_VARSAYILAN = {
     buyutOran: 0.6,                               // altınla hemen büyütme: ceil(kalan dk × altın/dk × 0.6) altın (hasat değerinin en çok %60'ı)
   },
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
-    iscilik: 3,                                  // yapı kurma/yükseltme işçilik ücreti = malzeme × 3 altın (kolonide altın harcama kolu)
+    iscilik: 1.2, kurulumK: 2.2, reklamAltin: 100, zorunluAra: false,                                  // yapı kurma/yükseltme işçilik ücreti = malzeme × 3 altın (kolonide altın harcama kolu)
     insaatDk: [4, 8, 15, 30, 55, 90, 150, 240], // n. yapının inşaat süresi (dk)
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok
     bolumMin: 1, bolumK: 0.25, bolumMax: 4,      // bölüm sonu: her inşaattan clamp(1 + 0.25 × element, 1, 4) dk düşer

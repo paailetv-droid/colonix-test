@@ -93,7 +93,7 @@
   const hizlaAltin = ms => { const dk = Math.ceil(ms / 60000); return dk <= 0 ? 0 : Math.ceil(ZORLUK.ekonomi.hizK * Math.pow(dk, ZORLUK.ekonomi.hizUs)); };
   const ekipSayisi = () => 2 + (Object.values(S().gez).reduce((n, g) => n + g.plots.filter(p => p && p.born).length, 0) >= 4 ? 1 : 0);
   const ISC = () => (ZORLUK.ekonomi && ZORLUK.ekonomi.iscilik) || 3;  // işçilik ücreti (altın) = malzeme × ISC: kolonide altına gerçek ihtiyaç (tasarim/ekonomi.md)
-  const ucretKur = (t, c) => Math.round(maliyet(t, c) * ISC()), ucretYuk = (t, lv) => Math.round(yukMal(t, lv) * ISC());
+  const ucretKur = (t, c) => Math.round(maliyet(t, c) * ((ZORLUK.ekonomi && ZORLUK.ekonomi.kurulumK) || 2.2)), ucretYuk = (t, lv) => Math.round(yukMal(t, lv) * ISC());
   const yukMal = (t, lv) => Math.round(YAPI[t].taban * UPK[lv + 1] * (S().avatar === 5 ? .9 : 1));
   const yukDk = lv => Math.round((DKS[lv] || 0) * gezKat());
   const toplamLv = gi => GZ(gi).plots.reduce((n, p) => n + (p && p.born ? lvOf(p) : 0), 0);
@@ -639,7 +639,7 @@
     if (turDolu(t)) return toastGoster(`${y.ad}: bu gezegende zaten var. Yükseltmeyi dene.`, 'amber');
     if (i < 0) return toastGoster('Tüm arsalar dolu', 'amber');
     if (st.depo[y.kat] < mal) return toastGoster(`${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik. ${y.ipucu}.`, 'amber');
-    const ucK = ucretKur(t, c); if (oyunDurumu.altin < ucK) return toastGoster(`İşçilik ücreti için ${ucK - oyunDurumu.altin} altın eksik. Bölüm oyna ya da çiftlikten kazan.`, 'amber');
+    const ucK = ucretKur(t, c); if (oyunDurumu.altin < ucK) return adTeklif(ucK - oyunDurumu.altin);
     if (ekipMesgul()) return toastGoster(`İnşaat ekibi meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır ya da bir bölüm oyna.`, 'amber');
     const nDolu = gez.plots.filter(Boolean).length;
     st.depo[y.kat] -= mal; oyunDurumu.altin -= ucK; try { hudYenile(); } catch (e) { hataKaydi(e); } gez.plots[i] = { t, born: 0, yolda: 1, dk: Math.max(1, Math.round(insaatDk(nDolu) * (st.avatar === 3 ? .8 : 1))) }; st.ogr = 1; v3Yaz();
@@ -857,13 +857,23 @@
     if (ch) { v3Yaz(); try { tamamKontrol(); } catch (e) { hataKaydi(e); } if (kolAcik()) yenile(); if (oyunDurumu.aktifEkran === 'splash') { try { menuYenile(); } catch (e) { hataKaydi(e); } } }
     return ch;
   }
+  /* Altın yetmezse: oyuncuya isteğe bağlı teklif (zorunlu değil). */
+  window.adTeklif = function (eksik) {
+    const g = ZORLUK.ekonomi.reklamAltin || 100, v = (v3.rek && v3.rek.t === new Date().toISOString().slice(0, 10)) ? v3.rek.n : 0;
+    if (v >= 5) return toastGoster(t(`${eksik} altın eksik. Bölüm oyna.`, `${eksik} gold short. Play a level.`), 'amber');
+    const d = document.createElement('div'); d.id = 'adTeklif'; d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(6,6,26,.7);display:flex;align-items:center;justify-content:center;padding:20px';
+    d.innerHTML = `<div class="card" style="max-width:300px;width:100%;text-align:center"><div class="h2" style="margin-bottom:4px">${t(eksik + ' altın eksik', eksik + ' gold short')}</div><div class="sub" style="margin-bottom:10px">${t('İstersen kısa reklam izle: +' + g + ' altın.', 'Optional: watch a short ad: +' + g + ' gold.')}</div><button class="btn btn-pri" id="adTeklifEvet" style="width:100%">${t('Reklam izle +' + g, 'Watch ad +' + g)}</button><button class="btn" id="adTeklifHayir" style="width:100%;margin-top:8px">${t('Vazgeç', 'No thanks')}</button></div>`;
+    document.body.appendChild(d);
+    d.querySelector('#adTeklifHayir').onclick = () => d.remove();
+    d.querySelector('#adTeklifEvet').onclick = () => { d.remove(); try { reklamIzle(); } catch (e) { hataKaydi(e, 'ad-teklif'); } };
+  };
   window.kolonYukselt = function (gi, i) {
     const st = S(), p = st.gez[gi] && st.gez[gi].plots[i]; if (!p || !p.born || (p.bitis && p.bitis > Date.now())) return;
     const lv = lvOf(p); if (lv >= 5) return toastGoster('Bu yapı en üst seviyede', 'sky');
     if (p.hasar) return toastGoster('Önce yapıyı onar', 'amber');
     const y = YAPI[p.t], mal = yukMal(p.t, lv), dk = Math.round(yukDk(lv) * (st.avatar === 3 ? .8 : 1));
     if (st.depo[y.kat] < mal) return toastGoster(`${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik`, 'amber');
-    const ucY = ucretYuk(p.t, lv); if (oyunDurumu.altin < ucY) return toastGoster(`İşçilik ücreti için ${ucY - oyunDurumu.altin} altın eksik`, 'amber');
+    const ucY = ucretYuk(p.t, lv); if (oyunDurumu.altin < ucY) return adTeklif(ucY - oyunDurumu.altin);
     if (dk > 0 && ekipMesgul()) return toastGoster(`İnşaat ekibi meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır ya da bir bölüm oyna.`, 'amber');
     st.depo[y.kat] -= mal; oyunDurumu.altin -= ucY; try { hudYenile(); } catch (e) { hataKaydi(e); }
     if (dk <= 0) { p.lv = lv + 1; if (kolAcik() && +gi === view) patla(POS[i].x, POS[i].y); try { KM.stinger(2); } catch (e) { hataKaydi(e); } toastGoster(`${y.ad} Seviye ${p.lv} oldu`, 'emerald'); try { tamamKontrol(); avSoz('yuk'); KolSes.olay('yuk'); } catch (e) { hataKaydi(e); } }

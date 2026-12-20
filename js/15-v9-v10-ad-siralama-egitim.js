@@ -31,7 +31,7 @@
     });
   }
   /* bölüm geçişlerinde ara reklam (Kozmik Geçiş sahiplerine yok) */
-  bolumGecisKapi('ara-reklam', function (devam) { if (!(v3.gecis > Date.now()) && oyunDurumu.bolumNo % 2 === 0) reklamGoster('SPONSORLU', () => devam(), 5); else devam(); });
+  bolumGecisKapi('ara-reklam', function (devam) { if (ZORLUK.ekonomi.zorunluAra && !(v3.gecis > Date.now()) && oyunDurumu.bolumNo % 2 === 0) reklamGoster('SPONSORLU', () => devam(), 5); else devam(); });
 
   /* 5) Uygulama arka plana gidince oyun duraklar; geri dönünce oyuncu "Devam" ile sürdürür
         (eskiden anında devam ediyor, düşen parçaya hazırlıksız yakalıyordu) */

@@ -83,7 +83,7 @@
   reklamIzle = function () {
     if (v3.rek.t !== bugunStr()) v3.rek = { t: bugunStr(), n: 0 };
     if (v3.rek.n >= 5) return toastGoster('Bugünlük reklam hakkın bitti');
-    reklamGoster('ALTIN KAZAN', () => { const g = gecisAktif() ? 100 : 50; v3.rek.n++; oyunDurumu.altin += g; toastGoster('+' + g + ' altın'); kay(); yenile(); }, 5);
+    reklamGoster('ALTIN KAZAN', () => { const g = (ZORLUK.ekonomi.reklamAltin || 100) * (gecisAktif() ? 2 : 1); v3.rek.n++; oyunDurumu.altin += g; toastGoster('+' + g + ' altın'); kay(); yenile(); }, 5);
   };
 
   /* ---------- Reklam kuralları ---------- */
