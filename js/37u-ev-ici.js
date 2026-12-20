@@ -291,7 +291,7 @@
     if (A.av.y < 330) { avCiz(); lab(); masaCiz(); } else { lab(); masaCiz(); avCiz(); }
     // lamba + ışık, gece örtüsü
     // duvar gaz lambası: malzeme dokulu fener (tavan lambası yok); yakıt azaldıkça alev küçülür
-    { const LX = 21, LY = 128, dep = gaz().depo, fl2 = dep > 0 ? .9 + .1 * Math.sin(t * 7) * Math.sin(t * 3.1) : 0, sz = .45 + .55 * dep / 100;
+    { const LX = 21, LY = 128, dep = gaz().depo, fl2 = dep > 10 ? .9 + .1 * Math.sin(t * 7) * Math.sin(t * 3.1) : dep > 0 ? Math.max(0, Math.sin(t * 13) * Math.sin(t * 5.3)) * .5 : 0, sz = .45 + .55 * dep / 100;
       golge(x, LX + 1, LY + 26, 9, 2.2, .25); rect(x, '#2a2d38', LX - 1.4, LY - 22, 2.8, 12, 1); rect(x, yg2(LX - 8, 0, LX + 8, 0, ['#d8b765', '#8a6a24']), LX - 7, LY - 11, 14, 4, 1.6);
       rect(x, 'rgba(255,238,190,.5)', LX - 5, LY - 7, 10, 16, 4); rect(x, 'rgba(255,255,255,.55)', LX - 3.6, LY - 5, 1.6, 10, .8);
       if (dep > 0) { const fg = x.createRadialGradient(LX, LY + 3, 0, LX, LY + 3, 8); fg.addColorStop(0, `rgba(255,250,210,${.95 * fl2})`); fg.addColorStop(.5, `rgba(255,185,70,${.8 * fl2})`); fg.addColorStop(1, 'rgba(255,120,30,0)'); x.fillStyle = fg; x.beginPath(); x.ellipse(LX, LY + 3, 3 * sz + .6, 6.5 * sz * fl2 + .8, 0, 0, 7); x.fill(); }
@@ -303,11 +303,12 @@
         const fl = x.createRadialGradient(P2.x + P2.w + 30, 330, 4, P2.x + P2.w + 30, 330, 70); fl.addColorStop(0, `rgba(255,220,170,${.28 * gun})`); fl.addColorStop(1, 'rgba(255,220,170,0)'); x.fillStyle = fl; x.beginPath(); x.ellipse(P2.x + P2.w + 30, 330, 80, 22, 0, 0, 7); x.fill();
         x.fillStyle = `rgba(255,236,200,${.5 * gun})`; for (let i = 0; i < 9; i++) { const u = ((t * .05 + i / 9) % 1), dx = P2.x + 10 + (i * 37 % 60) + u * 60, dy = P2.y + 20 + u * 270; x.beginPath(); x.arc(dx + Math.sin(t + i) * 3, dy, .9 + (i % 3) * .4, 0, 7); x.fill(); } x.restore(); } }
     if (dk > 0) { x.fillStyle = `rgba(6,8,36,${.18 * dk})`; x.fillRect(0, 0, W, H); }
-    { const LX = 21, LY = 128, dep = gaz().depo, kL = .42 + .58 * dep / 100, fl3 = dep > 0 ? .93 + .07 * Math.sin(t * 7) * Math.sin(t * 3.1) : .3, fp = A.alevT ? Math.max(0, 1 - (ts - A.alevT) / 1200) : 0, R = 110 + 210 * kL, nb = gazSeviye(dep) === 'kritik' ? .5 + .5 * Math.sin(t * 1.6) : 0;
+    { const LX = 21, LY = 128, dep = gaz().depo, son = dep <= 10, tit = Math.sin(t * 13) * Math.sin(t * 5.3) * Math.sin(t * 2.1 + 1), acik = son ? (tit > .12 ? Math.min(1, (tit - .12) * 5) : 0) : 1, kL = son ? .12 : .42 + .58 * dep / 100, fl3 = son ? .15 + .85 * acik : dep > 0 ? .93 + .07 * Math.sin(t * 7) * Math.sin(t * 3.1) : .3, fp = A.alevT ? Math.max(0, 1 - (ts - A.alevT) / 1200) : 0, R = 110 + 210 * kL, nb = gazSeviye(dep) === 'kritik' ? .5 + .5 * Math.sin(t * 1.6) : 0;
       x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = `rgba(255,230,195,${.04 + .03 * dk})`; x.fillRect(0, 0, W, H);
       const a0 = (.3 + .26 * dk) * (.35 + .65 * kL) * fl3 * (1 + .9 * fp) * (1 + .22 * nb), gl = x.createRadialGradient(LX, LY + 4, 5, LX, LY + 4, R); gl.addColorStop(0, `rgba(255,208,130,${Math.min(.85, a0)})`); gl.addColorStop(.45, `rgba(255,196,110,${a0 * .4})`); gl.addColorStop(1, 'rgba(255,196,110,0)'); x.fillStyle = gl; x.fillRect(0, 0, W, H);
       if (nb > 0) { const ng = x.createRadialGradient(LX, LY + 3, 0, LX, LY + 3, 34); ng.addColorStop(0, `rgba(255,190,80,${.1 + .26 * nb})`); ng.addColorStop(1, 'rgba(255,190,80,0)'); x.fillStyle = ng; x.fillRect(LX - 36, LY - 32, 72, 72); }
       x.save(); x.translate(LX + 70, 330); x.scale(1, .22); const fr = x.createRadialGradient(0, 0, 4, 0, 0, 40 + 120 * kL); fr.addColorStop(0, `rgba(255,214,150,${.34 * kL * fl3})`); fr.addColorStop(1, 'rgba(255,214,150,0)'); x.fillStyle = fr; x.beginPath(); x.arc(0, 0, 40 + 120 * kL, 0, 7); x.fill(); x.restore(); x.restore();
+      if (son) { x.fillStyle = `rgba(2,3,14,${.5 * (1 - acik) + .22})`; x.fillRect(0, 0, W, H); }
       const gd = x.createRadialGradient(LX, LY + 30, R * .55, LX, LY + 30, R * 1.6); gd.addColorStop(0, 'rgba(8,5,3,0)'); gd.addColorStop(1, `rgba(8,5,3,${.05 + .3 * (1 - kL) + .06 * dk})`); x.fillStyle = gd; x.fillRect(0, 0, W, H); }
     // hotspot vurguları + yürüme hedefi
     Object.keys(L).forEach(k => { const r = L[k]; x.strokeStyle = `rgba(253,230,138,${.16 + .1 * Math.sin(t * 2.4)})`; x.lineWidth = 1.5; x.setLineDash([5, 5]); x.beginPath(); x.roundRect(r.x, r.y, r.w, r.h, 8); x.stroke(); x.setLineDash([]); });
@@ -329,6 +330,7 @@
     const c = G('evCan'), x = c.getContext('2d'), ds = Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 2))); if (c.width !== W * ds) { c.width = W * ds; c.height = H * ds; } x.setTransform(ds, 0, 0, ds, 0, 0); x.clearRect(0, 0, W, H); odaCiz(x, ts);
     const e = E(), sa = A.uyku ? A.uyku.s0 + A.uyku.h * cl(A.uyku.p, 0, 1) : e.saat, gun = (e.gun || 1) + (A.uyku ? Math.floor((A.uyku.s0 + A.uyku.h * cl(A.uyku.p, 0, 1)) / 24) : 0);
     { const cb = G('evCik'); if (cb) cb.classList.toggle('gazK', gazDurum().seviye === 'kritik'); }
+    { let u = G('evGazUy'); const son = gaz().depo <= 10; if (son && !u) { u = document.createElement('button'); u.type = 'button'; u.id = 'evGazUy'; u.style.cssText = 'position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:6;padding:8px 14px;border-radius:12px;border:1px solid #f87171;background:rgba(40,6,10,.88);color:#fecaca;font:800 13px Figtree,system-ui,sans-serif;white-space:nowrap'; u.textContent = 'Lamba sönüyor • Göle git: metan dalışı'; u.onclick = () => window.evGazDoldur(); G('evIc').appendChild(u); } if (u) u.style.display = son ? '' : 'none'; if (u && son) u.style.opacity = .75 + .25 * Math.sin(performance.now() / 200); }
     G('evEn').textContent = Math.round(e.enerji); G('evTk').textContent = Math.round(e.tokluk); G('evEnB').style.width = e.enerji + '%'; G('evTkB').style.width = e.tokluk + '%'; G('evSaat').textContent = 'Gün ' + gun + ' • ' + saatTxt(sa);
   }
   function konumKaydet() { try { const e = E(); e.konum = { x: Math.round(A.av.x), y: Math.round(A.av.y) }; v3Yaz(); } catch (er) { hataKaydi(er, 'ev-konum'); } }
@@ -389,8 +391,8 @@
         ${Object.keys(YEMEK).filter(yemekAcik).map(id => { const y = YEMEK[id], r = yemekHesap(id, e); return `<button class="evB" onclick="evYemek('${id}')" style="width:100%;margin-bottom:6px" ${r.tamam && gz && !mesgul ? '' : 'disabled'}>${y.ad}: ${r.etiket} → +${r.tok} • ${sureDk(r.tok)} dk</button>`; }).join('')}
         <div class="sub" style="margin-top:4px;color:${gz ? '#b9b4f5' : '#fca5a5'}">${gz ? 'Gaz: %' + Math.round(gaz().depo) + ' • pişirme %5 harcar.' : 'Gaz yok. Karanlık suda metan topla.'}</div></div>`);
     } else if (k === 'lamba') {
-      const g = gaz(), d = e.dolap, eks = Object.entries(GAZ_BEDEL).filter(([q, n]) => (d[q] || 0) < n).map(([q, n]) => `${q} ${n - (d[q] || 0)}`);
-      sheet(`<div class="evK"><b>Gaz lambası</b>${window.bilEtiket ? bilEtiket('C+H') : ''}<div class="sub" style="margin:4px 0 2px;color:#b9b4f5">Depo: <b style="color:${g.depo < 20 ? '#fca5a5' : '#fde68a'}">%${Math.round(g.depo)}</b> • Bileşke: C 2 · H 3 · O 1</div><div class="sub" style="margin-bottom:8px;color:${eks.length ? '#fca5a5' : '#86efac'}">${eks.length ? 'Eksik: ' + eks.join(', ') + '.' : 'Dolapta yeterli bileşke var.'}</div><button class="evB" onclick="evGazDoldur()" style="width:100%" ${g.depo >= 99 ? 'disabled' : ''}>Depoyu Doldur</button>${g.depo <= 35 && window.adHooks ? '<button class="evB" onclick="adHooks.acilReaktor()" style="width:100%;margin-top:6px;opacity:.9">Acil Reaktör Desteği (reklam)</button>' : ''}</div>`);
+      const g = gaz();
+      sheet(`<div class="evK"><b>Gaz lambası</b><div class="sub" style="margin:4px 0 2px;color:#b9b4f5">Depo: <b style="color:${g.depo <= 20 ? '#fca5a5' : '#fde68a'}">%${Math.round(g.depo)}</b></div><div class="sub" style="margin-bottom:8px;color:${g.depo <= 35 ? '#fca5a5' : '#86efac'}">${g.depo <= 10 ? 'Lamba sönüyor! Karanlık suda metan topla.' : 'Gaz yalnız metan dalışından gelir.'}</div><button class="evB" onclick="evGazDoldur()" style="width:100%">Metan dalışına git</button>${g.depo <= 35 && window.adHooks ? '<button class="evB" onclick="adHooks.acilReaktor()" style="width:100%;margin-top:6px;opacity:.9">Acil Reaktör Desteği (reklam)</button>' : ''}</div>`);
     } else if (k === 'minibar') { minibarPanel();
     } else if (k === 'dus') { dusPanel();
     } else if (k === 'raf') {
@@ -446,7 +448,7 @@
     sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Zzz…</div>');
     A.uyku = { p: 0, h: Math.min(saat, 3), s0: e.saat, bitti: () => { A.yatakta = false; A.av.x = 158; A.av.y = 374; A.av.dir = 1; A.yol = null; konumKaydet(); uykuSheet(); } };
   };
-  window.evGazDoldur = () => { if (!A) return; const e = E(), g = gaz(), d = e.dolap; if (g.depo >= 99) return toastGoster('Depo zaten dolu', 'sky'); const eks = Object.entries(GAZ_BEDEL).filter(([q, n]) => (d[q] || 0) < n).map(([q, n]) => `${q} ${n - (d[q] || 0)}`); if (eks.length) { panel('lamba'); return toastGoster('Eksik: ' + eks.join(', '), 'amber'); } Object.entries(GAZ_BEDEL).forEach(([q, n]) => { d[q] -= n; }); g.depo = 100; A.alevT = performance.now(); try { v3Yaz(); muzikMotoru.efektCal('saf'); } catch (er) { hataKaydi(er, 'ev-gaz'); } toastGoster('Lamba doldu', 'emerald'); panel('lamba'); };
+  window.evGazDoldur = () => { if (!A) return; kapat(); setTimeout(() => { try { window.suAltiAc(); } catch (er) { hataKaydi(er, 'ev-gol'); } }, 350); }; // gaz yalnız metan dalışından gelir
   /* Yemekler: tokluk = sebzelerin temel tokluk toplamı × (1 + 0,25 × katkı sayısı). Katkı: tuz, şeker. */
   const YEMEK = {
     haslama: { ad: 'Haşlanmış havuç', mal: { filiz: 1 } },
