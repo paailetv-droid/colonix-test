@@ -456,6 +456,12 @@
     misir: { ad: 'Közlenmiş mısır', mal: { misir: 1 }, tuz: 1 },
     corba: { ad: 'Sebze çorbası', mal: { filiz: 1, patates: 1 }, tuz: 1, yagli: 1 },
     tatli: { ad: 'Kabak tatlısı', mal: { kabak: 1 }, seker: 1, altin: 10 },
+    fasulye: { ad: 'Kuru fasulye', mal: { fasulye: 1 }, tuz: 1 },
+    turpsal: { ad: 'Turp salatası', mal: { turp: 1, salatalik: 1 } },
+    ispanak: { ad: 'Ispanak sote', mal: { ispanak: 1 }, yagli: 1 },
+    patlican: { ad: 'Patlıcan kızartma', mal: { patlican: 1 }, tuz: 1, yagli: 1 },
+    sogan: { ad: 'Soğan çorbası', mal: { sogan: 1 }, tuz: 1 },
+    sote: { ad: 'Brokoli biber sote', mal: { brokoli: 1, acibiber: 1 }, yagli: 1 },
     guvec: { ad: 'Güveç', herhangi: 3, tuz: 1, yagli: 1 }
   };
   const yemekAcik = id => { const y = YEMEK[id]; return y.herhangi ? acik('misir') : Object.keys(y.mal).every(acik) && (!y.tuz || bolumNo() >= 10) && (!y.seker || bolumNo() >= 15); };
