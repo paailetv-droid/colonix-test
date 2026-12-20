@@ -549,12 +549,15 @@
   window.__kolOy = () => ({ OY, VHD, YB });
   window.__tbP = () => tbP(GZ(S().cur).tabela); window.__kolTest = { plotAcik: plotAcikMi, ekran: (wx, wy) => { const r = G('kolCv').getBoundingClientRect(); return [r.left + (wx - cam) / VW * r.width, r.top + (wy + OY) / VHD * r.height]; }, turDolu, bosHak, insaatDk, hizlaAltin, bosPlotAcik, av: () => av, TEL, GOL, yakin: () => telYakin, golYakin: () => golYakin, golSecili: () => !!golSecili, plotTik: (i) => plotAc(i), yapiTik: (i) => yapiAc(i) };
   window.__kolBilgi = () => { const g = GZ(S().cur); return { cur: S().cur, ad: ad(S().cur), kol: (g.tabela && g.tabela.m) || '', yapi: yapiSay(), gece: geceMi(), ev: g.plots.some(q => q && q.born && q.t === 'ev'), evPos: (i => i >= 0 ? { x: POS[i].x, y: POS[i].y } : null)(g.plots.findIndex(q => q && q.born && q.t === 'ev')) }; }; // arşiv/teleskop gibi dış modüller için
+  function altinGoster() { const q = G('kolAltin'); if (q) { const v = '🪙 ' + Math.floor(oyunDurumu.altin || 0); if (q.textContent !== v) q.textContent = v; } }
+  setInterval(() => { try { altinGoster(); } catch (e) { hataKaydi(e, 'kol-altin'); } }, 500);
   function yenile() {
     const l = G('kolListe'); if (!l) return; l.innerHTML = listeHtml(); minik();
     const r = G('kolRes'); if (r) r.innerHTML = resHtml(); const br = G('kolBar'); if (br) br.innerHTML = barHtml(); const m = G('kolIp'); if (m) m.textContent = mesaj();
     const h = G('kolBaslik'); if (h) h.textContent = isim(view); const st = S();
     const a = G('kolOk1'), b = G('kolOk2'); if (a) a.style.opacity = view > 0 ? 1 : .25; if (b) b.style.opacity = view < st.cur ? 1 : .25;
     const k = G('kolKesif'); if (k) k.textContent = `Gelişim ${toplamLv(view)}/${HEDEF_LV(view)}`;
+    altinGoster();
     if (plotModal && G('kolModal') && G('kolModal').style.display !== 'none') plotCiz();
   }
   function kur() {
@@ -584,7 +587,7 @@
     kasaEl.insertAdjacentHTML('beforeend', `<div id="kolEkran">
       <canvas id="kolCv" width="780" height="600"></canvas>
       <div id="kolHud"><button class="hb" onclick="kolonKapat()" aria-label="Geri"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Geri</button><button class="hb" aria-label="Ana menü" onclick="kolonKapat();ekranGecis('splash')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></svg></button>
-        <button id="kolOk1" class="hb" style="min-width:36px;padding:0 6px" aria-label="Önceki gezegen" onclick="kolonGez(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bs"><b id="kolBaslik"></b><span id="kolKesif"></span></div><button id="kolOk2" class="hb" style="min-width:36px;padding:0 6px" aria-label="Sonraki gezegen" onclick="kolonGez(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button id="kolOk1" class="hb" style="min-width:36px;padding:0 6px" aria-label="Önceki gezegen" onclick="kolonGez(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bs"><b id="kolBaslik"></b><span id="kolKesif"></span><span id="kolAltin" style="color:#fbbf24;font-weight:800;margin-left:8px"></span></div><button id="kolOk2" class="hb" style="min-width:36px;padding:0 6px" aria-label="Sonraki gezegen" onclick="kolonGez(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="hb" onclick="avatarSec(true)" aria-label="Karakter" style="padding:0 6px"><canvas id="kolAvKucuk" width="44" height="44" style="width:30px;height:30px;display:block"></canvas></button></div>
       <div id="kolRes"></div>
       <div id="kolEylem"></div>
