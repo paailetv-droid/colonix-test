@@ -267,6 +267,7 @@
     rect(x, yg(0, 356, 0, 372, [kb[1], kb[2]]), 49, 357, 92, 13, 6);                                                                    // sarkıt
     if (uy) { rect(x, '#e8c9a0', 28, 331, 14, 13, 6.5); rect(x, '#3b2a1a', 28, 330, 14, 6, 3); rect(x, yg(0, 326, 0, 362, kb), 40, 326 - br, 99, 34, 11); rect(x, kb[2], 40, 356, 99, 8, 5); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku || uykuAktif()) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 312 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
     // avatar ve laboratuvar tezgâhı (derinlik sırası)
+    { const hk = (mbGorunur() ? 1 : 0) + '' + (dusGor() ? 1 : 0); if (A.hk !== hk) { A.hk = hk; hsKur(); } } // minibar/duş sonradan görünür olunca dokunma düğmesi de oluşsun
     mutKontrol(); if (A.pk === 'mutfak' && !A.yeme && Date.now() - A.pkT > 3000) panel('mutfak');
     const avCiz = () => { if (uy || (A.dus && performance.now() - A.dus < DUS_MS)) return; const a = A.av, sc = AV_OL * (1 + (a.y - 264) / 128 * .14), ye = A.yeme, ay = ye ? 361 + Math.sin(ts / 260) * .6 : a.y; golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3); if (ye) { x.save(); x.beginPath(); x.rect(0, 0, W, 326); x.clip(); }
       window.__avPijama = !!E().pijama; try { K.cizAvatar(x, K.S().avatar, a.x, ay, sc, a.dir, ye ? 0 : a.yur, ts, !!A.pisir); } finally { window.__avPijama = false; }
