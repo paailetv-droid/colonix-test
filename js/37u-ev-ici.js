@@ -269,7 +269,7 @@
     if (uy) { rect(x, '#e8c9a0', 28, 331, 14, 13, 6.5); rect(x, '#3b2a1a', 28, 330, 14, 6, 3); rect(x, yg(0, 326, 0, 362, kb), 40, 326 - br, 99, 34, 11); rect(x, kb[2], 40, 356, 99, 8, 5); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku || uykuAktif()) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 312 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
     // avatar ve laboratuvar tezgâhı (derinlik sırası)
     { const hk = (mbGorunur() ? 1 : 0) + '' + (dusGor() ? 1 : 0) + (dusKur() ? 1 : 0); if (A.hk !== hk) { A.hk = hk; hsKur(); } } // minibar/duş sonradan görünür olunca dokunma düğmesi de oluşsun
-    mutKontrol(); if (A.pk === 'mutfak' && !A.yeme && Date.now() - A.pkT > 3000) panel('mutfak');
+    mutKontrol(); if (A.pk === 'mutfak' && !A.yeme && Date.now() - A.pkT > 3000 && (mut().pis || A.pkS !== E().gaz.depo)) { const sh0 = G('evSheet'), st0 = sh0.scrollTop; A.pkS = E().gaz.depo; panel('mutfak'); sh0.scrollTop = st0; } // yalnız yemek pişerken tazele; kaydırma yerinde kalsın
     const avCiz = () => { if (uy || (A.dus && performance.now() - A.dus < DUS_MS)) return; const a = A.av, sc = AV_OL * (1 + (a.y - 264) / 128 * .14), ye = A.yeme, ay = ye ? 361 + Math.sin(ts / 260) * .6 : a.y; golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3); if (ye) { x.save(); x.beginPath(); x.rect(0, 0, W, 326); x.clip(); }
       window.__avPijama = !!E().pijama; try { K.cizAvatar(x, K.S().avatar, a.x, ay, sc, a.dir, ye ? 0 : a.yur, ts, !!A.pisir); } finally { window.__avPijama = false; }
       if (ye) { x.restore(); rect(x, yg2(0, 322, 0, 330, ['#8693b0', '#566179']), 283, 322, 32, 8, 3); rect(x, 'rgba(255,255,255,.25)', 284, 322, 30, 1.4, 1); const u = (ts / 950) % 1, e2 = u < .5 ? u * 2 : (1 - u) * 2, sx = 344 + (a.x + 9 * sc - 344) * e2, sy = 302 + (ay - 41 * sc - 302) * e2 - Math.sin(e2 * Math.PI) * 7; x.strokeStyle = '#e5e7eb'; x.lineWidth = 1.8; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + 6, sy - 3.5); x.stroke(); x.fillStyle = '#e5e7eb'; x.beginPath(); x.ellipse(sx - 1, sy + .6, 2.8, 1.9, 0, 0, 7); x.fill(); } };
@@ -380,7 +380,7 @@
   const chip = (s, n, ek) => `<button type="button" class="evEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'}" ${ek || ''} aria-label="${s}">${n != null ? `<b>${n}</b>` : ''}</button>`;
   const malHtml = (mal, e) => { const c = {}; mal.forEach(s => c[s] = (c[s] || 0) + 1); return `<span class="evF">${Object.entries(c).map(([s, n]) => `<span style="color:${(e.dolap[s] || 0) >= n ? '#86efac' : '#fca5a5'};font-weight:800">${s}${n > 1 ? '×' + n : ''}</span>`).join(' + ')}</span>`; };
 
-  function panel(k) { panel0(k); if (A) { A.pk = k; A.pkT = Date.now(); } }
+  function panel(k) { const sh = G('evSheet'), ayni = A && A.pk === k, st = sh ? sh.scrollTop : 0; panel0(k); if (A) { A.pk = k; A.pkT = Date.now(); } if (ayni && sh) sh.scrollTop = st; /* aynı panel yenilenince kaydırma korunur */ }
   function panel0(k) {
     const e = E(); zamanDus();
     if (k === 'yatak') yatakGir();
