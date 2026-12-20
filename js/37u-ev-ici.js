@@ -37,7 +37,7 @@
   const gazSeviye = p => p > 35 ? 'normal' : p > 20 ? 'dusuk' : 'kritik';
   window.gazDurum = () => { try { const st = K.S(), ev = st && st.ev; if (!ev || !ev.gaz) return { pct: 100, seviye: 'normal' }; const pct = Math.round(Math.max(0, Math.min(100, ev.gaz.depo))); return { pct, seviye: gazSeviye(pct) }; } catch (e) { return { pct: 100, seviye: 'normal' }; } };
   const gaz = () => { const e = E(); if (!e.gaz) e.gaz = { depo: 100 }; return e.gaz; };
-  const dusGor = () => bolum0() > (ZORLUK.kilit.yapi_kule || 8), panelVar = () => { try { return K.GZ(K.S().cur).plots.some(p => p && p.t === 'panel' && p.born); } catch (e) { return false; } }, hotGor = k => k === 'dus' ? dusGor() : k === 'minibar' ? mbGorunur() : true;
+  const dusGor = () => bolum0() > (ZORLUK.kilit.dus || 12), panelVar = () => { try { return K.GZ(K.S().cur).plots.some(p => p && p.t === 'panel' && p.born); } catch (e) { return false; } }, hotGor = k => k === 'dus' ? dusGor() : k === 'minibar' ? mbGorunur() : true;
   const mbGorunur = () => { const e = E(); return !!(e.mb || topla(e.sebze || {}) > 0); };
   window.EV_SV = { 2: 'halı ve perde • uyku +%5', 3: 'yaşam destek monitörü • uyku +%10', 4: 'parlak duvar, LED şerit • uyku +%15', 5: 'hologram atom • uyku +%20' };
   const turbLv = () => { let m = 0; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'bahce' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'turbLv'); } return m; };
