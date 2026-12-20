@@ -331,7 +331,7 @@
     meteorSisi();
     if (h <= GUVENLI) {                                    // temiz iniş
       sil();
-      d.altin += 25; try { v3.kol3 && (v3.kol3.depo.metal += 4); v3Yaz(); } catch (e) { hataKaydi(e); }
+      d.altin += 25; try { v3.kol3 && (v3.kol3.depo.su += 4); v3Yaz(); } catch (e) { hataKaydi(e); }
       d.sera = Math.max(0, d.sera - 15);
       try { parcacikUret((c + 0.5) * cw, (SATIR - 0.7) * ch, '#4ADE80', 26); } catch (e) { hataKaydi(e); }
       toastGoster('☄️ Meteor temiz indi: +25 altın, +4 maden', 'emerald');
@@ -354,7 +354,7 @@
     if (c < c0 || c >= c0 + 4 || L < r0 || L >= r0 + 4) return false;
     d.meteorUyari = null; try { tahtaCerceve.style.transform = ''; } catch (e0) { hataKaydi(e0); }
     const bn = G('meteorUyariBanner'); if (bn) { bn.classList.remove('katman-acik'); bn.classList.add('katman-kapali'); }
-    d.altin += 40; try { v3.kol3 && (v3.kol3.depo.metal += 6); v3Yaz(); } catch (e) { hataKaydi(e); }
+    d.altin += 40; try { v3.kol3 && (v3.kol3.depo.su += 6); v3Yaz(); } catch (e) { hataKaydi(e); }
     toastGoster('🕳️ Meteor yutuldu: +40 altın, +6 maden', 'violet');
     d.mtGeri = aralik(d.bolumNo || 1);
     return true;
@@ -383,8 +383,8 @@
 /* ---------- 3) Sera evreleri ve koloni hasarı ---------- */
 (function () {
   const G = id => document.getElementById(id);
-  const KATEL = { su: ['H', 'O', 'C', 'N', 'P', 'S', 'K', 'Ca'], kristal: ['Si', 'Na', 'Cl', 'B', 'F', 'Li', 'Mg', 'Al'] };
-  const katBul = s => { for (const k of Object.keys(KATEL)) if (KATEL[k].includes(s)) return k; return 'metal'; };
+  const KATEL = { su: [], kristal: ['Si', 'Na', 'Cl', 'B', 'F', 'Li', 'Mg', 'Al'] };
+  const katBul = s => { for (const k of Object.keys(KATEL)) if (KATEL[k].includes(s)) return k; return 'su'; };
   const KATAD = { su: 'su', bitki: 'bitki', metal: 'metal', kristal: 'kristal' };
   const BEKLEME = 18000, EN_COK = 2;   // iki hasar arası en az 18 sn, bölümde en çok 2 hasar
   let evre = 0, kart = null, raf = 0;

@@ -4,16 +4,15 @@
 (function () {
   const G = id => document.getElementById(id);
   const KAT = {
-    su: { ad: 'Su', renk: '#38bdf8', el: ['H', 'O', 'C', 'N', 'P', 'S', 'K', 'Ca'] },
-    metal: { ad: 'Metal', renk: '#cbd5e1', el: [] },
+    su: { ad: 'Madde', renk: '#38bdf8', el: [] },
     kristal: { ad: 'Kristal', renk: '#c084fc', el: ['Si', 'Na', 'Cl', 'B', 'F', 'Li', 'Mg', 'Al'] }
   };
-  const katBul = s => { for (const k of ['su', 'kristal']) if (KAT[k].el.includes(s)) return k; return 'metal'; };
+  const katBul = s => KAT.kristal.el.includes(s) ? 'kristal' : 'su';
   const YAPI = {
     kule: { ad: 'Su kulesi', kat: 'su', taban: 12, ipucu: 'Hidrojen ve Oksijen topla', grup: 'sure', perk: n => `+${5 * n} saniye her bölüm` },
-    bahce: { ad: 'Rüzgâr türbini', kat: 'metal', taban: 10, ipucu: 'Evine elektrik verir. Metal topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu • Ev enerjisi +%${5 * n}` },
+    bahce: { ad: 'Rüzgâr türbini', kat: 'su', taban: 10, ipucu: 'Evine elektrik verir. Element topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu • Ev enerjisi +%${5 * n}` },
     sera: { ad: 'Sera', kat: 'su', taban: 12, ipucu: 'Karbon, Azot, Kalsiyum topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu` },
-    ev: { ad: 'Ev', kat: 'metal', taban: 12, ipucu: 'Demir, Bakır gibi metaller topla', grup: 'kalkan', perk: n => `+${5 * Math.min(3, n)} sn her bölüm` },
+    ev: { ad: 'Ev', kat: 'su', taban: 12, ipucu: 'Element topla', grup: 'kalkan', perk: n => `+${5 * Math.min(3, n)} sn her bölüm` },
     panel: { ad: 'Güneş paneli', kat: 'kristal', taban: 10, ipucu: 'Silisyum, Sodyum, Klor topla', grup: 'kara', perk: n => `+${Math.min(2, n)} kara delik hakkı` }
   };
   const SIRA = ['sera', 'bahce', 'ev', 'panel', 'kule'];
@@ -61,12 +60,13 @@
   const maliyet = (t, c) => Math.round(YAPI[t].taban * (1 + .6 * c));
   const S = () => {
     if (!v3.kol3) {
-      const eski = v3.kol2, kd = { depo: eski ? eski.depo : { su: 20, metal: 0, kristal: 0 }, cur: 0, avatar: -1, gez: {}, ogr: eski ? eski.ogr : 0 };
+      const eski = v3.kol2, kd = { depo: eski ? eski.depo : { su: 20, kristal: 0 }, cur: 0, avatar: -1, gez: {}, ogr: eski ? eski.ogr : 0 };
       kd.gez[0] = { plots: Array(NP).fill(null), kesif: [0, 0, 0, 0, 0] };
       if (eski) eski.plots.forEach((p, i) => { if (p) kd.gez[0].plots[i] = { t: p.t === 'atolye' ? 'ev' : p.t, born: 1 }; });
       v3.kol3 = kd; v3Yaz();
     }
     if (!v3.kol3.gm) { v3.kol3.gm = 1; Object.values(v3.kol3.gez || {}).forEach(g => (g.plots || []).forEach(q => { if (q && q.t === 'gol') q.t = 'sera'; })); v3Yaz(); } // Gölet yapısı kaldırıldı: eski gölet → sera
+    if (v3.kol3.depo && v3.kol3.depo.metal != null) { v3.kol3.depo.su = (v3.kol3.depo.su || 0) + (v3.kol3.depo.metal || 0); delete v3.kol3.depo.metal; }
     if (v3.kol3.depo && v3.kol3.depo.bitki != null) { v3.kol3.depo.su = (v3.kol3.depo.su || 0) + (v3.kol3.depo.bitki || 0); delete v3.kol3.depo.bitki; }
     return v3.kol3;
   };
@@ -466,7 +466,7 @@
   }
   function dongu(ts) { const e = G('kolEkran'); if (!e || e.style.display === 'none') { raf = 0; return; } try { cizSahne(ts); } catch (er) { console.error(er); } raf = requestAnimationFrame(dongu); }
   function kesfet(i) {
-    const g = GZ(S().cur); if (g.kesif[i]) return; g.kesif[i] = 1; const st = S(), t = [['kristal', 3], ['su', 3], ['metal', 3], ['su', 3], ['altin', 25]][i % 5];
+    const g = GZ(S().cur); if (g.kesif[i]) return; g.kesif[i] = 1; const st = S(), t = [['kristal', 3], ['su', 3], ['su', 3], ['su', 3], ['altin', 25]][i % 5];
     if (t[0] === 'altin') { oyunDurumu.altin += t[1]; toastGoster(`Keşif: eski bir sandık bulundu, +${t[1]} altın`, 'emerald'); } else { st.depo[t[0]] += t[1]; toastGoster(`Keşif: ${KAT[t[0]].ad} damarı bulundu, +${t[1]} ${KAT[t[0]].ad}`, 'emerald'); }
     patla(KESIF[i].x, KESIF[i].y); v3Yaz(); yenile(); try { kapsul(S().cur, i); } catch (e) { hataKaydi(e); }
   }
@@ -494,7 +494,7 @@
   window.kolonGez = function (d) { const st = S(), n = cl(view + d, 0, st.cur); if (n === view) return; view = n; cam = 0; GZ(view); yenile(); };
 
   /* ---------- Arayüz ---------- */
-  const KAYNAK_BILGI = { su: ['Su kulesi ve sera için. Tetris\'te H, O, C, N topla.', 'For water tower and greenhouse. Collect H, O, C, N in Tetris.'], metal: ['Ev ve türbin için. Demir, Bakır gibi metaller topla.', 'For home and turbine. Collect metals like iron, copper.'], kristal: ['Güneş paneli için. Tetris\'te Si, Na, Cl topla.', 'For the solar panel. Collect Si, Na, Cl in Tetris.'] };
+  const KAYNAK_BILGI = { su: ['Ev, sera, türbin, su kulesi için. Tetris\'te her element madde olur.', 'For home, greenhouse, turbine, tower. Every Tetris element becomes matter.'], kristal: ['Güneş paneli için. Tetris\'te Si, Na, Cl topla.', 'For the solar panel. Collect Si, Na, Cl in Tetris.'] };
   window.kaynakBilgi = k => { try { toastGoster(t(KAYNAK_BILGI[k][0], KAYNAK_BILGI[k][1]), 'sky'); } catch (e) { } };
   const resHtml = () => Object.keys(KAT).map(k => `<div class="kr" style="cursor:pointer" onclick="kaynakBilgi('${k}')"><i style="background:${KAT[k].renk}"></i><b>${S().depo[k]}</b><span>${KAT[k].ad}</span></div>`).join('');
   /* Hayat desteği: koloni Tetris ile yaşar. Her bölüm sonu %100'e döner, 48 saatte sıfıra iner (yalnız mesaj; ceza yok). */
@@ -513,7 +513,7 @@
   /* ---------- Karşılıklı bağ: koloninin Tetris'ten beklediği malzeme (bölümde +%50) ---------- */
   function ihtiyac() {
     const st = S(), g = GZ(st.cur); let en = null;
-    const aday = (kat, mal, ad) => { const ek = mal - st.depo[kat]; if (ek > 0 && (!en || ek < en.eksik)) en = { kat, eksik: ek, ad, katAd: KAT[kat].ad, ornek: kat === 'metal' ? 'Fe, Cu, Zn' : KAT[kat].el.slice(0, 3).join(', ') }; };
+    const aday = (kat, mal, ad) => { const ek = mal - st.depo[kat]; if (ek > 0 && (!en || ek < en.eksik)) en = { kat, eksik: ek, ad, katAd: KAT[kat].ad, ornek: kat === 'su' ? 'H, O, C' : KAT[kat].el.slice(0, 3).join(', ') }; };
     SIRA.forEach(t => { if (KA('yapi_' + t) && !turDolu(t) && bosVar()) aday(YAPI[t].kat, maliyet(t, sayi(t)), YAPI[t].ad); });
     g.plots.forEach(p => { if (p && p.born && !p.bitis && !p.hasar && lvOf(p) < 5) { const y = YAPI[p.t]; aday(y.kat, yukMal(p.t, lvOf(p)), y.ad + ' yükseltmesi'); } });
     return en;
@@ -671,7 +671,7 @@
     _y.apply(this, arguments); if (once || window.__duel) return;
     { const h0 = window.__kolHayat(); v3.hd = { t: Date.now() }; if (h0 < 100) setTimeout(() => { try { toastGoster('Koloni nefes aldı: hayat desteği %100', 'emerald'); } catch (er) { hataKaydi(er, 'hayat'); } }, 1500); }
     const st = S(), alt = Math.round(Math.min(150, 10 * grupSayi('altin')) * (S().avatar === 2 ? 1.2 : 1)); if (alt) d.altin += alt; const sfk = SEF(); const yk0 = sfk.yakit; sfk.yakit = Math.min(3, sfk.yakit + 1); const yakitEk = sfk.yakit > yk0;
-    const gelen = { su: 0, metal: 0, kristal: 0 }, det = {};
+    const gelen = { su: 0, kristal: 0 }, det = {};
     Object.entries(d.ilerleme || {}).forEach(([s, n]) => { if (n > 0 && ELEMENTLER[s]) { gelen[katBul(s)] += n; (det[katBul(s)] = det[katBul(s)] || []).push(`${s} ×${n}`); } });
     const ih0 = ihtiyac(); let ihEk = 0; if (ih0 && gelen[ih0.kat] > 0) { ihEk = Math.ceil(gelen[ih0.kat] * .5); gelen[ih0.kat] += ihEk; } // koloninin beklediği malzeme +%50
     Object.keys(gelen).forEach(k => st.depo[k] += gelen[k]); v3Yaz();
@@ -727,7 +727,7 @@
   menuSonra('koloni-ana-kart', function () { anaKart(); bolgeMujde(); });
 
   /* ---------- Öğretici sayfaları ---------- */
-  KS.push(['ELEMENT → KOLONİ', 'Bölümde topladığın elementler su, metal ve kristal olur. Onlarla gezegeninde yapılar kurarsın.']);
+  KS.push(['ELEMENT → KOLONİ', 'Bölümde topladığın elementler madde ve kristal olur. Onlarla gezegeninde yapılar kurarsın.']);
   KS.push(['GEZEGENİNİ YAŞAT', 'Karakterinle gezegende dolaş, ev, gölet ve bahçe kur, keşif noktalarını bul. Hepsini bitirince yeni bir gezegene göç et!']);
   const _kc = k2Ciz;
   k2Ciz = function (t) {
@@ -815,7 +815,7 @@
           { t: 'Neden su?', g: 1, r: "'Her şeyin başı o. Yüz on dokuzuncu maddenin de.'" },
           { t: 'Veremem.', g: 0, r: "'Anlıyoruz. Beklemek bizim için kolay.'" }] },
     { m: "Gece. Vael gökyüzünü gösteriyor: 'Her gezegende aynı ışık, aynı aralıkla yanıp söner. Yüz on dokuz saniye. Saymayı denedin mi?'",
-      s: [{ t: 'Evet, saydım.', g: 1, r: "'O zaman duydun. Çoğu sizin gibiler duymaz.'", k: ['metal', 12] },
+      s: [{ t: 'Evet, saydım.', g: 1, r: "'O zaman duydun. Çoğu sizin gibiler duymaz.'", k: ['su', 12] },
           { t: 'Ne anlama geliyor?', g: 1, r: "'Bir hesabın sonu. Eksik madde: bir yüz on dokuz.'", p: 1 },
           { t: 'Beni korkutuyorsun.', g: 0, r: "'Korku, bilmenin kapısıdır.'" }] },
     { m: "Vael gitmeden önce durup bakıyor: 'Dizi tamamlanırsa dönüş olmaz. Kolonin bir çiçek değil, bir anahtar.' Gözlerindeki ışık CX harfleri gibi yanıp sönüyor.",
@@ -997,7 +997,7 @@
   }
   window.kolonOlay = function () {
     const st = S(); if (!st.olay || st.olay.al) return; const t = gunNo() % 3, kt = Object.keys(KAT)[gunNo() % Object.keys(KAT).length];
-    if (t === 0) { st.depo.metal += 15; st.depo.kristal += 8; toastGoster('+15 Metal, +8 Kristal', 'emerald'); }
+    if (t === 0) { st.depo.su += 15; st.depo.kristal += 8; toastGoster('+15 Madde, +8 Kristal', 'emerald'); }
     else if (t === 1) { const sf = SEF(); sf.yakit = Math.min(3, sf.yakit + 1); const p = parcaVer(); toastGoster('Sinyal çözüldü: +1 sefer yakıtı', 'emerald'); if (p >= 0) { st.olay.al = 1; v3Yaz(); yenile(); hikayeModal(p, true); return; } }
     else { if (oyunDurumu.altin < 60) return toastGoster(`${60 - oyunDurumu.altin} altın eksik`, 'amber'); oyunDurumu.altin -= 60; st.depo[kt] += 12; toastGoster(`+12 ${KAT[kt].ad}`, 'emerald'); altinYaz(); }
     st.olay.al = 1; v3Yaz(); yenile();

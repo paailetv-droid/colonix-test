@@ -131,3 +131,4 @@ DIL_EN.kalip.push([/^Bölüm (\d+)'de açılır$/, 'Unlocks at level $1'], [/^Ya
 Object.assign(DIL_EN.tam, { 'Demir, Bakır gibi metaller topla': 'Collect metals like iron and copper' });
 DIL_EN.kalip.push([/^\+(\d+) altın bölüm sonu • Ev enerjisi \+%(\d+)$/, '+$1 gold per level • Home energy +$2%'], [/^⚡ Türbin: uyku enerjisi \+%(\d+)$/, '⚡ Turbine: sleep energy +$1%'], [/^⚡ Rüzgâr türbini kurarsan uyku enerjisi artar$/, '⚡ Build a wind turbine for more sleep energy']);
 Object.assign(DIL_EN.tam, { 'Evine elektrik verir. Metal topla': 'Powers your home. Collect metal', '⚡ Türbin elektriği': '⚡ Turbine power', '⚡ Evin yanına kuruldu': '⚡ Built next to your home' });
+Object.assign(DIL_EN.tam, { 'Madde': 'Matter', 'Evine elektrik verir. Element topla': 'Powers your home. Collect elements', 'Element topla': 'Collect elements' });
