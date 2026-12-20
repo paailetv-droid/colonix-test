@@ -12,7 +12,7 @@
   const katBul = s => { for (const k of ['su', 'bitki', 'kristal']) if (KAT[k].el.includes(s)) return k; return 'metal'; };
   const YAPI = {
     kule: { ad: 'Su kulesi', kat: 'su', taban: 12, ipucu: 'Hidrojen ve Oksijen topla', grup: 'sure', perk: n => `+${5 * n} saniye her bölüm` },
-    bahce: { ad: 'Rüzgâr türbini', kat: 'metal', taban: 10, ipucu: 'Demir, Bakır gibi metaller topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu • Evde enerji +%${5 * n}` },
+    bahce: { ad: 'Rüzgâr türbini', kat: 'metal', taban: 10, ipucu: 'Evine elektrik verir. Metal topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu • Evde enerji +%${5 * n}` },
     sera: { ad: 'Sera', kat: 'bitki', taban: 12, ipucu: 'Karbon, Azot, Kalsiyum topla', grup: 'altin', perk: n => `+${10 * n} altın bölüm sonu` },
     ev: { ad: 'Ev', kat: 'metal', taban: 12, ipucu: 'Demir, Bakır gibi metaller topla', grup: 'kalkan', perk: n => `+${5 * Math.min(3, n)} sn her bölüm` },
     panel: { ad: 'Güneş paneli', kat: 'kristal', taban: 10, ipucu: 'Silisyum, Sodyum, Klor topla', grup: 'kara', perk: n => `+${Math.min(2, n)} kara delik hakkı` }
@@ -625,7 +625,9 @@
   window.kolonKapat = function () { const st = S(); st.ogr = 1; GZ(st.cur).plots.forEach((p, i) => { if (p && !p.born && p.yolda && !p.bitis) insaatBaslat(p, i); }); v3Yaz(); const e = G('kolEkran'); if (e) e.style.display = 'none'; try { menuYenile(); } catch (er) { hataKaydi(er); } };
   window.kolonKur = function (t, pi) {
     const st = S(), gez = GZ(st.cur), y = YAPI[t], c = sayi(t), mal = maliyet(t, c);
-    let i = -1, md = 1e9; if (pi != null && !gez.plots[pi]) i = pi; else gez.plots.forEach((p, k) => { if (!p) { const dd = Math.abs(POS[k].x - av.x); if (dd < md) { md = dd; i = k; } } });
+    let i = -1, md = 1e9; const ie = t === 'bahce' ? gez.plots.findIndex(q => q && q.t === 'ev') : -1;
+    if (ie >= 0) { gez.plots.forEach((p, k) => { if (!p && plotAcikMi(k)) { const dd = Math.hypot(POS[k].x - POS[ie].x, (POS[k].y - POS[ie].y) * 2); if (dd < md) { md = dd; i = k; } } }); if (i >= 0 && pi != null && i !== pi) toastGoster('⚡ Evin yanına kuruldu', 'emerald'); }
+    else if (pi != null && !gez.plots[pi]) i = pi; else gez.plots.forEach((p, k) => { if (!p) { const dd = Math.abs(POS[k].x - av.x); if (dd < md) { md = dd; i = k; } } });
     if (turDolu(t)) return toastGoster(`${y.ad}: bu gezegende zaten var. Yükseltmeyi dene.`, 'amber');
     if (i < 0) return toastGoster('Tüm arsalar dolu', 'amber');
     if (st.depo[y.kat] < mal) return toastGoster(`${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik. ${y.ipucu}.`, 'amber');
@@ -1297,6 +1299,14 @@
     if (window.telSahneCiz && KA('teleskop')) N.push({ y: TEL.y, c: () => window.telSahneCiz(x, TEL.x, TEL.y, sc(TEL.y), ts, telYakin && gi === st.cur, gece) });
     if (window.zyCiz && gi === st.cur) { try { window.zyCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     if (window.rkCiz && gi === st.cur) { try { window.rkCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
+    { const pl = GZ(gi).plots, ie = pl.findIndex(q => q && q.t === 'ev' && q.born), it = pl.findIndex(q => q && q.t === 'bahce' && q.born);
+      if (ie >= 0 && it >= 0) N.push({ y: -4, c: () => { // türbin → ev elektrik hattı: yerde kablo + akan ışık noktaları
+        const a = { x: POS[it].x, y: POS[it].y + 6 }, b = { x: POS[ie].x, y: POS[ie].y + 6 }, my = Math.max(a.y, b.y) + 14, mx = (a.x + b.x) / 2;
+        x.save(); x.lineCap = 'round'; x.strokeStyle = gece ? '#2b2f3c' : '#3a3f4c'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(a.x, a.y); x.quadraticCurveTo(mx, my, b.x, b.y); x.stroke();
+        x.strokeStyle = gece ? 'rgba(253,224,71,.55)' : 'rgba(253,224,71,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(a.x, a.y); x.quadraticCurveTo(mx, my, b.x, b.y); x.stroke();
+        for (let k = 0; k < 4; k++) { const u = ((ts / 1600) + k / 4) % 1, px = (1 - u) * (1 - u) * a.x + 2 * u * (1 - u) * mx + u * u * b.x, py = (1 - u) * (1 - u) * a.y + 2 * u * (1 - u) * my + u * u * b.y; x.fillStyle = '#fde047'; x.shadowColor = '#fde047'; x.shadowBlur = 6; x.beginPath(); x.arc(px, py, 2.2, 0, 7); x.fill(); }
+        x.shadowBlur = 0; const ez = Math.sin(ts / 500) * .5 + .5; x.font = '700 13px Figtree,sans-serif'; x.textAlign = 'center'; x.fillStyle = 'rgba(253,224,71,' + (.65 + .35 * ez) + ')'; x.fillText('⚡', b.x - 6, b.y - 84); x.restore(); } });
+    }
     if (window.evCiz && gi === st.cur) { try { window.evCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     if (window.khCiz && gi === st.cur) { try { window.khCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     if (window.gsCiz && gi === st.cur) { try { window.gsCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }

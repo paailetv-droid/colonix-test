@@ -178,6 +178,7 @@
     if (lv >= 5) { const hx = 238, hy = 268, r = 15; x.save(); x.translate(hx, hy); x.globalAlpha = .85; x.fillStyle = 'rgba(94,234,212,.12)'; x.beginPath(); x.moveTo(-9, 34); x.lineTo(9, 34); x.lineTo(r, 6); x.lineTo(-r, 6); x.closePath(); x.fill();
       x.strokeStyle = '#5eead4'; x.lineWidth = 1.3; for (let i = 0; i < 3; i++) { x.save(); x.rotate(i * Math.PI / 3 + t * .7); x.beginPath(); x.ellipse(0, 0, r, r * .38, 0, 0, 7); x.stroke(); x.restore(); }
       x.fillStyle = '#fde68a'; x.beginPath(); x.arc(0, 0, 3.2, 0, 7); x.fill(); for (let i = 0; i < 3; i++) { const a2 = t * 1.6 + i * 2.1; x.fillStyle = '#a5f3fc'; x.beginPath(); x.arc(Math.cos(a2) * r, Math.sin(a2) * r * .38, 1.9, 0, 7); x.fill(); } x.restore(); }
+    if (turbLv() > 0) { x.save(); x.fillStyle = 'rgba(10,8,30,.62)'; x.beginPath(); x.roundRect(10, 10, 132, 22, 11); x.fill(); x.fillStyle = Math.sin(t * 3) > 0 ? '#fde047' : '#facc15'; x.font = '700 12px Figtree,system-ui'; x.textAlign = 'left'; x.fillText('⚡ Türbin elektriği', 20, 25); x.restore(); }
     return dk;
   }
   const yg2 = (x0, y0, x1, y1, st) => { const g = A.cx.createLinearGradient(x0, y0, x1, y1); st.forEach((c, i) => g.addColorStop(i / (st.length - 1), c)); return g; };
