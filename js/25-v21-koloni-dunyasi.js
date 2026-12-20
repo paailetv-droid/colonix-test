@@ -95,7 +95,9 @@
   const toplamLv = gi => GZ(gi).plots.reduce((n, p) => n + (p && p.born ? lvOf(p) : 0), 0);
   /* TEK KOLONİ: her yeni Tetris gezegeni (10 bölüm) koloniye 2 arsa açar; gelişim hedefi büyür. Yeni koloni kurulmaz. */
   const bolgeSay = () => Math.min(3, Math.floor((v3.zirve || 0) / 10) + 1);
-  const plotAcikMi = i => window.__kademeHepsi ? true : i < NP0 || i < NP0 + 2 * (bolgeSay() - 1);
+  /* Roketin (ve evin) ARKASINDAki arka sıra arsa kullanılamaz: görünmez, kurulamaz (zaten yapı varsa kalır) */
+  const plotArka = i => { if (window.__kademeHepsi) return false; try { const g = GZ(S().cur), pp = POS[i]; if (!pp || pp.y > 250 || g.plots[i]) return false; const hi = g.plots.findIndex(q => q && q.t === 'ev' && q.born); return hi >= 0 && Math.abs(pp.x - (POS[hi].x + 138)) < 100; } catch (e) { return false; } };
+  const plotAcikMi = i => window.__kademeHepsi ? true : !plotArka(i) && (i < NP0 || i < NP0 + 2 * (bolgeSay() - 1));
   const HEDEF_LV = () => Math.min(60, 24 + 9 * (bolgeSay() - 1));
   const saglam = t => Object.values(S().gez).reduce((n, g) => n + g.plots.filter(p => p && p.t === t && p.born && !p.hasar).reduce((m, q) => m + lvOf(q), 0), 0);
   const grupSayi = g => SIRA.filter(t => YAPI[t].grup === g).reduce((n, t) => n + saglam(t), 0);
@@ -108,7 +110,7 @@
   const turDolu = t => !window.__kademeHepsi && turSay(t) >= turSinir();
   const bosHak = () => SIRA.filter(t => KA('yapi_' + t) && !turDolu(t)).length;
   const plotKilit = i => { const g = GZ(S().cur).plots, lv = Object.keys(ZORLUK.kilit).filter(k => k.startsWith('yapi_') && !KA(k)).map(k => ZORLUK.kilit[k]).sort((a, b) => a - b); let r = 0; for (let k = 0; k < i; k++) if (!g[k] && !bosPlotAcik(k)) r++; return lv[r] !== undefined ? lv[r] : Math.max(ZORLUK.ekonomi.ikinciYapi, 20) + 5 * Math.max(0, r - lv.length); };
-  const bosPlotAcik = i => { const g = GZ(S().cur).plots; let r = 0; for (let k = 0; k < i; k++) if (!g[k]) r++; return !g[i] && plotAcikMi(i) && r < bosHak(); };
+  const bosPlotAcik = i => { const g = GZ(S().cur).plots; let r = 0; for (let k = 0; k < i; k++) if (!g[k] && !plotArka(k)) r++; return !g[i] && plotAcikMi(i) && r < bosHak(); };
   const yapilabilir = () => SIRA.filter(t => KA('yapi_' + t) && !turDolu(t) && bosVar() && S().depo[YAPI[t].kat] >= maliyet(t, sayi(t)) && oyunDurumu.altin >= ucretKur(t, sayi(t)));
 
   /* ---------- renk ---------- */
@@ -439,6 +441,7 @@
     POS.forEach((p, i) => {
       const pl = gez.plots[i];
       nesneler.push({ y: p.y, c: () => {
+        if (!pl && plotArka(i)) return;
         if (!pl && !bosPlotAcik(i)) { const s = sc(p.y); x.save(); x.translate(p.x, p.y); x.scale(s, s); x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 1.2; x.setLineDash([4, 7]); x.beginPath(); x.ellipse(0, 0, 50, 13, 0, 0, 7); x.stroke(); x.setLineDash([]); const sn0 = siradakiYapi(), hx0 = tbEvX(); if ((sn0 || !plotAcikMi(i)) && i === gez.plots.findIndex((q, j) => !q && !bosPlotAcik(j)) && !(hx0 != null && Math.abs(p.x - (hx0 + 138)) < 100)) { const s0 = s; rozetler.push(() => { x.save(); x.translate(p.x, p.y - 34 * s0); x.scale(1.1, 1.1); const bw = 92, bh = 24, bx = -bw / 2, by = -9; x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 6; x.shadowOffsetY = 2; const cg = x.createLinearGradient(0, by, 0, by + bh); cg.addColorStop(0, 'rgba(34,38,70,.96)'); cg.addColorStop(1, 'rgba(18,20,44,.96)'); x.fillStyle = cg; x.beginPath(); x.roundRect(bx, by, bw, bh, bh / 2); x.fill(); x.restore(); x.strokeStyle = 'rgba(255,255,255,.38)'; x.lineWidth = .9; x.beginPath(); x.roundRect(bx + .5, by + .5, bw - 1, bh - 1, bh / 2); x.stroke(); x.strokeStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.moveTo(bx + 8, by + 1.2); x.lineTo(bx + bw - 8, by + 1.2); x.stroke(); x.strokeStyle = 'rgba(255,255,255,.85)'; x.fillStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 1.2; x.beginPath(); x.arc(bx + 12, by + 9.4, 2.4, Math.PI, 0); x.stroke(); x.beginPath(); x.roundRect(bx + 8.6, by + 9.6, 6.8, 5.2, 1.2); x.fill(); x.fillStyle = 'rgba(255,255,255,.92)'; x.font = '700 13px Figtree, sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(plotAcikMi(i) ? 'Bölüm ' + plotKilit(i) : 'Bölüm ' + (Math.floor((i - NP0) / 2) + 1) * 10, bx + 21, by + bh / 2 + .5); x.textBaseline = 'alphabetic';  x.restore(); }); } x.restore(); }
         else if (!pl) { const oneri = son && i === gez.plots.findIndex((q, j) => !q && plotAcikMi(j)) && (yapilabilir().length > 0 || !st.ogr), pul = .5 + .5 * Math.sin(ts / 420), s = sc(p.y);
           x.save(); x.translate(p.x, p.y); x.scale(s, s); x.fillStyle = 'rgba(0,0,0,.14)'; x.beginPath(); x.ellipse(0, 0, 56, 15, 0, 0, 7); x.fill();
@@ -599,7 +602,7 @@
       if (Math.abs(wx - TEL.x) < 30 && vy > TEL.y - 85 * sc(TEL.y) && vy < TEL.y + 12) { if (telYakin) { teleskopKisayol(); return; } av.tx = TEL.x - 34; av.ty = TEL.y; av.hedefPlot = -1; av.ins = 0; return; } // teleskoba yürü
       if (vy < 130 && geceMi() && yapiSay() >= 3) { gokAc(); return; }
       if (zvBekle() && Math.abs(wx - 600) < 34 && vy > 120 && vy < 270) { zvKonus(); return; }
-      const ep = POS.findIndex((p, i) => !gez.plots[i] && Math.abs(p.x - wx) < 54 * sc(p.y) && vy > p.y - 40 * sc(p.y) && vy < p.y + 18); if (ep >= 0) { if (bosPlotAcik(ep)) plotAc(ep); else if (!plotAcikMi(ep)) toastGoster(`Bu arsa: Bölüm ${(Math.floor((ep - NP0) / 2) + 1) * 10} bitince`, 'amber'); else { const sn = siradakiYapi(); toastGoster(sn ? `Bu arsa: Bölüm ${plotKilit(ep)} bitince` : 'Önce kurduklarını yükselt', 'amber'); } return; }
+      const ep = POS.findIndex((p, i) => !gez.plots[i] && !plotArka(i) && Math.abs(p.x - wx) < 54 * sc(p.y) && vy > p.y - 40 * sc(p.y) && vy < p.y + 18); if (ep >= 0) { if (bosPlotAcik(ep)) plotAc(ep); else if (!plotAcikMi(ep)) toastGoster(`Bu arsa: Bölüm ${(Math.floor((ep - NP0) / 2) + 1) * 10} bitince`, 'amber'); else { const sn = siradakiYapi(); toastGoster(sn ? `Bu arsa: Bölüm ${plotKilit(ep)} bitince` : 'Önce kurduklarını yükselt', 'amber'); } return; }
       const ip = POS.findIndex((p, i) => gez.plots[i] && (gez.plots[i].born || gez.plots[i].bitis) && Math.abs(p.x - wx) < 42 * sc(p.y) && vy > p.y - 100 * sc(p.y) && vy < p.y + 12);
       if (ip >= 0) { const pl = gez.plots[ip]; if (pl && pl.t === 'ev' && pl.born && !pl.bitis && view === S().cur) { const P0 = POS[ip]; window.kolEylemGoster(P0.x, P0.y - 96 * sc(P0.y), [[t('Eve gir', 'Enter house'), () => girEv(ip)], [t('Yönet', 'Manage'), () => yapiAc(ip)]]); return; } if (pl && pl.born && !pl.bitis && view === S().cur) { const P0 = POS[ip]; window.kolEylemGoster(P0.x, P0.y - 80 * sc(P0.y), [[t('Gir', 'Enter'), () => yapiAc(ip)]]); return; } yapiAc(ip); return; }
       av.tx = cl(wx, 24, WW - 24); av.ty = cl(vy < YT ? YT : vy, YT, YB); av.hedefPlot = -1; av.ins = 0;
