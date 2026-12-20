@@ -494,7 +494,9 @@
   window.kolonGez = function (d) { const st = S(), n = cl(view + d, 0, st.cur); if (n === view) return; view = n; cam = 0; GZ(view); yenile(); };
 
   /* ---------- Arayüz ---------- */
-  const resHtml = () => Object.keys(KAT).map(k => `<div class="kr"><i style="background:${KAT[k].renk}"></i><b>${S().depo[k]}</b><span>${KAT[k].ad}</span></div>`).join('');
+  const KAYNAK_BILGI = { su: ['Su kulesi için. Tetris\'te H, O topla.', 'For the water tower. Collect H, O in Tetris.'], bitki: ['Sera için. Tetris\'te C, N, P, K topla.', 'For the greenhouse. Collect C, N, P, K in Tetris.'], metal: ['Ev ve türbin için. Demir, Bakır gibi metaller topla.', 'For home and turbine. Collect metals like iron, copper.'], kristal: ['Güneş paneli için. Tetris\'te Si, Na, Cl topla.', 'For the solar panel. Collect Si, Na, Cl in Tetris.'] };
+  window.kaynakBilgi = k => { try { toastGoster(t(KAYNAK_BILGI[k][0], KAYNAK_BILGI[k][1]), 'sky'); } catch (e) { } };
+  const resHtml = () => Object.keys(KAT).map(k => `<div class="kr" style="cursor:pointer" onclick="kaynakBilgi('${k}')"><i style="background:${KAT[k].renk}"></i><b>${S().depo[k]}</b><span>${KAT[k].ad}</span></div>`).join('');
   /* Hayat desteği: koloni Tetris ile yaşar. Her bölüm sonu %100'e döner, 48 saatte sıfıra iner (yalnız mesaj; ceza yok). */
   window.__kolHayat = function () { const h = v3.hd = v3.hd || { t: Date.now() }; return Math.max(0, Math.min(100, Math.round(100 - (Date.now() - h.t) / 36e5 / 48 * 100))); };
   function mesaj() {
