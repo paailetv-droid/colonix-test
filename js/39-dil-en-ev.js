@@ -69,3 +69,6 @@ Object.assign(DIL_EN.tam, { 'Yeni gezegen! Tetris burada sürer. Koloni yeni ars
 DIL_EN.kalip.push([/^(\d+)\. gezegen$/, 'Planet $1'], [/^Bu arsa (\d+)\. gezegende açılır\.$/, 'This plot opens on planet $1.'], [/İstediğin bölüme dokun\. Her yeni gezegen kolonine arsa açar\./, 'Tap any level. Each new planet opens colony plots.']);
 
 Object.assign(DIL_EN.tam, { '🌱 Tohum üretebilirsin': '🌱 You can make seeds', 'Koloniye git: yapı kur, tohum üret': 'Go to colony: build, make seeds', 'Koloniye git: tohum üret': 'Go to colony: make seeds' });
+
+DIL_EN.kalip.push([/^🌱 (.+) tohumu hazır!$/, '🌱 $1 seed ready!']);
+Object.assign(DIL_EN.tam, { 'Tohum ekle • Yapı kur': 'Plant seed • Build', '🌱 Tohum ekmeye git': '🌱 Go plant the seed', 'Yeni yapı kur': 'Build something new' });
