@@ -143,7 +143,29 @@
   /* Koloniye girince bildirim */
   (function () {
     const _ka = window.kolonAc; if (typeof _ka !== 'function') return;
-    window.kolonAc = function () { const r = _ka.apply(this, arguments); try { const c = bek(), h = HK(); if (c && h.bild !== c.id) { h.bild = c.id; v3Yaz(); setTimeout(() => toastGoster(t('📡 Telsizde mesaj var: Öncü-1’e gir', '📡 Radio message: enter Pioneer-1'), 'sky'), 1200); } } catch (e) { hataKaydi(e, 'hk-bildir'); } return r; };
+    /* Yönlendirme kartı: kısa metin, tek net düğme */
+    function kart(bas, met, btn, fn) {
+      if (document.getElementById('hkKart')) return; const d = document.createElement('div'); d.id = 'hkKart'; d.setAttribute('role', 'dialog');
+      d.style.cssText = 'position:fixed;inset:0;z-index:420;background:rgba(3,6,20,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Figtree,system-ui,sans-serif';
+      d.innerHTML = `<div style="max-width:340px;width:100%;background:#0b1626;border:1px solid #2dd4bf;border-radius:18px;padding:18px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)"><div style="font-size:30px">📡</div><div style="font:800 19px Figtree,system-ui;color:#99f6e4;margin:4px 0 6px">${bas}</div><div style="color:#dbeafe;font-size:15px;line-height:1.4;margin-bottom:14px">${met}</div><button id="hkKartTm" style="width:100%;padding:12px;border-radius:12px;border:0;background:linear-gradient(#5eead4,#14b8a6);color:#04211d;font:800 15px Figtree,system-ui;margin-bottom:8px">${btn}</button>${fn ? `<button id="hkKartSn" style="width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#cbd5e1;font:700 13px Figtree,system-ui">${t('Sonra', 'Later')}</button>` : ''}</div>`;
+      document.body.appendChild(d); const kapat = () => d.remove();
+      d.querySelector('#hkKartTm').onclick = () => { kapat(); if (fn) { try { fn(); } catch (e) { hataKaydi(e, 'hk-kart'); } } };
+      const sn = d.querySelector('#hkKartSn'); if (sn) sn.onclick = kapat;
+    }
+    window.__hkKart = kart;
+    const kolAcikMi = () => { const e = document.getElementById('kolEkran'); return !!e && e.style.display !== 'none' && !document.getElementById('avSec'); };
+    window.kolonAc = function () {
+      const r = _ka.apply(this, arguments);
+      try {
+        const h = HK(), c = bek();
+        setTimeout(() => { try {
+          if (!kolAcikMi() || document.getElementById('hkKart') || document.getElementById('tlsEkran')) return;
+          if (!h.giris && Z() < 5 && !c) { h.giris = 1; v3Yaz(); kart(t('Tel başına kaldık', 'Stranded alone'), t('Uzayda hayatta kalıyoruz. 5. bölümde Öncü-1 telsizinden çağrı yapacaksın.', 'We fight to survive in space. At level 5, call for help from the Pioneer-1 radio.'), t('Tamam', 'OK')); return; }
+          if (c && h.bild !== c.id) { h.bild = c.id; v3Yaz(); kart(c.cagri ? t('Çağrı vakti', 'Time to call') : t('Telsizde mesaj var', 'Radio message'), c.cagri ? t('Öncü-1’e gir, telsizden yardım çağır.', 'Board Pioneer-1 and call for help.') : t('Biri cevap verdi. Öncü-1’e gir, oku.', 'Someone replied. Board Pioneer-1 and read it.'), t('Öncü-1’e git', 'Go to Pioneer-1'), () => { if (window.rkGir) rkGir(); }); }
+        } catch (e) { hataKaydi(e, 'hk-kart2'); } }, 1500);
+      } catch (e) { hataKaydi(e, 'hk-bildir'); }
+      return r;
+    };
   })();
   /* 50–60. bölümler: hedef elementler yakıt elementleri (H, N, O) */
   const _bes = bolumElSec;
