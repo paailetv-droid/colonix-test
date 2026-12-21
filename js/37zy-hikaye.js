@@ -56,7 +56,7 @@
     }
   }
   const bek = () => { ilerle(); const h = HK(); return h.bek ? CH.find(c => c.id === h.bek) : null; };
-  window.hkBekle = () => { try { return !!bek(); } catch (e) { return false; } };
+  window.hkBekle = () => { try { const c = bek(); return !!c && HK().oku !== c.id; } catch (e) { return false; } }; // uyarı: mesaj var ve henüz okunmadı (panel açılınca okundu sayılır)
   window.hkSec = k => {
     const h = HK(), c = bek(); if (!c) return;
     if (c.cagri) { push('ben', c.tr, c.en); h.cagri = 1; push('sis', 'Sinyal gönderildi. Cevap bekleniyor…', 'Signal sent. Waiting for a reply…'); h.bek = null; h.i++; }
@@ -130,7 +130,7 @@
   }
   window.hkKalkisAnim = kalkisAnim;
   window.hkHtml = function () {
-    const h = HK(), c = bek(), log = h.log.slice(-6);
+    const h = HK(), c = bek(), log = h.log.slice(-6); if (c && h.oku !== c.id) { h.oku = c.id; v3Yaz(); }
     const bub = log.map(m => m.kim === 'sis' ? `<div style="text-align:center;color:#94a3b8;font-size:12px;margin:6px 0">${t(m.tr, m.en)}</div>` : `<div style="margin:6px 0;text-align:${m.kim === 'ben' ? 'right' : 'left'}"><div style="font-size:11px;color:${KIM[m.kim][2]};font-weight:800">${kimAd(m.kim)}</div><div style="display:inline-block;max-width:88%;padding:7px 10px;border-radius:12px;background:${m.kim === 'ben' ? 'rgba(45,212,191,.2)' : 'rgba(255,255,255,.1)'};font-size:14px;line-height:1.35;text-align:left">${t(m.tr, m.en)}</div></div>`).join('');
     let alt = '';
     if (c && c.cagri) alt = `<button class="rkB" style="width:100%" onclick="hkSec(0)">${t('Çağrıyı gönder', 'Send the call')}</button><div style="color:#94a3b8;font-size:12px;margin-top:6px">${t(c.tr, c.en)}</div>`;
