@@ -31,27 +31,27 @@
     const r = R(); pilGuncelle(); const pil = Math.round(r.pil), T0 = turbin(), not = r.sarj ? t(`Şarj oluyor • ~${kalanDk()} dk`, `Charging • ~${kalanDk()} min`) : T0.lv < 1 ? t('Elektrik yok: rüzgâr türbini kur.', 'No power: build the wind turbine.') : T0.hs ? t('Türbin hasarlı: önce onar.', 'Turbine damaged: repair first.') : pil >= 99 ? t('Pil dolu.', 'Battery full.') : t(`Şarj ~${kalanDk()} dk sürer.`, `Charging takes ~${kalanDk()} min.`);
     return `<div class="evK"><b>${t('Pin şarj ünitesi', 'Pin charging dock')}</b><div class="sub" style="margin:4px 0">${t('Elektrik rüzgâr türbininden gelir.', 'Power comes from the wind turbine.')}</div><div style="height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0"><div style="width:${pil}%;height:100%;background:${pil < 20 ? '#f87171' : '#34d399'}"></div></div><div class="sub">${t('Pil', 'Battery')} %${pil} • ${not}</div><button class="evB" style="width:100%;margin-top:8px" onclick="${r.sarj ? 'pinSarjBit()' : 'pinSarj()'};__evPanel&&__evPanel('sarj')">${r.sarj ? t('Şarjı bitir', 'Stop charging') : t('Şarj et', 'Charge')}</button></div>`;
   };
-  window.pinDockCiz = function (x, D, ts) { // lamba duvarına monte şarj ünitesi; şarjdaysa Pin hero ölçeğinde önünde durur
-    const r = R(), pil = pilGuncelle(), cx = D.x + D.w / 2, yt = D.y, yb = D.y + D.h;
+  window.pinDockCiz = function (x, D, ts) { // sol duvara (gaz lambasıyla aynı duvar) PARALEL monte şarj yuvası: duvar düzleminde perspektifli
+    const r = R(), pil = pilGuncelle();
+    const Y = (xd, v) => xd / 2 + v * ((400 - 3.75 * xd) - xd / 2);                       // sol duvar düzlemi: xd derinlik (0 ön … 40 arka), v dikey (0 tavan … 1 zemin)
+    const poly = (xa, xb, va, vb, fill, stroke) => { x.beginPath(); x.moveTo(xa, Y(xa, va)); x.lineTo(xb, Y(xb, va)); x.lineTo(xb, Y(xb, vb)); x.lineTo(xa, Y(xa, vb)); x.closePath(); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.strokeStyle = stroke; x.lineWidth = 1.1; x.stroke(); } };
+    const A1 = 3, B1 = 38, V0 = .42, V1 = .86;
     x.save();
-    // duvar plakası (yan duvarda perspektifli: sağ kenar daha kısa)
-    const g = x.createLinearGradient(D.x, 0, D.x + D.w, 0); g.addColorStop(0, '#4a5465'); g.addColorStop(.6, '#8b97aa'); g.addColorStop(1, '#5b6678');
-    x.fillStyle = g; x.beginPath(); x.moveTo(D.x, yt); x.lineTo(D.x + D.w, yt + 6); x.lineTo(D.x + D.w, yb - 4); x.lineTo(D.x, yb); x.closePath(); x.fill();
-    x.strokeStyle = 'rgba(15,20,30,.7)'; x.lineWidth = 1.2; x.stroke();
-    x.fillStyle = '#1a212c'; x.beginPath(); x.moveTo(D.x + 5, yt + 14); x.lineTo(D.x + D.w - 5, yt + 18); x.lineTo(D.x + D.w - 5, yb - 22); x.lineTo(D.x + 5, yb - 18); x.closePath(); x.fill();   // yuva
-    const led = r.sarj ? (Math.sin(ts / 220) > 0 ? '#34d399' : '#065f46') : pil < 20 ? '#f87171' : '#fbbf24'; x.fillStyle = led; x.shadowColor = led; x.shadowBlur = 6; for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(D.x + 7 + i * 6.5, yt + 7 + i * .9, 1.8, 0, 7); x.fill(); } x.shadowBlur = 0;
-    x.fillStyle = '#c7d0de'; [[D.x + 3, yt + 3], [D.x + D.w - 3, yt + 9], [D.x + 3, yb - 3], [D.x + D.w - 3, yb - 7]].forEach(q => { x.beginPath(); x.arc(q[0], q[1], 1.1, 0, 7); x.fill(); });   // vidalar
-    // alt raf (Pin'in durduğu şarj rafı) + üst kenetleme kolu
-    x.fillStyle = '#6b7686'; x.fillRect(D.x + 2, yb - 12, D.w - 2, 5); x.fillStyle = '#2b3340'; x.fillRect(D.x + 2, yb - 7, D.w - 2, 2);
-    x.fillStyle = '#374151'; x.fillRect(cx - 5, yt + 14, 10, 7);
+    const g = x.createLinearGradient(A1, 0, B1, 0); g.addColorStop(0, '#6b7686'); g.addColorStop(.5, '#9aa5b8'); g.addColorStop(1, '#4a5465');
+    poly(A1, B1, V0, V1, g, 'rgba(10,14,22,.8)');                                           // dış çerçeve
+    const rg = x.createLinearGradient(A1, 0, B1, 0); rg.addColorStop(0, '#2f4a58'); rg.addColorStop(1, '#4d6e7c');
+    poly(A1 + 2.5, B1 - 2.5, V0 + .025, V1 - .025, rg, 'rgba(0,0,0,.6)');                   // içe gömük yuva
+    poly(A1 + 2.5, B1 - 2.5, V1 - .075, V1 - .025, '#7b879a', 'rgba(0,0,0,.5)');             // şarj rafı
+    const led = r.sarj ? (Math.sin(ts / 220) > 0 ? '#34d399' : '#065f46') : pil < 20 ? '#f87171' : '#fbbf24'; x.fillStyle = led; x.shadowColor = led; x.shadowBlur = 6;
+    [11, 20, 29].forEach(xd => { x.beginPath(); x.arc(xd, Y(xd, V0 + .012), 1.6, 0, 7); x.fill(); }); x.shadowBlur = 0;
     if (r.sarj) {
-      const px = cx + 1, py = yb - 12, SC = 1.45;
-      const gl = x.createRadialGradient(px, py - 28, 4, px, py - 28, 46); gl.addColorStop(0, 'rgba(52,211,153,.30)'); gl.addColorStop(1, 'rgba(52,211,153,0)'); x.fillStyle = gl; x.fillRect(px - 50, py - 80, 100, 90);
-      x.strokeStyle = '#111827'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(cx, yt + 21); x.lineTo(px, py - 41 * SC + 4); x.stroke();
-      pinCiz(x, px, py, SC, ts, { ac: 0, yon: 1, led: .85 + .15 * Math.sin(ts / 300) });
-      x.font = '800 12px Inter,sans-serif'; x.textAlign = 'center'; x.fillStyle = '#34d399'; x.fillText('⚡', D.x + D.w + 6, yt + 40 + Math.sin(ts / 200) * 2);
+      const xd = 20.5, vb = V1 - .075, yb = Y(xd, vb), sl = (.5 - 4.25 * vb), kx = .85, ky = 1.6;
+      const gl = x.createRadialGradient(xd, yb - 30, 3, xd, yb - 30, 40); gl.addColorStop(0, 'rgba(110,255,200,.55)'); gl.addColorStop(1, 'rgba(52,211,153,0)'); x.fillStyle = gl; x.fillRect(xd - 40, yb - 75, 80, 90);
+      x.save(); x.transform(kx, kx * sl, 0, ky, xd, yb); pinCiz(x, 0, 0, 1, ts, { ac: 0, yon: 1, led: .85 + .15 * Math.sin(ts / 300) }); x.restore();   // Pin duvar düzlemine oturur
+      x.strokeStyle = '#0b1018'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(xd, Y(xd, V0 + .025)); x.lineTo(xd, yb - 41 * ky + 2); x.stroke();
+      x.font = '800 12px Inter,sans-serif'; x.textAlign = 'center'; x.fillStyle = '#34d399'; x.fillText('⚡', B1 + 4, Y(B1, V0) + 8 + Math.sin(ts / 200) * 2);
     }
-    x.fillStyle = 'rgba(226,255,249,.92)'; x.font = '700 9.5px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('%' + Math.round(pil), cx, yb + 11);
+    x.fillStyle = 'rgba(226,255,249,.92)'; x.font = '700 9.5px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('%' + Math.round(pil), 20, Y(20, V1) + 11);
     x.restore();
   };
   const rb = { x: 0, y: 0, ts: 0, soz: '', sozT: 0, sonKonus: 0, yon: 1, var: false, ph: 0, s: 1 };
