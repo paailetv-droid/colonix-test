@@ -702,10 +702,29 @@
     const satirlar = '';
     let b = G('kolBanner'); if (!b) { kasaEl.insertAdjacentHTML('beforeend', '<div id="kolBanner" class="card"></div>'); b = G('kolBanner'); }
     const topEl = Object.values(gelen).reduce((a, c) => a + c, 0), insDk = insaatGucu(topEl);
-    const yeni = yapilabilir().length > 0, toh = window.bilTohumHazir ? bilTohumHazir(1) : [];
-    b.innerHTML = `<div class="h2" style="margin:0 0 6px;font-size:16px">Koloni güçlendi</div>${satirlar}${false ? `<div class="kol-gel"><span>Koloninin talebi (${ih0.ad})</span><b style="color:#5eead4">+${ihEk} ${ih0.katAd}</b></div>` : ''}${alt ? `<div class="kol-gel"><span>Türbin ve sera</span><b style="color:var(--sun)">+${alt} altın</b></div>` : ''}${yakitEk ? '<div class="kol-gel"><span>Keşif seferi için</span><b style="color:#5eead4">+1 yakıt</b></div>' : ''}${insDk ? `<div class="kol-gel"><span>🔨 İnşaat ekibi çalıştı</span><b style="color:#fbbf24">−${insDk} dk</b></div>` : ''}${toh.length ? `<div class="kol-gel" style="border-color:#86efac"><span>🌱 ${toh[0].ad} tohumu üretilebilir</span><b style="color:#86efac">${toh[0].k}</b></div>` : ''}<button class="btn-pri" style="width:100%;margin-top:8px;height:46px" onclick="${(toh.length && (v3.hk && v3.hk.giris)) ? 'bilLabaGit()' : 'kolonAc()'}">${(toh.length && (v3.hk && v3.hk.giris)) ? '🧪 Laboratuvara git' : yeni && (v3.hk && v3.hk.giris) ? 'Yeni yapı kur' : 'Koloniye git'}</button>`;
+    const ek = `${alt ? `<div class="kol-gel"><span>Türbin ve sera</span><b style="color:var(--sun)">+${alt} altın</b></div>` : ''}${yakitEk ? '<div class="kol-gel"><span>Keşif seferi için</span><b style="color:#5eead4">+1 yakıt</b></div>' : ''}${insDk ? `<div class="kol-gel"><span>🔨 İnşaat ekibi çalıştı</span><b style="color:#fbbf24">−${insDk} dk</b></div>` : ''}`;
+    const giris = !!(v3.hk && v3.hk.giris), dg = (y, is) => `<button class="btn-pri" style="width:100%;margin-top:8px;height:46px" onclick="${is}">${y}</button>`, kart = sonucKarti(d, giris);
+    b.innerHTML = `<div class="h2 sk-bas"${kart.yapi ? ` data-yapi="${kart.yapi}"` : ''}>${kart.bas}</div>${kart.ic}${ek}${dg(kart.dg, kart.is)}`;
+    { const cp = G('yasamIlerlemeCubuk'), ku = cp && cp.closest('.sicak-cam'); if (ku) ku.style.visibility = 'hidden'; } // canlılık kutusu kartın altında kalmasın
     b.style.display = 'block';
   });
+  /* Bölüm sonu kartı. Öncelik: 1) kurulacak yeni yapı (ilk açılışta; kurulmadıysa her 3 bölümde bir) 2) dolaba giren elementler + merak satırı (js/37y bilSonuc) */
+  const YAPI_VAAT = { ev: ['Kolonin burada başlıyor.', 'Your colony starts here.'], bahce: ['Evine elektrik gelsin.', 'Bring power to your home.'], panel: ['Evine sıcak su gelsin.', 'Bring hot water to your home.'], sera: ['Daha çok yatak, daha çok sebze.', 'More beds, more vegetables.'], kule: ['Suyun biriksin, seran susuz kalmasın.', 'Store water, keep the greenhouse alive.'] };
+  function sonucKarti(d, giris) {
+    const en = window.dilAl && dilAl() === 'en', t = (a, b) => en ? b : a, g = GZ(S().cur).plots, zr = Math.max(v3.zirve || 0, d.bolumNo || 1), git = [t('Koloniye git', 'Go to colony'), 'kolonAc()'];
+    const y = slotMu() && giris ? SIRA.find(q => zr >= (ZORLUK.kilit['yapi_' + q] || 0) && !g.some(p => p && p.t === q)) : null;
+    if (y) {
+      v3.yb = v3.yb || {}; const uc = ucretKur(y, sayi(y)), ek = uc - oyunDurumu.altin, ilk = !v3.yb[y];
+      if (ilk || (ek <= 0 && (d.bolumNo || 1) % 3 === 0)) {
+        v3.yb[y] = 1; v3Yaz();
+        return { yapi: y, bas: `${t('Yeni yapı', 'New structure')}: ${en ? (DIL_EN.tam[YAPI[y].ad] || YAPI[y].ad) : YAPI[y].ad}`, ic: `<div class="sk-satir"><span>${YAPI_VAAT[y][en ? 1 : 0]}</span><b>${ek > 0 ? t(`${ek} altın eksik`, `${ek} gold short`) : uc + t(' altın', ' gold')}</b></div>`, dg: ek > 0 ? git[0] : t('Yapıyı kur', 'Build it'), is: ek > 0 ? git[1] : `yapiKurGit('${y}')` };
+      }
+    }
+    const r = window.bilSonuc ? bilSonuc(d) : null;
+    if (!r) return { bas: t('Kolonin seni bekliyor', 'Your colony awaits'), ic: '', dg: git[0], is: git[1] };
+    return { bas: r.bas, ic: r.ic, dg: giris ? t('Dolabı aç', 'Open the locker') : git[0], is: giris ? `bilDolabaGit('${r.k || ''}')` : git[1] };
+  }
+  window.yapiKurGit = q => { kolonAc(); setTimeout(() => { try { const i = SLOT_T.indexOf(q); if (kolAcik() && !GZ(S().cur).plots[i]) plotAc(i); } catch (e) { hataKaydi(e, 'yapi-kur-git'); } }, 600); };
   ekranKanca('koloni-banner', _sg => function (h) { if (h !== 'life') { const b = G('kolBanner'); if (b) b.style.display = 'none'; } return _sg.apply(this, arguments); });
 
   /* ---------- Ana ekran koloni kartı: sahneli, ışıltılı kahraman kartı (kilitliyken sönük + ilerleme) ---------- */
@@ -961,7 +980,7 @@
   /* yapı penceresi: bu yapının evde/lab'da karşılığı (birbirine bağlı işler) */
   function yapiAdim(p) {
     if (!p.born || !window.__evIc) return ''; const e = __evIc.E(), en = window.dilAl && dilAl() === 'en', b = (tr, eng, k) => `<button class="btn-pri" style="width:100%;height:44px;margin-bottom:8px" onclick="kolModalKapat();evdeGit('${k}')">${en ? eng : tr}</button>`;
-    if (p.t === 'kule' && (e.su | 0) < 20) return b('Su üret: laboratuvar', 'Make water: lab', 'dolap');
+    if (p.t === 'kule' && (e.su | 0) < 20) return b('Su üret', 'Make water', 'dolap');
     if (p.t === 'panel') return b(e.dusK ? 'Duş al' : 'Duşakabin kur', e.dusK ? 'Take a shower' : 'Build the shower', 'dus');
     if (p.t === 'bahce' && window.pinSarjHtml) return b('Pin’i şarj et', 'Charge Pin', 'sarj');
     return '';

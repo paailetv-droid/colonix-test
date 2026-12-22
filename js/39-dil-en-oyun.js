@@ -37,7 +37,7 @@ Object.assign(DIL_EN.tam, {
   'Yetersiz altın! Mağazadan alabilirsin': 'Not enough gold! You can buy more in the shop', "Dünya'dan kalkış… 🚀": 'Leaving Earth… 🚀', 'Gezegenler arasında yolculuk 🪐': 'Traveling between planets 🪐',
   'Her bölüm bir gezegene yaşam getirir 🌱': 'Every level brings life to a planet 🌱', 'Dikkat: Kara delik! Tahtayı doldurma ⚠️': "Careful: black hole! Don't fill the board ⚠️", 'Hazır mısın?': 'Ready?', 'TETRİS': 'TETRIS', 'kilidi açılır': 'unlocks',
   '1/4 • Cansız, sessiz bir dünya… yaklaşıyoruz': '1/4 • A lifeless, silent world… we approach', '2/4 • İlk kıvılcım: atmosfer ve okyanuslar uyanıyor': '2/4 • First spark: atmosphere and oceans awaken',
-  '3/4 • Kıtalar yeşeriyor, bulutlar oluşuyor': '3/4 • Continents turn green, clouds form', '4/4 • Gece tarafında ilk şehir ışıkları: yaşam başladı!': '4/4 • First city lights on the night side: life has begun!',
+  '3/4 • Kıtalar yeşeriyor, bulutlar oluşuyor': '3/4 • Continents turn green, clouds form', '4/4 • İlk yaşam izleri: gezegen uyandı!': '4/4 • First signs of life: the planet awakens!',
   'Bu bölümde reklam hakkın bitti': "You're out of ads this level", '+30 SANİYE': '+30 SECONDS', '⏱ +30 sn kazandın!': '⏱ You gained +30 s!', 'Yıldız Geçidi': 'Star Gate', '🏆 YENİ REKOR:': '🏆 NEW RECORD:',
   'Reklam şu an gösterilemiyor, ödül verilmedi': 'Ad unavailable right now, no reward given', '🎬 Reklam hakkın bitti': "🎬 You're out of ads", '🎬 Reklam izle → +2 DAKİKA kazan': '🎬 Watch ad → gain +2 MINUTES',
   '🎬 Reklam izle → İkinci şans': '🎬 Watch ad → Second chance', 'Bu oyunda reklam hakkın bitti': "You're out of ads this game", '+2 DAKİKA KAZAN': 'GAIN +2 MINUTES', 'İKİNCİ ŞANS': 'SECOND CHANCE',

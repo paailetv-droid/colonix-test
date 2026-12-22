@@ -8,7 +8,7 @@
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
   const $ = id => document.getElementById(id);
-  const AD = { robot: ['Robot dostu Pin', 'Robot friend Pin'], dus: ['Duşakabin', 'Shower'], koloni: ['Koloni', 'Colony'], yapi_ev: ['Ev', 'House'], yapi_bahce: ['Rüzgâr türbini', 'Wind turbine'], gunluk: ['Günün Meydan Okuması', 'Daily Challenge'], sir: ['Bugünün Sırrı', "Today's Secret"], yapi_panel: ['Güneş paneli', 'Solar panel'], kolonim: ['Bayrak ve fotoğraf', 'Flag and photo'], iletisim: ['İletişim Paneli', 'Comms Panel'], uzayli: ['Uzaylı ziyaretçiler', 'Alien visitors'], stil: ['Stil', 'Style'], arsiv: ['Su altı arşivi', 'Undersea archive'], etkinlik: ['Gökyüzü etkinliği', 'Sky events'], yapi_kule: ['Su kulesi', 'Water tower'], yapi_sera: ['Sera', 'Greenhouse'], teleskop: ['Teleskop', 'Telescope'] };
+  const AD = { robot: ['Robot dostu Pin', 'Robot friend Pin'], dus: ['Duşakabin', 'Shower'], koloni: ['Koloni', 'Colony'], yapi_ev: ['Ev', 'House'], yapi_bahce: ['Rüzgâr türbini', 'Wind turbine'], gunluk: ['Günün Meydan Okuması', 'Daily Challenge'], sir: ['Bugünün Sırrı', "Today's Secret"], yapi_panel: ['Güneş paneli', 'Solar panel'], kolonim: ['Bayrak ve fotoğraf', 'Flag and photo'], iletisim: ['İletişim Paneli', 'Comms Panel'], uzayli: ['Uzaylı ziyaretçiler', 'Alien visitors'], stil: ['Stil', 'Style'], arsiv: ['Su altı arşivi', 'Undersea archive'], etkinlik: ['Gökyüzü etkinliği', 'Sky events'], yapi_kule: ['Su deposu', 'Water tank'], yapi_sera: ['Sera', 'Greenhouse'], teleskop: ['Teleskop', 'Telescope'] };
   const ad = k => t(AD[k][0], AD[k][1]);
   const zirve = () => v3.zirve || 0;
   const acik = k => kilitAcik(k);
@@ -23,8 +23,9 @@
       const eski = zirve(); v3.zirve = Math.max(eski, d.bolumNo || 1); const yeni = v3.zirve > eski ? Object.entries(ZORLUK.kilit).filter(([, n]) => n > eski && n <= v3.zirve).map(([k]) => k) : [];
       v3Yaz(); const b = $('kolBanner'); if (!b) return;
       if (!acik('koloni')) { b.innerHTML = `<div class="h2" style="margin:0 0 4px;font-size:16px">${t('Elementler saklandı', 'Elements stored')}</div><div class="sub">${t(`Koloni: Bölüm ${ZORLUK.kilit.koloni} bitince açılır.`, `Colony opens after Level ${ZORLUK.kilit.koloni}.`)}</div>`; b.style.display = 'block'; }
+      const kartta = (b.querySelector('[data-yapi]') || { dataset: {} }).dataset.yapi, gos = yeni.filter(k => k !== 'yapi_' + kartta); // yeni yapı zaten kart başlığında
       if (yeni.length) {
-        b.insertAdjacentHTML('afterbegin', `<div data-noemoji="1" id="yeniAcildi" role="button" onclick="this.remove()" style="cursor:pointer;margin:0 0 8px;padding:8px 10px;border-radius:12px;border:2px solid #fde68a;background:rgba(253,230,138,.1)"><b style="color:#fde68a">${t('Yeni açıldı', 'Unlocked')}:</b> ${yeni.map(ad).join(', ')}</div>`);
+        if (gos.length) b.insertAdjacentHTML('afterbegin', `<div data-noemoji="1" id="yeniAcildi" role="button" onclick="this.remove()" style="cursor:pointer;margin:0 0 8px;padding:8px 10px;border-radius:12px;border:2px solid #fde68a;background:rgba(253,230,138,.1)"><b style="color:#fde68a">${t('Yeni açıldı', 'Unlocked')}:</b> ${gos.map(ad).join(', ')}</div>`);
         try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 40, 20]); } catch (e) { hataKaydi(e, 'kilit-ses'); }
         if (window.analitik) analitik('kilit_acildi', { bolum: v3.zirve, n: yeni.length });
         if (yeni.includes('koloni')) koloniAcildi();

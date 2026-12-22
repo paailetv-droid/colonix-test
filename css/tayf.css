@@ -248,3 +248,10 @@ body{font-weight:600}
 
 @keyframes kzRoket{0%{transform:translateY(26px) scale(.6);opacity:0}60%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:none}}
 #ekranGame .pw{padding:0 5px!important;gap:4px!important;min-width:0}#ekranGame .pw svg{width:16px;height:16px;flex:none}#ekranGame .pw span:last-child{font-size:12px;line-height:1.1;text-align:center;min-width:0}
+
+/* bölüm sonu kartı: elementler / yeni yapı */
+#kolBanner .sk-bas{margin:0 0 8px;font-size:17px}
+#kolBanner .sk-satir{display:flex;align-items:center;gap:12px;font:700 14px/1.35 Figtree,system-ui;color:#fff;padding:2px 0 4px}#kolBanner .sk-satir>span{flex:1;min-width:0}#kolBanner .sk-satir>b{flex:none;color:var(--sun)}
+#kolBanner .skF{display:flex;align-items:center;gap:6px;flex:none}#kolBanner .skF em{font:800 16px Figtree,system-ui;color:#fff}
+#kolBanner .skEl{position:relative;display:block;width:36px;height:36px;border-radius:8px}#kolBanner .skEl b{position:absolute;right:-5px;bottom:-5px;padding:1px 5px;border-radius:8px;background:#0b0818;border:1px solid #fde68a;color:#fde68a;font:800 10px Figtree,system-ui}
+#kolBanner .skSoru{display:flex;align-items:center;justify-content:center;border:2px dashed #fde68a;color:#fde68a;font:800 20px Figtree,system-ui;animation:skNabiz 1.6s ease-in-out infinite}@keyframes skNabiz{50%{transform:scale(1.1);box-shadow:0 0 14px rgba(253,230,138,.55)}}@media (prefers-reduced-motion:reduce){#kolBanner .skSoru{animation:none}}
