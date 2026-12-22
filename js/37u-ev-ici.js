@@ -12,11 +12,11 @@
   const TOHUM = {
     filiz: { ad: 'Havuç tohumu', sebze: 'Havuç', mal: ['C', 'O'], bolum: 1, tok: 15, not: 'Karbon ve oksijen: ilk sebze, hızlı büyür.' },
     golet: { ad: 'Marul tohumu', sebze: 'Marul', mal: ['H', 'N'], bolum: 1, tok: 10, not: 'Hidrojen ve azot: hafif, altın getirir.' },
-    turp: { ad: 'Turp tohumu', sebze: 'Turp', mal: ['C', 'P'], bolum: 3, tok: 12, not: 'Karbon ve fosfor: çabuk büyür.' },
-    isik: { ad: 'Domates tohumu', sebze: 'Domates', mal: ['K', 'N'], bolum: 6, tok: 20, not: 'Potasyum ve azot: salata ve enerji.' },
+    turp: { ad: 'Turp tohumu', sebze: 'Turp', mal: ['C', 'P'], bolum: 6, tok: 12, not: 'Karbon ve fosfor: çabuk büyür.' },
     salatalik: { ad: 'Salatalık tohumu', sebze: 'Salatalık', mal: ['H', 'K'], bolum: 8, tok: 18, not: 'Hidrojen ve potasyum: serin ve sulu.' },
     fasulye: { ad: 'Fasulye tohumu', sebze: 'Fasulye', mal: ['N', 'P'], bolum: 10, tok: 22, not: 'Azot ve fosfor: güçlü yemek.' },
     misir: { ad: 'Mısır tohumu', sebze: 'Mısır', mal: ['C', 'N'], bolum: 12, tok: 25, not: 'Karbon ve azot: doyurucu.' },
+    isik: { ad: 'Domates tohumu', sebze: 'Domates', mal: ['K', 'N'], bolum: 13, tok: 20, not: 'Potasyum ve azot: salata ve enerji.' },
     ispanak: { ad: 'Ispanak tohumu', sebze: 'Ispanak', mal: ['N', 'O'], bolum: 15, tok: 24, not: 'Azot ve oksijen: yeşil ve güçlü.' },
     patates: { ad: 'Patates tohumu', sebze: 'Patates', mal: ['O', 'P'], bolum: 20, tok: 30, not: 'Oksijen ve fosfor: çorbanın temeli.' },
     patlican: { ad: 'Patlıcan tohumu', sebze: 'Patlıcan', mal: ['N', 'Na'], bolum: 24, tok: 32, not: 'Azot ve sodyum: közde lezzetli.' },
@@ -109,7 +109,7 @@
     return {
       yatak: { x: 6, y: 296, w: 134, h: 90, ax: 158, ay: 374 },
       dolap: { x: 50, y: 88, w: 66, h: 162, ax: 84, ay: 272 },
-      lamba: { x: 8, y: 104, w: 26, h: 52, ax: 54, ay: 282 },
+      lamba: { x: 144, y: 74, w: 32, h: 62, ax: 160, ay: 272 },
       pencere: { x: 204, y: 64, w: 78, h: 104, ax: 243, ay: 272 },
       raf: { x: 290, y: 56, w: 56, h: 104, ax: 318, ay: 268 },
       mutfak: { x: 262, y: 166, w: 86, h: 84, ax: 300, ay: 274 },
@@ -300,24 +300,24 @@
       if (A.lab) { const u = A.lab.p; x.save(); x.globalCompositeOperation = 'lighter'; const gg = x.createRadialGradient(B.x + 50, B.y + 28, 4, B.x + 50, B.y + 28, 60 * u + 10); gg.addColorStop(0, A.lab.ok ? 'rgba(134,239,172,.9)' : 'rgba(248,113,113,.7)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gg; x.fillRect(B.x - 20, B.y - 30, B.w + 40, 120); x.restore(); } };
     if (A.av.y < 330) { avCiz(); lab(); masaCiz(); } else { lab(); masaCiz(); avCiz(); }
     // lamba + ışık, gece örtüsü
-    // duvar gaz lambası: malzeme dokulu fener (tavan lambası yok); yakıt azaldıkça alev küçülür
-    { const LX = 21, LY = 128, dep = gaz().depo, fl2 = dep > 10 ? .9 + .1 * Math.sin(t * 7) * Math.sin(t * 3.1) : dep > 0 ? Math.max(0, Math.sin(t * 13) * Math.sin(t * 5.3)) * .5 : 0, sz = .45 + .55 * dep / 100;
-      golge(x, LX + 1, LY + 26, 9, 2.2, .25); rect(x, '#2a2d38', LX - 1.4, LY - 22, 2.8, 12, 1); rect(x, yg2(LX - 8, 0, LX + 8, 0, ['#d8b765', '#8a6a24']), LX - 7, LY - 11, 14, 4, 1.6);
+    // gaz lambası: arka duvarda, element dolabının sağında; malzeme dokulu fener (tavan lambası yok); yakıt azaldıkça alev küçülür
+    { const LX = 160, LY = 108, dep = gaz().depo, fl2 = dep > 10 ? .9 + .1 * Math.sin(t * 7) * Math.sin(t * 3.1) : dep > 0 ? Math.max(0, Math.sin(t * 13) * Math.sin(t * 5.3)) * .5 : 0, sz = .45 + .55 * dep / 100;
+      x.save(); x.translate(LX, LY); x.scale(1.3, 1.3); x.translate(-LX, -LY); golge(x, LX + 1, LY + 21, 9, 2.2, .25); rect(x, '#2a2d38', LX - 1.4, LY - 22, 2.8, 12, 1); rect(x, yg2(LX - 8, 0, LX + 8, 0, ['#d8b765', '#8a6a24']), LX - 7, LY - 11, 14, 4, 1.6);
       rect(x, 'rgba(255,238,190,.5)', LX - 5, LY - 7, 10, 16, 4); rect(x, 'rgba(255,255,255,.55)', LX - 3.6, LY - 5, 1.6, 10, .8);
       if (dep > 0) { const fg = x.createRadialGradient(LX, LY + 3, 0, LX, LY + 3, 8); fg.addColorStop(0, `rgba(255,250,210,${.95 * fl2})`); fg.addColorStop(.5, `rgba(255,185,70,${.8 * fl2})`); fg.addColorStop(1, 'rgba(255,120,30,0)'); x.fillStyle = fg; x.beginPath(); x.ellipse(LX, LY + 3, 3 * sz + .6, 6.5 * sz * fl2 + .8, 0, 0, 7); x.fill(); }
       x.strokeStyle = '#8a6a24'; x.lineWidth = 1.2; x.beginPath(); x.roundRect(LX - 5, LY - 7, 10, 16, 4); x.stroke(); rect(x, yg2(LX - 8, 0, LX + 8, 0, ['#d8b765', '#7a5a1c']), LX - 7, LY + 9, 14, 4.4, 1.8);
-      rect(x, 'rgba(0,0,0,.55)', LX - 6, LY + 15, 12, 2.6, 1.3); rect(x, dep < 20 ? '#f87171' : '#fbbf24', LX - 6, LY + 15, 12 * dep / 100, 2.6, 1.3); }
+      rect(x, 'rgba(0,0,0,.55)', LX - 6, LY + 15, 12, 2.6, 1.3); rect(x, dep < 20 ? '#f87171' : '#fbbf24', LX - 6, LY + 15, 12 * dep / 100, 2.6, 1.3); x.restore(); }
     // pencereden giren hacimli ışık hüzmesi + zemindeki ışık lekesi + havada toz (gündüz/şafak)
     { const gun = 1 - dk, P2 = L.pencere, ph2 = P2.h - 22; if (gun > .05) { x.save(); x.globalCompositeOperation = 'lighter';
         const sg = x.createLinearGradient(P2.x, P2.y + ph2, P2.x + 70, 350); sg.addColorStop(0, `rgba(255,214,160,${.2 * gun})`); sg.addColorStop(1, 'rgba(255,214,160,0)'); x.fillStyle = sg; x.beginPath(); x.moveTo(P2.x + 4, P2.y + 6); x.lineTo(P2.x + P2.w - 4, P2.y + 6); x.lineTo(P2.x + P2.w + 90, 345); x.lineTo(P2.x + 40, 345); x.closePath(); x.fill();
         const fl = x.createRadialGradient(P2.x + P2.w + 30, 330, 4, P2.x + P2.w + 30, 330, 70); fl.addColorStop(0, `rgba(255,220,170,${.28 * gun})`); fl.addColorStop(1, 'rgba(255,220,170,0)'); x.fillStyle = fl; x.beginPath(); x.ellipse(P2.x + P2.w + 30, 330, 80, 22, 0, 0, 7); x.fill();
         x.fillStyle = `rgba(255,236,200,${.5 * gun})`; for (let i = 0; i < 9; i++) { const u = ((t * .05 + i / 9) % 1), dx = P2.x + 10 + (i * 37 % 60) + u * 60, dy = P2.y + 20 + u * 270; x.beginPath(); x.arc(dx + Math.sin(t + i) * 3, dy, .9 + (i % 3) * .4, 0, 7); x.fill(); } x.restore(); } }
     if (dk > 0) { x.fillStyle = `rgba(6,8,36,${.18 * dk})`; x.fillRect(0, 0, W, H); }
-    { const LX = 21, LY = 128, dep = gaz().depo, son = dep <= 10, tit = Math.sin(t * 13) * Math.sin(t * 5.3) * Math.sin(t * 2.1 + 1), acik = son ? (tit > .12 ? Math.min(1, (tit - .12) * 5) : 0) : 1, kL = son ? .12 : .42 + .58 * dep / 100, fl3 = son ? .15 + .85 * acik : dep > 0 ? .93 + .07 * Math.sin(t * 7) * Math.sin(t * 3.1) : .3, fp = A.alevT ? Math.max(0, 1 - (ts - A.alevT) / 1200) : 0, R = 110 + 210 * kL, nb = gazSeviye(dep) === 'kritik' ? .5 + .5 * Math.sin(t * 1.6) : 0;
+    { const LX = 160, LY = 108, dep = gaz().depo, son = dep <= 10, tit = Math.sin(t * 13) * Math.sin(t * 5.3) * Math.sin(t * 2.1 + 1), acik = son ? (tit > .12 ? Math.min(1, (tit - .12) * 5) : 0) : 1, kL = son ? .12 : .42 + .58 * dep / 100, fl3 = son ? .15 + .85 * acik : dep > 0 ? .93 + .07 * Math.sin(t * 7) * Math.sin(t * 3.1) : .3, fp = A.alevT ? Math.max(0, 1 - (ts - A.alevT) / 1200) : 0, R = 110 + 210 * kL, nb = gazSeviye(dep) === 'kritik' ? .5 + .5 * Math.sin(t * 1.6) : 0;
       x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = `rgba(255,230,195,${.04 + .03 * dk})`; x.fillRect(0, 0, W, H);
       const a0 = (.3 + .26 * dk) * (.35 + .65 * kL) * fl3 * (1 + .9 * fp) * (1 + .22 * nb), gl = x.createRadialGradient(LX, LY + 4, 5, LX, LY + 4, R); gl.addColorStop(0, `rgba(255,208,130,${Math.min(.85, a0)})`); gl.addColorStop(.45, `rgba(255,196,110,${a0 * .4})`); gl.addColorStop(1, 'rgba(255,196,110,0)'); x.fillStyle = gl; x.fillRect(0, 0, W, H);
       if (nb > 0) { const ng = x.createRadialGradient(LX, LY + 3, 0, LX, LY + 3, 34); ng.addColorStop(0, `rgba(255,190,80,${.1 + .26 * nb})`); ng.addColorStop(1, 'rgba(255,190,80,0)'); x.fillStyle = ng; x.fillRect(LX - 36, LY - 32, 72, 72); }
-      x.save(); x.translate(LX + 70, 330); x.scale(1, .22); const fr = x.createRadialGradient(0, 0, 4, 0, 0, 40 + 120 * kL); fr.addColorStop(0, `rgba(255,214,150,${.34 * kL * fl3})`); fr.addColorStop(1, 'rgba(255,214,150,0)'); x.fillStyle = fr; x.beginPath(); x.arc(0, 0, 40 + 120 * kL, 0, 7); x.fill(); x.restore(); x.restore();
+      x.save(); x.translate(LX, 330); x.scale(1, .22); const fr = x.createRadialGradient(0, 0, 4, 0, 0, 40 + 120 * kL); fr.addColorStop(0, `rgba(255,214,150,${.34 * kL * fl3})`); fr.addColorStop(1, 'rgba(255,214,150,0)'); x.fillStyle = fr; x.beginPath(); x.arc(0, 0, 40 + 120 * kL, 0, 7); x.fill(); x.restore(); x.restore();
       if (son) { x.fillStyle = `rgba(2,3,14,${.5 * (1 - acik) + .22})`; x.fillRect(0, 0, W, H); }
       const gd = x.createRadialGradient(LX, LY + 30, R * .55, LX, LY + 30, R * 1.6); gd.addColorStop(0, 'rgba(8,5,3,0)'); gd.addColorStop(1, `rgba(8,5,3,${.05 + .3 * (1 - kL) + .06 * dk})`); x.fillStyle = gd; x.fillRect(0, 0, W, H); }
     // hotspot vurguları + yürüme hedefi

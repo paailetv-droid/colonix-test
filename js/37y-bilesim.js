@@ -1,5 +1,5 @@
 /* ColoniX — Bileşim tezgâhı: dolaptaki tüpler (H, C, O, N, P, K; bölüm 10'da Na, Cl), 2 yuvalı karışım ([A] + [B]); bölüm 15'te 3. yuva.
-   Sebze tohumları: C+O Havuç | H+N Marul | K+N Domates (b6) | C+N Mısır (b12) | O+P Patates (b20) | H+P Kabak (b30).
+   Sebze tohumları: C+O Havuç | H+N Marul | K+N Domates (b13) | C+N Mısır (b12) | O+P Patates (b20) | H+P Kabak (b30).
    Diğer: C+H Gaz +%25 | O+K Frekans Bandı | C+K Kalkan İzi | P+K Enerji içeceği (günde 1) | Na+Cl Tuz ×3 (b10) | C+H+O Şeker ×2 (b15).
    Tepkimesiz çift harcanmaz. Maliyet: her elementten 2 (içecek 1). */
 (function () {
