@@ -69,9 +69,12 @@
   function ciz(N, x, ts, gece, sc) {
     const K = window.__kolIc; if (!KA('robot') || !K || !K.av) { rb.var = false; return; } const av = K.av(); if (!av) { rb.var = false; return; }
     const dt = Math.min(.05, rb.ts ? (ts - rb.ts) / 1000 : .016); rb.ts = ts;
-    if (!rb.var) { rb.x = av.x - 58; rb.y = av.y; rb.var = true; }
-    const hx = av.x + (rb.yon > 0 ? -56 : 56), hy = av.y + 4, k = 1 - Math.exp(-2.2 * dt), dx = hx - rb.x;
-    rb.x += dx * k; rb.y += (hy - rb.y) * k; if (Math.abs(dx) > 3) rb.yon = dx > 0 ? -1 : 1; if (av.x < rb.x - 70) rb.yon = 1; else if (av.x > rb.x + 70) rb.yon = -1;
+    /* Pin kahramanı takip ETMEZ: evinin yanında durur, ara sıra küçük adımlar atar; kahraman yaklaşırsa ona döner */
+    let ev = -1; try { ev = K.GZ(K.S().cur).plots.findIndex(q => q && q.t === 'ev' && q.born); } catch (e) { }
+    const P = ev >= 0 && K.pos ? K.pos()[ev] : null, ox = P ? P.x + 100 : rb.x0 != null ? rb.x0 : av.x - 58, oy = P ? P.y + 12 : rb.y0 != null ? rb.y0 : av.y;
+    if (!rb.var) { rb.x0 = ox; rb.y0 = oy; rb.x = ox; rb.y = oy; rb.var = true; }
+    const hx = ox + 16 * Math.sin(ts / 7000), hy = oy, k = 1 - Math.exp(-1.2 * dt), dx = hx - rb.x;
+    rb.x += dx * k; rb.y += (hy - rb.y) * k; const yakin = Math.abs(av.x - rb.x) < 170; rb.yon = yakin ? (av.x < rb.x ? 1 : -1) : rb.yon;
     const hareket = Math.abs(dx) > 5 || Math.abs(hy - rb.y) > 5; rb.ph = hareket ? rb.ph + dt * .9 : 0;
     const s = rb.s = sc(rb.y) * 1.3, now = performance.now();
     if (!rb.sozT || now > rb.sozT) { if (now - rb.sonKonus > 28000) { rb.sonKonus = now; soyle(soz(), 3400); } }
