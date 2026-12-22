@@ -179,3 +179,4 @@ Object.assign(DIL_EN.tam,{'Pin şarj ünitesi':'Pin charging dock','Pin’in pil
 Object.assign(DIL_EN.tam,{'Zemine dokun: yürü.':'Tap the ground to walk.','Koloni zayıf: Tetris oyna.':'Colony is weak: play Tetris.','Koloni Tetris bekliyor.':'The colony waits for Tetris.','Arsalar dolu: yükselt.':'Plots full: upgrade.','Yapı kurabilirsin.':'You can build.','Tetris oyna: koloni büyür.':'Play Tetris: the colony grows.'});
 DIL_EN.kalip.push([/^(\d+) yapı hasarlı: Onar\.$/, '$1 damaged: Repair.'],[/^Sıradaki: (.+) \(Bölüm (\d+)\)\.$/, 'Next: $1 (Level $2).']);
 Object.assign(DIL_EN.tam,{'Pin seni takip ediyor.':'Pin follows you.','Pin burada bekliyor.':'Pin waits here.','Peşindeyim.':'Right behind you.','Buradayım. Sor.':'I am here. Ask.','Önce şarjı bitir.':'Stop charging first.','Çağrıya sinyal geldi: telsizi dene.':'A signal answered: try the radio.'});
+Object.assign(DIL_EN.tam,{'Günde 1 kez, enerjiyi anında doldurur.':'Once a day, refills energy instantly.'});

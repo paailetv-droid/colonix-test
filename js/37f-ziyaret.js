@@ -22,6 +22,7 @@
   }
   function sec() { const z = ZY(), K = Object.keys(api().KIM).filter(q => api().KIM[q].tip !== 'robot'), ad = K.filter(k => !z.onc.includes(k)); return ad[Math.floor(Math.random() * ad.length)]; }
   function kontrol() {
+    if (!window.__zyZorla) return; /* mekik ziyaretçileri kapalı: yerine Bölüm 30+ uzaylı ziyaretçiler (js/37zz3-uzayli.js) */
     if (!api() || !kilitAcik('mekik')) return; const z = ZY(), d = oyunDurumu, b = (window.__kolBilgi ? window.__kolBilgi() : { yapi: 0 });
     if (z.bek && z.bek.gun !== bugun()) { z.bek = null; A = null; v3Yaz(); } // ertesi güne bekleyen ziyaretçi kalmaz
     if (z.gun !== bugun()) { z.gun = bugun(); z.n = 0; }

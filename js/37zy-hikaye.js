@@ -65,6 +65,7 @@
     ilerle(); v3Yaz(); if (window.rkTelsiz) rkTelsiz();
   };
   /* Yakıt ve final */
+  window.hkLogEkle = (kim, tr, en) => { push(kim, tr, en); v3Yaz(); };
   window.hkYakit = () => HK().yakit | 0;
   window.hkYakitEkle = n => { const h = HK(); if (h.yakit >= 100) return 'dolu'; h.yakit = Math.min(100, h.yakit + n); v3Yaz(); toastGoster(t(`Yakıt %${h.yakit}`, `Fuel ${h.yakit}%`), 'emerald'); };
   window.hkKalkis = () => { const h = HK(); if (h.bit || h.yakit < 100 || Z() < 60) return; h.bit = 1; push('sis', 'Öncü-1 gökyüzüne yükseldi. 119. Kapı açıldı.', 'Pioneer-1 rose into the sky. The 119th Gate opened.'); v3Yaz(); try { rkModalKapat(); } catch (e) { } kalkisAnim(() => { try { toastGoster(t('Galaksi tamam! Yeni bölümler yakında.', 'Galaxy complete! New levels coming soon.'), 'emerald'); } catch (e) { } if (window.rkTelsiz) rkTelsiz(); }); };

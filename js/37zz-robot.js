@@ -142,6 +142,7 @@
     const s = rb.s = sc(rb.y) * 1.3, now = performance.now();
     if (!rb.sozT || now > rb.sozT) { if (now - rb.sonKonus > 28000) { rb.sonKonus = now; soyle(soz(), 3400); } }
     const rr = R(), hd = !rr.hd && rr.pil >= 20, konus = now < rb.sozT, sarjda = !!rr.sarj, dusuk = rr.pil < 20;
+    if (rb.isaret && now < rb.isaret.bit) { const I = rb.isaret; N.push({ y: I.y + 1, c: () => { const p = (now % 1200) / 1200, sk = sc(I.y); x.save(); x.strokeStyle = `rgba(94,234,212,${1 - p})`; x.lineWidth = 2.5; x.beginPath(); x.ellipse(I.x, I.y, (14 + 30 * p) * sk, (6 + 13 * p) * sk, 0, 0, 7); x.stroke(); x.fillStyle = '#5eead4'; const by = I.y - 70 * sk - 7 * Math.abs(Math.sin(now / 260)); x.beginPath(); x.moveTo(I.x - 9, by); x.lineTo(I.x + 9, by); x.lineTo(I.x, by + 14); x.closePath(); x.fill(); x.restore(); } }); }
     N.push({ y: rb.y + 2, c: () => {
       if (sarjda) { x.save(); x.font = '800 11px Inter,sans-serif'; x.textAlign = 'center'; const tx = rb.x0 != null ? rb.x0 : rb.x, ty = (rb.y0 != null ? rb.y0 : rb.y) - 30 * s, mm = '⚡ ' + t('Pin şarjda', 'Pin charging') + ' %' + Math.round(rr.pil), w = x.measureText(mm).width + 14; x.fillStyle = 'rgba(8,14,30,.88)'; x.strokeStyle = '#34d399'; x.lineWidth = 1.2; x.beginPath(); x.roundRect ? x.roundRect(tx - w / 2, ty - 14, w, 20, 8) : x.rect(tx - w / 2, ty - 14, w, 20); x.fill(); x.stroke(); x.fillStyle = '#d1fae5'; x.fillText(mm, tx, ty); x.restore(); }
       else pinCiz(x, rb.x, rb.y, s, ts, { yur: rb.ph, yon: rb.yon > 0 ? -1 : 1, konus, ac: dusuk ? .55 : 1, led: dusuk ? .35 : 1 });
@@ -190,6 +191,8 @@
       if (goster && oyunDurumu.altin !== son) { son = oyunDurumu.altin; c.querySelector('b').textContent = oyunDurumu.altin | 0; }
     } catch (e) { } }, 400);
   })();
+  window.pinIsaret = (x, y) => { rb.isaret = { x, y, bit: performance.now() + 9000 }; };
+  window.__pinCiz = pinCiz;
   window.rbCiz = ciz;
 
   /* ---------- Pin bildirimleri: görev hatırlatmaları (koloni + Tetris) Pin'in ağzından, tek satır, kısa ---------- */
