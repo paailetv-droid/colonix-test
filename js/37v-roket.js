@@ -300,12 +300,12 @@
     x.fillStyle = rad(x, 195, 235, 150, 330, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.5)']]); x.fillRect(0, 0, W, H);
   }
   function dongu(ts) {
-    if (!A) return; A.raf = requestAnimationFrame(dongu); const dt = Math.min(.05, (ts - (A.son || ts)) / 1000); A.son = ts; const a = A.av;
-    if (A.yol) { const dx = A.yol.x - a.x, dy = A.yol.y - a.y, d = Math.hypot(dx, dy), ad = 120 * dt; if (d <= ad + .5) { a.x = A.yol.x; a.y = A.yol.y; a.yur = 0; A.yol = null; const f = A.bitir; A.bitir = null; if (f) f(); if (!A) return; } else { a.x += dx / d * ad; a.y += dy / d * ad; if (Math.abs(dx) > 1) a.dir = dx > 0 ? 1 : -1; a.yur = (a.yur || 0) + dt; } }
+    if (!A) return; A.raf = requestAnimationFrame(dongu); const dt = Math.min(.05, (ts - (A.son || ts)) / 1000); A.son = ts;
+    icAdim(A, dt, kisit); if (!A) return;
     if (A.tara > 0) { A.tara -= dt; A.calis = 1; if (A.tara <= 0) { A.tara = 0; A.calis = 0; taraBitir(); } } if (A.flas > 0) A.flas = Math.max(0, A.flas - dt * 1.4);
     const c = G('rkCan'), x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, W, H); sahneCiz(x, ts);
   }
-  const yuru = (px, py, bitir) => { const h = kisit(px, py); A.yol = { x: h.x, y: h.y }; A.bitir = bitir || null; };
+  const yuru = (px, py, bitir) => { const h = kisit(px, py); A.yol = [{ x: h.x, y: h.y }]; A.bitir = bitir || null; };
   function git(k) {
     if (!A || A.tara > 0) return; const r = ST[k]; G('rkMd').style.display = 'none'; A.modal = 0; if (k === 'iletisim') radyoHazir();
     yuru(r.ax, r.ay, () => { A.av.dir = k === 'cikis' ? -1 : k === 'donus' || k === 'iletisim' ? 1 : 1; if (k === 'cikis') return kapat(); if (k === 'tara') return panel('tara'); panel(k); });
@@ -444,6 +444,7 @@
   }
   function zamanSenk() { try { window.__evIc.E(); } catch (e) { hataKaydi(e, 'rk-senk'); } }
   function kapat() { if (!A) return; if (A.tara > 0) return; radyoDur(); cancelAnimationFrame(A.raf); A = null; G('rkIc').style.display = 'none'; G('rkMd').style.display = 'none'; try { window.__kolIc.kapat(); } catch (e) { hataKaydi(e, 'rk-kapat'); } }
+  icSurus(G('rkSahne'), { A: () => A, engel: () => !A || A.tara > 0 || !!A.modal });
   G('rkCik').onclick = () => git('cikis');
   window.rkIcKapat = kapat; window.rkIcAc = icAc;
   window.__rkTest = { durum: () => ({ acik: !!A, av: A && A.av, tar: RK(), dolap: dolap(), konum: konum() }), ST, tara: taraBitir };

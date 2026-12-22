@@ -95,12 +95,13 @@
 #evIc .evEl{position:relative;width:42px;height:42px;flex:none;border:0;border-radius:8px;cursor:pointer}#evIc .evEl b{position:absolute;right:-4px;bottom:-4px;min-width:17px;height:17px;border-radius:9px;background:#0b0818;border:1px solid #fde68a;color:#fde68a;font:800 10px Figtree;display:flex;align-items:center;justify-content:center}
 #evIc .evAdim{position:sticky;top:-2px;z-index:3;display:flex;align-items:center;gap:10px;background:#12343a;border:1.5px solid #2dd4bf}#evIc .evAdim span{flex:1;min-width:0;font:700 14px/1.3 Figtree,system-ui;color:#d9fffa}#evIc .evAdim .evB{flex:none;background:linear-gradient(#5eead4,#14b8a6);color:#04201c;box-shadow:0 3px 0 #0b6b60;padding:0 12px}#evIc .evAdim .evIki{flex:1 1 0;min-width:0;height:auto;min-height:48px;padding:5px 8px;font-size:14px;line-height:1.2}#evIc .evIki small{display:block;font:700 11px/1.3 Figtree,system-ui;opacity:.8}#evIc .evIki[data-haz]{background:linear-gradient(#ffd25c,#f0a02c);color:#3a2605;box-shadow:0 3px 0 #a8681a}#evIc.dlAcik .evSheet{position:relative;z-index:2;margin-top:-84px;background:#0a0718;border-radius:18px 18px 0 0}
 #evIc .tzBas{display:flex;align-items:center;gap:10px}#evIc .tzBas>div{flex:1;min-width:0}#evIc .tzBas .evS{flex:none;height:40px}#evIc .tzIz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#evIc .tzKart{margin:0;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}#evIc .tzKart small{font:700 12px Figtree,system-ui;color:#b9b4f5}#evIc .tzKart .evB{width:100%;height:40px;margin-top:auto}#evIc .tzEs{display:flex;align-items:center;gap:5px}#evIc .tzEs em{font:800 13px Figtree,system-ui;color:#fff}#evIc .tzEl{display:block;width:26px;height:26px;border-radius:6px}#evIc .tzEl[data-yok="1"]{opacity:.35}#evIc .tzKl{flex:none;display:inline-flex;align-items:center;gap:5px;font:800 12px Figtree,system-ui;color:#fde68a}#evIc .tzKart[data-kilit="1"]{background:rgba(255,255,255,.03);border-style:dashed}#evIc .tzKart[data-kilit="1"]>svg:first-child{filter:brightness(.62) saturate(.55);opacity:.8}#evIc .tzKart[data-kilit="1"]>b{color:#a9a5cf}
+#evIc .tpB{display:flex;justify-content:space-between;font-size:17px;margin-bottom:4px}#evIc .tpS{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:#dcd9ff}#evIc .tpS b{color:#fff}#evIc .evS[disabled]{opacity:.45}
 #evIc .evHs.evIsik{animation:evIsik 1.8s ease-in-out infinite}@keyframes evIsik{0%,100%{box-shadow:0 0 0 2px rgba(94,234,212,.25),0 0 10px rgba(94,234,212,.2)}50%{box-shadow:0 0 0 2px rgba(94,234,212,.9),0 0 20px rgba(94,234,212,.6)}}@media (prefers-reduced-motion:reduce){#evIc .evHs.evIsik{animation:none;box-shadow:0 0 0 2px rgba(94,234,212,.9)}}
 #evIc .evSaat{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:14px;background:rgba(10,10,40,.75);border:1px solid rgba(253,230,138,.5);color:#fde68a;font:800 12px Figtree,system-ui;pointer-events:none;white-space:nowrap}
 #evIc .evModal{position:absolute;inset:0;z-index:5;background:rgba(3,3,20,.72);display:none;align-items:center;justify-content:center;padding:18px}#evIc .evMc{width:100%;max-width:340px;background:#17163a;border:1.5px solid rgba(253,230,138,.5);border-radius:18px;padding:16px}
 #evIc .evSat{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}#evIc .evF{display:inline-flex;gap:6px;align-items:center}`;
   document.head.appendChild(st);
-  kasa.insertAdjacentHTML('beforeend', '<div id="evIc" data-noemoji="1"><div class="evUst"><button type="button" id="evCik" aria-label="Dışarı çık">‹ Dışarı</button><div class="evBar"><small><span>Enerji</span><span id="evEn">0</span></small><i><b id="evEnB" style="background:#7dd3fc"></b></i></div><div class="evBar"><small><span>Tokluk</span><span id="evTk">0</span></small><i><b id="evTkB" style="background:#fbbf24"></b></i></div><div class="evAltin" aria-label="Altın"><span style="color:#fbbf24">◎</span> <b id="evAl">0</b></div></div><div class="evSahne" id="evSahne"><canvas id="evCan" width="780" height="800"></canvas><div class="evSaat" id="evSaat"></div></div><div class="evSheet" id="evSheet"></div><div class="evModal" id="evModal"></div></div>');
+  kasa.insertAdjacentHTML('beforeend', '<div id="evIc" data-noemoji="1"><div class="evUst"><button type="button" id="evCik" aria-label="Dışarı çık">‹ Dışarı</button><div class="evBar"><small><span>Enerji</span><span id="evEn">0</span></small><i><b id="evEnB" style="background:#7dd3fc"></b></i></div><div class="evBar"><small><span>Tokluk</span><span id="evTk">0</span></small><i><b id="evTkB" style="background:#fbbf24"></b></i></div><div class="evBar" id="evGzK"><small><span>Gaz</span><span id="evGz">0</span></small><i><b id="evGzB" style="background:#5eead4"></b></i></div><div class="evAltin" aria-label="Altın"><span style="color:#fbbf24">◎</span> <b id="evAl">0</b></div></div><div class="evSahne" id="evSahne"><canvas id="evCan" width="780" height="800"></canvas><div class="evSaat" id="evSaat"></div></div><div class="evSheet" id="evSheet"></div><div class="evModal" id="evModal"></div></div>');
   const W = 390, H = 400, AV_OL = 1.9; // oda içi avatar ölçeği (mobilyalara orantılı)
   let A = null; // açık oturum
   /* DÖRT DUVARLI TEK KATLI ODA: arka duvar + iki yan duvar + tavan + zemin (perspektif). Yatak zeminde. Karakter zeminde yürür.
@@ -109,8 +110,9 @@
     return {
       yatak: { x: 6, y: 296, w: 134, h: 90, ax: 158, ay: 374 },
       dolap: { x: 50, y: 88, w: 66, h: 162, ax: 84, ay: 272 },
-      lamba: { x: 144, y: 74, w: 32, h: 62, ax: 160, ay: 272 },
+      lamba: { x: 151, y: 86, w: 32, h: 62, ax: 167, ay: 272 },
       pencere: { x: 204, y: 64, w: 78, h: 104, ax: 243, ay: 272 },
+      tup: { x: 336, y: 204, w: 28, h: 68, ax: 318, ay: 284 },
       raf: { x: 290, y: 56, w: 56, h: 104, ax: 318, ay: 268 },
       mutfak: { x: 262, y: 166, w: 86, h: 84, ax: 300, ay: 274 },
       lab: { x: 176, y: 256, w: 104, h: 92, ax: 228, ay: 376 },
@@ -120,7 +122,7 @@
       sarj: { x: 3, y: 160, w: 36, h: 170, ax: 104, ay: 276 }
     };
   }
-  const ETKT = { sarj: 'Pin şarj ünitesi', yatak: 'Yatak', dolap: 'Element dolabı', pencere: 'Pencere: deneme kutusu', lab: 'Laboratuvar tezgâhı', mutfak: 'Mutfak ocağı', lamba: 'Gaz lambası', raf: 'Erzak deposu', masa: 'Seyyar masa', minibar: 'Minibar', dus: 'Duşakabin' };
+  const ETKT = { sarj: 'Pin şarj ünitesi', yatak: 'Yatak', dolap: 'Element dolabı', pencere: 'Pencere: deneme kutusu', lab: 'Laboratuvar tezgâhı', mutfak: 'Mutfak ocağı', lamba: 'Gaz lambası', tup: 'Gaz tüpü', raf: 'Erzak deposu', masa: 'Seyyar masa', minibar: 'Minibar', dus: 'Duşakabin' };
   const OB = [[0, 288, 152, 396], [166, 290, 290, 352], [312, 306, 378, 348]]; // engeller (yatak, tezgâh) — pay bırakılmış
   const xMin = y => 14 + Math.max(0, 40 - (y - 250) * .2667), xMax = y => W - xMin(y);
   const kisit = (x, y) => { y = cl(y, 264, 392); return { x: cl(x, xMin(y), xMax(y)), y }; };
@@ -276,6 +278,7 @@
     yol([55, 320 - br, 131, 320 - br, 134, 331 - br, 54, 331 - br], yg(0, 320, 0, 331, [kb2, kb[0]])); rect(x, 'rgba(0,0,0,.3)', 54, 330.5 - br, 80, 2.4, 1);   // katlı üst kenar
     rect(x, yg(0, 356, 0, 372, [kb[1], kb[2]]), 49, 357, 92, 13, 6);                                                                    // sarkıt
     if (uy) { rect(x, '#e8c9a0', 28, 331, 14, 13, 6.5); rect(x, '#3b2a1a', 28, 330, 14, 6, 3); rect(x, yg(0, 326, 0, 362, kb), 40, 326 - br, 99, 34, 11); rect(x, kb[2], 40, 356, 99, 8, 5); x.fillStyle = '#fde68a'; x.font = '800 14px Figtree'; x.textAlign = 'center'; if (A.uyku || uykuAktif()) for (let i = 0; i < 3; i++) { x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); x.fillText('z', 52 + i * 12, 312 - i * 12 - (t * 8 % 6)); } x.globalAlpha = 1; }
+    tupCiz(x, ts);
     // avatar ve laboratuvar tezgâhı (derinlik sırası)
     { const hk = (mbGorunur() ? 1 : 0) + '' + (dusGor() ? 1 : 0) + (dusKur() ? 1 : 0); if (A.hk !== hk) { A.hk = hk; hsKur(); parlat(); } } // minibar/duş sonradan görünür olunca dokunma düğmesi de oluşsun
     mutKontrol(); if (A.pk === 'mutfak' && !A.yeme && Date.now() - A.pkT > 3000 && (mut().pis || A.pkS !== E().gaz.depo)) { const sh0 = G('evSheet'), st0 = sh0.scrollTop; A.pkS = E().gaz.depo; panel('mutfak'); sh0.scrollTop = st0; } // yalnız yemek pişerken tazele; kaydırma yerinde kalsın
@@ -300,8 +303,9 @@
       if (A.lab) { const u = A.lab.p; x.save(); x.globalCompositeOperation = 'lighter'; const gg = x.createRadialGradient(B.x + 50, B.y + 28, 4, B.x + 50, B.y + 28, 60 * u + 10); gg.addColorStop(0, A.lab.ok ? 'rgba(134,239,172,.9)' : 'rgba(248,113,113,.7)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gg; x.fillRect(B.x - 20, B.y - 30, B.w + 40, 120); x.restore(); } };
     if (A.av.y < 330) { avCiz(); lab(); masaCiz(); } else { lab(); masaCiz(); avCiz(); }
     // lamba + ışık, gece örtüsü
+    // gaz tüpü (ocağın yanında) + bakır boru: vana → ocak ve tavan altından lamba (ikisi aynı depodan beslenir)
     // gaz lambası: arka duvarda, element dolabının sağında; malzeme dokulu fener (tavan lambası yok); yakıt azaldıkça alev küçülür
-    { const LX = 160, LY = 108, dep = gaz().depo, fl2 = dep > 10 ? .9 + .1 * Math.sin(t * 7) * Math.sin(t * 3.1) : dep > 0 ? Math.max(0, Math.sin(t * 13) * Math.sin(t * 5.3)) * .5 : 0, sz = .45 + .55 * dep / 100;
+    { const LX = 167, LY = 120, dep = gaz().depo, fl2 = dep > 10 ? .9 + .1 * Math.sin(t * 7) * Math.sin(t * 3.1) : dep > 0 ? Math.max(0, Math.sin(t * 13) * Math.sin(t * 5.3)) * .5 : 0, sz = .45 + .55 * dep / 100;
       x.save(); x.translate(LX, LY); x.scale(1.3, 1.3); x.translate(-LX, -LY); golge(x, LX + 1, LY + 21, 9, 2.2, .25); rect(x, '#2a2d38', LX - 1.4, LY - 22, 2.8, 12, 1); rect(x, yg2(LX - 8, 0, LX + 8, 0, ['#d8b765', '#8a6a24']), LX - 7, LY - 11, 14, 4, 1.6);
       rect(x, 'rgba(255,238,190,.5)', LX - 5, LY - 7, 10, 16, 4); rect(x, 'rgba(255,255,255,.55)', LX - 3.6, LY - 5, 1.6, 10, .8);
       if (dep > 0) { const fg = x.createRadialGradient(LX, LY + 3, 0, LX, LY + 3, 8); fg.addColorStop(0, `rgba(255,250,210,${.95 * fl2})`); fg.addColorStop(.5, `rgba(255,185,70,${.8 * fl2})`); fg.addColorStop(1, 'rgba(255,120,30,0)'); x.fillStyle = fg; x.beginPath(); x.ellipse(LX, LY + 3, 3 * sz + .6, 6.5 * sz * fl2 + .8, 0, 0, 7); x.fill(); }
@@ -313,7 +317,7 @@
         const fl = x.createRadialGradient(P2.x + P2.w + 30, 330, 4, P2.x + P2.w + 30, 330, 70); fl.addColorStop(0, `rgba(255,220,170,${.28 * gun})`); fl.addColorStop(1, 'rgba(255,220,170,0)'); x.fillStyle = fl; x.beginPath(); x.ellipse(P2.x + P2.w + 30, 330, 80, 22, 0, 0, 7); x.fill();
         x.fillStyle = `rgba(255,236,200,${.5 * gun})`; for (let i = 0; i < 9; i++) { const u = ((t * .05 + i / 9) % 1), dx = P2.x + 10 + (i * 37 % 60) + u * 60, dy = P2.y + 20 + u * 270; x.beginPath(); x.arc(dx + Math.sin(t + i) * 3, dy, .9 + (i % 3) * .4, 0, 7); x.fill(); } x.restore(); } }
     if (dk > 0) { x.fillStyle = `rgba(6,8,36,${.18 * dk})`; x.fillRect(0, 0, W, H); }
-    { const LX = 160, LY = 108, dep = gaz().depo, son = dep <= 10, tit = Math.sin(t * 13) * Math.sin(t * 5.3) * Math.sin(t * 2.1 + 1), acik = son ? (tit > .12 ? Math.min(1, (tit - .12) * 5) : 0) : 1, kL = son ? .12 : .42 + .58 * dep / 100, fl3 = son ? .15 + .85 * acik : dep > 0 ? .93 + .07 * Math.sin(t * 7) * Math.sin(t * 3.1) : .3, fp = A.alevT ? Math.max(0, 1 - (ts - A.alevT) / 1200) : 0, R = 110 + 210 * kL, nb = gazSeviye(dep) === 'kritik' ? .5 + .5 * Math.sin(t * 1.6) : 0;
+    { const LX = 167, LY = 120, dep = gaz().depo, son = dep <= 10, tit = Math.sin(t * 13) * Math.sin(t * 5.3) * Math.sin(t * 2.1 + 1), acik = son ? (tit > .12 ? Math.min(1, (tit - .12) * 5) : 0) : 1, kL = son ? .12 : .42 + .58 * dep / 100, fl3 = son ? .15 + .85 * acik : dep > 0 ? .93 + .07 * Math.sin(t * 7) * Math.sin(t * 3.1) : .3, fp = A.alevT ? Math.max(0, 1 - (ts - A.alevT) / 1200) : 0, R = 110 + 210 * kL, nb = gazSeviye(dep) === 'kritik' ? .5 + .5 * Math.sin(t * 1.6) : 0;
       x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = `rgba(255,230,195,${.04 + .03 * dk})`; x.fillRect(0, 0, W, H);
       const a0 = (.3 + .26 * dk) * (.35 + .65 * kL) * fl3 * (1 + .9 * fp) * (1 + .22 * nb), gl = x.createRadialGradient(LX, LY + 4, 5, LX, LY + 4, R); gl.addColorStop(0, `rgba(255,208,130,${Math.min(.85, a0)})`); gl.addColorStop(.45, `rgba(255,196,110,${a0 * .4})`); gl.addColorStop(1, 'rgba(255,196,110,0)'); x.fillStyle = gl; x.fillRect(0, 0, W, H);
       if (nb > 0) { const ng = x.createRadialGradient(LX, LY + 3, 0, LX, LY + 3, 34); ng.addColorStop(0, `rgba(255,190,80,${.1 + .26 * nb})`); ng.addColorStop(1, 'rgba(255,190,80,0)'); x.fillStyle = ng; x.fillRect(LX - 36, LY - 32, 72, 72); }
@@ -325,13 +329,27 @@
     if (A.hedef && ts - A.hedef.t < 900) { const u = (ts - A.hedef.t) / 900; x.strokeStyle = `rgba(253,230,138,${1 - u})`; x.lineWidth = 2; x.beginPath(); x.ellipse(A.hedef.x, A.hedef.y, 6 + 10 * u, 3 + 5 * u, 0, 0, 7); x.stroke(); }
     if (A.uyku) { const p = A.uyku.p, k = p < .25 ? p / .25 : p > .8 ? (1 - p) / .2 : 1; x.fillStyle = `rgba(2,3,20,${.7 * cl(k, 0, 1)})`; x.fillRect(0, 0, W, H); }
   }
+  function tupCiz(x, ts) {
+    const p = gazDurum().pct, TX = 350, TA = 270, TU = 222, boru = pts => { x.lineJoin = 'round'; x.lineCap = 'round'; [['rgba(0,0,0,.28)', 4.6, 1.2], ['#8a4f2a', 3.4, 0], ['#d99a63', 1.2, -.6]].forEach(([c, w, o]) => { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a + o, b + o) : x.moveTo(a + o, b + o)); x.stroke(); }); }, kel = (a, b) => rect(x, '#5b6473', a - 3, b - 1.6, 6, 3.2, 1);
+    x.save(); boru([[TX, TU - 12], [TX, 26], [167, 26], [167, 92]]); boru([[TX, 192], [334, 192], [334, 183]]);
+    kel(TX, 60); kel(TX, 140); kel(300, 26); kel(200, 26); rect(x, '#b5733f', TX - 3.4, 188.6, 6.8, 6.8, 2);
+    if (p > 0) { x.fillStyle = 'rgba(94,234,212,.85)'; const u = (ts / 2600) % 1, L1 = 184, L2 = 183, L3 = 66, d = u * (L1 + L2 + L3); const [a, b] = d < L1 ? [TX, 210 - d] : d < L1 + L2 ? [TX - (d - L1), 26] : [167, 26 + d - L1 - L2]; x.beginPath(); x.arc(a, b, 1.7, 0, 7); x.fill(); }   // gaz akışı
+    golge(x, TX, TA + 1, 17, 4, .4);
+    const g = x.createLinearGradient(TX - 13, 0, TX + 13, 0); g.addColorStop(0, '#0f5a55'); g.addColorStop(.35, '#2fa59a'); g.addColorStop(.6, '#1c7d75'); g.addColorStop(1, '#083a38'); x.fillStyle = g; x.beginPath(); x.roundRect(TX - 13, TU, 26, TA - TU, [11, 11, 4, 4]); x.fill();
+    rect(x, 'rgba(0,0,0,.35)', TX - 13, TA - 5, 26, 5, 2); rect(x, '#9aa5b6', TX - 4, TU - 6, 8, 7, 1.5); rect(x, '#c9d1dc', TX - 7, TU - 10, 14, 4, 2); rect(x, '#d9534f', TX - 5, TU - 13, 10, 3, 1.5);
+    rect(x, 'rgba(6,14,24,.88)', TX - 11, TU + 14, 22, 13, 3); x.fillStyle = p <= 20 ? '#fca5a5' : '#99f6e4'; x.font = '800 9px Figtree,system-ui'; x.textAlign = 'center'; x.fillText('%' + p, TX, TU + 23.6);
+    rect(x, 'rgba(0,0,0,.45)', TX - 9, TU + 31, 18, 3, 1.5); rect(x, p <= 20 ? '#f87171' : '#5eead4', TX - 9, TU + 31, 18 * p / 100, 3, 1.5); x.restore();
+  }
   /* ---------- yürüme + zaman ---------- */
   function yuru(hx, hy, bitir, dogrudan) { const a = A.av, h = kisit(hx, hy); A.yol = dogrudan ? [{ x: hx, y: hy }] : yolBul({ x: a.x, y: a.y }, h); A.bitir = bitir || null; }
+  /* parmakla sürüş: duvar ve eşyada durmaz, kenarından kayar */
+  const evKay = (x, y, a) => { const bos = q => !OB.some(o => icinde(q, o)), k = kisit(x, y), ic = !bos(a); if (ic || bos(k)) return k; const kx = kisit(x, a.y), ky = kisit(a.x, y); return bos(kx) ? kx : bos(ky) ? ky : { x: a.x, y: a.y }; };
+  const mesgul = () => !A || !!A.uyku || !!A.yatakta || !!A.lab || !!A.yeme || !!A.modal || uykuAktif() || (A.dus && performance.now() - A.dus < DUS_MS);
+  icSurus(G('evSahne'), { A: () => A, engel: mesgul, basla: () => { A.pisir = false; genelSheet(); }, bitti: konumKaydet });
   function dongu(ts) {
     if (!A) return; A.raf = requestAnimationFrame(dongu);
     const a = A.av, dt = Math.min(.05, (ts - (A.son || ts)) / 1000); A.son = ts;
-    if (A.yol && A.yol.length) { const p = A.yol[0], dx = p.x - a.x, dy = p.y - a.y, d = Math.hypot(dx, dy), adim = 130 * dt;
-      if (d <= adim + .5) { a.x = p.x; a.y = p.y; A.yol.shift(); if (!A.yol.length) { a.yur = 0; const f = A.bitir; A.bitir = null; if (f) f(); } } else { a.x += dx / d * adim; a.y += dy / d * adim; if (Math.abs(dx) > 1) a.dir = dx > 0 ? 1 : -1; a.yur = (a.yur || 0) + dt; } }
+    icAdim(A, dt, evKay); if (!A) return;
     if (A.uyku) { A.uyku.p += dt / 3.8; if (A.uyku.p >= 1) { const f = A.uyku.bitti; A.uyku = null; f(); } }
     if (uykuAktif() && !A.uyku) { const el = G('evUyS'); if (el) el.textContent = kalanTxt(E().uy2.bit - Date.now()); else if (!A.modal) uykuSheet(); }
     else if (!A.yatakta) { A.sa = (A.sa || 0) + dt; if (A.sa >= 1) { saatEkle(Math.floor(A.sa)); A.sa -= Math.floor(A.sa); A.kirli = 1; } } // oda içinde 1 gerçek sn = 1 oyun dk
@@ -340,8 +358,8 @@
     const c = G('evCan'), x = c.getContext('2d'), ds = Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 2))); if (c.width !== W * ds) { c.width = W * ds; c.height = H * ds; } x.setTransform(ds, 0, 0, ds, 0, 0); x.clearRect(0, 0, W, H); odaCiz(x, ts);
     const e = E(), sa = A.uyku ? A.uyku.s0 + A.uyku.h * cl(A.uyku.p, 0, 1) : e.saat, gun = (e.gun || 1) + (A.uyku ? Math.floor((A.uyku.s0 + A.uyku.h * cl(A.uyku.p, 0, 1)) / 24) : 0);
     { const cb = G('evCik'); if (cb) cb.classList.toggle('gazK', gazDurum().seviye === 'kritik'); }
-    { let u = G('evGazUy'); const son = gaz().depo <= 10; if (son && !u) { u = document.createElement('button'); u.type = 'button'; u.id = 'evGazUy'; u.style.cssText = 'position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:6;padding:8px 14px;border-radius:12px;border:1px solid #f87171;background:rgba(40,6,10,.88);color:#fecaca;font:800 13px Figtree,system-ui,sans-serif;white-space:nowrap'; u.textContent = 'Lamba sönüyor • Göle git: metan dalışı'; u.onclick = () => window.evGazDoldur(); G('evIc').appendChild(u); } if (u) u.style.display = son ? '' : 'none'; if (u && son) u.style.opacity = .75 + .25 * Math.sin(performance.now() / 200); }
-    G('evAl').textContent = oyunDurumu.altin | 0; G('evEn').textContent = Math.round(e.enerji); G('evTk').textContent = Math.round(e.tokluk); G('evEnB').style.width = e.enerji + '%'; G('evTkB').style.width = e.tokluk + '%'; G('evSaat').textContent = 'Gün ' + gun + ' • ' + saatTxt(sa);
+    { let u = G('evGazUy'); const son = gaz().depo <= 10; if (son && !u) { u = document.createElement('button'); u.type = 'button'; u.id = 'evGazUy'; u.style.cssText = 'position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:6;padding:8px 14px;border-radius:12px;border:1px solid #f87171;background:rgba(40,6,10,.88);color:#fecaca;font:800 13px Figtree,system-ui,sans-serif;white-space:nowrap'; u.textContent = Y('Evin gazı bitiyor • Metan dalışına git', 'House gas is low • Go methane diving'); u.onclick = () => window.evGazDoldur(); G('evIc').appendChild(u); } if (u) u.style.display = son ? '' : 'none'; if (u && son) u.style.opacity = .75 + .25 * Math.sin(performance.now() / 200); }
+    G('evAl').textContent = oyunDurumu.altin | 0; G('evEn').textContent = Math.round(e.enerji); G('evTk').textContent = Math.round(e.tokluk); G('evEnB').style.width = e.enerji + '%'; G('evTkB').style.width = e.tokluk + '%'; { const gz = gazDurum(), gb = G('evGzB'); G('evGz').textContent = gz.pct; gb.style.width = gz.pct + '%'; gb.style.background = gz.seviye === 'kritik' ? '#f87171' : gz.seviye === 'dusuk' ? '#fb923c' : '#5eead4'; } G('evSaat').textContent = 'Gün ' + gun + ' • ' + saatTxt(sa);
   }
   function konumKaydet() { try { const e = E(); e.konum = { x: Math.round(A.av.x), y: Math.round(A.av.y) }; v3Yaz(); } catch (er) { hataKaydi(er, 'ev-konum'); } }
   function hsKur() {
@@ -364,7 +382,7 @@
       + sec.map(([h, ad]) => { const gel = Math.round(Math.min(100 - e.enerji, h * 12.5 * kon * kal.q)); return `<button class="evB" style="width:100%;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;padding:0 14px" onclick="evUyuSec(${h})" ${yorgun ? '' : 'disabled'}><span>${ad} • ${Math.ceil(h * C.uykuDkSaat)} dk</span><small style="font-weight:700">+${gel} enerji</small></button>`; }).join('')
       + `<button class="evS" style="width:100%;height:42px" onclick="evKalk()">Kalk</button></div>`; g.style.display = 'flex'; A.modal = 1;
   }
-  window.evKalk = () => { if (!A) return; G('evModal').style.display = 'none'; A.modal = 0; A.yatakta = false; A.av.x = 158; A.av.y = 374; A.av.dir = 1; konumKaydet(); sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Yürümek için zemine, kullanmak için eşyaya dokun.</div>'); };
+  window.evKalk = () => { if (!A) return; G('evModal').style.display = 'none'; A.modal = 0; A.yatakta = false; A.av.x = 158; A.av.y = 374; A.av.dir = 1; konumKaydet(); sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Kaydır: yürü. Eşyaya dokun: kullan.</div>'); };
   const sheet = h => { if (A) { A.pk = null; A.yer = null; } G('evIc').classList.remove('dlAcik'); const sh = G('evSheet'); sh.innerHTML = h; sh.scrollTop = 0; };
   /* ---------- uyku: GERÇEK ZAMANLI + koşullu verim (aç: ×0,5/0,8 • gündüz: ×0,6 • ev seviyesi +%5/sv) ---------- */
   const uykuAktif = () => { const u = E().uy2; return !!(u && u.bit > Date.now()); };
@@ -408,7 +426,7 @@
       ekS: ekS && bos && (seraN() ? { s: Y('Seraya ek', 'Plant in greenhouse'), ad: sebAd(ekS), m: Y(`${sebAd(ekS)} serada yetişir.`, `${sebAd(ekS)} grows in the greenhouse.`), b: Y('Seraya git', 'Go to greenhouse'), f: 'evSeraya()' } : { s: Y('Sera kur', 'Build a greenhouse'), ad: sebAd(ekS), m: Y(`${sebAd(ekS)} için sera kur.`, `Build a greenhouse for ${sebAd(ekS)}.`), b: Y('Koloniye çık', 'Go to colony'), f: 'evIcKapat()' }),
       pisir: ac && pis && gz && !mesgul && { m: Y('Pişirmeye hazır yemek var.', 'A meal is ready to cook.'), b: Y('Ocağa git', 'Go to the stove'), k: 'mutfak' },
       katki: ac && kat && !mesgul && { m: kat === 'tuz' ? Y('Tuz gerekli: Na + Cl.', 'Salt needed: Na + Cl.') : Y('Şeker gerekli: C + H + O.', 'Sugar needed: C + H + O.'), b: Y('Dolaba git', 'Go to the locker'), k: 'dolap' },
-      dus: !(E().su >= DUS_SU) ? { m: Y('Su gerekli: H + O.', 'Water needed: H + O.'), b: Y('Dolaba git', 'Go to the locker'), k: 'dolap' } : !panelVar() && { m: Y('Sıcak su için güneş paneli kur.', 'Build a solar panel for hot water.'), b: Y('Koloniye çık', 'Go to colony'), f: 'evIcKapat()' },
+      dus: !(E().su >= DUS_SU) ? { m: Y('Su gerekli: H + O.', 'Water needed: H + O.'), b: Y('Dolaba git', 'Go to the locker'), k: 'dolap' } : !panelVar() && gaz().depo < DUS_GAZ && { m: Y('Suyu ısıtacak gaz yok.', 'No gas to heat the water.'), b: Y('Metan dalışına git', 'Go methane diving'), f: 'evGazDoldur()' },
       gaz: ac && pis && !gz && !mesgul && { m: Y('Ocak için gaz yok.', 'No gas for the stove.'), b: Y('Metan dalışına git', 'Go methane diving'), f: 'evGazDoldur()' },
       cig: ac && cigV && { m: Y('Çiğ yenecek sebzen var.', 'You have veggies to eat raw.'), b: Y('Minibara git', 'Go to the minibar'), k: 'minibar' },
       erzak: e.tokluk < 50 && (e.erzak | 0) > 0 && gz && !mesgul && { m: Y('Acıktın. Erzaktan pişir.', 'Hungry? Cook from supplies.'), b: Y('Ocağa git', 'Go to the stove'), k: 'mutfak' },
@@ -441,10 +459,8 @@
       sheet(`<div class="evK"><b>Mutfak</b><div class="sub" style="margin:4px 0 4px;color:#b9b4f5">Erzak: <b style="color:${e.erzak <= 2 ? '#fca5a5' : '#fde68a'}">${e.erzak}/${ERZAK_BASLA}</b> • Sebze: ${sb} • Tuz: ${e.tuz || 0} • Şeker: ${e.seker || 0}${bolumNo() >= 18 ? ' • Yağ: ' + (e.yag || 0) : ''}</div>${window.bilEtiket ? bilEtiket('sebze, Na+Cl, C+H+O' + (bolumNo() >= 18 ? ', C+H+P' : '')) : ''}</div>${durum}
         <div class="evK"><button class="evB" onclick="evYemek('erzak')" style="width:100%;margin-bottom:6px" ${e.erzak < 1 || !gz || mesgul ? 'disabled' : ''}>Erzak yemeği (+40 tokluk • ${sureDk(40)} dk)</button>
         ${Object.keys(YEMEK).filter(id => yemekAcik(id) && !YEMEK[id].cig).map(id => { const y = YEMEK[id], r = yemekHesap(id, e); return `<button class="evB" onclick="evYemek('${id}')" style="width:100%;margin-bottom:6px" ${r.tamam && gz && !mesgul ? '' : 'disabled'}>${y.ad}: ${r.etiket} → +${r.tok} • ${sureDk(r.tok)} dk</button>`; }).join('')}
-        <div class="sub" style="margin-top:4px;color:${gz ? '#b9b4f5' : '#fca5a5'}">${gz ? 'Gaz: %' + Math.round(gaz().depo) + ' • pişirme %5 harcar.' : 'Gaz yok. Karanlık suda metan topla.'}</div></div>`);
-    } else if (k === 'lamba') {
-      const g = gaz();
-      sheet(`<div class="evK"><b>Gaz lambası</b><div class="sub" style="margin:4px 0 2px;color:#b9b4f5">Depo: <b style="color:${g.depo <= 20 ? '#fca5a5' : '#fde68a'}">%${Math.round(g.depo)}</b></div><div class="sub" style="margin-bottom:8px;color:${g.depo <= 35 ? '#fca5a5' : '#86efac'}">${g.depo <= 10 ? 'Lamba sönüyor! Karanlık suda metan topla.' : 'Gaz yalnız metan dalışından gelir.'}</div><button class="evB" onclick="evGazDoldur()" style="width:100%">Metan dalışına git</button>${g.depo <= 35 && window.adHooks ? '<button class="evB" onclick="adHooks.acilReaktor()" style="width:100%;margin-top:6px;opacity:.9">Acil Reaktör Desteği (reklam)</button>' : ''}</div>`);
+        <div class="sub" style="margin-top:4px;color:${gz ? '#b9b4f5' : '#fca5a5'}">${gz ? 'Gaz %' + Math.round(gaz().depo) + ' • ' + Math.floor(gaz().depo / 5) + ' yemek' : 'Gaz bitti: metan dalışı.'}</div></div>`);
+    } else if (k === 'lamba' || k === 'tup') { gazPanel();
     } else if (k === 'minibar') { minibarPanel();
     } else if (k === 'dus') { dusPanel();
     } else if (k === 'raf') {
@@ -535,7 +551,7 @@
   function mutKontrol() { const m = E().mut; if (m && m.pis && Date.now() >= m.pis.bit) { m.tabak = m.pis; m.pis = null; v3Yaz(); if (A) { try { toastGoster(`${m.tabak.ad} hazır: masaya otur.`, 'emerald'); muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'ev-ses'); } if (A.pk === 'mutfak') panel('mutfak'); } } }
   window.evYemek = tur => {
     const e = E(); if (!A) return; const m = mut(); if (m.pis || m.tabak) return toastGoster(m.tabak ? 'Önce yemeği ye.' : 'Yemek pişiyor.', 'sky');
-    if (gaz().depo < 5) return toastGoster('Gaz yok. Karanlık suda metan topla.', 'amber');
+    if (gaz().depo < 5) return toastGoster('Gaz bitti: metan dalışı.', 'amber');
     let tok, ad, en = 0, altin = 0;
     if (tur === 'erzak') { if (e.erzak < 1) return; e.erzak--; tok = 40; ad = 'Erzak yemeği'; }
     else { const y = YEMEK[tur]; if (!y) return; const r = yemekHesap(tur, e); if (!r.tamam) return; Object.entries(r.mal).forEach(([k, n]) => { e.sebze[k] -= n; }); if (y.tuz) e.tuz--; if (y.seker) e.seker--; if (r.yag) e.yag--; tok = r.tok; ad = y.ad; en = y.enerji || 0; altin = y.altin || 0; }
@@ -552,21 +568,30 @@
   function eksikYazi(id, e) { const y = YEMEK[id], sb = e.sebze || {}, p = []; if (y.herhangi) { const n = topla(sb); p.push(`Sebze ${Math.min(n, y.herhangi)}/${y.herhangi}`); }
     else Object.entries(y.mal).forEach(([k, n]) => p.push(`${TOHUM[k].sebze} ${(sb[k] || 0) >= n ? '✓' : '✗'}`));
     if (y.tuz) p.push(`Tuz ${(e.tuz || 0) >= 1 ? '✓' : '✗'}`); if (y.seker) p.push(`Şeker ${(e.seker || 0) >= 1 ? '✓' : '✗'}`); return p.join(' • '); }
+  /* EVİN GAZI: tek depo; ocak, lamba, (güneş paneli yoksa) duş ve Öncü-1 buradan beslenir. Tüpe ya da lambaya dokununca aynı kart. */
+  const PIS_GAZ = 5, DUS_GAZ = 10, YAK_GAZ = 50, YAK_ART = 10, yakitVar = () => window.hkYakitEkle && (v3.zirve || 0) >= 50 && v3.hk && !v3.hk.bit && (v3.hk.yakit || 0) < 100;
+  function gazPanel() {
+    const p = gazDurum().pct, n = Math.floor(p / PIS_GAZ), sat = (ad, d) => `<div class="tpS"><span>${ad}</span><b>${d}</b></div>`, bugun = E().gazYak === gunNoE();
+    sheet(`<div class="evK"><div class="tpB"><b>${Y('Evin gazı', 'House gas')}</b><b style="color:${p <= 20 ? '#fca5a5' : '#5eead4'}">%${p}</b></div>
+      ${sat(Y('Ocak', 'Stove'), Y(`${n} yemek`, `${n} meals`))}${sat(Y('Lamba', 'Lamp'), p <= 10 ? Y('Sönüyor', 'Going out') : Y('Yanıyor', 'On'))}${dusKur() ? sat(Y('Duş', 'Shower'), panelVar() ? Y('Güneşle ısınır', 'Solar heated') : Y(`${Math.floor(p / DUS_GAZ)} duş`, `${Math.floor(p / DUS_GAZ)} showers`)) : ''}${yakitVar() ? sat('Öncü-1', Y(`Yakıt %${v3.hk.yakit || 0}`, `Fuel ${v3.hk.yakit || 0}%`)) : ''}
+      <button class="evB" onclick="evGazDoldur()" style="width:100%;margin-top:8px">${Y('Metan dalışına git', 'Go methane diving')}</button>${yakitVar() ? `<button class="evS" onclick="evGazYakit()" style="width:100%;height:42px;margin-top:8px" ${bugun || p < YAK_GAZ ? 'disabled' : ''}>${bugun ? Y('Öncü-1: bugün aktarıldı', 'Pioneer-1: sent today') : Y(`Öncü-1'e aktar: −%${YAK_GAZ} gaz, +%${YAK_ART} yakıt`, `Send to Pioneer-1: −${YAK_GAZ}% gas, +${YAK_ART}% fuel`)}</button>` : ''}${p <= 35 && window.adHooks ? '<button class="evB" onclick="adHooks.acilReaktor()" style="width:100%;margin-top:8px;opacity:.9">Acil Reaktör Desteği (reklam)</button>' : ''}</div>`);
+  }
+  window.evGazYakit = () => { const e = E(), g = gaz(); if (!A || !yakitVar() || e.gazYak === gunNoE() || g.depo < YAK_GAZ) return; g.depo -= YAK_GAZ; e.gazYak = gunNoE(); hkYakitEkle(YAK_ART); v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (x) { hataKaydi(x, 'gaz-yakit'); } panel('tup'); };
   function dusPanel() {
-    if (!dusKur()) return sheet(`<div class="evK"><b>Duşakabin</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Enerji yenile. Su deposu ve panel ister.</div><button class="evB" onclick="evDusKur()" style="width:100%" ${oyunDurumu.altin >= DUS_FIYAT ? '' : 'disabled'}>Duşakabin kur (${DUS_FIYAT} altın)</button></div>`);
-    const e = E(), su = e.su | 0, isi = panelVar(), ok = su >= DUS_SU && isi;
+    if (!dusKur()) return sheet(`<div class="evK"><b>Duşakabin</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Su ister. Güneş paneli yoksa suyu gaz ısıtır.</div><button class="evB" onclick="evDusKur()" style="width:100%" ${oyunDurumu.altin >= DUS_FIYAT ? '' : 'disabled'}>Duşakabin kur (${DUS_FIYAT} altın)</button></div>`);
+    const e = E(), su = e.su | 0, gunes = panelVar(), isi = gunes || gaz().depo >= DUS_GAZ, ok = su >= DUS_SU && isi;
     sheet(`<div class="evK"><b>Duşakabin</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Su ve sıcak su: tazelen, enerji kazan.</div>
       <div class="sub" style="color:${su >= DUS_SU ? '#86efac' : '#fca5a5'}">💧 Su deposu ${su}/${evSuCap()}${su >= DUS_SU ? '' : ' • H+O su gerekli'}</div>
-      <div class="sub" style="color:${isi ? '#86efac' : '#fca5a5'};margin-bottom:8px">☀️ ${isi ? 'Isı hazır' : 'Güneş paneli kur: sıcak su'}</div>
+      <div class="sub" style="color:${isi ? '#86efac' : '#fca5a5'};margin-bottom:8px">${gunes ? '☀️ Güneşle ısınır' : isi ? `Gazla ısınır: −%${DUS_GAZ} gaz` : 'Gaz yetersiz: metan dalışı'}</div>
       <button class="evB" onclick="evDusAl()" style="width:100%;${ok ? '' : 'opacity:.6'}">🚿 Duş Al</button></div>`);
   }
   window.evDusKur = () => { if (!A || dusKur()) return; if (oyunDurumu.altin < DUS_FIYAT) return toastGoster(`${DUS_FIYAT} altın gerek`, 'amber'); oyunDurumu.altin -= DUS_FIYAT; E().dusK = 1; try { hudYenile(); v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret(15); } catch (x) { hataKaydi(x, 'dus-kur'); } toastGoster('Duşakabin kuruldu', 'emerald'); hsKur(); dusPanel(); };
   window.evDusAl = () => {
     const e = E(); if (!A || A.dus && performance.now() - A.dus < DUS_MS) return;
     if ((e.su | 0) < DUS_SU) { try { muzikMotoru.titret(30); } catch (x) { } return toastGoster('💧 H+O su gerekli', 'amber'); }
-    if (!panelVar()) { try { muzikMotoru.titret(30); } catch (x) { } return toastGoster('☀️ Güneş paneli: sıcak su', 'amber'); }
+    const gunes = panelVar(); if (!gunes && gaz().depo < DUS_GAZ) { try { muzikMotoru.titret(30); } catch (x) { } return toastGoster('Gaz yetersiz: metan dalışı', 'amber'); }
     if (e.enerji >= 99 && e.taze === gunNoE()) return toastGoster('Zaten tazesin.', 'sky');
-    e.su -= DUS_SU; const once = e.enerji; e.enerji = cl(e.enerji + 12 + 3 * (panelLv() - 1), 0, 100); e.taze = gunNoE(); saatEkle(15); A.dus = performance.now(); v3Yaz();
+    if (!gunes) gaz().depo -= DUS_GAZ; e.su -= DUS_SU; const once = e.enerji; e.enerji = cl(e.enerji + 12 + 3 * (Math.max(1, panelLv()) - 1), 0, 100); e.taze = gunNoE(); saatEkle(15); A.dus = performance.now(); v3Yaz();
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([15, 20, 15]); } catch (x) { hataKaydi(x, 'dus-ses'); }
     toastGoster(`🚿 Tazelendin +${Math.round(e.enerji - once)} enerji`, 'emerald'); dusPanel(); senk();
   };
@@ -584,12 +609,16 @@
   window.git = k => git(k);
   window.evEsya = () => { try { K.esyaAc(); } catch (x) { hataKaydi(x, 'ev-esya'); } };
 
+  function genelSheet() {
+    const lv = A.lv;
+    sheet(`<div class="evK"><b>Evin içi${lv >= 2 ? ' (Seviye ' + lv + ')' : ''}</b><div class="sub" style="color:#b9b4f5;margin-top:4px">Enerji ve tokluk 40 üstündeyse her biri bölüme +8 sn ekler; 20 altındaysa −8 sn alır.<br>Kaydır: yürü. Eşyaya dokun: kullan.</div></div>`);
+    adimBas('genel');
+  }
   window.evIcAc = function (ip) {
     const lv = evLv(); zamanDus(); const e = E(), k = e.konum && e.konum.x != null ? kisit(e.konum.x, e.konum.y) : { x: 228, y: 376 }, ic = OB.some(o => icinde(k, o)) ? { x: 228, y: 376 } : k;
     A = { lv, L: yerlesim(), av: { x: ic.x, y: ic.y, dir: 1, yur: 0 }, yol: [], son: 0, raf: 0 };
     G('evIc').style.display = 'flex'; G('evModal').style.display = 'none'; hsKur(); G('evSheet').scrollTop = 0;
-    sheet(`<div class="evK"><b>Evin içi${lv >= 2 ? ' (Seviye ' + lv + ')' : ''}</b><div class="sub" style="color:#b9b4f5;margin-top:4px">Enerji ve tokluk 40 üstündeyse her biri bölüme +8 sn ekler; 20 altındaysa −8 sn alır.<br>Yürümek için zemine, kullanmak için eşyaya dokun.</div><div class="sub" id="evGazSatir" style="margin-top:6px;color:${gazDurum().seviye === 'normal' ? '#b9b4f5' : '#fbbf24'}">Gaz %${gazDurum().pct}${gazDurum().seviye === 'normal' ? '' : ' • Gölette metan dalışı'}</div></div>`);
-    adimBas('genel');
+    genelSheet();
     A.raf = requestAnimationFrame(dongu); if (window.analitik) analitik('ev_ici', { lv });
   };
   function kapat(izin) { if (!A) return; if (!izin && uykuAktif()) { try { muzikMotoru.titret(25); } catch (x) { } return toastGoster('Uyuyorsun: uyan ya da bekle', 'sky'); } if (A.uyku || A.yeme || (A.dus && performance.now() - A.dus < DUS_MS)) return; if (A.yatakta) { A.yatakta = false; A.av.x = 158; A.av.y = 374; } { const e0 = E(); if (e0.pijama) { e0.pijama = 0; v3Yaz(); } } konumKaydet(); cancelAnimationFrame(A.raf); A = null; G('evIc').style.display = 'none'; G('evModal').style.display = 'none'; try { K.kapat(); } catch (x) { hataKaydi(x, 'ev-kapat'); } }

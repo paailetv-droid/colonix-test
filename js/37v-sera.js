@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const I = window.__evIc, K = window.__kolIc; if (!I || !K) return;
-  const G = id => document.getElementById(id), kasa = G('kozmosKasa'), W = 390, H = 330, { TOHUM, E, kutuSayi, cl } = I;
+  const G = id => document.getElementById(id), kasa = G('kozmosKasa'), W = 390, H = 400, { TOHUM, E, kutuSayi, cl } = I;
   const SU_MAL = I.C.suMal, SULAMA_ENG = I.C.sulamaEng;
   const seraLv = () => { let m = 1; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'sera' && p.born) m = Math.max(m, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'seralv'); } return m; };
   const SU = () => E().su | 0;
@@ -19,7 +19,7 @@
 #seraIc .sB{height:42px;padding:0 16px;border-radius:12px;border:0;background:linear-gradient(#7ee08c,#33a84f);color:#05260f;font:800 14px Figtree;cursor:pointer;box-shadow:0 3px 0 #1d6b32}#seraIc .sB[disabled]{opacity:.4;box-shadow:none}
 #seraIc .sS{height:34px;padding:0 12px;border-radius:10px;border:1px solid #2f7a4a;background:#0c2a1a;color:#bbf7d0;font:800 12px Figtree;cursor:pointer}`;
   document.head.appendChild(st);
-  kasa.insertAdjacentHTML('beforeend', '<div id="seraIc" data-noemoji="1"><div class="sUst"><button type="button" id="seraCik" aria-label="Dışarı çık">‹ Dışarı</button><div class="sTop" id="seraBas"></div></div><div class="sSahne" id="seraSahne"><canvas id="seraCan" width="780" height="660"></canvas></div><div class="sSheet" id="seraSheet"></div></div>');
+  kasa.insertAdjacentHTML('beforeend', '<div id="seraIc" data-noemoji="1"><div class="sUst"><button type="button" id="seraCik" aria-label="Dışarı çık">‹ Dışarı</button><div class="sTop" id="seraBas"></div></div><div class="sSahne" id="seraSahne"><canvas id="seraCan" width="780" height="800"></canvas></div><div class="sSheet" id="seraSheet"></div></div>');
   const sheet = h => { G('seraSheet').innerHTML = h; };
 
   function bitki(x, id, o, cx, cy, ts) {
@@ -44,7 +44,7 @@
     x.fillStyle = '#d8a66a'; x.beginPath(); x.arc(290, 50, 14, 0, 7); x.fill();
     // cam kubbe çerçevesi
     x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 3; x.beginPath(); x.moveTo(6, H); x.lineTo(6, 120); x.quadraticCurveTo(6, 4, W / 2, 4); x.quadraticCurveTo(W - 6, 4, W - 6, 120); x.lineTo(W - 6, H); x.stroke(); x.lineWidth = 1.6; for (let i = 1; i < 5; i++) { x.beginPath(); x.moveTo(i * W / 5, 4); x.lineTo(i * W / 5 + (i - 2.5) * 14, H); x.stroke(); } x.beginPath(); x.moveTo(6, 120); x.lineTo(W - 6, 120); x.stroke();
-    x.fillStyle = '#6a5a48'; x.fillRect(0, 296, W, 34); x.fillStyle = 'rgba(0,0,0,.2)'; for (let i = 0; i < 10; i++) x.fillRect(i * 40, 296, 2, 34);
+    { const zg = x.createLinearGradient(0, 296, 0, H); zg.addColorStop(0, '#5a4b3b'); zg.addColorStop(1, '#8a7560'); x.fillStyle = zg; x.fillRect(0, 296, W, H - 296); x.strokeStyle = 'rgba(0,0,0,.2)'; x.lineWidth = 1.4; for (let i = -6; i <= 6; i++) { x.beginPath(); x.moveTo(W / 2 + i * 40, 296); x.lineTo(W / 2 + i * 62, H); x.stroke(); } [318, 350].forEach(q => { x.beginPath(); x.moveTo(0, q); x.lineTo(W, q); x.stroke(); }); }   // yürüme yolu
     // yataklar
     YER.forEach(([cx, cy], i) => {
       const k = e.kutu[i], acik = i < n; x.fillStyle = acik ? '#7a5636' : '#4a4a4a'; x.beginPath(); x.roundRect(cx - 46, cy - 6, 92, 30, 5); x.fill(); x.fillStyle = acik ? '#3b2414' : '#2a2a2a'; x.beginPath(); x.roundRect(cx - 42, cy - 10, 84, 14, 5); x.fill();
@@ -59,13 +59,19 @@
     x.fillStyle = '#075985'; x.font = '800 9px Figtree'; x.textAlign = 'center'; x.fillText('SU', W - 27, 24);
     // asma ışık
     if (seraLv() >= 3) { x.fillStyle = '#fff2b0'; [100, 195, 290].forEach(cx => { x.fillRect(cx - 14, 96, 28, 5); const gg = x.createRadialGradient(cx, 102, 2, cx, 102, 46); gg.addColorStop(0, 'rgba(255,240,170,.35)'); gg.addColorStop(1, 'rgba(255,240,170,0)'); x.fillStyle = gg; x.beginPath(); x.arc(cx, 102, 46, 0, 7); x.fill(); x.fillStyle = '#fff2b0'; }); }
+    { const a = A.av, sc = 1.9 * (1 + (a.y - 316) / 76 * .1); x.fillStyle = 'rgba(0,0,0,.3)'; x.beginPath(); x.ellipse(a.x, a.y + 1, 15 * sc, 4 * sc, 0, 0, 7); x.fill(); try { K.cizAvatar(x, K.S().avatar, a.x, a.y, sc, a.dir, a.yur || 0, ts, false); } catch (e) { hataKaydi(e, 'sera-avatar'); } }
   }
+  /* yürüyüş: arazi/ev ile aynı (js/25b) */
+  const seraKis = (x, y) => ({ x: cl(x, 26, W - 26), y: cl(y, 316, 392) });
+  const seraYuru = (x, y) => { if (!A) return; A.yol = [seraKis(x, y)]; A.bitir = null; };
+  icSurus(G('seraSahne'), { A: () => A, engel: () => !A });
+  G('seraCan').onclick = ev => { if (!A) return; const r = G('seraCan').getBoundingClientRect(), y = (ev.clientY - r.top) / r.height * H; if (y > 292) seraYuru((ev.clientX - r.left) / r.width * W, y); };
   function dongu(ts) {
-    if (!A) return; A.raf = requestAnimationFrame(dongu); const dt = Math.min(.05, (ts - (A.son || ts)) / 1000); A.son = ts; I.senk(); if (A.su) { A.su.p += dt / 1.1; if (A.su.p >= 1) A.su = null; }
+    if (!A) return; A.raf = requestAnimationFrame(dongu); const dt = Math.min(.05, (ts - (A.son || ts)) / 1000); A.son = ts; icAdim(A, dt, seraKis); I.senk(); if (A.su) { A.su.p += dt / 1.1; if (A.su.p >= 1) A.su = null; }
     const c = G('seraCan'), x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, W, H); ciz(x, ts);
   }
   function bas() { const e = E(), n = kutuSayi(), dolu = e.kutu.filter(Boolean).length; G('seraBas').innerHTML = `Sera • Seviye ${seraLv()}<small>${dolu}/${n} yuva dolu • 💧 ${SU()}/${window.evSuCap ? evSuCap() : 100}${SU() < SU_MAL ? ' • H+O su gerekli' : ''}</small>`; }
-  function hs() { const s = G('seraSahne'); s.querySelectorAll('.sHs').forEach(b => b.remove()); YER.forEach(([cx, cy], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sHs'; b.setAttribute('aria-label', 'Yatak ' + (i + 1)); b.style.cssText = `left:${(cx - 50) / W * 100}%;top:${(cy - 70) / H * 100}%;width:${100 / W * 100}%;height:${98 / H * 100}%`; b.onclick = () => { sec = i; panel(); }; s.appendChild(b); }); }
+  function hs() { const s = G('seraSahne'); s.querySelectorAll('.sHs').forEach(b => b.remove()); YER.forEach(([cx, cy], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sHs'; b.setAttribute('aria-label', 'Yatak ' + (i + 1)); b.style.cssText = `left:${(cx - 50) / W * 100}%;top:${(cy - 70) / H * 100}%;width:${100 / W * 100}%;height:${98 / H * 100}%`; b.onclick = () => { sec = i; seraYuru(cx, i < 3 ? 316 : 326); panel(); }; s.appendChild(b); }); }
   function panel() {
     I.senk(); const e = E(), n = kutuSayi(), i = sec, k = e.kutu[i]; bas();
     const tum = e.kutu.some(q => q && q.buy >= q.gerek), tohum = Object.entries(e.tohum).filter(([, c]) => c > 0);
@@ -94,10 +100,10 @@
   window.seraPanel = panel;
   window.seraGir = function (ip) {
     try { K.kapat(); } catch (x) { hataKaydi(x, 'sera-kapat'); }
-    A = { raf: 0, son: 0, su: null }; sec = Math.min(kutuSayi() - 1, Math.max(0, E().kutu.findIndex(k => !k))); if (sec < 0) sec = 0; G('seraIc').style.display = 'flex'; hs(); panel(); A.raf = requestAnimationFrame(dongu); if (window.analitik) analitik('sera_ici', { lv: seraLv() });
+    A = { raf: 0, son: 0, su: null, av: { x: 195, y: 372, dir: 1, yur: 0 }, yol: [], bitir: null, cubuk: null }; sec = Math.min(kutuSayi() - 1, Math.max(0, E().kutu.findIndex(k => !k))); if (sec < 0) sec = 0; G('seraIc').style.display = 'flex'; hs(); panel(); A.raf = requestAnimationFrame(dongu); if (window.analitik) analitik('sera_ici', { lv: seraLv() });
   };
   function kapat() { if (!A) return; cancelAnimationFrame(A.raf); A = null; G('seraIc').style.display = 'none'; try { window.__kolYenile && window.__kolYenile(); } catch (x) { hataKaydi(x, 'sera-yenile'); } }
   G('seraCik').onclick = kapat; window.seraKapat = kapat;
-  window.__seraDurum = () => ({ acik: !!A, lv: seraLv(), sec });
+  window.__seraDurum = () => ({ av: A && A.av, acik: !!A, lv: seraLv(), sec });
   yasamKanca('sera-buyume', _y => function () { const once = oyunDurumu.aktifEkran === 'life'; _y.apply(this, arguments); if (once || window.__duel) return; try { if (I.seraN() > 0) { I.senk(); E().kutu.forEach(k => { if (k) I.ilerlet(k, k.gerek * I.C.seraKesinti); }); v3Yaz(); } } catch (er) { hataKaydi(er, 'sera-buyume'); } });
 })();

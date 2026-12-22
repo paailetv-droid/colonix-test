@@ -35,7 +35,7 @@
       const e = ev(); if (!e) return { taraf: null, metin: '' };
       if (window.hkBekle && hkBekle()) return { taraf: 'koloni', metin: t('📡 Yeni mesaj: Öncü-1’e gir.', '📡 New message: board Pioneer-1.') };
       const g = window.gazDurum ? gazDurum() : { pct: 100, seviye: 'normal' };
-      if (g.seviye !== 'normal') return { taraf: 'koloni', metin: t(`Gaz %${g.pct}: gölette metan dalışı.`, `Gas ${g.pct}%: methane dive in the pond.`) };
+      if (g.seviye !== 'normal') return { taraf: 'koloni', metin: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`) };
       const tamS = Object.keys(e.dolap || {}).filter(k => ['H','C','O','N','P','K','Na','Cl'].includes(k)).find(k => (e.dolap[k] || 0) >= kap()), tam = !!tamS;
       if (tam) { const EA = { H: ['Hidrojen', 'Hydrogen'], C: ['Karbon', 'Carbon'], O: ['Oksijen', 'Oxygen'], N: ['Azot', 'Nitrogen'], P: ['Fosfor', 'Phosphorus'], K: ['Potasyum', 'Potassium'], Na: ['Sodyum', 'Sodium'], Cl: ['Klor', 'Chlorine'] }[tamS] || [tamS, tamS]; return { taraf: 'koloni', metin: t(`${EA[0]} dolabı dolu (${kap()}): evde kullan.`, `${EA[1]} locker full (${kap()}): use it at home.`) }; }
       if ((e.enerji || 0) < 25 && !(e.icecek === gunNo())) return { taraf: 'koloni', metin: t('Enerji düşük: dolapta içecek hazırla.', 'Low energy: brew a drink in the lab.') };
@@ -88,7 +88,7 @@
     const e = ev() || {}, g = window.gazDurum ? gazDurum() : { seviye: 'normal', pct: 100 }, gn = gunNo();
     if ((e.enerji || 0) <= 0) return { m: t('Enerji bitti. Tetris açık; içecek hazırla.', 'Out of energy. Tetris stays open; brew a drink.'), r: '#f87171', ad: 'acilReaktor' };
     if (window.hkBekle && hkBekle()) return { m: t('📡 Yeni mesaj: Öncü-1’e gir.', '📡 New message: board Pioneer-1.'), r: '#5eead4' };
-    if (g.seviye !== 'normal') return { m: t(`Gaz %${g.pct}: metan dalışı yap.`, `Gas ${g.pct}%: do a methane dive.`), r: '#2dd4bf' };
+    if (g.seviye !== 'normal') return { m: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`), r: '#2dd4bf' };
     if (Object.values(e.dolap || {}).some(n => n >= kap())) return { m: t('Dolap dolu: elementleri kullan.', 'Locker full: use elements.'), r: '#2dd4bf' };
     if ((v3.rk || {}).tarGun !== gn) return { m: t('Öncü-1: yörüngeyi tara.', 'Pioneer-1: scan the orbit.'), r: '#2dd4bf' };
     if ((v3.su || {}).sandik !== gn) return { m: t('Derin sandığı aç.', 'Open the deep chest.'), r: '#2dd4bf' };
