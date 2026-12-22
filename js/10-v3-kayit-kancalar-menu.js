@@ -227,6 +227,7 @@ function satinAl(key, f, m) {
 }
 /* 9) OYNA: ilk kez kurallar (tam ekran video), sonra doğrudan oyun */
 function oynaBasla() {
+  try { const u = window.__uykuBilgi && __uykuBilgi(); if (u && !window.__duel) { toastGoster('Uyuyorsun: oyun kapalı', 'sky'); return; } } catch (e) { }
   muzikMotoru.kilidiAcVeCal(); document.getElementById('panelEkran').classList.replace('katman-acik', 'katman-kapali');
   if (!v3.kural) { showScreen('rules'); } else oyunuHemenBaslat();
 }

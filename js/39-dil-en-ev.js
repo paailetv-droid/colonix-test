@@ -159,3 +159,4 @@ DIL_EN.kalip.push([/^Bölüm (\d+)\/(\d+)$/, "Level $1/$2"]);
 Object.assign(DIL_EN.tam,{'Önce su deposunu kur':'Build the water tank first','Önce koloniye su deposu kur.':'Build a water tank in the colony first.'});
 DIL_EN.kalip.push([/^Dolapta (.+) eksik: Tetris'te topla$/, 'Locker lacks $1: collect in Tetris']);
 Object.assign(DIL_EN.tam,{'🏗️ Yükseltme':'🏗️ Upgrade'});
+Object.assign(DIL_EN.tam,{'Uyuyorsun: oyun kapalı':'Sleeping: game locked','Uyuyorsun: uyan ya da bekle':'Sleeping: wake up or wait','Uyurken oyun oynanmaz.':'No playing while asleep.'});
