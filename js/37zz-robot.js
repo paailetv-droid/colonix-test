@@ -19,7 +19,6 @@
   function hazir() { // dokununca ne olur: hediye / vakit ödülü var mı?
     if (!KA('robot')) return null; const r = R();
     if (!r.hd) return { t: 'hediye', n: ODUL_HEDIYE };
-    if (KA('ritim')) { const v = vakit(); if (r.pl[v] > 0 && !r.tk[v]) return { t: 'vakit', v, n: ODUL_VAKIT }; }
     return null;
   }
   function soyle(m, ms) { rb.soz = m; rb.sozT = performance.now() + (ms || 3200); }
@@ -36,7 +35,7 @@
       if (r.tam === 1 && h.t === 'vakit' && r.tk.every(Boolean)) { r.tam = 2; setTimeout(() => { try { toastGoster(t('Günün ritmi tamam! Bonus verildi.', 'Daily rhythm complete! Bonus paid.'), 'sky'); } catch (e) { } }, 900); }
     } else {
       const m = hasarVar() ? [t('Bir yapı hasarlı!', 'A building is damaged!')] : null;
-      const L = KA('ritim') ? SOZ[vakit()] : GEN[Math.floor(Math.random() * GEN.length)];
+      const L = SOZ[vakit()];
       soyle(m ? m[0] : t(L[0], L[1]), 3000);
     }
     return true;
@@ -48,7 +47,7 @@
     const hx = av.x + (rb.yon > 0 ? -48 : 48), hy = av.y + 4, k = 1 - Math.exp(-2.2 * dt);
     const dx = hx - rb.x; rb.x += dx * k; rb.y += (hy - rb.y) * k; if (Math.abs(dx) > 3) rb.yon = dx > 0 ? -1 : 1; if (av.x < rb.x - 60) rb.yon = 1; else if (av.x > rb.x + 60) rb.yon = -1;
     const s = rb.s = sc(rb.y), now = performance.now();
-    if (!rb.sozT || now > rb.sozT) { if (now - rb.sonKonus > 28000) { rb.sonKonus = now; const L = KA('ritim') ? SOZ[vakit()] : GEN[Math.floor(Math.random() * GEN.length)]; soyle(hasarVar() ? t('Bir yapı hasarlı!', 'A building is damaged!') : t(L[0], L[1]), 3400); } }
+    if (!rb.sozT || now > rb.sozT) { if (now - rb.sonKonus > 28000) { rb.sonKonus = now; const L = SOZ[vakit()]; soyle(hasarVar() ? t('Bir yapı hasarlı!', 'A building is damaged!') : t(L[0], L[1]), 3400); } }
     const h = hazir(), tr = Math.sin(ts / 420) * 2.2;
     N.push({ y: rb.y + 2, c: () => {
       x.save(); x.translate(rb.x, rb.y); x.scale(s, s);
@@ -73,16 +72,7 @@
       }
     } });
   }
-  /* bölüm oynanınca o vakitin sayacı artar (düello hariç) */
-  try { yasamKanca('robot-ritim', _y => function () { const r0 = _y.apply(this, arguments); try { if (!window.__duel && KA('robot')) { const r = R(); r.pl[vakit()]++; v3Yaz(); } } catch (e) { } return r0; }); } catch (e) { }
   /* kolonide hook: kolon sahnesi rkCiz'den sonra çağırır */
   window.rbCiz = ciz;
-  window.rbKart = function () { // Durum panelinde "Günün ritmi" kartı
-    try {
-      if (!KA('ritim')) return ''; const r = R(), v = vakit();
-      const ch = VAD.map((a, i) => { const bit = r.tk[i], hz = r.pl[i] > 0 && !r.tk[i]; return `<span style="flex:1;text-align:center;padding:5px 2px;border-radius:10px;border:1px solid ${i === v ? '#fbbf24' : 'rgba(255,255,255,.14)'};background:${bit ? 'rgba(52,211,153,.18)' : hz ? 'rgba(251,191,36,.2)' : 'rgba(255,255,255,.04)'};font-size:12px">${a[2]}<br><b>${t(a[0], a[1])}</b><br>${bit ? '✓' : hz ? '!' : '·'}</span>`; }).join('');
-      const ipucu = r.tk[v] ? t('Bu vakit tamam.', 'This part is done.') : r.pl[v] > 0 ? t('Pip\'e dokun: ödül hazır.', 'Tap Pip: reward ready.') : t('Şimdi: 1 bölüm oyna.', 'Now: play 1 level.');
-      return `<div class="card" style="margin:0 0 8px;padding:8px 12px;border-color:#fbbf24"><div class="rowx" style="justify-content:space-between"><b>${t('Günün ritmi', 'Daily rhythm')}</b><span class="sub">${r.tk.filter(Boolean).length}/4</span></div><div style="display:flex;gap:5px;margin:6px 0 4px">${ch}</div><div class="sub">${ipucu}</div></div>`;
-    } catch (e) { return ''; }
-  };
+  window.rbKart = () => ''; // günün ritmi kaldırıldı (zorlayıcı bulundu)
 })();
