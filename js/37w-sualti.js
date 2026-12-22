@@ -176,6 +176,14 @@
   window.suAltiKapat = suAltiKapat;
   window.__suTest = { D: () => E, git: (x, y) => { if (E) { E.x = x; E.y = y; E.vx = E.vy = 0; } }, TUR: TURK, fl };
 
+  /* Gaz %100: ekranda büyük uyarı (dalışı kesmez, dokununca kapanır) */
+  function gazDolu(D) {
+    if (D.el.querySelector('#suDolu')) return; const b = document.createElement('div'); b.id = 'suDolu'; b.setAttribute('role', 'status');
+    b.style.cssText = 'position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);z-index:6;padding:14px 26px;border-radius:20px;background:rgba(4,24,20,.93);border:2px solid #4ade80;box-shadow:0 0 34px rgba(74,222,128,.45);text-align:center;color:#eafff3;font-family:Figtree,system-ui;white-space:nowrap';
+    b.innerHTML = `<div style="font:900 34px/1 Figtree,system-ui;color:#4ade80">%100</div><div style="font:800 17px/1.3 Figtree,system-ui;margin-top:6px">${t('Gaz deposu doldu!', 'Gas tank is full!')}</div>`;
+    b.onclick = () => b.remove(); D.el.appendChild(b); setTimeout(() => b.remove(), 4200); try { muzikMotoru.titret([30, 50, 30]); } catch (e) { }
+  }
+
   function kanTikla(D, px, py) {
     const z = D.z, wx = D.cam.x + px / z, wy = D.cam.y + py / z; let en = null, ed = 1e9;
     D.kan.forEach(c => { const d = Math.hypot(c.x - wx, c.y - wy); if (d < 70 * c.s && d < ed) { ed = d; en = c; } }); if (!en) return;
@@ -217,8 +225,8 @@
     /* tüp toplama + sandık */
     D.tup.forEach(q => { if (!q.al && Math.hypot(D.x - q.x, D.y - (q.y + Math.sin(T * 1.5 + q.ph) * 5)) < 36) { q.al = true; odulElement(D, q.el, 1); D.msjGoster(`🧪 +1 <b>${q.el}</b>`, 1800); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (e) { } D.el.querySelector('#suCam').textContent = '🧪 ' + D.tup.filter(u => u.al).length; } });
     D.vent.forEach(v => { if (v.al) return; const ic = Math.abs(D.x - v.x) < 55 && D.y < v.y - 6 && D.y > v.y - 190; v.p = ic ? v.p + dt / .9 : Math.max(0, v.p - dt);
-      if (v.p >= 1) { const g = window.__evIc && __evIc.gaz && __evIc.gaz(); if (!g) { v.p = 0; return; } if (g.depo >= 99) { v.p = 0; D.msjGoster(t('Gaz deposu dolu.', 'Gas tank is full.'), 2200); return; } g.depo = Math.min(100, g.depo + Math.round(25 * (window.dgVerim ? dgVerim() : 1))); v.al = true; try { v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (e) { } D.msjGoster(`⛽ ${t('Metan toplandı: gaz doldu', 'Methane collected: gas refilled')}`, 2600); } });
-    { const g = window.__evIc && __evIc.gaz && __evIc.gaz(), e = D.el.querySelector('#suGaz'); if (e && g) e.textContent = '⛽ %' + Math.round(g.depo); }
+      if (v.p >= 1) { const g = window.__evIc && __evIc.gaz && __evIc.gaz(); if (!g) { v.p = 0; return; } if (g.depo >= 99) { v.p = 0; gazDolu(D); return; } g.depo = Math.min(100, g.depo + Math.round(25 * (window.dgVerim ? dgVerim() : 1))); v.al = true; try { v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (e) { } if (g.depo >= 95) { g.depo = 100; gazDolu(D); } else D.msjGoster(`⛽ ${t('Metan toplandı', 'Methane collected')}: %${Math.round(g.depo)}`, 2600); } });
+    { const g = window.__evIc && __evIc.gaz && __evIc.gaz(), e = D.el.querySelector('#suGaz'); if (e && g) { const tam = g.depo >= 99; e.textContent = '⛽ %' + (tam ? 100 : Math.round(g.depo)); e.style.color = tam ? '#4ade80' : ''; } }
     { const s = D.sandik; if (!s.ac && Math.hypot(D.x - s.x, D.y - s.y) < 60) { s.ac = true; s.a = T; const S0 = SU(); S0.sandik = gunNo(); const g = []; for (let k = 0, KS = window.dgSandik ? dgSandik() : 3; k < KS; k++) g.push(EL6[Math.floor(Math.random() * 6)]); g.forEach(e => odulElement(D, e, 1)); oyunDurumu.altin += 20; try { hudYenile(); v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret([30, 40, 30]); } catch (e) { }
       g.forEach((e, k) => D.uc.push({ x: s.x + (k - 1) * 14, y: s.y - 20, el: e, t0: T + k * .15 })); D.msjGoster(`🧰 ${t('Derin Sandık açıldı', 'Deep Chest opened')}: <b>${g.join(' ')}</b> +20 ${t('altın', 'gold')}`, 3800); } }
     /* --- çizim: su --- */

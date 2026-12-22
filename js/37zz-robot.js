@@ -60,9 +60,9 @@
       for (let k = 5; k >= 1; k--) { x.save(); x.translate(-k * 1.1, 0); x.globalAlpha = .9; pinCiz(x, 0, 0, 1, ts, { ac: 0, yon: 1, led: 0 }); x.fillStyle = 'rgba(8,12,20,.38)'; x.restore(); }
       x.globalAlpha = 1; pinCiz(x, 0, 0, 1, ts, { ac: 0, yon: 1, led: .85 + .15 * Math.sin(ts / 300) }); x.restore();
       x.strokeStyle = '#0b1018'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(xd, Y(xd, V0 + .025)); x.lineTo(xd, yb - 41 * ky + 2); x.stroke();
-      x.font = '800 12px Inter,sans-serif'; x.textAlign = 'center'; x.fillStyle = '#34d399'; x.fillText('⚡', B1 + 4, Y(B1, V0) + 8 + Math.sin(ts / 200) * 2);
+      x.font = '800 12px Figtree,sans-serif'; x.textAlign = 'center'; x.fillStyle = '#34d399'; x.fillText('⚡', B1 + 4, Y(B1, V0) + 8 + Math.sin(ts / 200) * 2);
     }
-    x.fillStyle = 'rgba(226,255,249,.92)'; x.font = '700 9.5px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('%' + Math.round(pil), 20, Y(20, V1) + 11);
+    x.fillStyle = 'rgba(226,255,249,.92)'; x.font = '700 9.5px Figtree,sans-serif'; x.textAlign = 'center'; x.fillText('%' + Math.round(pil), 20, Y(20, V1) + 11);
     x.restore();
   };
   const rb = { x: 0, y: 0, ts: 0, soz: '', sozT: 0, sonKonus: 0, yon: 1, var: false, ph: 0, s: 1 };
@@ -146,13 +146,17 @@
     const rr = R(), hd = !rr.hd && rr.pil >= 20, konus = now < rb.sozT, sarjda = !!rr.sarj, dusuk = rr.pil < 20;
     if (rb.isaret && now < rb.isaret.bit) { const I = rb.isaret; N.push({ y: I.y + 1, c: () => { const p = (now % 1200) / 1200, sk = sc(I.y); x.save(); x.strokeStyle = `rgba(94,234,212,${1 - p})`; x.lineWidth = 2.5; x.beginPath(); x.ellipse(I.x, I.y, (14 + 30 * p) * sk, (6 + 13 * p) * sk, 0, 0, 7); x.stroke(); x.fillStyle = '#5eead4'; const by = I.y - 70 * sk - 7 * Math.abs(Math.sin(now / 260)); x.beginPath(); x.moveTo(I.x - 9, by); x.lineTo(I.x + 9, by); x.lineTo(I.x, by + 14); x.closePath(); x.fill(); x.restore(); } }); }
     N.push({ y: rb.y + 2, c: () => {
-      if (sarjda) { x.save(); x.font = '800 11px Inter,sans-serif'; x.textAlign = 'center'; const tx = rb.x0 != null ? rb.x0 : rb.x, ty = (rb.y0 != null ? rb.y0 : rb.y) - 30 * s, mm = '⚡ ' + t('Pin şarjda', 'Pin charging') + ' %' + Math.round(rr.pil), w = x.measureText(mm).width + 14; x.fillStyle = 'rgba(8,14,30,.88)'; x.strokeStyle = '#34d399'; x.lineWidth = 1.2; x.beginPath(); x.roundRect ? x.roundRect(tx - w / 2, ty - 14, w, 20, 8) : x.rect(tx - w / 2, ty - 14, w, 20); x.fill(); x.stroke(); x.fillStyle = '#d1fae5'; x.fillText(mm, tx, ty); x.restore(); }
+      if (sarjda) { x.save(); x.font = '800 11px Figtree,sans-serif'; x.textAlign = 'center'; const tx = rb.x0 != null ? rb.x0 : rb.x, ty = (rb.y0 != null ? rb.y0 : rb.y) - 30 * s, mm = '⚡ ' + t('Pin şarjda', 'Pin charging') + ' %' + Math.round(rr.pil), w = x.measureText(mm).width + 14; x.fillStyle = 'rgba(8,14,30,.88)'; x.strokeStyle = '#34d399'; x.lineWidth = 1.2; x.beginPath(); x.roundRect ? x.roundRect(tx - w / 2, ty - 14, w, 20, 8) : x.rect(tx - w / 2, ty - 14, w, 20); x.fill(); x.stroke(); x.fillStyle = '#d1fae5'; x.fillText(mm, tx, ty); x.restore(); }
       else pinCiz(x, rb.x, rb.y, s, ts, { yur: rb.ph, yon: rb.yon > 0 ? -1 : 1, konus, ac: dusuk ? .55 : 1, led: dusuk ? .35 : 1 });
-      if (hd && !sarjda) { x.save(); x.fillStyle = '#ef4444'; x.beginPath(); x.arc(rb.x + 11 * s, rb.y - 44 * s, 5, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '800 8px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('!', rb.x + 11 * s, rb.y - 41.2 * s); x.restore(); }
+      if (!sarjda) { // pil yüzdesi hep başının üstünde
+        const yz = Math.round(rr.pil), rk = yz < 20 ? '#f87171' : yz < 50 ? '#fbbf24' : '#5eead4', my = rb.y - 46 * s - 9; x.save(); x.font = '800 10.5px Figtree,sans-serif'; x.textAlign = 'left'; const mw = x.measureText('%' + yz).width, gw = mw + 27, bx0 = rb.x - gw / 2;
+        x.fillStyle = 'rgba(8,14,30,.86)'; x.strokeStyle = rk; x.lineWidth = 1; x.beginPath(); x.roundRect ? x.roundRect(bx0, my - 8, gw, 16, 8) : x.rect(bx0, my - 8, gw, 16); x.fill(); x.stroke();
+        x.strokeRect(bx0 + 6, my - 3.5, 11, 7); x.fillStyle = rk; x.fillRect(bx0 + 17.6, my - 1.6, 1.6, 3.2); x.fillRect(bx0 + 7.4, my - 2.1, 8.2 * Math.max(.06, yz / 100), 4.2); x.fillStyle = '#e2fff9'; x.fillText('%' + yz, bx0 + 22, my + 3.8); x.restore(); }
+      if (hd && !sarjda) { x.save(); x.translate(17, -11); x.fillStyle = '#ef4444'; x.beginPath(); x.arc(rb.x + 11 * s, rb.y - 44 * s, 5, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '800 8px Figtree,sans-serif'; x.textAlign = 'center'; x.fillText('!', rb.x + 11 * s, rb.y - 41.2 * s); x.restore(); }
       if (!sarjda && rb.soz && now < rb.sozT) {
-        const a = Math.min(1, (rb.sozT - now) / 400); x.save(); x.globalAlpha = a; x.font = '700 12px Inter,sans-serif'; x.textAlign = 'center';
+        const a = Math.min(1, (rb.sozT - now) / 400); x.save(); x.globalAlpha = a; x.font = '700 12px Figtree,sans-serif'; x.textAlign = 'center';
         const kel = String(rb.soz).split(' '), ls = []; let cur = ''; kel.forEach(w => { const tt = cur ? cur + ' ' + w : w; if (x.measureText(tt).width > 170 && cur) { ls.push(cur); cur = w; } else cur = tt; }); ls.push(cur);
-        const w = Math.max(...ls.map(q => x.measureText(q).width)) + 18, hh = 8 + ls.length * 15, bx = Math.min(Math.max(w / 2 + 6, rb.x), 390 + (window.__kolCam ? __kolCam() : 0) - w / 2 - 6), by2 = rb.y - 44 * s - 6;
+        const w = Math.max(...ls.map(q => x.measureText(q).width)) + 18, hh = 8 + ls.length * 15, bx = Math.min(Math.max(w / 2 + 6, rb.x), 390 + (window.__kolCam ? __kolCam() : 0) - w / 2 - 6), by2 = rb.y - 46 * s - 24;
         x.fillStyle = 'rgba(15,23,42,.92)'; x.strokeStyle = '#5eead4'; x.lineWidth = 1.2; x.beginPath(); x.roundRect ? x.roundRect(bx - w / 2, by2 - hh + 2, w, hh, 9) : x.rect(bx - w / 2, by2 - hh + 2, w, hh); x.fill(); x.stroke();
         x.fillStyle = '#e2fff9'; ls.forEach((q, i) => x.fillText(q, bx, by2 - hh + 15 + i * 15)); x.restore();
       }
@@ -228,18 +232,19 @@
     const oyunda = oyunDurumu && oyunDurumu.aktifEkran === 'game', kol = G('kolEkran') && G('kolEkran').style.display !== 'none', e = (() => { try { return window.__evIc ? __evIc.E() : null; } catch (x) { return null; } })();
     if (!oyunda && !kol) return; let m = null, key = '';
     if (kol && !oyunda) {
-      if (hasarVar()) { m = T('Bir yapı hasarlı: Onar.', 'A structure is damaged: Repair.'); key = 'hasar'; }
-      else if (window.hkBekle && hkBekle()) { m = T('Yeni mesaj var: Öncü-1’e gir.', 'New message: board Pioneer-1.'); key = 'telsiz'; }
+      if (hasarVar()) { m = t('Bir yapı hasarlı: Onar.', 'A structure is damaged: Repair.'); key = 'hasar'; }
+      else if (window.hkBekle && hkBekle()) { m = t('Yeni mesaj var: Öncü-1’e gir.', 'New message: board Pioneer-1.'); key = 'telsiz'; }
     }
-    try { const r0 = R(); pilGuncelle(); v3Yaz(); if (!m && !r0.sarj && r0.pil < 20) { m = t('Pin’in pili düşük: dokun, Şarj et.', 'Pin battery low: tap, Charge.'); key = 'pil'; } } catch (x) { }
+    try { const r0 = R(); pilGuncelle(); v3Yaz(); if (!m && kol && !oyunda && !r0.sarj && r0.pil < 20) { m = t('Pin’in pili düşük: dokun, Şarj et.', 'Pin battery low: tap, Charge.'); key = 'pil'; } } catch (x) { }
     if (!m && e) {
-      if ((e.enerji || 0) < 20) { m = T('Enerji düşük: uyu ya da içecek iç.', 'Low energy: sleep or drink the energy drink.'); key = 'enerji'; }
-      else if ((e.tokluk || 0) < 20) { m = T('Karnın aç: bir şey ye.', 'You are hungry: eat something.'); key = 'tokluk'; }
-      else if (e.gaz && (e.gaz.depo || 0) <= 10 && kol) { m = T('Gaz azaldı: metan dalışı.', 'Gas is low: go methane diving.'); key = 'gaz'; }
+      if ((e.enerji || 0) < 20) { m = t('Enerji düşük: uyu ya da içecek iç.', 'Low energy: sleep or drink the energy drink.'); key = 'enerji'; }
+      else if ((e.tokluk || 0) < 20) { m = t('Karnın aç: bir şey ye.', 'You are hungry: eat something.'); key = 'tokluk'; }
+      else if (e.gaz && (e.gaz.depo || 0) <= 10 && kol) { m = t('Gaz azaldı: metan dalışı.', 'Gas is low: go methane diving.'); key = 'gaz'; }
     }
     if (m) { bSon = n; pinBildir(m, key, 480000); }
   }
-  setInterval(() => { try { hatirla(); } catch (e) { } }, 30000);
+  window.__pinHatirla = () => { bSon = 0; hatirla(); };
+  setInterval(() => { try { hatirla(); } catch (e) { hataKaydi(e, 'pin-hatirla'); } }, 30000);
 
 
   /* ---------- Durum panelinde Pin kartı: soru sor + tanışmayı yeniden izle ---------- */

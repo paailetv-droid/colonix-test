@@ -298,15 +298,9 @@
     for (let k = 0; k < 3; k++) { const ph = ((t * .22 + k * .37) % 1), cx = (k - 1) * rx * .5 + Math.sin(k * 4) * 10; x.strokeStyle = `rgba(190,215,230,${.16 * (1 - ph)})`; x.lineWidth = 1; x.beginPath(); x.ellipse(cx, ry * (.1 - k * .2), 4 + ph * rx * .3, 1.5 + ph * ry * .5, 0, 0, 7); x.stroke(); }
     // nadir, soğuk kıvılcım
     for (let k = 0; k < 6; k++) { const a = .5 + .5 * Math.sin(t * 2.2 + k * 2.9); const qx = (r() - .5) * rx * 1.6, qy = (r() - .5) * ry * 1.4; if (a > .92) { x.fillStyle = `rgba(210,235,245,${a * .55})`; x.fillRect(qx, qy, 1.6, 1.6); } }
-    // cıvıl cıvıl: göletin içinde yüzen neon uzay canlıları + süzülen planktonlar
-    if (false) { const rr = rng(23); for (let k = 0; k < 11; k++) { const kn = KANSIRA[(k * 5 + 1) % KANSIRA.length], ni = Math.floor(rr() * NEON.length), sp = .18 + rr() * .3, sp2 = .13 + rr() * .25, ph = rr() * 6.28, ph2 = rr() * 6.28, sz = 8 + rr() * 6;
-        const cxk = Math.sin(t * sp + ph) * rx * .72, cyk = Math.sin(t * sp2 + ph2) * ry * .5, dxk = Math.cos(t * sp + ph);
-        kanCiz(x, kn, cxk, cyk, sz, t, NEON[ni], dxk >= 0 ? 1 : -1, ph, 0, .78, NEON[(ni + 4) % NEON.length]); }
-      x.save(); x.globalCompositeOperation = 'lighter'; for (let k = 0; k < 16; k++) { const rr2 = rng(70 + k), qx = ((rr2() * 2 - 1) * rx * .9 + Math.sin(t * .4 + k) * 8), qy = ((rr2() * 2 - 1) * ry * .7 + Math.cos(t * .5 + k * 1.7) * 3), a = .3 + .5 * Math.sin(t * 2 + k * 1.3), c = NEON[k % NEON.length]; x.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, a) * .55})`; x.beginPath(); x.arc(qx, qy, 1.1 + (k % 3) * .5, 0, 7); x.fill(); } x.restore(); }
     // gün hakkı varsa suyun derininde soluk bir altın parıltı
     if (cur && golDurum().dal) { const k = .5 + .5 * Math.sin(t * 1.6), gx = ((gunNo() % 5) - 2) * rx * .24; x.fillStyle = `rgba(253,224,130,${.14 + .4 * k * k})`; x.beginPath(); x.arc(gx, ry * .12, 1.8 + k * 1.6, 0, 7); x.fill(); }
     x.restore();
-    if (false) { const T6 = 6, ph = (t % T6) / T6, no = Math.floor(t / T6), r3 = rng(500 + no % 40), lx = (r3() * 2 - 1) * rx * .55; if (ph < .22) { const u = ph / .22, hy = -Math.sin(u * Math.PI) * 26, c = NEON[no % NEON.length]; kanCiz(x, KANSIRA[no % KANSIRA.length], lx + u * 18, ry * .1 + hy, 8, t, c, 1, no, 0, 1, NEON[(no + 5) % NEON.length]); if (u > .78) { const q = (u - .78) / .22; x.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${.6 * (1 - q)})`; x.lineWidth = 1.2; x.beginPath(); x.ellipse(lx + 18, ry * .1, 4 + q * 16, 1.5 + q * 5, 0, 0, 7); x.stroke(); } } }
     if (gece) { blob(1, 0); x.fillStyle = 'rgba(2,4,24,.25)'; x.fill(); }
     // kıyı çizgisi: ince, karanlık; yaklaşınca soluk bir nabız
     blob(1, 0); { const gd = window.gazDurum ? gazDurum() : null, dus = gd && gd.seviye !== 'normal'; x.strokeStyle = yakin ? `rgba(180,235,225,${.35 + .3 * Math.sin(t * 3)})` : dus ? `rgba(251,191,36,${.62 + .22 * Math.sin(t * 1.6)})` : 'rgba(160,150,175,.3)'; x.lineWidth = yakin ? 1.8 : dus ? 2.6 : 1; if (dus && !yakin) { x.save(); x.shadowColor = 'rgba(251,191,36,.7)'; x.shadowBlur = 8; x.stroke(); x.restore(); } else x.stroke(); }

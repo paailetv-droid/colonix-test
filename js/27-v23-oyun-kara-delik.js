@@ -339,10 +339,6 @@
       d.sera = Math.max(0, d.sera - 15);
       try { parcacikUret((c + 0.5) * cw, (SATIR - 0.7) * ch, '#4ADE80', 26); } catch (e) { hataKaydi(e); }
       toastGoster('☄️ Meteor temiz indi: +10 altın', 'emerald');
-    } else if (d.kalkanAktif) {                             // kalkan durdurur
-      d.kalkanAktif = false;
-      try { parcacikUret((c + 0.5) * cw, top * ch, '#34D399', 24); } catch (e) { hataKaydi(e); }
-      toastGoster('🛡️ Kalkan meteoru durdurdu', 'emerald');
     } else {                                               // çarpma
       const yok = sil();
       muzikMotoru.titret([60, 30, 80]);

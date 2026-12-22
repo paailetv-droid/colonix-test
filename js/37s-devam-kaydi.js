@@ -30,11 +30,11 @@
     el.style.cssText = 'position:absolute;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,3,16,.86);backdrop-filter:blur(4px)';
     const dk = Math.max(0, Math.round((Date.now() - k.t) / 60000)), onceki = dk < 1 ? T('az önce') : `${dk} ${T('dk önce')}`;
     el.innerHTML = `<div style="width:100%;max-width:320px;border-radius:24px;padding:22px 18px;text-align:center;background:linear-gradient(180deg,#2a2478,#15123f);border:2px solid #6C63FF">
-      <div style="font:700 11px 'Space Grotesk';letter-spacing:.2em;color:#B9B4F5;text-transform:uppercase">${T('Yarım kalan oyun')}</div>
+      <div style="font:700 11px 'Figtree';letter-spacing:.2em;color:#B9B4F5;text-transform:uppercase">${T('Yarım kalan oyun')}</div>
       <div style="font:800 22px 'Unbounded';color:#fff;margin:8px 0 4px">${T('BÖLÜM')} ${k.bolumNo}</div>
       <div style="font:600 13px 'Figtree';color:#c9c6ff;margin-bottom:14px">${onceki} • ${T('Kaldığın yerden devam edebilirsin.')}</div>
-      <button id="dvDevam" type="button" style="width:100%;height:50px;border-radius:14px;border:0;font:800 14px 'Space Grotesk';letter-spacing:.1em;background:linear-gradient(180deg,#5BE37F,#25B351);color:#052a12">${T('KALDIĞIN YERDEN DEVAM ET')}</button>
-      <button id="dvYeni" type="button" style="width:100%;height:46px;margin-top:10px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:700 13px 'Space Grotesk';letter-spacing:.1em">${T('YENİ BAŞLA')}</button></div>`;
+      <button id="dvDevam" type="button" style="width:100%;height:50px;border-radius:14px;border:0;font:800 14px 'Figtree';letter-spacing:.1em;background:linear-gradient(180deg,#5BE37F,#25B351);color:#052a12">${T('KALDIĞIN YERDEN DEVAM ET')}</button>
+      <button id="dvYeni" type="button" style="width:100%;height:46px;margin-top:10px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:700 13px 'Figtree';letter-spacing:.1em">${T('YENİ BAŞLA')}</button></div>`;
     kutu.appendChild(el);
     G('dvDevam').onclick = () => { el.remove(); _b.apply(ctx); uygula(k); };
     G('dvYeni').onclick = () => { el.remove(); sil(); _b.apply(ctx); };

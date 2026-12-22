@@ -280,7 +280,7 @@
     const lens = x.createRadialGradient(46, 0, 0, 46, 0, 9 + (yakin ? 6 * pu : 0)); lens.addColorStop(0, gece || yakin ? 'rgba(125,211,252,1)' : 'rgba(125,211,252,.8)'); lens.addColorStop(1, 'rgba(125,211,252,0)'); x.fillStyle = lens; x.beginPath(); x.arc(46, 0, 9 + (yakin ? 6 * pu : 0), 0, 7); x.fill();
     x.restore();
     x.fillStyle = '#475069'; x.beginPath(); x.arc(0, -42, 5, 0, 7); x.fill();
-    if (!yakin) { x.fillStyle = `rgba(253,230,138,${.5 + .4 * pu})`; x.font = '800 12px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('✦', 0, -70 - 3 * pu); }
+    if (!yakin) { x.fillStyle = `rgba(253,230,138,${.5 + .4 * pu})`; x.font = '800 12px Figtree,sans-serif'; x.textAlign = 'center'; x.fillText('✦', 0, -70 - 3 * pu); }
     x.restore();
   };
   /* Koloni kısayolu: her zaman görünür; kilitliyse kaç bölüm kaldığını söyler */

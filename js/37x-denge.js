@@ -65,7 +65,7 @@
   setInterval(tazele, 700);
 
   /* Combo nefesi: kombo ≥2 → tahta çerçevesi iki kez yumuşak parlar. */
-  { const _j = window.__komboJuice; window.__komboJuice = function (k) { try { if (_j) _j.apply(this, arguments); const c = document.getElementById('tahtaCerceve'); if (c && k >= 2 && !(window.azHareket && azHareket())) { c.classList.remove('dgNefes'); void c.offsetWidth; c.classList.add('dgNefes'); setTimeout(() => c.classList.remove('dgNefes'), 3000); } } catch (e) { hataKaydi(e, 'nefes'); } }; }
+  { const _j = window.__komboJuice; window.__komboJuice = function (k) { try { if (_j) _j.apply(this, arguments); const c = document.getElementById('tahtaCerceve'); if (c && k >= 2 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { c.classList.remove('dgNefes'); void c.offsetWidth; c.classList.add('dgNefes'); setTimeout(() => c.classList.remove('dgNefes'), 3000); } } catch (e) { hataKaydi(e, 'nefes'); } }; }
 
   /* Reklam kancası: isteğe bağlı, günde en çok 1 kez kanca başına, oyunu hiç kesmez. */
   const kanca = (ad, f) => { const d = DG(); if (d.ad[ad]) return toastGoster(t('Bugün kullanıldı.', 'Used today.'), 'sky'); reklamGoster('ÖDÜL', () => { try { f(); DG().ad[ad] = 1; v3Yaz(); } catch (e) { hataKaydi(e, 'adHooks:' + ad); } }, 15); };

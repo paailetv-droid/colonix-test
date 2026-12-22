@@ -50,7 +50,7 @@ muzikMotoru.donguyuDurdur(); muzikMotoru.donguyuBaslat();
 
 /* ===== v5: Menü uyarlaması (bize özel: Gezegenler, Yörünge/Sıra Çarpanı, Elementler, Mağaza, Günlük Görev) ===== */
 document.getElementById('altNav').innerHTML = [['gezegen', '🪐', 'GEZEGENLER'], ['yorunge', '🚀', 'SIRALAMA'], ['ana', '🛸', 'ANA SAYFA'], ['element', '🧪', 'ELEMENTLER'], ['magaza', '🛒', 'MAĞAZA']]
-  .map(([k, i, y]) => `<button id="nav_${k}" onclick="navGit('${k}')" style="flex:1;padding:6px 0 8px;font:800 10px Inter;color:#dbeafe"><div style="font-size:24px">${i}</div>${y}</button>`).join('');
+  .map(([k, i, y]) => `<button id="nav_${k}" onclick="navGit('${k}')" style="flex:1;padding:6px 0 8px;font:800 10px Figtree;color:#dbeafe"><div style="font-size:24px">${i}</div>${y}</button>`).join('');
 const bugunStr = () => new Date().toISOString().slice(0, 10);
 navRota('yorunge', function (k) { // Sıralama (simüle) paneli
   muzikMotoru.kilidiAcVeCal();

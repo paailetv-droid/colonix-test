@@ -18,7 +18,7 @@ kasaEl.insertAdjacentHTML('beforeend', `<div id="ekranKural2" class="katman-kapa
     <div id="k2Yazi" style="font-size:22px;font-weight:800;line-height:1.3;color:#fff;white-space:pre-line;min-height:88px"></div>
   </div>
   <div style="width:100%"><div id="k2Nokta" style="display:flex;justify-content:center;gap:8px;margin-bottom:10px"></div>
-  <div style="display:flex;gap:10px"><button onclick="k2Git(-1)" class="lingo-btn lingo-cam" style="flex:1;padding:14px;border-radius:18px;font:900 18px Inter">◀</button><button id="k2Ileri" onclick="k2Git(1)" class="lingo-btn lingo-yesil" style="flex:3;padding:14px;border-radius:18px;font:900 22px 'Unbounded'">SONRAKİ ▶</button></div></div></div>`);
+  <div style="display:flex;gap:10px"><button onclick="k2Git(-1)" class="lingo-btn lingo-cam" style="flex:1;padding:14px;border-radius:18px;font:900 18px Figtree">◀</button><button id="k2Ileri" onclick="k2Git(1)" class="lingo-btn lingo-yesil" style="flex:3;padding:14px;border-radius:18px;font:900 22px 'Unbounded'">SONRAKİ ▶</button></div></div></div>`);
 document.querySelector('#ekranSplash .pill').insertAdjacentHTML('beforebegin', '<button onclick="showScreen(\'rules\')" class="pill">❓ Kurallar</button>');
 function k2Yaz() {
   const [b, y] = KS[ks.i], g = document.getElementById('k2Govde');
@@ -49,9 +49,9 @@ function k2Ciz(t) {
     const e = ELEMENTLER[s], g = x.createLinearGradient(0, rw * S + dy, 0, rw * S + S + dy);
     g.addColorStop(0, e.ust); g.addColorStop(1, e.orta); x.globalAlpha = Math.max(0, al); x.fillStyle = g;
     x.beginPath(); x.roundRect(cl * S + dx + 3, rw * S + dy + 3, S - 6, S - 6, 10); x.fill();
-    x.fillStyle = '#fff'; x.font = '900 21px Inter'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, cl * S + dx + S / 2, rw * S + dy + S / 2 + 1); x.globalAlpha = 1;
+    x.fillStyle = '#fff'; x.font = '900 21px Figtree'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, cl * S + dx + S / 2, rw * S + dy + S / 2 + 1); x.globalAlpha = 1;
   };
-  const txt = (s, y, col = '#fcd34d', sz = 22) => { x.fillStyle = col; x.font = `900 ${sz}px Inter`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, 150, y); };
+  const txt = (s, y, col = '#fcd34d', sz = 22) => { x.fillStyle = col; x.font = `900 ${sz}px Figtree`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, 150, y); };
   const flash = (rw) => { x.fillStyle = `rgba(252,211,77,${0.25 + 0.25 * Math.sin(t * 12)})`; x.fillRect(0, rw * S, 300, S); };
   if (i === 0) {
     const fy = Math.min(5, t * 4), inme = t > 1.25, fade = t > 2.8 ? 1 - (t - 2.8) * 2 : 1;
@@ -87,7 +87,7 @@ function k2Ciz(t) {
     [[1, 'Bölüm 1'], [5, 'Bölüm 5'], [10, 'Bölüm 10'], [20, 'Bölüm 20']].forEach(([b, ad], k) => {
       const es = hedefEsigiHesapla(b), sr = Math.round(Math.min(420, Math.max(170, es * 2 * Math.max(11, 24 - 0.45 * (b - 1))))), w = Math.min(1, t / 1.5) * (sr / 420) * 280;
       x.fillStyle = '#ffffff22'; x.fillRect(10, 40 + k * 62, 280, 20); x.fillStyle = ['#34d399', '#38bdf8', '#f59e0b', '#f472b6'][k]; x.fillRect(10, 40 + k * 62, w, 20);
-      x.fillStyle = '#fff'; x.font = '900 16px Inter'; x.textAlign = 'left'; x.fillText(`${ad}: ${es} hedef`, 10, 32 + k * 62); x.textAlign = 'right'; x.fillText(`⏱ ${Math.floor(sr / 60)}:${String(sr % 60).padStart(2, '0')}`, 290, 32 + k * 62);
+      x.fillStyle = '#fff'; x.font = '900 16px Figtree'; x.textAlign = 'left'; x.fillText(`${ad}: ${es} hedef`, 10, 32 + k * 62); x.textAlign = 'right'; x.fillText(`⏱ ${Math.floor(sr / 60)}:${String(sr % 60).padStart(2, '0')}`, 290, 32 + k * 62);
     });
   }
 }

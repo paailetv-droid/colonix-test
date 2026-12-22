@@ -179,7 +179,7 @@
     };
     G('uzIleri').onclick = () => {
       if (i < a.sat.length) { i++; goster(); return; }
-      d.remove(); cancelAnimationFrame(raf); hediyeVer(a); try { toastGoster('🎁 ' + hedText(a), 'emerald'); muzikMotoru.efektCal('saf'); } catch (e) { } faz('git');
+      d.remove(); cancelAnimationFrame(raf); hediyeVer(a); try { toastGoster('🎁 ' + hedText(a), 'emerald'); muzikMotoru.efektCal('saf'); } catch (e) { } try { window.hatiraVer && hatiraVer(a.id); } catch (e) { hataKaydi(e, 'uz-hatira'); } faz('git');
     };
     d.addEventListener('pointerdown', e => { if (e.target === d) { d.remove(); cancelAnimationFrame(raf); } });
     goster();

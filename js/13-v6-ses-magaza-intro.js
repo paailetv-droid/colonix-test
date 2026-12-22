@@ -175,7 +175,7 @@ function introCiz(t) {
     x.fillStyle = '#000'; x.beginPath(); x.arc(cx, py, R, 0, 6.2832); x.fill(); x.strokeStyle = '#fff8'; x.lineWidth = 2; x.stroke();
     const ra = lt * 1.6, rr = Math.max(.05, .45 - lt * .08) * W; if (lt < 5.2) emo(roket, cx + Math.cos(ra) * rr, py + Math.sin(ra) * rr * .55, 44 * Math.max(.4, 1 - lt * .1));
   } else {
-    const S = W * .13; ['KOZMOS', 'TETRİS'].forEach((w, r) => [...w].forEach((h, i) => { const k = Math.min(1, Math.max(0, lt * 2.2 - (r * 6 + i) * .18)); if (k <= 0) return; const px = cx + (i - 2.5) * (S + 6), py = cy - 40 + r * (S + 10); x.save(); x.translate(px, py); x.scale(k, k); x.fillStyle = renk[r * 6 + i]; x.beginPath(); x.roundRect(-S / 2, -S / 2, S, S, 12); x.fill(); x.fillStyle = '#fff'; x.font = `900 ${S * .6}px Inter`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(h, 0, 2); x.restore(); }));
+    const S = W * .13; ['KOZMOS', 'TETRİS'].forEach((w, r) => [...w].forEach((h, i) => { const k = Math.min(1, Math.max(0, lt * 2.2 - (r * 6 + i) * .18)); if (k <= 0) return; const px = cx + (i - 2.5) * (S + 6), py = cy - 40 + r * (S + 10); x.save(); x.translate(px, py); x.scale(k, k); x.fillStyle = renk[r * 6 + i]; x.beginPath(); x.roundRect(-S / 2, -S / 2, S, S, 12); x.fill(); x.fillStyle = '#fff'; x.font = `900 ${S * .6}px Figtree`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(h, 0, 2); x.restore(); }));
   }
   const f = lt < .7 ? 1 - lt / .7 : (sc < 4 && lt > (sc === 3 ? 5.4 : 4.4) ? (lt - (sc === 3 ? 5.4 : 4.4)) / .6 : 0); if (f > 0) { x.fillStyle = `rgba(2,1,10,${Math.min(1, f)})`; x.fillRect(0, 0, W, H); }
 }

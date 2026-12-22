@@ -214,7 +214,7 @@
 
   /* ---------- 4) Bölüm sonu: ödülü reklamla ikiye katla ---------- */
   const yb = document.querySelector('#ekranYasam button[onclick="sonrakiGezegeneIlerle()"]');
-  if (yb) { const row = yb.parentElement; row.style.flexWrap = 'wrap'; row.insertAdjacentHTML('afterbegin', '<button id="btnIki" type="button" onclick="odulIki()" class="lingo-btn lingo-altin" style="flex:1 0 100%;padding:12px;border-radius:18px;font:900 14px \'Space Grotesk\'">🎬 Ödülü reklamla 2× yap</button>'); }
+  if (yb) { const row = yb.parentElement; row.style.flexWrap = 'wrap'; row.insertAdjacentHTML('afterbegin', '<button id="btnIki" type="button" onclick="odulIki()" class="lingo-btn lingo-altin" style="flex:1 0 100%;padding:12px;border-radius:18px;font:900 14px \'Figtree\'">🎬 Ödülü reklamla 2× yap</button>'); }
   window.odulIki = function () {
     const d = D(), s = d.sira; if (!s || d.iki) return;
     reklamGoster('ÖDÜLÜ 2× YAP', () => {

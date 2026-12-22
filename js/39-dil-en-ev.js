@@ -169,8 +169,8 @@ DIL_EN.kalip.push([/^Eksik: (.+)\. Tetris'te topla$/, 'Missing: $1. Collect in T
 DIL_EN.kalip.push([/^Gerek: (\d+) sezon puanı \(sende (\d+)\)$/, 'Need: $1 season points (you have $2)']);
 DIL_EN.kalip.push([/^(\d+) altın eksik$/, '$1 gold missing']);
 Object.assign(DIL_EN.tam,{'🪨 Taş bölümü! Taşlı satırı tamamla.':'🪨 Stone level! Complete rows with stones.'});
-Object.assign(DIL_EN.tam,{'Günün ritmi':'Daily rhythm','Bu vakit tamam.':'This part is done.',"Pip'e dokun: ödül hazır.":'Tap Pip: reward ready.','Şimdi: 1 bölüm oyna.':'Now: play 1 level.','Hediye':'Gift','Bir yapı hasarlı!':'A building is damaged!','Günün ritmi tamam! Bonus verildi.':'Daily rhythm complete! Bonus paid.'});
-DIL_EN.kalip.push([/^Pip: (.+) \+(\d+) altın$/, 'Pip: $1 +$2 gold']);
+Object.assign(DIL_EN.tam,{'Günün ritmi':'Daily rhythm','Bu vakit tamam.':'This part is done.',"Pin'e dokun: ödül hazır.":'Tap Pin: reward ready.','Şimdi: 1 bölüm oyna.':'Now: play 1 level.','Hediye':'Gift','Bir yapı hasarlı!':'A building is damaged!','Günün ritmi tamam! Bonus verildi.':'Daily rhythm complete! Bonus paid.'});
+DIL_EN.kalip.push([/^Pin: (.+) \+(\d+) altın$/, 'Pin: $1 +$2 gold']);
 Object.assign(DIL_EN.tam,{'Mizah':'Humor','konuşma tarzı':'talking style','İzle':'Watch','Atla':'Skip','KOMUTAN':'COMMANDER'});
 Object.assign(DIL_EN.tam,{'Sor':'Ask'});
 Object.assign(DIL_EN.tam,{'Bir yapı hasarlı: Onar.':'A structure is damaged: Repair.','Enerji düşük: uyu ya da içecek iç.':'Low energy: sleep or drink the energy drink.','Karnın aç: bir şey ye.':'You are hungry: eat something.','Gaz azaldı: metan dalışı.':'Gas is low: go methane diving.'});
@@ -181,3 +181,5 @@ DIL_EN.kalip.push([/^(\d+) yapı hasarlı: Onar\.$/, '$1 damaged: Repair.'],[/^S
 Object.assign(DIL_EN.tam,{'Pin seni takip ediyor.':'Pin follows you.','Pin burada bekliyor.':'Pin waits here.','Peşindeyim.':'Right behind you.','Buradayım. Sor.':'I am here. Ask.','Önce şarjı bitir.':'Stop charging first.','Sinyal geldi: İletişim Paneli’ne bak.':'A signal answered: check the Comms Panel.'});
 Object.assign(DIL_EN.tam,{'Günde 1 kez, enerjiyi anında doldurur.':'Once a day, refills energy instantly.'});
 Object.assign(DIL_EN.tam, { 'Düşünceyle konuşuyor': 'Speaks by thought' });
+Object.assign(DIL_EN.tam, { 'Parmağını kaydır: yürü.': 'Slide your finger to walk.' });
+Object.assign(DIL_EN.tam, { 'Kodu arkadaşına gönder. Aynı parçalarla oynayıp seni geçmeye çalışsın.': 'Send the code to a friend. They play the same pieces and try to beat you.', "Ev, sera, türbin için. Tetris'te her element madde olur.": 'For house, greenhouse, turbine. Every element becomes material.', "Güneş paneli (sıcak su) için. Tetris'te Si, Na, Cl topla.": 'For solar panels (hot water). Collect Si, Na, Cl in the puzzle.' });

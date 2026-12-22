@@ -23,7 +23,7 @@
   function sec() { const z = ZY(), K = Object.keys(api().KIM).filter(q => api().KIM[q].tip !== 'robot'), ad = K.filter(k => !z.onc.includes(k)); return ad[Math.floor(Math.random() * ad.length)]; }
   function kontrol() {
     if (!window.__zyZorla) return; /* mekik ziyaretçileri kapalı: yerine Bölüm 30+ uzaylı ziyaretçiler (js/37zz3-uzayli.js) */
-    if (!api() || !kilitAcik('mekik')) return; const z = ZY(), d = oyunDurumu, b = (window.__kolBilgi ? window.__kolBilgi() : { yapi: 0 });
+    if (!api()) return; const z = ZY(), d = oyunDurumu, b = (window.__kolBilgi ? window.__kolBilgi() : { yapi: 0 });
     if (z.bek && z.bek.gun !== bugun()) { z.bek = null; A = null; v3Yaz(); } // ertesi güne bekleyen ziyaretçi kalmaz
     if (z.gun !== bugun()) { z.gun = bugun(); z.n = 0; }
     if (!z.bek && !A && z.n < 2) { if (z.son == null) z.son = 0; const hz = (d.bolumNo || 1) - z.son >= z.need && b.yapi >= 1; if (hz && !kolAcik()) { z.bek = { k: sec(), gun: bugun() }; v3Yaz(); try { toastGoster(t('🛸 Koloniye bir mekik indi.', '🛸 A shuttle landed at your colony.'), 'sky'); } catch (e) { hataKaydi(e, 'zy-t0'); } } }
@@ -56,7 +56,7 @@
   window.__zyBalon = () => ({ act: B.act && B.act.m, c: B.c && B.c.m, o: B.o && B.o.m, q: B.q.length, uzun: Math.max(0, ...B.q.map(q => q.m.length), B.act ? B.act.m.length : 0) });
   setInterval(() => { try { siradaki(); } catch (e) { hataKaydi(e, 'zy-balon'); } }, 300);
   function balonCiz(x, kx, ky, m, a, off) { off = off || 0;
-    x.save(); x.globalAlpha = a; x.font = '700 13px Inter,Figtree,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.save(); x.globalAlpha = a; x.font = '700 13px Figtree,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
     const sat = []; { const w = m.split(' '); let c = ''; w.forEach(q => { if (c && x.measureText(c + ' ' + q).width > 118) { sat.push(c); c = q; } else c = c ? c + ' ' + q : q; }); if (c) sat.push(c); }
     const gen = Math.max(...sat.map(q => x.measureText(q).width)) + 16, yk = sat.length * 16 + 10, bx = kx + off - gen / 2, by = ky - yk - 8;
     x.fillStyle = '#fff'; x.strokeStyle = 'rgba(15,23,42,.55)'; x.lineWidth = 1.5; x.beginPath(); x.roundRect(bx, by, gen, yk, 10); x.fill(); x.stroke();
@@ -190,7 +190,7 @@
     N.push({ y: SH.y, c: () => (ins ? window.renderHumanRocket : window.renderAlienCraft)(x, SH.x, sy, sS, ts, st) });
     if (toz > .01) N.push({ y: SH.y + 3, c: () => tozCiz(x, SH.x, SH.y + 2, sS, ts, toz) });
     if (A.ph === 'bekle' && A.soh) { const av = window.__kolAv && window.__kolAv(); if (av && Math.abs(av.x - av.tx) < 3 && Math.abs(av.y - av.ty) < 3) av.dir = 1; N.push({ y: 99999, c: () => { const sA = sc(av.y), sK = sc(ky), tt = performance.now(); const ac = B.act, son = k2 => B[k2]; const bh = ins ? 66 : 82; const goster = (kim, bx, by, sk) => { let b = ac && ac.k === kim ? ac : son(kim); if (!b) return; const al = ac && ac.k === kim ? 1 : .5; x.save(); x.translate(bx, by); x.scale(sk, sk); balonCiz(x, 0, 0, b.m, al, kim === 'o' ? -50 : 50); x.restore(); }; goster('o', av.x, av.y - 66 * sA, sA * 1.05); if (!B.yaz) goster('c', kx, ky - bh * sK, sK * 1.05); if (B.yaz && !(ac && ac.k === 'c')) { x.save(); x.translate(kx, ky - bh * sK); x.scale(sK * 1.05, sK * 1.05); balonCiz(x, 0, 0, '. . .'.slice(0, 1 + Math.floor(tt / 350) % 3 * 2), 1, 50); x.restore(); } } }); }
-    if (kisi) N.push({ y: ky, c: () => { const sk = sc(ky), boy = ins ? .65 : .8, en = ins ? 1 : .84; kisiCiz(x, k, kx, ky, sk * boy, ts, yuru, bak, en); if (A && A.ph === 'bekle' && !A.soh) { const pu = .5 + .5 * Math.sin(ts / 350), hy = (ins ? 66 : 84) * sk + 12; x.fillStyle = `rgba(45,212,191,${.8 + .2 * pu})`; x.beginPath(); x.arc(kx, ky - hy, 9, 0, 7); x.fill(); x.fillStyle = '#04201c'; x.font = '800 13px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('!', kx, ky - hy + 4.5); } } });
+    if (kisi) N.push({ y: ky, c: () => { const sk = sc(ky), boy = ins ? .65 : .8, en = ins ? 1 : .84; kisiCiz(x, k, kx, ky, sk * boy, ts, yuru, bak, en); if (A && A.ph === 'bekle' && !A.soh) { const pu = .5 + .5 * Math.sin(ts / 350), hy = (ins ? 66 : 84) * sk + 12; x.fillStyle = `rgba(45,212,191,${.8 + .2 * pu})`; x.beginPath(); x.arc(kx, ky - hy, 9, 0, 7); x.fill(); x.fillStyle = '#04201c'; x.font = '800 13px Figtree,sans-serif'; x.textAlign = 'center'; x.fillText('!', kx, ky - hy + 4.5); } } });
   };
   window.__zyDurum = () => ({ A: A && { k: A.k, ph: A.ph }, zy: ZY() });
   window.__zyTest = { spawn: (k, atla) => baslat(k || 'mira', atla), hizli: v => { hizli = !!v; }, ac, ph: () => A && A.ph };

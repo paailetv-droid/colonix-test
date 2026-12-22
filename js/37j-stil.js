@@ -31,7 +31,7 @@
     try { v3Yaz(); toastGoster(t('Pas ödülü alındı', 'Pass reward claimed'), 'amber'); } catch (e) { hataKaydi(e, 'pas-odul'); } stilAc();
   }
   window.pasAl = pasAl;
-  const odulMetin = o => o.altin ? `+${o.altin} ${t('altın', 'gold')}` : o.mekik ? t('Mekik: ', 'Shuttle: ') + t(MEKIK[o.mekik][0][0], MEKIK[o.mekik][0][1]) : t('Aylık Kozmik Kask', 'Monthly Cosmic Helmet');
+  const odulMetin = o => o.altin ? `+${o.altin} ${t('altın', 'gold')}` : o.mekik ? t('Uzaylı gemisi: ', 'Alien ship: ') + t(MEKIK[o.mekik][0][0], MEKIK[o.mekik][0][1]) : t('Aylık Kozmik Kask', 'Monthly Cosmic Helmet');
 
   /* ---- Satın alma (yalnız altın, yalnız görünüm) ---- */
   function al(tur, id) {
@@ -53,7 +53,7 @@
     kutu('stilKutu', `<div class="card" style="width:100%;max-width:360px;margin:0;max-height:86vh;overflow:auto"><div class="h2" style="margin:0 0 2px;text-align:center">${t('Stil', 'Style')}</div><div class="sub" style="text-align:center;margin-bottom:8px">${t('Yalnızca görünüm: oyun gücü satılmaz.', 'Looks only: no gameplay power is sold.')} • ${t('Altın', 'Gold')}: <b>${oyunDurumu.altin}</b></div>
       <b>${t('Kaşif Pasosu', 'Explorer Pass')}</b> <span class="sub">${p.ay} • ${p.gun.length} ${t('aktif gün', 'active days')} (${t('ücretsiz', 'free')})</span>${pas}
       <b style="display:block;margin-top:10px">${t('Koloni teması', 'Colony theme')}</b>${tem}
-      <b style="display:block;margin-top:10px">${t('Mekik kaplaması', 'Shuttle skin')}</b>${mek}
+      <b style="display:block;margin-top:10px">${t('Uzaylı gemisi rengi', 'Alien ship color')}</b>${mek}
       <b style="display:block;margin-top:10px">${t('Kasklar', 'Helmets')}</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">${kas}</div>
       <b style="display:block;margin-top:10px">${t('Ebeveyn kapısı', 'Parental gate')}</b><div class="sub">${t('Gerçek para harcamaları her zaman onay ister.', 'Real-money purchases always ask for confirmation.')} ${(v3.ebv && v3.ebv.pin) ? t('PIN açık.', 'PIN is on.') : t('İstersen 4 haneli PIN koy.', 'You can set a 4-digit PIN.')}</div><div style="display:flex;gap:6px;margin-top:4px"><input id="ebvPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" style="flex:1;min-width:0;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:#fff"><button class="btn" onclick="ebvKur()">${(v3.ebv && v3.ebv.pin) ? t('Kaldır', 'Remove') : t('Kur', 'Set')}</button></div>
       <button class="btn" style="width:100%;margin-top:10px" onclick="document.getElementById('stilKutu').remove()">${t('Kapat', 'Close')}</button></div>`);

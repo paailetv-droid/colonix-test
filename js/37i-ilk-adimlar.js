@@ -1,6 +1,6 @@
 /* ColoniX — İlk Adımlar: yeni oyuncuyu sırayla tanıştıran 4 adımlık rehber (hepsi birden açılıp bunaltmasın).
-   Adımlar (açıldıkça listelenir, takvim js/00 ZORLUK.kilit): ilk yapı (5) → Günün Meydan Okuması (6) → Bugünün Sırrı (7) → Telsizle tanışma (8).
-   Her adımın küçük altın ödülü var; 4'ü bitince "Kaşif" rozeti + 150 altın. Telsiz, 8. bölümü bitirince açılır.
+   Adımlar (açıldıkça listelenir, takvim js/00 ZORLUK.kilit): ilk yapı (5) → Günün Meydan Okuması (6) → Bugünün Sırrı (7) → İletişim Paneli'nde ilk konuşma.
+   Her adımın küçük altın ödülü var; 4'ü bitince "Kaşif" rozeti + 150 altın.
    Ana hikâye: 12 Kapı parçası (js/37g) — Telsiz karakterleri, Vael/Arşiv ve günlük sır aynı hikâyeyi besler.
    Durum: v3.ia = { a:[0/1×4], bitti }. Test: __iaTest. */
 (function () {
@@ -9,12 +9,12 @@
   const IA = () => { const a = (v3.ia = v3.ia || {}); a.a = a.a || [0, 0, 0, 0]; return a; };
   const bilgi = () => { try { return window.__kolBilgi(); } catch (e) { return { yapi: 0 }; } };
   const ODUL = [30, 30, 40, 50], BITIS = 150;
-  const AC = ['koloni', 'gunluk', 'sir', 'mekik']; // adımın açıldığı özellik (js/00 ZORLUK.kilit): adım yalnız açılınca listelenir
+  const AC = ['koloni', 'gunluk', 'sir', 'iletisim']; // adımın açıldığı özellik (js/00 ZORLUK.kilit): adım yalnız açılınca listelenir
   const durum = () => {
-    let bag = 0; try { const c = __tls.S().c; bag = Object.keys(c).reduce((a, k) => a + (c[k].bag || 0), 0); } catch (e) { /* telsiz henüz yok */ }
-    return [bilgi().yapi >= 1, !!(v3.gk && v3.gk.tum >= 1), !!(v3.sir && v3.sir.defter && v3.sir.defter.length), bag >= 1];
+    let bag = 0; try { const c = __tls.S().c; bag = Object.keys(c).reduce((a, k) => a + (c[k].bag || 0), 0); } catch (e) { /* eski kayıt yok */ }
+    return [bilgi().yapi >= 1, !!(v3.gk && v3.gk.tum >= 1), !!(v3.sir && v3.sir.defter && v3.sir.defter.length), bag >= 1 || !!(v3.hk && v3.hk.i >= 2)]; // hk.i ≥ 2: çağrı yapıldı ve ilk cevap yazıldı
   };
-  const ADIM = [['İlk yapını kur', 'Build your first structure', 'Arazideki + işaretine dokun.', 'Tap a + on the terrain.'], ['Günün Meydan Okuması', 'Daily Challenge', 'Ana ekrandaki karta dokun.', 'Tap the card on the home screen.'], ['Bugünün sırrını bul', "Find today's secret", 'Arazide parlayan nesneye dokun.', 'Tap the glowing object on the terrain.'], ['Bir kişiyle tanış', 'Meet someone', 'İletişim Paneli’ni aç, cevap yaz.', 'Open the Comms Panel and reply.']];
+  const ADIM = [['İlk yapını kur', 'Build your first structure', 'Arazideki + işaretine dokun.', 'Tap a + on the terrain.'], ['Günün Meydan Okuması', 'Daily Challenge', 'Ana ekrandaki karta dokun.', 'Tap the card on the home screen.'], ['Bugünün sırrını bul', "Find today's secret", 'Arazide parlayan nesneye dokun.', 'Tap the glowing object on the terrain.'], ['Uzak koloniyle konuş', 'Talk to a distant colony', 'Öncü-1’e gir: İletişim Paneli.', 'Board Pioneer-1: Comms Panel.']];
   function guncelle() {
     const a = IA(), d = durum(); let yeni = [];
     d.forEach((v, i) => { if (v && kilitAcik(AC[i]) && !a.a[i]) { a.a[i] = 1; oyunDurumu.altin += ODUL[i]; yeni.push(i); } });
