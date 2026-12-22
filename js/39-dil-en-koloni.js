@@ -1,6 +1,6 @@
 /* ColoniX — İngilizce sözlük 4: koloni dünyası (yapılar, keşif, Vael hikâyesi, karakter replikleri, eşya notları, gece gökyüzü). */
 Object.assign(DIL_EN.tam, {
-  'Sefer': 'Expedition', 'Olay': 'Event', 'Köşe': 'Corner', 'Dükkân': 'Shop', 'Gökyüzü': 'Sky', 'Not': 'Note', '🧭 Keşif seferleri': '🧭 Expeditions', '🎁 Olay': '🎁 Event', '🛒 Malzeme dükkânı': '🛒 Material shop', '🕊 Sessiz köşe': '🕊 Quiet corner',
+  'Sefer': 'Expedition', 'Köşe': 'Corner', 'Dükkân': 'Shop', 'Gökyüzü': 'Sky', 'Not': 'Note', '🧭 Keşif seferleri': '🧭 Expeditions', '🕊 Sessiz köşe': '🕊 Quiet corner',
   'Ne kuralım?': 'What shall we build?', 'Kapat': 'Close', '🏠 Eve gir': '🏠 Enter house', 'Boş arsaya dokun: yapı kur.': 'Tap an empty plot: build.', 'Tüm arsalar dolu.': 'All plots are full.', ' Yapıya dokun: yükselt.': ' Tap a structure: upgrade.',
   'Bu arsaya bir yapı seç. Karakterin gidip kurar. Elinde: ': 'Pick a structure for this plot. Your character will go and build it. You have: ',
   'Arazideki ➕ işaretine dokun, bir yapı seç; karakterin gidip kurar. Ekrana dokunarak yürüyebilirsin.': 'Tap a ➕ on the land, pick a structure; your character will go and build it. Tap the screen to walk.',
@@ -36,8 +36,8 @@ Object.assign(DIL_EN.tam, {
   "Vael kolonin kenarında duruyor. Binalarının sayısını saymış gibi bir hareketle başını sallıyor: 'Ritim doğru. Devam.'": "Vael stands at the edge of the colony. They nod as if they had counted your buildings: 'The rhythm is right. Continue.'",
   'Devam edeceğiz.': 'We will continue.', "'Kurmanın. Her yapı bir vuruş.'": "'Of building. Every structure is a beat.'",
   'Bu yapı en üst seviyede': 'This structure is at max level', 'Önce yapıyı onar': 'Repair the structure first', 'İki inşaat ekibi de meşgul. Birini hızlandır ya da bekle.': 'Both construction crews are busy. Speed one up or wait.',
-  'Yakıt yok: bir bölüm bitir (+1 yakıt)': 'No fuel: finish a level (+1 fuel)', 'Eşya:': 'Item:', 'Göktaşı düştü': 'A meteorite fell', 'Dün gece vadiye bir göktaşı düştü. İçi metal ve kristal dolu.': 'A meteorite fell into the valley last night. It is full of metal and crystal.',
-  '119 saniyelik düzenli bir sinyal yakalandı. Ekip dinlemeye hazır.': 'A regular 119-second signal was detected. The crew is ready to listen.', 'Gezgin tüccar': 'Wandering merchant', '60 altına al': 'Buy for 60 gold', 'Sinyal çözüldü: +1 sefer yakıtı': 'Signal decoded: +1 expedition fuel',
+  'Yakıt yok: bir bölüm bitir (+1 yakıt)': 'No fuel: finish a level (+1 fuel)', 'Eşya:': 'Item:', 'Dün gece vadiye bir göktaşı düştü. İçi metal ve kristal dolu.': 'A meteorite fell into the valley last night. It is full of metal and crystal.',
+  'Gezgin tüccar': 'Wandering merchant', 
   'Vael güveni tam: +150 altın': 'Full trust from Vael: +150 gold', 'Keşif ekibi döndü: koloniden teslim al': 'Expedition team returned: collect from the colony',
   'Yapı tamam. Düzen kuruluyor.': 'Structure done. Order is being set.', 'Bir yapı daha. Koloni sağlam duruyor.': 'One more structure. The colony stands strong.', 'Güçlendirme tamam. Kayıpsız ilerliyoruz.': 'Upgrade done. We advance without losses.',
   'Daha sağlam. Daha uzun dayanır.': 'Sturdier. It will last longer.', 'Onarıldı. Dikkat dağılmasın.': 'Repaired. Stay focused.', 'Rapor ver: sistem sağlam mı?': 'Report: is the system sound?', 'Koloni hazır. Emrinizdeyim.': 'Colony ready. At your command.',

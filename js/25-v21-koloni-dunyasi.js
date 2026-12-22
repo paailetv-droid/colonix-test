@@ -1008,7 +1008,7 @@
   function plotIcerik() {
     if (!plotModal) return ''; const st = S(), gez = GZ(st.cur);
     if (plotModal.tip === 'bos') { if (gez.plots[plotModal.i]) { plotModal = null; return ''; } return `<div class="h2" style="margin:0 0 2px">Ne kuralım?</div>${ekipBanner()}<div class="sub" style="margin-bottom:8px">Bu arsaya bir yapı seç. Karakterin gidip kurar.</div><div id="plotMsj" class="sub" style="color:#fca5a5;min-height:0"></div>` + SIRA.filter(t => KA('yapi_' + t) && !turDolu(t) && (!slotMu() || SLOT_T[plotModal.i] === t)).map(t => yapiKarti(t, plotModal.i)).join('') + (slotMu() ? [] : SIRA.filter(t => !KA('yapi_' + t))).map(t => `<div class="card" data-noemoji="1" style="opacity:.55;margin:4px 0;display:flex;align-items:center;gap:8px">${window.svgIk ? svgIk('lock', 18) : ''}<span><b>${YAPI[t].ad}</b> <span class="sub">• Bölüm ${ZORLUK.kilit['yapi_' + t]} bitince açılır</span></span></div>`).join('') + `<button class="btn-sec" style="width:100%;height:42px" onclick="kolModalKapat()">Kapat</button>`; }
-    if (plotModal.tip === 'kart') { const K = { sefer: ['🧭 Keşif seferleri', seferHtml], olay: ['🎁 Olay', olayHtml], dukkan: ['🛒 Malzeme dükkânı', dukkan], eylem: ['🕊 Sessiz köşe', eylemHtml] }[plotModal.f]; if (!K) { plotModal = null; return ''; } return `<div class="h2" style="margin:0 0 8px">${K[0]}</div>${K[1]()}<button class="btn-sec" style="width:100%;height:42px;margin-top:10px" onclick="kolModalKapat()">Kapat</button>`; }
+    if (plotModal.tip === 'kart') { const K = { sefer: ['🧭 Keşif seferleri', seferHtml], eylem: ['🕊 Sessiz köşe', eylemHtml] }[plotModal.f]; if (!K) { plotModal = null; return ''; } return `<div class="h2" style="margin:0 0 8px">${K[0]}</div>${K[1]()}<button class="btn-sec" style="width:100%;height:42px;margin-top:10px" onclick="kolModalKapat()">Kapat</button>`; }
     const p = gez.plots[plotModal.i]; if (!p || (!p.born && !p.bitis)) { plotModal = null; return ''; }
     return `<div class="h2" style="margin:0 0 6px">${YAPI[p.t].ad}${p.born ? '' : ' (inşaat)'}</div>${ekipBanner()}${yapiSatirHtml(plotModal.i)}${p.t === 'ev' && p.born ? `<button class="btn-pri" style="width:100%;height:44px;margin-bottom:8px" onclick="evGir(${plotModal.i})">🏠 Eve gir</button>` : ''}${p.t === 'sera' && p.born ? `<button class="btn-pri" style="width:100%;height:44px;margin-bottom:8px" onclick="seraGir(${plotModal.i})">Sera içine gir</button>` : ''}${yapiAdim(p)}<button class="btn-sec" style="width:100%;height:42px" onclick="kolModalKapat()">Kapat</button>`;
   }
@@ -1036,9 +1036,9 @@
   function kisayolHtml() { // alt çubukta olmayanlar: sahnedeki nesnelere kısa yol
     return `<div class="sub" style="margin:10px 0 4px">Kısa yollar</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"><button class="btn-sec" style="height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px" onclick="kolCekmeceKapat();teleskopKisayol()">${window.svgIk ? svgIk('star', 18) : ''}Teleskop</button><button class="btn-sec" style="height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px" onclick="kolCekmeceKapat();tabelaAc()">${window.svgIk ? svgIk('sign', 18) : ''}Tabela</button></div>`;
   }
-  function barHtml() { // alt çubuk: Sefer, Olay, Dükkân, Hatıralar, Kayıt (Teleskop ve Tabela sahnedeki nesnelerinden açılır)
-    const sef = seferHtml(), olay = olayHtml(), ik = n => window.svgIk ? svgIk(n, 18) : '';
-    const T = [['compass', 'Sefer', "kartAc('sefer')", /Sefer döndü/.test(sef)], ...(olay ? [['gift', 'Olay', "kartAc('olay')", true]] : []), ['heart', 'Hatıralar', 'hatiraAc()', !!(window.hatiraYeni && window.hatiraYeni())], ['scroll', 'Kayıt', 'kayitAc()', hasarlar().length > 0]];
+  function barHtml() { // alt çubuk: Sefer, Hatıralar, Kayıt (Teleskop ve Tabela sahnedeki nesnelerinden açılır)
+    const sef = seferHtml(), ik = n => window.svgIk ? svgIk(n, 18) : '';
+    const T = [['compass', 'Sefer', "kartAc('sefer')", /Sefer döndü/.test(sef)], ['heart', 'Hatıralar', 'hatiraAc()', !!(window.hatiraYeni && window.hatiraYeni())], ['scroll', 'Kayıt', 'kayitAc()', hasarlar().length > 0]];
     return T.map(([i, ad, fn, nk]) => `<button type="button" data-noemoji="1" onclick="${fn}">${ik(i)}<span style="max-width:100%;overflow:hidden;text-overflow:ellipsis">${ad}</span>${nk ? '<i></i>' : ''}</button>`).join('');
   }
   window.kolCekmeceAc = () => { const c = G('kolCek'); if (c) { c.classList.add('ac'); yenile(); } };
@@ -1095,22 +1095,7 @@
     yenile();
   };
 
-  /* --- günlük olay --- */
   const gunNo = () => Math.floor(Date.now() / 864e5);
-  function olayHtml() {
-    const st = S(); if (!st.olay || st.olay.g !== gunNo()) st.olay = { g: gunNo(), al: 0 };
-    const t = gunNo() % 2, kt = Object.keys(KAT)[gunNo() % Object.keys(KAT).length];
-    const A = [{ ad: 'Göktaşı düştü', m: 'Dün gece vadiye bir göktaşı düştü. İçinde altın var.', b: 'Topla' }, { ad: 'Uzak sinyal', m: '119 saniyelik düzenli bir sinyal yakalandı. Ekip dinlemeye hazır.', b: 'Dinle' }, { ad: 'Gezgin tüccar', m: `Bir tüccar indirimli ${KAT[kt].ad.toLowerCase()} sunuyor: 12 birim yalnızca 60 altın.`, b: '60 altına al' }][t];
-    if (st.olay.al) return `<div class="card" style="margin-top:6px;opacity:.75"><b>Günün olayı alındı</b><div class="sub">Yarın yeni bir olay olacak.</div></div>`;
-    return `<div class="card" style="margin-top:6px;border-color:#38bdf8"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0"><b>${A.ad}</b><div class="sub">${A.m}</div></div><button class="btn-pri" onclick="kolonOlay()">${A.b}</button></div></div>`;
-  }
-  window.kolonOlay = function () {
-    const st = S(); if (!st.olay || st.olay.al) return; const t = gunNo() % 2, kt = Object.keys(KAT)[gunNo() % Object.keys(KAT).length];
-    if (t === 0) { st.depo.su += 15; st.depo.kristal += 8; toastGoster('+23 altın', 'emerald'); }
-    else if (t === 1) { const sf = SEF(); sf.yakit = Math.min(3, sf.yakit + 1); const p = parcaVer(); toastGoster('Sinyal çözüldü: +1 sefer yakıtı', 'emerald'); if (p >= 0) { st.olay.al = 1; v3Yaz(); yenile(); hikayeModal(p, true); return; } }
-    else { if (oyunDurumu.altin < 60) return toastGoster(`${60 - oyunDurumu.altin} altın eksik`, 'amber'); oyunDurumu.altin -= 60; st.depo[kt] += 12; toastGoster(`+12 ${KAT[kt].ad}`, 'emerald'); altinYaz(); }
-    st.olay.al = 1; v3Yaz(); yenile();
-  };
 
   /* --- Vael: ziyaretçi ve diyalog --- */
   let zvT = 0, zvX = 0;
