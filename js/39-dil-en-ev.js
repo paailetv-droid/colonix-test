@@ -171,3 +171,4 @@ DIL_EN.kalip.push([/^(\d+) altın eksik$/, '$1 gold missing']);
 Object.assign(DIL_EN.tam,{'🪨 Taş bölümü! Taşlı satırı tamamla.':'🪨 Stone level! Complete rows with stones.'});
 Object.assign(DIL_EN.tam,{'Günün ritmi':'Daily rhythm','Bu vakit tamam.':'This part is done.',"Pip'e dokun: ödül hazır.":'Tap Pip: reward ready.','Şimdi: 1 bölüm oyna.':'Now: play 1 level.','Hediye':'Gift','Bir yapı hasarlı!':'A building is damaged!','Günün ritmi tamam! Bonus verildi.':'Daily rhythm complete! Bonus paid.'});
 DIL_EN.kalip.push([/^Pip: (.+) \+(\d+) altın$/, 'Pip: $1 +$2 gold']);
+Object.assign(DIL_EN.tam,{'Mizah':'Humor','konuşma tarzı':'talking style','İzle':'Watch','Atla':'Skip','KOMUTAN':'COMMANDER'});

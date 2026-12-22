@@ -162,7 +162,7 @@
         const h = HK(), c = bek();
         setTimeout(() => { try {
           if (!kolAcikMi() || document.getElementById('hkKart') || document.getElementById('tlsEkran')) return;
-          if (!h.giris && Z() < 5 && !c) { h.giris = 1; v3Yaz(); kart(t('Yalnız kaldık', 'Stranded alone'), t('Uzayda yalnızız. 5. bölümde telsizden yardım çağır.', 'We are alone in space. At level 5, call for help on the radio.'), t('Tamam', 'OK')); return; }
+          if (!h.giris && Z() < 5 && !c) { h.giris = 1; v3Yaz(); if (window.pinGiris && (!navigator.webdriver || window.__pinSinemaZorla)) { pinGiris(); return; } if (window.pinGiris) return; kart(t('Yalnız kaldık', 'Stranded alone'), t('Uzayda yalnızız. 5. bölümde telsizden yardım çağır.', 'We are alone in space. At level 5, call for help on the radio.'), t('Tamam', 'OK')); return; }
           if (c && h.bild !== c.id) { h.bild = c.id; v3Yaz(); kart(c.cagri ? t('Çağrı vakti', 'Time to call') : t('Telsizde mesaj var', 'Radio message'), c.cagri ? t('Öncü-1’e gir, telsizden yardım çağır.', 'Board Pioneer-1 and call for help.') : t('Biri cevap verdi. Öncü-1’e gir, oku.', 'Someone replied. Board Pioneer-1 and read it.'), t('Öncü-1’e git', 'Go to Pioneer-1'), () => { if (window.rkGir) rkGir(); }); }
         } catch (e) { hataKaydi(e, 'hk-kart2'); } }, 1500);
       } catch (e) { hataKaydi(e, 'hk-bildir'); }
