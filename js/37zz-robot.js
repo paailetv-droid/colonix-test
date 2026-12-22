@@ -40,14 +40,25 @@
     const g = x.createLinearGradient(A1, 0, B1, 0); g.addColorStop(0, '#6b7686'); g.addColorStop(.5, '#9aa5b8'); g.addColorStop(1, '#4a5465');
     poly(A1, B1, V0, V1, g, 'rgba(10,14,22,.8)');                                           // dış çerçeve
     const rg = x.createLinearGradient(A1, 0, B1, 0); rg.addColorStop(0, '#2f4a58'); rg.addColorStop(1, '#4d6e7c');
-    poly(A1 + 2.5, B1 - 2.5, V0 + .025, V1 - .025, rg, 'rgba(0,0,0,.6)');                   // içe gömük yuva
-    poly(A1 + 2.5, B1 - 2.5, V1 - .075, V1 - .025, '#7b879a', 'rgba(0,0,0,.5)');             // şarj rafı
+    // GERÇEK DERİNLİK: yuva duvara gömülü; arka panel içeri kaçar, üst/yan/alt iç yüzler görünür
+    const xa = A1 + 2.5, xb = B1 - 2.5, va = V0 + .025, vb2 = V1 - .025, d = 5, q = (x0, v0, x1, v1) => [x0, Y(x0, v0), x1, Y(x1, v1)];
+    const face = (pts, col) => { x.beginPath(); pts.forEach((q2, i) => i ? x.lineTo(q2[0], q2[1]) : x.moveTo(q2[0], q2[1])); x.closePath(); x.fillStyle = col; x.fill(); };
+    poly(xa - d, xb - d, va + .02, vb2 - .02, rg, 'rgba(0,0,0,.7)');                                                  // arka panel (içeride)
+    face([[xa, Y(xa, va)], [xb, Y(xb, va)], [xb - d, Y(xb - d, va + .02)], [xa - d, Y(xa - d, va + .02)]], '#1b2631');       // üst iç yüz (gölgede)
+    face([[xa, Y(xa, vb2)], [xb, Y(xb, vb2)], [xb - d, Y(xb - d, vb2 - .02)], [xa - d, Y(xa - d, vb2 - .02)]], '#8795aa');   // alt iç yüz (zemin)
+    face([[xb, Y(xb, va)], [xb, Y(xb, vb2)], [xb - d, Y(xb - d, vb2 - .02)], [xb - d, Y(xb - d, va + .02)]], '#2a3846');     // arka-uç iç yan yüz
+    face([[xa, Y(xa, va)], [xa, Y(xa, vb2)], [xa - d, Y(xa - d, vb2 - .02)], [xa - d, Y(xa - d, va + .02)]], '#3c4d5f');     // ön-uç iç yan yüz
+    x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = .8; x.beginPath(); x.moveTo(xa, Y(xa, va)); x.lineTo(xa - d, Y(xa - d, va + .02)); x.moveTo(xb, Y(xb, va)); x.lineTo(xb - d, Y(xb - d, va + .02)); x.moveTo(xa, Y(xa, vb2)); x.lineTo(xa - d, Y(xa - d, vb2 - .02)); x.moveTo(xb, Y(xb, vb2)); x.lineTo(xb - d, Y(xb - d, vb2 - .02)); x.stroke();
+    poly(xa, xb, V1 - .075, vb2, '#a3afc2', 'rgba(0,0,0,.5)');                                                         // şarj rafı (ön dudak)
     const led = r.sarj ? (Math.sin(ts / 220) > 0 ? '#34d399' : '#065f46') : pil < 20 ? '#f87171' : '#fbbf24'; x.fillStyle = led; x.shadowColor = led; x.shadowBlur = 6;
     [11, 20, 29].forEach(xd => { x.beginPath(); x.arc(xd, Y(xd, V0 + .012), 1.6, 0, 7); x.fill(); }); x.shadowBlur = 0;
     if (r.sarj) {
-      const xd = 20.5, vb = V1 - .075, yb = Y(xd, vb), sl = (.5 - 4.25 * vb), kx = .85, ky = 1.6;
-      const gl = x.createRadialGradient(xd, yb - 30, 3, xd, yb - 30, 40); gl.addColorStop(0, 'rgba(110,255,200,.55)'); gl.addColorStop(1, 'rgba(52,211,153,0)'); x.fillStyle = gl; x.fillRect(xd - 40, yb - 75, 80, 90);
-      x.save(); x.transform(kx, kx * sl, 0, ky, xd, yb); pinCiz(x, 0, 0, 1, ts, { ac: 0, yon: 1, led: .85 + .15 * Math.sin(ts / 300) }); x.restore();   // Pin duvar düzlemine oturur
+      const xd = 23, vb = V1 - .075, yb = Y(xd, vb), sl = (.5 - 4.25 * vb), kx = .85, ky = 1.6;
+      const gl = x.createRadialGradient(xd, yb - 30, 3, xd, yb - 30, 40); gl.addColorStop(0, 'rgba(110,255,200,.28)'); gl.addColorStop(1, 'rgba(52,211,153,0)'); x.fillStyle = gl; x.fillRect(xd - 40, yb - 75, 80, 90);
+      x.save(); x.transform(kx, kx * sl, 0, ky, xd - 2, yb); x.translate(0, 0);                                                     // Pin kalınlığı: arkadan öne katmanlar (derinlik)
+      x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(0, 0, 18, 4, 0, 0, 7); x.fill();
+      for (let k = 5; k >= 1; k--) { x.save(); x.translate(-k * 1.1, 0); x.globalAlpha = .9; pinCiz(x, 0, 0, 1, ts, { ac: 0, yon: 1, led: 0 }); x.fillStyle = 'rgba(8,12,20,.38)'; x.restore(); }
+      x.globalAlpha = 1; pinCiz(x, 0, 0, 1, ts, { ac: 0, yon: 1, led: .85 + .15 * Math.sin(ts / 300) }); x.restore();
       x.strokeStyle = '#0b1018'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(xd, Y(xd, V0 + .025)); x.lineTo(xd, yb - 41 * ky + 2); x.stroke();
       x.font = '800 12px Inter,sans-serif'; x.textAlign = 'center'; x.fillStyle = '#34d399'; x.fillText('⚡', B1 + 4, Y(B1, V0) + 8 + Math.sin(ts / 200) * 2);
     }
