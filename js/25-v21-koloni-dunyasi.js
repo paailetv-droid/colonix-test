@@ -611,7 +611,7 @@
     const tap = e => {
       const r = cv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * VW, vy = (e.clientY - r.top) / r.height * VHD - OY, wx = vx + cam;
       if (view !== S().cur) return; const gez = GZ(view); if (eylem) window.kolEylemKapat(); av.gir = false;
-      if ((window.rbTikla && window.rbTikla(wx, vy)) || anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy)) || tabelaTikla(wx, vy, e)) return;
+      if (tabelaTikla(wx, vy, e) || (window.rbTikla && window.rbTikla(wx, vy)) || anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy))) return;
       if (Math.abs(wx - GOL.x) < GOL.rx * 1.25 && Math.abs(vy - GOL.y) < GOL.ry * 1.45) { const q = golIt(cl(wx, 24, WW - 24), cl(vy, YT, YB), 1.04); av.tx = q.x; av.ty = q.y; av.hedefPlot = -1; av.ins = 0; window.kolEylemGoster(GOL.x - 70, GOL.y - 20, [[(() => { const g = window.gazDurum ? gazDurum() : null; return g && g.seviye !== 'normal' ? t(`Metan Dalışı • %${g.pct} → %100`, `Methane Dive • ${g.pct}% → 100%`) : t('Metan Dalışı', 'Methane Dive'); })(), () => (window.suAltiAc ? window.suAltiAc() : window.arsGolTikla())]]); return; } // su birikintisi: kıyıya yürü, üstünde seçenek
       if (Math.abs(wx - TEL.x) < 30 && vy > TEL.y - 85 * sc(TEL.y) && vy < TEL.y + 12) { if (telYakin) { teleskopKisayol(); return; } av.tx = TEL.x - 34; av.ty = TEL.y; av.hedefPlot = -1; av.ins = 0; return; } // teleskoba yürü
       if (vy < 130 && geceMi() && yapiSay() >= 3) { gokAc(); return; }
@@ -1552,7 +1552,7 @@
   const tbEvX = () => { try { const g = GZ(S().cur), i = g.plots.findIndex(q => q && q.t === 'ev' && q.born); return i >= 0 ? POS[i].x : null; } catch (e) { return null; } };
   const tbEngel = (c, hx) => (hx != null && Math.abs(c - (hx + 138)) < 115) || POS.some(p => Math.abs(p.x - c) < 90) || Math.abs(c - GOL.x) < GOL.rx + 40 || Math.abs(c - TEL.x) < 60;
   const tbP = tb => { let px = tb && tb.x != null ? tb.x : TBX0; const py = tb && tb.y != null ? tb.y : TBY0;
-    if (!(tbDrag && tbDrag.moved)) { const hx = tbEvX(); if (tbEngel(px, hx)) { let en = null; for (let c = 60; c <= WW - 60; c += 10) if (!tbEngel(c, hx) && (en === null || Math.abs(c - px) < Math.abs(en - px))) en = c; if (en !== null) px = en; } }
+    /* Oyuncu tabelayı istediği yere koyar: otomatik kaydırma yok */
     return { x: px, y: py }; };
   function tabelaCiz(x, tb, ts, gece) {
     const pop = cl((performance.now() - tbAnim) / 700), e = pop < 1 ? 1 + 2.2 * Math.pow(pop - 1, 3) + 1.5 * Math.pow(pop - 1, 2) : 1, P = tbP(tb), s = sc(P.y) * 1.05 * e * (tbDrag && tbDrag.moved ? 1.08 : 1);
