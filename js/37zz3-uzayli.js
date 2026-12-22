@@ -12,22 +12,22 @@
   const ez = u => 1 - Math.pow(1 - Math.min(1, Math.max(0, u)), 3);
   /* ---------- Uzaylılar ---------- */
   const LIST = [
-    { id: 'pumbu', tel: ['mira', "Pümbü mü? Bizim vadiye de kulaklı bir ışık uğradı. Dost canlısı, korkma.", "Pümbü? A big-eared light visited our valley too. Friendly, do not worry."], b: 30, ad: 'Pümbü', gl: '◔ ⌇ ⟟',
+    { id: 'pumbu', b: 30, ad: 'Pümbü', gl: '◔ ⌇ ⟟',
       sat: [['Işığını uzaktan gördük.', 'We saw your light from afar.'], ['Kulaklarım titredi. Burası canlı.', 'My ears trembled. This place is alive.'], ['Al: bizim kökten bir armağan.', 'Take this gift from our roots.']],
       hed: [['altin', 100], ['H', 4], ['O', 4], ['C', 4]] },
-    { id: 'zirik', tel: ['tano', "Zırık: “bir kapı, bir ışık, bir sen.” Kapı sinyalimizin sayımıyla aynı. Bip.", "Zırık: “one gate, one light, one you.” It matches the gate signal count. Beep."], b: 35, ad: 'Zırık', gl: '⍜ ⌁ ⟁',
+    { id: 'zirik', b: 35, ad: 'Zırık', gl: '⍜ ⌁ ⟁',
       sat: [['Sayıyorum: bir kapı, bir ışık, bir sen.', 'I count: one gate, one light, one you.'], ['Kapı beni korkutuyor, seni değil.', 'The gate scares me, not you.'], ['Bunu sakla. Gerekecek.', 'Keep this. You will need it.']],
       hed: [['altin', 60], ['N', 6], ['P', 6], ['K', 6]] },
-    { id: 'mograt', tel: ['bora', "Mograt takas istemez, dostluk ister. Ona pırıltı satmaya kalkma, evlat.", "Mograt wants friendship, not trade. Do not try to sell him sparkle."], b: 40, ad: 'Mograt', gl: '⌬ ⍟ ⌇',
+    { id: 'mograt', b: 40, ad: 'Mograt', gl: '⌬ ⍟ ⌇',
       sat: [['Pırıltı seviyorum. Sende çok var.', 'I love sparkle. You have plenty.'], ['Takas istemem. Dostluk yeter.', 'No trade. Friendship is enough.'], ['Cebimden bir şey düştü: senin olsun.', 'Something fell from my pocket: it is yours.']],
       hed: [['altin', 80], ['Na', 8], ['Cl', 8]] },
-    { id: 'selu', tel: ['yuna', "Selü suyun şarkısını duymuş. Seranı iyi sula: bitkiler de dinler.", "Selü heard the water sing. Water your greenhouse well: plants listen too."], b: 45, ad: 'Selü', gl: '≈ ◌ ≈',
+    { id: 'selu', b: 45, ad: 'Selü', gl: '≈ ◌ ≈',
       sat: [['Sudan geldim. Buranın suyu şarkı söylüyor.', 'I came from water. Your water sings.'], ['Dinlersen kalbin yavaşlar.', 'Listen, and your heart slows.'], ['Sana dinlenme bırakıyorum.', 'I leave you rest.']],
       hed: [['altin', 80], ['enerji', 100], ['tokluk', 100]] },
-    { id: 'brogo', tel: ['sefa', "Yürüyen dağ mı? Unutmayan dost en iyisidir. Yakıtı iyi kullan.", "A walking mountain? A friend who never forgets is the best. Use that fuel well."], b: 50, ad: 'Brogo', gl: '▤ ▥ ▤',
+    { id: 'brogo', b: 50, ad: 'Brogo', gl: '▤ ▥ ▤',
       sat: [['Ben yürüyen dağım. Yavaşım, unutmam.', 'I am a walking mountain. Slow, but I never forget.'], ['Sen çabuksun. Birlikte iyi oluruz.', 'You are quick. We make a good pair.'], ['Bu taş yolda sana yakıt olsun.', 'May this stone fuel your road.']],
       hed: [['altin', 100], ['yakit', 20]] },
-    { id: 'ahsa', tel: ['leyla', "Ahşa kapının öbür yanını görmüş. Sinyalin yönü aynı: doğru söylüyor.", "Ahşa saw the other side of the gate. The signal points the same way: she is right."], b: 55, ad: 'Ahşa', gl: '✦ ᛟ ✦',
+    { id: 'ahsa', b: 55, ad: 'Ahşa', gl: '✦ ᛟ ✦',
       sat: [['Çok eski bir ışığın kızıyım.', 'I am the daughter of a very old light.'], ['Kapının öbür yanını gördüm.', 'I have seen the other side of the gate.'], ['Senin için son bir armağan.', 'One last gift for you.']],
       hed: [['altin', 500], ['H', 10], ['C', 10], ['O', 10], ['N', 10]] }
   ];
@@ -159,7 +159,7 @@
       else if (k === 'yakit') { try { window.hkYakitEkle ? hkYakitEkle(n) : (oyunDurumu.altin += n * 5); } catch (e) { } }
       else { try { const e = __evIc.E(); e.dolap[k] = Math.min(30, (e.dolap[k] || 0) + n); } catch (e) { } }
     });
-    v3Yaz(); try { window.hkLogEkle && a.tel && hkLogEkle(a.tel[0], a.tel[1], a.tel[2]); } catch (e) { }
+    v3Yaz(); try { window.hkLogEkle && hkLogEkle('sis', `Uzaylı ${a.ad} geldi, hediye bıraktı.`, `Alien ${a.ad} visited and left a gift.`); } catch (e) { }
   }
   function sohbet() {
     const a = BY[A.id], d = document.createElement('div'); d.id = 'uzSohbet'; let i = 0;
