@@ -179,6 +179,17 @@
     G('pmSarj').onclick = () => { k(); R().sarj ? pinSarjBit() : pinSarj(); };
     G('pmTak').onclick = () => { k(); pinTakip(); };
   };
+  /* ---------- Altın her yerde görünür: kendi altın göstergesi olmayan ekranlarda köşede küçük çip ---------- */
+  (function altinCip() {
+    const gor = id => { const e = G(id); if (!e || !e.getClientRects().length) return false; const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && +cs.opacity > .05; };
+    const c = document.createElement('div'); c.id = 'altinCip'; c.setAttribute('aria-label', 'Altın'); c.style.cssText = 'position:fixed;top:6px;right:8px;z-index:99930;display:none;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:13px;background:rgba(10,10,40,.9);border:1.5px solid rgba(251,191,36,.7);color:#fde68a;font:800 13px Figtree,system-ui;pointer-events:none'; c.innerHTML = '<span style="color:#fbbf24">◎</span><b></b>'; document.body.appendChild(c);
+    let son = -1;
+    setInterval(() => { try {
+      const kol = G('kolEkran') && G('kolEkran').style.display !== 'none', ev = gor('evIc'), kendi = gor('hudAltin') || gor('mAltin') || (kol && !ev) || ev;
+      const goster = !kendi && !(window.oyunDurumu && oyunDurumu.aktifEkran === 'splash'); c.style.display = goster ? 'flex' : 'none';
+      if (goster && oyunDurumu.altin !== son) { son = oyunDurumu.altin; c.querySelector('b').textContent = oyunDurumu.altin | 0; }
+    } catch (e) { } }, 400);
+  })();
   window.rbCiz = ciz;
 
   /* ---------- Pin bildirimleri: görev hatırlatmaları (koloni + Tetris) Pin'in ağzından, tek satır, kısa ---------- */
