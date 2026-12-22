@@ -262,12 +262,13 @@
     [8.6, 10.6, 'k', ['Burası boş değil.', 'Not empty here.']],
     [13.4, 15.4, 'p', ['Sistem açıldı.', 'System online.']],
     [15.7, 17.9, 'p', ['Hoş geldin, komutan.', 'Welcome, commander.']],
-    [18.2, 20.4, 'p', ['Bu ev eskiden kalma.', 'This house is left over.']],
-    [20.7, 22.9, 'p', ['Burada yaşayabiliriz.', 'We can live here.']],
-    [23.2, 25.2, 'p', ['Yapıları geliştiririz.', 'We will upgrade it.']],
-    [25.5, 28.2, 'p', ["Önce Tetris'te element topla.", 'First, collect elements in Tetris.']]
+    [18.2, 21.2, 'p', ['Oyun boyunca sana rehberlik edeceğim.', 'I will guide you throughout the game.']],
+    [21.5, 23.7, 'p', ['Bu ev eskiden kalma.', 'This house is left over.']],
+    [24, 26.2, 'p', ['Burada yaşayabiliriz.', 'We can live here.']],
+    [26.5, 28.5, 'p', ['Yapıları geliştiririz.', 'We will upgrade it.']],
+    [28.8, 31.5, 'p', ["Önce Tetris'te element topla.", 'First, collect elements in Tetris.']]
   ];
-  const TOPLAM = 30;
+  const TOPLAM = 33.3;
   window.pinGiris = function (bitince) {
     if (G('pinSinema')) return;
     const d = document.createElement('div'); d.id = 'pinSinema'; d.setAttribute('role', 'dialog');

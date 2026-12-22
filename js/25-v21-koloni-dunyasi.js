@@ -578,7 +578,6 @@
 #kolBar::-webkit-scrollbar{display:none}
 #kolBar button{position:relative;flex:1 1 0;min-width:62px;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:rgba(14,17,40,.82);color:#e6e9f6;font:700 11.5px Figtree,system-ui;cursor:pointer;white-space:nowrap;overflow:hidden}
 #kolBar button:active{background:rgba(60,70,130,.9)}#kolBar button i{position:absolute;top:6px;right:calc(50% - 20px);width:8px;height:8px;border-radius:50%;background:#f87171;box-shadow:0 0 0 2px rgba(14,17,40,.9)}
-#kolCubuk{position:absolute;left:0;top:0;width:112px;height:112px;border-radius:50%;z-index:10;display:none;pointer-events:none;background:radial-gradient(circle,rgba(94,234,212,.05) 40%,rgba(94,234,212,.16));border:1.5px solid rgba(94,234,212,.5)}#kolCubuk i{position:absolute;left:34px;top:34px;width:44px;height:44px;border-radius:50%;background:rgba(191,247,232,.55);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 3px 12px rgba(0,0,0,.35)}
 #kolCek{position:absolute;left:0;right:0;bottom:0;z-index:20;max-height:72%;display:flex;flex-direction:column;border-radius:20px 20px 0 0;background:rgba(10,12,32,.96);border-top:1px solid rgba(255,255,255,.14);transform:translateY(105%);transition:transform .26s ease;padding-bottom:env(safe-area-inset-bottom,0px)}
 #kolCek.ac{transform:none}#kolCek .ch{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px;font:700 14px Figtree,system-ui;color:#e8ecf8}
 #kolEylem{position:absolute;z-index:14;display:none;gap:6px;transform:translate(-50%,-100%);flex-direction:row;align-items:center;pointer-events:none}#kolEylem button{pointer-events:auto;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid rgba(94,234,212,.85);background:rgba(8,14,30,.88);color:#bff7e8;font:800 13px Figtree,system-ui;box-shadow:0 4px 14px rgba(0,0,0,.45);white-space:nowrap;animation:kolEyG .18s ease-out}@keyframes kolEyG{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}
@@ -591,7 +590,6 @@
         <button id="kolOk1" class="hb" style="min-width:36px;padding:0 6px" aria-label="Önceki gezegen" onclick="kolonGez(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bs"><b id="kolBaslik"></b><span id="kolKesif"></span><span id="kolAltin" style="color:#fbbf24;font-weight:800;margin-left:8px"></span></div><button id="kolOk2" class="hb" style="min-width:36px;padding:0 6px" aria-label="Sonraki gezegen" onclick="kolonGez(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="hb" onclick="avatarSec(true)" aria-label="Karakter" style="padding:0 6px;display:none"><canvas id="kolAvKucuk" width="44" height="44" style="width:30px;height:30px;display:block"></canvas></button></div>
       <div id="kolRes"></div>
-      <div id="kolCubuk"><i></i></div>
       <div id="kolEylem"></div>
       <button id="kolGolBtn" data-g="0" onclick="arsGolTikla()"><span>Dalış yap</span></button>
       <button id="kolTelBtn" data-g="0" onclick="teleskopAc()" aria-label="Teleskoptan bak"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Uzaya bak</span></button>
@@ -603,19 +601,18 @@
     window.addEventListener('resize', () => { try { sigdir(); } catch (e) { hataKaydi(e, 'kol-fit'); } });
     const cv = G('kolCv'); cv.style.touchAction = 'none';
     /* Dokunmatik sürüş: ekranın herhangi bir yerine basıp kaydır → karakter o yöne (360°) yürür; uzak kaydırınca hızlanır, bırakınca durur. Kaydırmadan dokunmak eskisi gibi çalışır. */
-    const CR = 56, halka = G('kolCubuk'), topuz = halka.firstElementChild;
+    const CR = 56; // tam hız uzaklığı (px); ekranda çember çizilmez
     const surukle = e => {
       const d = avDrag; if (!d || e.pointerId !== d.id) return; e.preventDefault();
       if (d.bek) {
         if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 7) return; d.bek = false; try { cv.setPointerCapture(e.pointerId); } catch (er) { }
-        if (eylem) window.kolEylemKapat(); hedefBirak(); av.gir = false; av.ins = 0; av.tx = av.x; av.ty = av.y; halka.style.display = 'block';
+        if (eylem) window.kolEylemKapat(); hedefBirak(); av.gir = false; av.ins = 0; av.tx = av.x; av.ty = av.y;
       }
       let dx = e.clientX - d.sx, dy = e.clientY - d.sy, u = Math.hypot(dx, dy) || 1;
-      if (u > CR) { d.sx += dx * (1 - CR / u); d.sy += dy * (1 - CR / u); dx *= CR / u; dy *= CR / u; u = CR; }          // halka parmağın peşinden gelir: yön değiştirmek anında olur
+      if (u > CR) { d.sx += dx * (1 - CR / u); d.sy += dy * (1 - CR / u); dx *= CR / u; dy *= CR / u; u = CR; }          // merkez parmağın peşinden gelir: yön değiştirmek anında olur
       cubuk = u < 5 ? null : { nx: dx / u, ny: dy / u, m: Math.pow(u / CR, 1.25) };
-      const r = cv.getBoundingClientRect(); halka.style.transform = `translate(${d.sx - r.left - CR}px,${d.sy - r.top - CR}px)`; topuz.style.transform = `translate(${dx}px,${dy}px)`;
     };
-    const birak = e => { if (!avDrag || e.pointerId !== avDrag.id) return; const d = avDrag; avDrag = null; cubuk = null; halka.style.display = 'none'; if (d.bek) { if (e.type === 'pointerup') tap(d.e); } else { av.tx = av.x; av.ty = av.y; } };
+    const birak = e => { if (!avDrag || e.pointerId !== avDrag.id) return; const d = avDrag; avDrag = null; cubuk = null; if (d.bek) { if (e.type === 'pointerup') tap(d.e); } else { av.tx = av.x; av.ty = av.y; } };
     cv.addEventListener('pointermove', surukle); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(k => cv.addEventListener(k, birak));
     cv.addEventListener('pointerdown', e => {
       if (avDrag) return; const r0 = cv.getBoundingClientRect(), x0 = (e.clientX - r0.left) / r0.width * VW + cam, y0 = (e.clientY - r0.top) / r0.height * VHD - OY;
