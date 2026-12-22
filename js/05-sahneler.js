@@ -324,19 +324,19 @@
     const GIF_KURALLAR = [
       {
         baslik: 'GIF 1/4 • Çoğunluk Hedef Toplama (Li & B)',
-        aciklama: 'Bir satır veya sütunda iki hedef varsa hangisi daha fazlaysa o sayı kadar hanesine eklenir.'
+        aciklama: 'Satırda iki hedef varsa çok olan sayılır.'
       },
       {
-        baslik: 'GIF 2/4 • Sera Dengesi & Kırmızı Alarm',
-        aciklama: 'Hedef dışı elementler tahtada biriktikçe sera bozulur. Sera çökerse koloninden bir yapı hasar alır, onarmak için kolonine git.'
+        baslik: 'GIF 2/4 • Sera Dengesi',
+        aciklama: 'Hedef dışı element çoğalırsa sera bozulur. Yapı hasar alır: koloniden onar.'
       },
       {
-        baslik: 'GIF 3/4 • Yardımcı Meteor Temizliği',
-        aciklama: 'Tahtada hedef dışı farklı elementler biriktiğinde oyuncuya destek olmak için yardımcı meteor düşer.'
+        baslik: 'GIF 3/4 • Yardımcı Meteor',
+        aciklama: 'Tahta dolarsa yardımcı meteor düşer.'
       },
       {
-        baslik: 'GIF 4/4 • 0/5 Başlangıç & Fırlatma Koruması',
-        aciklama: 'İlk 5 bölüm 0/5 başlar, sonra 20/20\'ye çıkar. Hedef dışı elementleri fırlatabilirsin; hedef element fırlatılamaz.'
+        baslik: 'GIF 4/4 • Fırlatma Kuralı',
+        aciklama: 'Hedef dışı elementi fırlatabilirsin. Hedef elementi fırlatamazsın.'
       }
     ];
 

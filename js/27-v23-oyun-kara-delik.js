@@ -428,7 +428,7 @@
     try { muzikMotoru.efektCal('alarm'); muzikMotoru.titret([80, 40, 80, 40, 120]); } catch (e) { hataKaydi(e); }
     tahtaCerceve.classList.add('kasa-sars'); setTimeout(() => tahtaCerceve.classList.remove('kasa-sars'), 500);
     if (r) kartGoster(r.ad, PERK[r.perk] || 'bonusu durdu', r.kat, r.t, r.gi);
-    else { d.kalanSure = Math.max(5, d.kalanSure - 8); toastGoster('Sera bozuldu: −8 sn (kolonin yok, yapı kurunca hasar yapıya gider)', 'rose'); }
+    else { d.kalanSure = Math.max(5, d.kalanSure - 8); toastGoster('Sera bozuldu: −8 sn', 'rose'); }
     try { hudYenile(); } catch (e) { hataKaydi(e); }
   }
   window.__seraHasarTest = hasarOlayi;

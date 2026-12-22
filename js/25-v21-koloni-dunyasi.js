@@ -644,7 +644,7 @@
     if (i < 0) return toastGoster('Tüm arsalar dolu', 'amber');
     if (st.depo[y.kat] < mal) return toastGoster(`${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik. ${y.ipucu}.`, 'amber');
     const ucK = ucretKur(t, c); if (oyunDurumu.altin < ucK) return adTeklif(ucK - oyunDurumu.altin);
-    if (ekipMesgul()) return toastGoster(`İnşaat ekibi meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır ya da bir bölüm oyna.`, 'amber');
+    if (ekipMesgul()) return toastGoster(`Ekip meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır.`, 'amber');
     const nDolu = gez.plots.filter(Boolean).length;
     st.depo[y.kat] -= mal; oyunDurumu.altin -= ucK; try { hudYenile(); } catch (e) { hataKaydi(e); } gez.plots[i] = { t, born: 0, yolda: 1, dk: Math.max(1, Math.round(insaatDk(nDolu) * (st.avatar === 3 ? .8 : 1))) }; st.ogr = 1; v3Yaz();
     av.tx = POS[i].x; av.ty = POS[i].y + 14; av.hedefPlot = i; av.ins = 0; toastGoster(`${y.ad} inşaatı için yola çıkıldı (${fmtDk(gez.plots[i].dk)})`, 'emerald'); yenile();
@@ -732,7 +732,7 @@
     oy.insertAdjacentHTML('beforebegin', window.kolKartHtml('Kolonin', alt, { dot: !st.ogr || yb || zvh || sefHazir }));
   }
   function bolgeMujde() { // yeni gezegen = koloniye yeni arsa; oyuncuya bir kez, kısa söylenir
-    try { const b = bolgeSay(); if ((v3.bolgeG || 1) >= b || window.__duel) return; v3.bolgeG = b; v3Yaz(); setTimeout(() => { try { toastGoster('Yeni gezegen! Tetris burada sürer. Koloni güçlendi.', 'emerald'); } catch (e) { hataKaydi(e); } }, 900); } catch (e) { hataKaydi(e, 'bolge-mujde'); }
+    try { const b = bolgeSay(); if ((v3.bolgeG || 1) >= b || window.__duel) return; v3.bolgeG = b; v3Yaz(); setTimeout(() => { try { toastGoster('Yeni gezegen! Koloni güçlendi.', 'emerald'); } catch (e) { hataKaydi(e); } }, 900); } catch (e) { hataKaydi(e, 'bolge-mujde'); }
   }
   menuSonra('koloni-ana-kart', function () { anaKart(); bolgeMujde(); });
 
@@ -884,9 +884,9 @@
     if (p.hasar) return toastGoster('Önce yapıyı onar', 'amber');
     const y = YAPI[p.t], mal = yukMal(p.t, lv), dk = Math.round(yukDk(lv) * (st.avatar === 3 ? .8 : 1));
     if (st.depo[y.kat] < mal) return toastGoster(`${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik`, 'amber');
-    const elE = elSart() ? elEksik(p.t, lv).filter(q => q[2] > 0) : []; if (elE.length) return toastGoster(`Dolapta ${elE.map(q => q[2] + ' ' + q[0]).join(', ')} eksik: Tetris'te topla`, 'amber');
+    const elE = elSart() ? elEksik(p.t, lv).filter(q => q[2] > 0) : []; if (elE.length) return toastGoster(`Eksik: ${elE.map(q => q[2] + ' ' + q[0]).join(', ')}. Tetris'te topla`, 'amber');
     const ucY = ucretYuk(p.t, lv); if (oyunDurumu.altin < ucY) return adTeklif(ucY - oyunDurumu.altin);
-    if (dk > 0 && ekipMesgul()) return toastGoster(`İnşaat ekibi meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır ya da bir bölüm oyna.`, 'amber');
+    if (dk > 0 && ekipMesgul()) return toastGoster(`Ekip meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır.`, 'amber');
     if (elSart()) { const dl = elDolap(); elMal(p.t, lv).forEach(([x, n]) => { dl[x] = Math.max(0, (dl[x] || 0) - n); }); }
     st.depo[y.kat] -= mal; oyunDurumu.altin -= ucY; try { hudYenile(); } catch (e) { hataKaydi(e); }
     if (dk <= 0) { p.lv = lv + 1; if (kolAcik() && +gi === view) patla(POS[i].x, POS[i].y); try { KM.stinger(2); } catch (e) { hataKaydi(e); } toastGoster(`${y.ad} Seviye ${p.lv} oldu`, 'emerald'); try { tamamKontrol(); avSoz('yuk'); KolSes.olay('yuk'); } catch (e) { hataKaydi(e); } }
@@ -953,7 +953,7 @@
     const st = S(), y = YAPI[t], mal = maliyet(t, sayi(t));
     if (st.depo[y.kat] < mal) { const e = G('plotMsj'); if (e) e.textContent = `${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik. Aşağıdaki "altınla al" ya da reklamla tamamla.`; return; }
     { const uc = ucretKur(t, sayi(t)); if (oyunDurumu.altin < uc) { const e = G('plotMsj'); if (e) e.textContent = `${uc - oyunDurumu.altin} altın eksik. Bölüm oyna.`; return; } }
-    if (ekipMesgul()) { const e = G('plotMsj'); if (e) e.textContent = `İnşaat ekibi meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır ya da bir bölüm oyna.`; return; }
+    if (ekipMesgul()) { const e = G('plotMsj'); if (e) e.textContent = `Ekip meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır.`; return; }
     plotModal = null; kolModalKapat(); window.kolonKur(t, pi);
   };
   function kisayolHtml() { // alt çubukta olmayanlar: sahnedeki nesnelere kısa yol
@@ -1598,7 +1598,7 @@
     if (!tb && yapiSay() < 3) return '';
     return `<div class="card rowx" style="justify-content:space-between;gap:8px;margin-top:6px;${tb ? '' : 'border-color:var(--sun)'}"><div style="min-width:0"><b>${tb ? esc(tb.m) : 'Koloninin tabelası'}</b><div class="sub">${tb ? 'Dokun: adı değiştir • Basılı tutup sürükle: taşı' : 'Birkaç yapın oldu. Bu yere bir isim ver.'}</div></div><button class="${tb ? 'btn-sec' : 'btn-pri'}" onclick="tabelaAc()">${tb ? 'Değiştir' : 'Tabela dik'}</button></div>`;
   }
-  function tabelaIpucu() { const st = S(), g = GZ(st.cur); if (!g.tabela && !g.tabIp && yapiSay() >= 3) { g.tabIp = 1; v3Yaz(); setTimeout(() => toastGoster('Yeterince yapın oldu. Koloniye bir isim ver: tabela dikebilirsin.', 'sky'), 1800); } }
+  function tabelaIpucu() { const st = S(), g = GZ(st.cur); if (!g.tabela && !g.tabIp && yapiSay() >= 3) { g.tabIp = 1; v3Yaz(); setTimeout(() => toastGoster('Koloniye isim ver: tabela dik.', 'sky'), 1800); } }
 
   /* --- ses bağlantıları --- */
   const _kk3 = window.kolonKapat; window.kolonKapat = function () { try { KolSes.cik(); } catch (e) { hataKaydi(e); } return _kk3.apply(this, arguments); };

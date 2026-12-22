@@ -29,7 +29,7 @@
   baslatKanca('tas-engel', ic => function () {
     const r = ic.apply(this, arguments); const n = window.__tasBolum(oyunDurumu.bolumNo);
     if (n && aktifMi() && oyunDurumu.aktifEkran === 'game') {
-      __tasKoy(n); toastGoster('🪨 Taş bölümü! Taşların üzerinden geçen satır/sütunu tamamla, kır', 'sky');
+      __tasKoy(n); toastGoster('🪨 Taş bölümü! Taşlı satırı tamamla.', 'sky');
       if (window.analitik) analitik('tas_bolum', { bolum: oyunDurumu.bolumNo, tas: n });
     }
     return r;

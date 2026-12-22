@@ -222,7 +222,7 @@ function navGit(k) {
   for (const [ad, f] of NAV_SONRA) { try { f(k); } catch (e) { hataKaydi(e, 'nav-sonra:' + ad); } }
 }
 function satinAl(key, f, m) {
-  if (oyunDurumu.altin < f) return toastGoster(`Yetersiz altın: ${f - oyunDurumu.altin} altın eksik`, 'rose');
+  if (oyunDurumu.altin < f) return toastGoster(`${f - oyunDurumu.altin} altın eksik`, 'rose');
   oyunDurumu.altin -= f; v3.ek[key] += m; v3Yaz(); ayarlariYaz(muzikMotoru.ayarlar); navGit('magaza'); toastGoster('Satın alındı: sende ' + v3.ek[key], 'emerald');
 }
 /* 9) OYNA: ilk kez kurallar (tam ekran video), sonra doğrudan oyun */

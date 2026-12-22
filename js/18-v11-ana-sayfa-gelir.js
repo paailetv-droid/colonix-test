@@ -50,7 +50,7 @@
   const pAd = ([k, n]) => k === 'sure' ? `+${n} sn` : k === 'altin' ? `${n} altın` : `${PAD[k]} +${n}`;
   window.v11Xp = function (n) { const v = V(), eski = Math.floor(v.sz.xp / 100); v.sz.xp = Math.min(1000, v.sz.xp + n); if (Math.floor(v.sz.xp / 100) > eski) toastGoster('Sezon basamağı açıldı: ' + Math.floor(v.sz.xp / 100) + '. basamak', 'sky'); kay(); };
   window.sezonAl = function (i, prem) {
-    const v = V(); if (v.sz.xp < (i + 1) * 100) return toastGoster(`Bu ödül için ${(i + 1) * 100} sezon puanı gerek (sende ${v.sz.xp})`, 'amber');
+    const v = V(); if (v.sz.xp < (i + 1) * 100) return toastGoster(`Gerek: ${(i + 1) * 100} sezon puanı (sende ${v.sz.xp})`, 'amber');
     if (prem) { if (!gecisAktif()) return toastGoster('Premium ödül için Kozmik Geçiş gerekir', 'rose'); if (v.sz.p.includes(i)) return toastGoster('Bu ödülü zaten aldın', 'amber'); v.sz.p.push(i); const [k, n] = SZ_P[i]; if (k === 'altin') oyunDurumu.altin += n; else v3.ek[k] += n; toastGoster(pAd(SZ_P[i]) + ' kazandın'); }
     else { if (v.sz.f.includes(i)) return toastGoster('Bu ödülü zaten aldın', 'amber'); v.sz.f.push(i); oyunDurumu.altin += SZ_F[i]; toastGoster(SZ_F[i] + ' altın kazandın'); }
     kay(); gorevYenile();

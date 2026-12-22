@@ -93,7 +93,7 @@ function gunlukOdul() {
 function esyaIslem(i) {
   const [tur, ad, f, v] = GOR[i];
   let msg;
-  if (!v3.sahip.includes(ad)) { if (oyunDurumu.altin < f) return toastGoster(`Yetersiz altın: ${f - oyunDurumu.altin} altın eksik`, 'rose'); oyunDurumu.altin -= f; v3.sahip.push(ad); msg = `Satın alındı ve kullanımda: ${ad}`; }
+  if (!v3.sahip.includes(ad)) { if (oyunDurumu.altin < f) return toastGoster(`${f - oyunDurumu.altin} altın eksik`, 'rose'); oyunDurumu.altin -= f; v3.sahip.push(ad); msg = `Satın alındı ve kullanımda: ${ad}`; }
   else msg = v3.kuf[tur] === v ? `Çıkarıldı: ${ad}` : `Kullanımda: ${ad}`;
   v3.kuf[tur] = v3.kuf[tur] === v ? (tur === 'roket' ? '🚀' : '') : v; kuflariUygula(); kaydet(); navGit('magaza'); toastGoster(msg, 'emerald');
 }
@@ -105,7 +105,7 @@ function kuflariUygula() {
 }
 function kutuAc() {
   let kal = GERCEK_EL.filter(e => !v3.kesif.includes(e)); if (!kal.length) kal = TUM_EL.filter(e => !v3.kesif.includes(e)); if (!kal.length) return toastGoster('Tüm elementleri keşfettin! 🎉');
-  if (oyunDurumu.altin < 200) return toastGoster(`Yetersiz altın: ${200 - oyunDurumu.altin} altın eksik`, 'rose');
+  if (oyunDurumu.altin < 200) return toastGoster(`${200 - oyunDurumu.altin} altın eksik`, 'rose');
   oyunDurumu.altin -= 200; const e = kal[Math.floor(Math.random() * kal.length)]; v3.kesif.push(e); toastGoster(`🧪 Yeni element: ${ELEMENTLER[e].ad} (${e})!`); kaydet(); navGit('magaza');
 }
 navRota('magaza', function (k) { // Mağaza paneli (v11 'Özel teklifler' eklentisi navSonra ile 18-v11'de)
@@ -128,7 +128,7 @@ navRota('magaza', function (k) { // Mağaza paneli (v11 'Özel teklifler' eklent
 document.getElementById('karaDelikDugmeleri').insertAdjacentHTML('afterbegin', '<button type="button" onclick="altinlaDevam()" class="lingo-btn lingo-altin w-full py-3.5 px-3 rounded-2xl font-black text-sm">🪙 Altınla Devam Et (100)</button>');
 function altinlaDevam() {
   const d = oyunDurumu, E = ZORLUK.ekonomi, n = d.devamAlt || 0;
-  const bedel = E.devamAltin[Math.min(n, E.devamAltin.length - 1)]; // sınırsız: 4. ve sonrası 300 if (d.altin < bedel) return toastGoster(`Yetersiz altın: ${bedel - d.altin} altın eksik. Mağazadan alabilirsin`, 'rose');
+  const bedel = E.devamAltin[Math.min(n, E.devamAltin.length - 1)]; // sınırsız: 4. ve sonrası 300 if (d.altin < bedel) return toastGoster(`${bedel - d.altin} altın eksik`, 'rose');
   d.altin -= bedel; d.devamAlt = n + 1; ayarlariYaz(muzikMotoru.ayarlar); const sil = Math.floor(SATIR / 2); d.izgara.splice(0, sil); for (let i = 0; i < sil; i++) d.izgara.unshift(Array(SUTUN).fill(null));
   d.sera = 0; d.farkliPatlamaSayisi = 0; d.kirmiziAlarm = false; kasaEl.classList.remove('kirmizi-alarm-ekran'); d.kalanSure = d.kalanSure > 0 ? d.kalanSure : 30; showScreen('game'); hudYenile(); toastGoster('🪙 Devam! Kaldığın süreden');
 }

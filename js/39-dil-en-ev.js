@@ -160,3 +160,12 @@ Object.assign(DIL_EN.tam,{'Önce su deposunu kur':'Build the water tank first','
 DIL_EN.kalip.push([/^Dolapta (.+) eksik: Tetris'te topla$/, 'Locker lacks $1: collect in Tetris']);
 Object.assign(DIL_EN.tam,{'🏗️ Yükseltme':'🏗️ Upgrade'});
 Object.assign(DIL_EN.tam,{'Uyuyorsun: oyun kapalı':'Sleeping: game locked','Uyuyorsun: uyan ya da bekle':'Sleeping: wake up or wait','Uyurken oyun oynanmaz.':'No playing while asleep.'});
+Object.assign(DIL_EN.tam,{
+'Koloniye isim ver: tabela dik.':'Name your colony: put up a sign.','Yeni gezegen! Koloni güçlendi.':'New planet! Colony stronger.','Sera bozuldu: −8 sn':'Greenhouse broke: −8 s','Taş bölümü! Taşlı satırı tamamla.':'Stone level! Complete rows with stones.','Hedef element fırlatılamaz.':'Target elements cannot be launched.','Herkes aynı parçaları alır. En yüksek puanı yap.':'Everyone gets the same pieces. Score the highest.','İkinci şans! Kaldığın yerden devam.':'Second chance! Continue where you left off.','Kesişim bonusu: ortak hücre ×2':'Intersection bonus: shared cell ×2',
+'Satırda iki hedef varsa çok olan sayılır.':'If a row has two targets, the larger one counts.','Hedef dışı element çoğalırsa sera bozulur. Yapı hasar alır: koloniden onar.':'Too many non-target elements break the greenhouse. A building is damaged: repair it in the colony.','Tahta dolarsa yardımcı meteor düşer.':'If the board fills up, a helper meteor falls.','Hedef dışı elementi fırlatabilirsin. Hedef elementi fırlatamazsın.':'You can launch non-target elements. You cannot launch target elements.',
+'Sera Dengesi':'Greenhouse Balance','Yardımcı Meteor':'Helper Meteor','Fırlatma Kuralı':'Launch Rule'});
+DIL_EN.kalip.push([/^Ekip meşgul \((\d+)\/(\d+)\)\. Birini hızlandır\.$/, 'Crew busy ($1/$2). Speed one up.']);
+DIL_EN.kalip.push([/^Eksik: (.+)\. Tetris'te topla$/, 'Missing: $1. Collect in Tetris']);
+DIL_EN.kalip.push([/^Gerek: (\d+) sezon puanı \(sende (\d+)\)$/, 'Need: $1 season points (you have $2)']);
+DIL_EN.kalip.push([/^(\d+) altın eksik$/, '$1 gold missing']);
+Object.assign(DIL_EN.tam,{'🪨 Taş bölümü! Taşlı satırı tamamla.':'🪨 Stone level! Complete rows with stones.'});

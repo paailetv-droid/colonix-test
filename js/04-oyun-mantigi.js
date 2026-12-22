@@ -145,7 +145,7 @@
         oyunDurumu.sonFirlatmaMs = simdi;
         muzikMotoru.efektCal('uyari');
         muzikMotoru.titret([20, 20]);
-        toastGoster('Hedef element fırlatılamaz — bu elementi kullanmalısın!', 'amber');
+        toastGoster('Hedef element fırlatılamaz.', 'amber');
         return;
       }
 
@@ -281,7 +281,7 @@
         }
       };
 
-      if (doluSatirlar.length && doluSutunlar.length) setTimeout(() => toastGoster('✦ Kesişim bonusu: ortak hücreler iki kez sayıldı', 'violet'), 450);
+      if (doluSatirlar.length && doluSutunlar.length) setTimeout(() => toastGoster('✦ Kesişim bonusu: ortak hücre ×2', 'violet'), 450);
       for (const r of doluSatirlar) {
         hatAnalizVeUygula(oyunDurumu.izgara[r], tahtaKanvas.width / 2, (r + 0.5) * ch, 'Satır');
       }
@@ -617,7 +617,7 @@
           oyunDurumu.kalanSure = oyunDurumu.kalanSure > 0 ? oyunDurumu.kalanSure : 30;
           showScreen('game');
           hudYenile();
-          toastGoster('✨ İkinci Şans! Kaldığın süreden devam ediyorsun', 'emerald');
+          toastGoster('✨ İkinci şans! Kaldığın yerden devam.', 'emerald');
         }
       }, 100);
     }

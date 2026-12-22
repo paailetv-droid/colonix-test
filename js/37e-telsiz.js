@@ -307,9 +307,9 @@ ${K.ad.toUpperCase()}:`;
   function liste() {
     S(); E.mod = 'liste'; E.k = null;
     E.el.innerHTML = `<div class="ust"><button id="tlsCik">← ${t('Geri', 'Back')}</button><b>${t('Telsiz', 'Radio')}<br><span style="font-weight:600;color:#93c5fd">${t('Başka gezegenlerden sesler', 'Voices from other planets')}</span></b></div><div class="gov" id="tlsGov"></div>`;
-    const g = E.el.querySelector('#tlsGov'); g.insertAdjacentHTML('beforeend', `<div style="font-size:13px;opacity:.85;margin-bottom:10px">${t('Uzak koloni sakinleri sana yazar, bazen mekikle ziyarete gelir. İstediğini yaz: seni dinlerler.', 'Faraway colonists write to you and sometimes visit by shuttle. Write anything you like: they listen.')}</div>`);
+    const g = E.el.querySelector('#tlsGov'); g.insertAdjacentHTML('beforeend', `<div style="font-size:13px;opacity:.85;margin-bottom:10px">${t('Uzak koloni sakinleri sana yazar. İstediğini yaz.', 'Faraway colonists write to you. Write anything you like.')}</div>`);
     SIRA.forEach(k => { const s = S().c[k], K = KIM[k]; const b = document.createElement('button'); b.className = 'kisi'; b.innerHTML = `<span style="flex:none;display:flex">${portre(k, 46)}</span><span style="flex:1"><b>${K.ad}</b><small>${t(K.gez.tr, K.gez.en)} • ${t(K.rol.tr, K.rol.en)}</small><span class="bag">${kalp(s.bag)}</span></span>${yeniVar(k) ? '<i class="nokta"></i>' : ''}`; b.onclick = () => sohbet(k); g.appendChild(b); });
-    g.insertAdjacentHTML('beforeend', `<div class="not">${t('Bu karakterler kurmacadır ve yapay zekâ destekli yazılır; sizinle yazan gerçek bir kişi yoktur. Kişisel bilgi (gerçek ad, telefon, adres) paylaşmayın.', 'These characters are fictional and AI-assisted; no real person is writing to you. Do not share personal information (real name, phone, address).')}</div>`);
+    g.insertAdjacentHTML('beforeend', `<div class="not">${t('Karakterler kurmaca, yapay zekâ yazar. Gerçek ad, telefon, adres paylaşma.', 'Characters are fictional and written by AI. Do not share your real name, phone or address.')}</div>`);
     E.el.querySelector('#tlsCik').onclick = kapat;
   }
   const havuz = (k, s) => { const hk = s.hik < hikSay(k) && s.bag >= ESIK[s.hik]; return hk ? { hik: 1, d: HIK[k][s.hik] } : { hik: 0, d: GUN[k][(gunNo() + k.length * 3 + s.bag) % GUN[k].length] }; };
@@ -351,7 +351,7 @@ ${K.ad.toUpperCase()}:`;
     const s = S().c[k]; const simdi = Date.now(); if (simdi - sonGon < 1200) return; sonGon = simdi;
     const b1 = { k: 'o', m: metin }; s.gecmis.push(b1); E.goster(b1); E.bekle = true; const tp = yaziyor(E.sis); const ayrilKapi = E.k;
     let cvp = null; const kota = s.msj >= GUNLUK_MSJ;
-    if (kota) cvp = t('Bugün epey konuştuk, biraz dinlenelim. Yarın kaldığımız yerden devam edelim mi?', 'We talked a lot today, let us rest a bit. Shall we pick up tomorrow?');
+    if (kota) cvp = t('Bugünlük yeter. Yarın devam edelim.', 'Enough for today. Let us continue tomorrow.');
     else if (KUFUR.test(metin)) cvp = sec(k, 'kufur', [['Hey, böyle konuşmayalım; sana değer veriyorum. Başka bir şey anlat bakalım.', 'Hey, let us not talk like that; I care about you. Tell me something else.'], ['Bu dili sevmedim. Konuyu değiştirelim, olur mu?', 'I do not like that language. Shall we change the subject?']]), cvp = t(cvp[0], cvp[1]);
     else { s.msj++; const t0 = performance.now(); cvp = await aiCevap(k, maskele(metin)); if (!cvp) { cvp = yerel(k, metin); const bek = Math.max(0, 600 + Math.min(1200, cvp.length * 8) - (performance.now() - t0)); await new Promise(r => setTimeout(r, bek)); } }
     if (!E || E.k !== ayrilKapi) { s.gecmis.push({ k: 'c', m: cvp }); kaydet(); return; }
