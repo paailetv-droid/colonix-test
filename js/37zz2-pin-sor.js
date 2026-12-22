@@ -69,7 +69,7 @@
     { id: 'internet', k: ['internet', 'cevrimdisi', 'offline', 'wifi', 'baglanti', 'online'], a: ['Oyun internetsiz oynanır; ben de internetsiz çalışırım.', 'The game runs offline and so do I.'], r: ['telsiz'] },
     { id: 'kayit', k: ['kaydediliyor', 'kayit', 'ilerleme kaybol', 'veri', 'silinir mi', 'gizlilik', 'verilerim'], a: ['İlerlemen bu cihazda saklanır. Kişisel bilgin istenmez.', 'Your progress is stored on this device. No personal info is requested.'], r: ['telsiz'] },
     { id: 'ayar', k: ['!muzigi', '!muzik kapat', '!sesi kapat', 'ses', 'sesi', 'sesli', 'muzik', 'dil', 'dili', 'diline', 'ingilizce', 'turkce', 'ayar', 'titresim', 'language', 'kapat ses', 'sessiz'], a: ['Ses, müzik ve dil (Türkçe/İngilizce) ayarları sağ üstteki ayarlar (dişli) simgesinde.', 'Sound, music and language (Turkish/English) are in the settings (gear) icon at the top right.'], r: ['oyun'] },
-    { id: 'yapayzeka', k: ['yapay zeka', 'ai misin', 'gercek misin', 'insan misin', 'bot musun', 'chatgpt', 'claude'], a: ['Ben oyunun yerleşik rehberiyim: soruları oyun bilgisiyle eşleştirip cevaplıyorum, internete çıkmıyorum.', 'I am the built-in game guide: I match questions to game knowledge and never go online.'], r: ['pin', 'simdi'] },
+    { id: 'yapayzeka', k: ['yapay zeka', 'ai misin', 'gercek misin', 'insan misin', 'bot musun', 'chatgpt', 'claude'], a: ['Evet, küçük bir yapay zekâyım. Bu cihazın içinde çalışırım; yazdıkların dışarı çıkmaz. Her şeyi bilmem.', 'Yes, a small AI. I run inside this device; what you type never leaves it. I do not know everything.'], r: ['pin', 'simdi'] },
     { id: 'gezegen', k: ['!gezegen degis', '!yeni gezegen', '!gezegen gec', '!gezegene gec', '!baska gezegen'], a: ['Her 10 bölümde yeni gezegen açılır: yeni arazi, renkler ve zorluk. Koloni yeni gezegende yeniden güçlenir.', 'Every 10 levels a new planet opens: new terrain, colors and difficulty. The colony grows again there.'], r: ['ilerleme', 'koloni'] },
     { id: 'buyumuyor', k: ['!solmus', '!soldu', '!kurudu', '!bitkim neden', '!buyumuyor', '!buyumedi', '!buyumez', 'solmus', 'olmus bitki', 'bitki neden'], a: ['Bitki büyümüyorsa: seraya günlük sulama yaptın mı? Su deposu kurulu ve depoda su olmalı. Su için dolapta H+O yap.', 'If plants do not grow: did you do the daily watering? The water tank must be built and hold water. Make water with H+O at the locker.'], r: ['sera', 'su'] },
     { id: 'element_genel', k: ['element', 'elementler', 'periyodik', 'atom', 'ne ise yarar element', 'elementler ne'], a: ['Tetris’ten gelen elementler iki yere gider: koloni kaynağı ve ev dolabı (H, C, O, N, P, K, Na, Cl). Dolaptakiler tohum, su, yemek ve yükseltmede harcanır.', 'Elements from Tetris go two places: colony resources and the house locker (H, C, O, N, P, K, Na, Cl). Locker elements are spent on seeds, water, food and upgrades.'], d: ['Bir elementi sorarsan (örn. “C ne işe yarar?”) kullanımını söylerim.', 'Ask about one element (e.g. “what is C for?”) and I will tell you its uses.'], r: ['lab', 'dolap'] },
@@ -184,20 +184,38 @@
   window.__pinYer = { yerBul, yerKonum, yerCevap };
   const GEN = new Set(['pin_yas', 'sicaklik', 'hava_gez', 'gezegen_liste', 'koloni_bilim', 'gece', 'tamam', 'nufus', 'gok_bizim']);
   const BASID = q => Object.keys(BASLIK).find(id => BY[id] && (norm(BASLIK[id][0]) === q || norm(BASLIK[id][1]) === q));
-  function cevapla(raw) { const r = cevap0(raw); r.id = son; return r; }
+  /* Kural + yapay zekâ: canlı bilgi (altın, harita, hesap, şimdi) kuralda kalır; konu seçimini mini yapay zekâ yapar (js/37zz2c) */
+  const CANLI = new Set(['zor_an', 'hesap', 'harita', 'durum', 'element', 'kilit']);
+  function cevapla(raw) {
+    const eski = son, r = cevap0(raw), k = son; r.id = k; let L = null; try { L = window.pinAi && pinAi.hazir() ? pinAi.bul(raw) : null; } catch (e) { L = null; }
+    if (!L || r.canli) return r;
+    const [a, p] = L[0]; if (CANLI.has(k) && !((k === 'durum' || (k === 'harita' && !r.go && !/nere?de/.test(norm(raw)))) && p > .75 && a !== 'bilmiyorum')) return r; // kural canlı bilgi verir; yapay zekâ çok eminse o geçer
+    const kp = (L.find(x => x[0] === k) || [0, 0])[1], emin = /^(Emin olam|I am not sure)/.test(r.m); r.ai = L;
+    if (a === k && !emin) return r;
+    if (r.guc >= 6 && p < .75) return r; // kuralda uzun, kesin kalıp var
+    if (p >= AIE.al || (p >= AIE.zayif && (emin || k === 'bilmiyorum' && p >= .25 || k !== 'bilmiyorum' && kp < AIE.zayif / 3))) {
+      if (a === 'bilmiyorum') { if (r.guc >= 4 && p < .8) return r; son = a; return Object.assign(bilmem({ m: '', c: [] }, []), { id: a, ai: L }); }
+      if (a === 'simdi' || a === 'kilit' || a === 'durum') { son = a; return { m: a === 'simdi' ? simdi() : a === 'durum' ? durum() : kilitCevap(norm(raw)), c: ['simdi', 'yapilar'].filter(x => x !== a), id: a, ai: L }; }
+      if (BY[a]) { const o = Object.assign(konuCevap(a, { m: '', c: [] }), { id: a, ai: L }), y = L[1]; if (p < .6 && y[1] > .12 && BASLIK[y[0]]) o.c = [y[0]].concat(o.c.filter(x => x !== y[0])).slice(0, 3); return o; } // ikinci ihtimal düğme olarak sunulur
+    }
+    if (k === 'bilmiyorum' || emin) { son = k; const c = L.filter(x => x[1] > .08 && BASLIK[x[0]] && x[0] !== 'bilmiyorum').slice(0, 3).map(x => x[0]); if (c.length > 1) { r.m = T('Tam anlayamadım. Bunlardan biri mi?', 'I did not quite get it. Is it one of these?'); r.c = c.concat(['simdi']); r.id = 'bilmiyorum'; } }
+    return r;
+  }
+  const AIE = { al: .35, zayif: .2 };
+  function bilmem(out, yak) { out.m = T('Bunu bilmiyorum, komutan. Oyunu, koloniyi, elementleri ve uzayı sorabilirsin.', 'I do not know that one, commander. Ask me about the game, the colony, elements or space.'); out.c = yak.concat(['simdi', 'pin_yetenek', 'yer', 'uzay']).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4); return out; }
   function konuCevap(id, out) { const x = BY[id]; son = id; out.m = metin(x.a); out.c = (x.r || []).slice(0, 3); return out; }
   function cevap0(raw, duz) {
     const q = norm(duz || raw), out = { m: '', c: [] };
     if (!q) { out.m = T('Bir şey yaz ya da aşağıdan seç.', 'Type something or pick below.'); out.c = ['simdi', 'oyun', 'element_genel']; return out; }
     // -2) geniş bilgi (js/37zz2b): güçlü eşleşme her kuraldan önce gelir
-    { const b = BASID(q); if (b) return konuCevap(b, out); // başlığın kendisi yazıldıysa doğrudan o konu
-      const L = Object.entries(puanla(q)).sort((a, b) => b[1] - a[1]), e = L[0], oz = L.find(a => a[1] >= 4 && BY[a[0]].ek && !GEN.has(a[0])); // "güneş kaç yaşında": özne (güneş) genel kalıptan (kaç yaşında) önce gelir
+    { const b = BASID(q); if (b) { out.canli = 1; return konuCevap(b, out); } // başlığın kendisi yazıldıysa doğrudan o konu
+      const L = Object.entries(puanla(q)).sort((a, b) => b[1] - a[1]), e = L[0], oz = L.find(a => (out.guc = Math.max(out.guc || 0, e[1])) && a[1] >= 4 && BY[a[0]].ek && !GEN.has(a[0])); // "güneş kaç yaşında": özne (güneş) genel kalıptan (kaç yaşında) önce gelir
       if (e && e[1] >= 4 && BY[e[0]].ek) return konuCevap(GEN.has(e[0]) && oz ? oz[0] : e[0], out); }
-    { const h = hesap(raw); if (h) { son = 'hesap'; out.m = h; out.c = ['simdi']; return out; } const s = sebzeCevap(q); if (s) { son = 'tohum'; out.m = s; out.c = ['tohum', 'sera', 'lab']; return out; } }
+    { const h = hesap(raw); if (h) { son = 'hesap'; out.m = h; out.c = ['simdi']; return out; } const s = sebzeCevap(q); if (s) { out.canli = 1; son = 'tohum'; out.m = s; out.c = ['tohum', 'sera', 'lab']; return out; } }
     // -1) HARİTA: "X nerede / nasıl giderim / göster" → yön söyler, "Götür" ile kahramanı yürütür
     if (/(nerede|nerde|nereye|nasil giderim|nasil gidilir|yolu|goster|gotur|harita|neler var|nelerim var)/.test(q)) { const y = yerCevap(q, raw); if (y) { son = 'harita'; return y; } }
     // 0) yalnızlık / çağrı: Pin çağrı gönderir, sinyal birkaç dk sonra gelir
-    if (/(ben tek miyim|tek miyim|yalniz miyim|yalniz miyiz|tek basima miyim|evrende yalniz|baska kimse|kimse var mi|kimse yok mu|baska insan|baska canli|baska yasam|baska koloni var|bizden baska)/.test(q) && window.pinCagri) { const c = pinCagri(); son = 'telsiz'; out.m = c.m; out.c = ['telsiz', 'simdi']; return out; }
+    if (/(ben tek miyim|tek miyim|yalniz miyim|yalniz miyiz|tek basima miyim|evrende yalniz|baska kimse|kimse var mi|kimse yok mu|baska insan|baska canli|baska yasam|baska koloni var|bizden baska)/.test(q) && window.pinCagri) { const c = pinCagri(); son = 'telsiz'; out.canli = 1; out.m = c.m; out.c = ['telsiz', 'simdi']; return out; }
     // 1) şimdi ne yapmalı
     const sc0 = puanla(q), en0 = Math.max(0, ...Object.values(sc0));
     if (/(simdi|su an|sirada|siradaki|bundan sonra|sonra ne|ne yap(ay|sam|mali|acagim|ayim)|ne yapmam|gorev|hedefim|nereden basla|nasil ilerle|ilerleyeyim|baslayayim|hangi element|ne toplamaliyim)/.test(q) && (en0 < 2 || /(simdi|su an|siradaki|bundan sonra|nereden basla)/.test(q))) { son = 'simdi'; out.m = simdi(); out.c = ['yukselt', 'oyun', 'kilit']; return out; }
@@ -206,7 +224,7 @@
       if (/(pilin kac|pil kac|sarjin kac|pilin ne kadar|sarjin ne kadar)/.test(q)) m = T(`Pilim %${Math.round(v3.rb && v3.rb.pil != null ? v3.rb.pil : 100)}.`, `My battery is ${Math.round(v3.rb && v3.rb.pil != null ? v3.rb.pil : 100)}%.`);
       const b = q.match(/(\d{1,2}) ?(\.|inci|uncu|nci|ncu)? ?(da|de|bolum\w*|level)|bolum (\d{1,2})/), n = b && +(b[1] || b[4]); if (n && /(ne acil|ne var|ne gel|neler acil|acilir|aciliyor)/.test(q)) { const L = Object.keys(ZORLUK.kilit).filter(k => ZORLUK.kilit[k] === n && AD[k]).map(k => T(AD[k][0], AD[k][1])); m = L.length ? T(`Bölüm ${n} bitince: ${L.join(', ')}.`, `After level ${n}: ${L.join(', ')}.`) : T(`Bölüm ${n}’de yeni yapı açılmaz.`, `No new structure at level ${n}.`); }
       if (/(kacinci seviye|seviyesi kac|kac seviye|seviyem)/.test(q)) { const K = window.__kolIc, L = K.GZ(K.S().cur).plots.filter(x => x && x.born).map(x => { const a = AD['yapi_' + x.t]; return (a ? T(a[0], a[1]) : x.t) + ' ' + K.lvOf(x); }); m = L.length ? T('Seviyeler: ', 'Levels: ') + L.join(', ') + '.' : T('Henüz yapı yok.', 'No structures yet.'); }
-    } catch (e) { m = null; } if (m) { son = 'durum'; out.m = m; out.c = ['simdi', 'yukselt']; return out; } }
+    } catch (e) { m = null; } if (m) { son = 'durum'; out.canli = 1; out.m = m; out.c = ['simdi', 'yukselt']; return out; } }
     // 2) durum
     if (/(kac altin|altinim kac|ne kadar altin|durumum|durum ne|enerjim kac|toklugum kac|kac enerji|hangi bolum|kacinci bolum)/.test(q)) { son = 'durum'; out.m = durum(); out.c = ['simdi', 'altin']; return out; }
     // 3) kilit / ne zaman açılır
@@ -216,7 +234,7 @@
     if (el && elSoru && !(el[0] === 'Au' && !/element/.test(q)) && !/(tohum|havuc|marul|hasat)/.test(q)) { son = 'element'; out.m = elementCevap(el[0], el[1], q); out.c = ['lab', 'dolap', 'yukselt']; return out; }
     // 5) konu eşleşmesi
     const sc = sc0, sira = Object.entries(sc).sort((a, b) => b[1] - a[1]);
-    if (GENEL.test(q) && son && BY[son] && q.split(' ').filter(w => !DUR.has(w)).length === 0 && BY[son].d) { out.m = T(BY[son].d[0], BY[son].d[1]); out.c = BY[son].r || []; return out; }
+    if (GENEL.test(q) && son && BY[son] && q.split(' ').filter(w => !DUR.has(w)).length === 0 && BY[son].d) { out.canli = 1; out.m = T(BY[son].d[0], BY[son].d[1]); out.c = BY[son].r || []; return out; }
     const kelime = q.split(' ').filter(w => !DUR.has(w) && w.length > 1).length;
     if (sira.length && sira[0][1] < 3.4 && kelime >= 4 && sira[1] && sira[1][1] >= sira[0][1] - .5) { // emin değilim: yanlış konuyu söylemek yerine seçenek sun
       son = 'simdi'; out.m = T('Emin olamadım. Şunlardan hangisini soruyorsun?', 'I am not sure. Which of these do you mean?'); out.c = sira.slice(0, 3).map(a => a[0]).concat(['simdi']).slice(0, 4); return out;
@@ -230,7 +248,7 @@
     // 6) hiçbiri: istisnasız yine de cevap ver
     const yak = sira.slice(0, 2).map(a => a[0]);
     if (!duz) { const q2 = duzelt(q); if (q2 !== q) return cevap0(raw, q2); } // yazım hatasını düzeltip bir kez daha dene
-    son = 'bilmiyorum'; out.m = T('Bunu bilmiyorum, komutan. Oyunu, koloniyi, elementleri ve uzayı sorabilirsin.', 'I do not know that one, commander. Ask me about the game, the colony, elements or space.'); out.c = yak.concat(['simdi', 'pin_yetenek', 'yer', 'uzay']).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4); return out;
+    son = 'bilmiyorum'; return bilmem(out, yak);
   }
   const BASLIK = { harita: ['Harita', 'Map'], y_gol: ['Gölet nerede?', 'Where is the pond?'], y_ev: ['Ev nerede?', 'Where is the house?'], y_tel: ['Teleskop nerede?', 'Where is the telescope?'], depo: ['Su deposu', 'Water tank'], panel: ['Güneş paneli', 'Solar panel'], katki: ['Tuz, şeker, yağ', 'Salt, sugar, oil'], rokyakit: ['Roket yakıtı', 'Rocket fuel'], turbin: ['Rüzgâr türbini', 'Wind turbine'], kutu: ['Deneme kutusu', 'Trial box'], takip: ['Pin takibi', 'Pin following'], yasam: ['Hayat kurmak', 'Building life'], sarj: ['Pin şarjı', 'Pin charging'], neden_oyna: ['Neden Tetris oynuyorum?', 'Why play Tetris?'], buyumuyor: ['Bitki büyümüyor', 'Plant not growing'], gezegen: ['Gezegenler', 'Planets'], yapayzeka: ['Yapay zekâ mısın?', 'Are you AI?'], ayar: ['Ses ve dil', 'Sound & language'], kayit: ['Kayıt ve gizlilik', 'Saves & privacy'], internet: ['İnternet gerekli mi?', 'Is internet needed?'], puan: ['Puan', 'Score'], zor: ['Zorlanıyorum', 'It is hard'], strateji: ['İpuçları', 'Tips'], amac: ['Amaç', 'Goal'], simdi: ['Şimdi ne yapayım?', 'What now?'], oyun: ['Nasıl oynanır?', 'How to play?'], hedef: ['Hedef nedir?', 'What is the goal?'], sure: ['Süre', 'Time'], firlat: ['Fırlat ve sakla', 'Launch & hold'], sera_denge: ['Sera dengesi', 'Greenhouse balance'], kalkan: ['Kalkan', 'Shield'], meteor: ['Meteor', 'Meteor'], karadelik: ['Kara delik', 'Black hole'], tas: ['Taş', 'Stones'], altin: ['Altın nasıl kazanılır?', 'How to earn gold?'], harca: ['Altın nereye harcanır?', 'What to spend gold on?'], devam: ['Devam etmek', 'Continuing'], reklam: ['Reklam', 'Ads'], magaza: ['Mağaza', 'Shop'], koloni: ['Koloni nedir?', 'What is the colony?'], yapilar: ['Yapılar', 'Structures'], kur: ['Nasıl kurulur?', 'How to build?'], hizlandir: ['Hızlandırma', 'Speed up'], yukselt: ['Yükseltme', 'Upgrades'], onar: ['Onarım', 'Repair'], ev: ['Ev içi', 'Inside the house'], dolap: ['Element dolabı', 'Element locker'], lab: ['Laboratuvar', 'Lab'], tohum: ['Tohum ve hasat', 'Seeds & harvest'], sera: ['Sera', 'Greenhouse'], su: ['Su ve duş', 'Water & shower'], mutfak: ['Mutfak', 'Kitchen'], minibar: ['Minibar', 'Minibar'], enerji: ['Enerji', 'Energy'], tokluk: ['Tokluk', 'Fullness'], uyku: ['Uyku', 'Sleep'], icecek: ['Enerji içeceği', 'Energy drink'], gaz: ['Gaz lambası', 'Gas lamp'], sefer: ['Sefer', 'Expedition'], mekik: ['Ziyaretçiler', 'Visitors'], telsiz: ['İletişim Paneli', 'Comms Panel'], roket: ['Öncü-1 ve final', 'Pioneer-1 & finale'], teleskop: ['Teleskop', 'Telescope'], gunluk: ['Günlük görev', 'Daily tasks'], duello: ['Düello', 'Duel'], hikaye: ['Hikâye', 'Story'], kombo: ['Kombo', 'Combo'], ilerleme: ['Kaç bölüm var?', 'How many levels?'], element_genel: ['Elementler ne işe yarar?', 'What are elements for?'], kilit: ['Ne zaman açılır?', 'When does it unlock?'], selam: ['Merhaba', 'Hello'], tesekkur: ['Teşekkürler', 'Thanks'], takildim: ['Takıldım', 'I am stuck'] };
   const baslik = id => { const b = BASLIK[id]; return b ? T(b[0], b[1]) : id; };
@@ -247,11 +265,12 @@
   }
   function sor(txt) {
     txt = String(txt || '').slice(0, 160).trim(); if (!txt) return; mesajEkle('o', txt); const inp = G('pinSorI'); if (inp) inp.value = '';
-    const yz = mesajEkle('p', '…'); const r = cevapla(txt);
-    setTimeout(() => { if (yz) yz.textContent = r.m; const l = G('pinSorL'); if (l) l.scrollTop = l.scrollHeight; cipler(r.c.length ? r.c : (r.go ? ['harita', 'simdi'] : ['simdi', 'oyun'])); if (r.go) gotur(r.go, yz); }, 280);
+    const yz = mesajEkle('p', '…'), t0 = Date.now(); const bitir = () => { const r = cevapla(txt); if (yz) yz.textContent = r.m; const l = G('pinSorL'); if (l) l.scrollTop = l.scrollHeight; cipler(r.c.length ? r.c : (r.go ? ['harita', 'simdi'] : ['simdi', 'oyun'])); if (r.go) gotur(r.go, yz); const l2 = G('pinSorL'); if (l2) l2.scrollTop = l2.scrollHeight; }; // düğmeler listeyi daraltır: son mesaj yine görünsün
+    const A = window.pinAi; let bitti = 0; const bir = () => { if (!bitti) { bitti = 1; bitir(); } }; // model henüz yükleniyorsa en çok 6 sn beklenir
+    if (A && A.bekliyor()) { A.yukle(() => setTimeout(bir, 30)); setTimeout(bir, 6000); } else setTimeout(bir, 280);
   }
   window.pinSorAc = function () {
-    if (G('pinSor')) return; css(); const d = document.createElement('div'); d.id = 'pinSor'; d.setAttribute('role', 'dialog');
+    if (G('pinSor')) return; css(); try { window.pinAi && pinAi.yukle(); } catch (e) { } const d = document.createElement('div'); d.id = 'pinSor'; d.setAttribute('role', 'dialog');
     d.innerHTML = `<div class="pn"><div class="h"><canvas id="pinSorCv" width="44" height="44" style="width:36px;height:36px"></canvas><b>Pin</b><button type="button" id="pinSorK">${T('Kapat', 'Close')}</button></div><div class="l" id="pinSorL"></div><div class="ch" id="pinSorC"></div><form class="g" id="pinSorF"><input id="pinSorI" type="text" maxlength="160" autocomplete="off" enterkeyhint="send" placeholder="${T('Oyunu, koloniyi, uzayı sor…', 'Ask about game, colony, space…')}"><button type="submit">${T('Gönder', 'Send')}</button></form></div>`;
     document.body.appendChild(d);
     const kapat = () => { d.remove(); }; G('pinSorK').onclick = kapat; d.addEventListener('pointerdown', e => { if (e.target === d) kapat(); });
@@ -262,5 +281,5 @@
   };
   /* geniş bilgi ekleme (js/37zz2b-pin-bilgi.js) */
   function ekle(L) { L.forEach(([id, k, tr, en, r, bt, be]) => { const x = { id, k: k.split('|'), a: [tr, en], r: r ? r.split('|') : [], ek: 1 }; KB.push(x); BY[id] = x; BASLIK[id] = [bt, be]; }); }
-  window.__pinSor = { cevapla, KB, BY, norm, baslik, ekle };
+  window.__pinSor = { cevapla, KB, BY, norm, baslik, ekle, AIE };
 })();
