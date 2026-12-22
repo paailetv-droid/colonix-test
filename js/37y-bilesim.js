@@ -75,6 +75,9 @@
         if (window.__duel || b < 4 || b % 4 === 0) return e;
         const d = E().dolap, adaylar = [];
         Object.entries(TARIF).forEach(([k, T]) => { const el = k.split('+'); if (el.length === 2 && (T.tohum || k === 'Cl+Na') && b >= kilit(T)) adaylar.push({ el, T, az: Math.min(d[el[0]] || 0, d[el[1]] || 0) }); });
+        const az2 = el => Math.min(...el.map(x => d[x] || 0));
+        try { (window.kolonElIhtiyac ? kolonElIhtiyac() : []).forEach(el => adaylar.push({ el, T: { tohum: 'yapi' }, az: az2(el) })); } catch (x) { hataKaydi(x, 'ak-yapi'); }   // yükseltme için gereken çift
+        Object.entries(TARIF).forEach(([k, T]) => { const el = k.split('+'); if (b < kilit(T)) return; if (k === 'H+O') adaylar.push({ el, T: { tohum: 'su' }, az: az2(el) }); else if (el.length === 3) { const iki = el.slice().sort((x, y) => (d[x] || 0) - (d[y] || 0)).slice(0, 2); adaylar.push({ el: iki, T: { tohum: k === 'C+H+O' ? 'seker' : 'yag' }, az: az2(iki) }); } });  // su, şeker, yağ
         if (!adaylar.length) return e;
         const en = Math.min(...adaylar.map(a => a.az)), enler = adaylar.filter(a => a.az === en), sec = enler[b % enler.length];
         const eski = e.cift, yeni = sec.el; if (yeni.every(x => eski.includes(x))) return e;
@@ -86,7 +89,7 @@
     };
     baslatKanca('akilli-hedef-ipucu', _ob => function () {
       const r = _ob.apply(this, arguments);
-      try { const s = bolumElSec(oyunDurumu.bolumNo); if (s._tohum && !window.__duel) setTimeout(() => { try { const c = s.cift.join('+'); toastGoster(s._tohum === 'tuz' ? t('🧂 Tuz için ' + c + ' topla', '🧂 Collect ' + c + ' for salt') : t('🌱 ' + tohumAd(s._tohum) + ' için ' + c + ' topla', '🌱 Collect ' + c + ' for ' + tohumAd(s._tohum)), 'emerald'); } catch (x) { } }, 1200); } catch (x) { }
+      try { const s = bolumElSec(oyunDurumu.bolumNo); if (s._tohum && !window.__duel) setTimeout(() => { try { const c = s.cift.join('+'); const EK = { tuz: ['🧂 Tuz', '🧂 salt'], yapi: ['🏗️ Yükseltme', '🏗️ upgrade'], su: ['💧 Su', '💧 water'], seker: ['🍬 Şeker', '🍬 sugar'], yag: ['🫒 Yağ', '🫒 oil'] }[s._tohum]; toastGoster(EK ? t(EK[0] + ' için ' + c + ' topla', 'Collect ' + c + ' for ' + EK[1]) : t('🌱 ' + tohumAd(s._tohum) + ' için ' + c + ' topla', '🌱 Collect ' + c + ' for ' + tohumAd(s._tohum)), 'emerald'); } catch (x) { } }, 1200); } catch (x) { }
       return r;
     });
   })();

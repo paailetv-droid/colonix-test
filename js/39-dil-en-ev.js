@@ -157,3 +157,5 @@ Object.assign(DIL_EN.tam,{'Yemeklik yağ':'Cooking oil','Yağlı yemeğe katkı:
 Object.assign(DIL_EN.tam,{'Çiğ kombinasyon':'Raw combos','Salata pişmez: hemen ye.':'Salads are not cooked: eat now.','Ye':'Eat'});
 DIL_EN.kalip.push([/^Bölüm (\d+)\/(\d+)$/, "Level $1/$2"]);
 Object.assign(DIL_EN.tam,{'Önce su deposunu kur':'Build the water tank first','Önce koloniye su deposu kur.':'Build a water tank in the colony first.'});
+DIL_EN.kalip.push([/^Dolapta (.+) eksik: Tetris'te topla$/, 'Locker lacks $1: collect in Tetris']);
+Object.assign(DIL_EN.tam,{'🏗️ Yükseltme':'🏗️ Upgrade'});

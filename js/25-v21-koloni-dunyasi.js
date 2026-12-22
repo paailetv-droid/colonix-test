@@ -871,14 +871,23 @@
     d.querySelector('#adTeklifHayir').onclick = () => d.remove();
     d.querySelector('#adTeklifEvet').onclick = () => { d.remove(); try { reklamIzle(); } catch (e) { hataKaydi(e, 'ad-teklif'); } };
   };
+  /* Yükseltme için element şartı: yapı türüne göre iki ev elementi; miktar seviyeye göre (Sv2: 4 … Sv5: 10). Elementler evdeki dolaptan düşer. */
+  const EL_YAPI = { ev: ['C', 'H'], bahce: ['Na', 'Cl'], panel: ['K', 'P'], sera: ['N', 'O'], kule: ['H', 'O'] };
+  const elSart = () => !window.__kademeHepsi || !!window.__elSartZorla;
+  const elDolap = () => { try { return window.__evIc ? window.__evIc.E().dolap : {}; } catch (e) { return {}; } };
+  const elMal = (t, lv) => { const n = 4 + 2 * (lv - 1), c = EL_YAPI[t] || ['C', 'H']; return c.map(x => [x, n]); }; // lv = şimdiki seviye
+  const elEksik = (t, lv) => { const d = elDolap(); return elMal(t, lv).map(([x, n]) => [x, n, Math.max(0, n - (d[x] || 0))]); };
+  window.kolonElIhtiyac = () => { try { const g = GZ(S().cur); return g.plots.filter(q => q && q.born && lvOf(q) < 5 && EL_YAPI[q.t]).map(q => EL_YAPI[q.t]); } catch (e) { return []; } }; // akıllı hedef için
   window.kolonYukselt = function (gi, i) {
     const st = S(), p = st.gez[gi] && st.gez[gi].plots[i]; if (!p || !p.born || (p.bitis && p.bitis > Date.now())) return;
     const lv = lvOf(p); if (lv >= 5) return toastGoster('Bu yapı en üst seviyede', 'sky');
     if (p.hasar) return toastGoster('Önce yapıyı onar', 'amber');
     const y = YAPI[p.t], mal = yukMal(p.t, lv), dk = Math.round(yukDk(lv) * (st.avatar === 3 ? .8 : 1));
     if (st.depo[y.kat] < mal) return toastGoster(`${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik`, 'amber');
+    const elE = elSart() ? elEksik(p.t, lv).filter(q => q[2] > 0) : []; if (elE.length) return toastGoster(`Dolapta ${elE.map(q => q[2] + ' ' + q[0]).join(', ')} eksik: Tetris'te topla`, 'amber');
     const ucY = ucretYuk(p.t, lv); if (oyunDurumu.altin < ucY) return adTeklif(ucY - oyunDurumu.altin);
     if (dk > 0 && ekipMesgul()) return toastGoster(`İnşaat ekibi meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır ya da bir bölüm oyna.`, 'amber');
+    if (elSart()) { const dl = elDolap(); elMal(p.t, lv).forEach(([x, n]) => { dl[x] = Math.max(0, (dl[x] || 0) - n); }); }
     st.depo[y.kat] -= mal; oyunDurumu.altin -= ucY; try { hudYenile(); } catch (e) { hataKaydi(e); }
     if (dk <= 0) { p.lv = lv + 1; if (kolAcik() && +gi === view) patla(POS[i].x, POS[i].y); try { KM.stinger(2); } catch (e) { hataKaydi(e); } toastGoster(`${y.ad} Seviye ${p.lv} oldu`, 'emerald'); try { tamamKontrol(); avSoz('yuk'); KolSes.olay('yuk'); } catch (e) { hataKaydi(e); } }
     else { p.bitis = Date.now() + dk * 60000; toastGoster(`${y.ad} yükseltiliyor: ${dk} dk`, 'sky'); }
@@ -913,7 +922,9 @@
         sag = `<div class="sub" style="margin-top:6px;color:#fca5a5">Hasarlı: bonusu durdu.</div><button class="${oyunDurumu.altin >= om ? 'btn-pri' : 'btn-sec'}" style="display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:44px;margin-top:6px;font-size:17px" onclick="kolonOnar(${view},${i})">Onar • ${om} altın</button>`;
       } else if (lv >= 5) sag = '<span class="sub" style="color:var(--sun);flex:none">En üst seviye</span>';
       else { const mal = yukMal(p.t, lv), dk = yukDk(lv), var_ = st.depo[y.kat], yeter = var_ >= mal, nok = yeter ? 0 : mal - var_;
-        sag = `<div class="sub" style="margin-top:6px">Sv ${lv + 1}: ${ucretYuk(p.t, lv)} altın${dk ? ' • ' + dk + ' dk' : ''}</div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:44px;margin-top:6px;font-size:17px;${yeter ? '' : 'opacity:.7'}" onclick="kolonYukselt(${view},${i})">Yükselt</button>`;
+        const elNok = elSart() && elEksik(p.t, lv).some(q => q[2] > 0);
+        const elT = elSart() ? `<div class="sub" style="margin-top:2px">${elEksik(p.t, lv).map(([x, n, e0]) => `<span style="color:${e0 ? '#fca5a5' : '#86efac'}">${x} ${n - e0}/${n}</span>`).join(' • ')}</div>` : '';
+        sag = `<div class="sub" style="margin-top:6px">Sv ${lv + 1}: ${ucretYuk(p.t, lv)} altın${dk ? ' • ' + dk + ' dk' : ''}</div>${elT}<button class="${yeter && !elNok ? 'btn-pri' : 'btn-sec'}" style="display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:44px;margin-top:6px;font-size:17px;${yeter && !elNok ? '' : 'opacity:.7'}" onclick="kolonYukselt(${view},${i})">Yükselt</button>`;
         if (nok) alt = `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${nok} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${nok},'altin')">${IC.coin} ${nok * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${nok},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>`; }
       return `<div class="card kol-yapi" style="margin:0 0 8px;display:block"><div style="min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad}</b><span>${pips}</span></div><div class="sub">Seviye ${lv}</div><div class="sub" style="color:#86efac">${y.perk(lv)}</div>${p.t === 'ev' && lv < 5 && window.EV_SV ? `<div class="sub" style="color:var(--sun)">Sv ${lv + 1}: ${EV_SV[lv + 1]}</div>` : ''}</div>${sag}${alt}</div>`;
     }
