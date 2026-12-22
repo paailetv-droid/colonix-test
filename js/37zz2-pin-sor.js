@@ -132,7 +132,7 @@
     { id: 'panel', k: ['gunes panel', 'panel'], ad: ['Güneş paneli', 'Solar panel'], tip: 'panel' },
     { id: 'sera', k: ['sera'], ad: ['Sera', 'The greenhouse'], tip: 'sera' },
     { id: 'kule', k: ['su deposu', 'depo'], ad: ['Su deposu', 'Water tank'], tip: 'kule' },
-    { id: 'roket', k: ['roket', 'oncu', 'telsiz'], ad: ['Öncü-1', 'Pioneer-1'], not: ['İletişim Paneli içinde.', 'The Comms Panel is inside.'] },
+    { id: 'roket', k: ['roket', 'oncu', 'telsiz', 'iletisim paneli', 'iletisim', 'comms panel'], ad: ['Öncü-1', 'Pioneer-1'], not: ['İletişim Paneli içinde.', 'The Comms Panel is inside.'] },
     { id: 'tabela', k: ['tabela'], ad: ['Tabela', 'The sign'] },
     { id: 'uzayli', k: ['uzayli', 'misafir', 'ziyaretci'], ad: ['Uzaylı', 'The alien'] }
   ];
