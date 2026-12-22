@@ -9,7 +9,7 @@
   /* el: sahne kutusu; o.A(): oturum; o.engel(): true ise yürünmez; o.basla(): sürüş başlarken; o.bitti(): bırakınca */
   window.icSurus = function (el, o) {
     let d = null, son = 0; el.classList.add('icSur');
-    el.addEventListener('pointerdown', e => { if (d || o.engel()) return; d = { id: e.pointerId, bek: true, sx: e.clientX, sy: e.clientY }; });
+    el.addEventListener('pointerdown', e => { son = 0; if (d || o.engel()) return; d = { id: e.pointerId, bek: true, sx: e.clientX, sy: e.clientY }; });
     el.addEventListener('pointermove', e => {
       if (!d || e.pointerId !== d.id) return; const A = o.A(); if (!A || o.engel()) { if (A) A.cubuk = null; return; }
       if (d.bek) { if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 7) return; d.bek = false; try { el.setPointerCapture(e.pointerId); } catch (x) { } A.yol = []; A.bitir = null; A.hedef = null; if (o.basla) o.basla(); }
