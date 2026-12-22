@@ -113,7 +113,7 @@
       masa: { x: 284, y: 300, w: 80, h: 56, ax: 298, ay: 342 },
       minibar: { x: 214, y: 192, w: 38, h: 58, ax: 233, ay: 272 },
       dus: { x: 126, y: 156, w: 48, h: 98, ax: 152, ay: 278 },
-      sarj: { x: 146, y: 336, w: 26, h: 50, ax: 162, ay: 390 }
+      sarj: { x: 6, y: 168, w: 32, h: 76, ax: 104, ay: 276 }
     };
   }
   const ETKT = { sarj: 'Pin şarj ünitesi', yatak: 'Yatak', dolap: 'Element dolabı', pencere: 'Pencere: deneme kutusu', recete: 'Tohum reçetesi', lab: 'Laboratuvar tezgâhı', mutfak: 'Mutfak ocağı', lamba: 'Gaz lambası', raf: 'Erzak deposu', masa: 'Seyyar masa', minibar: 'Minibar', dus: 'Duşakabin' };

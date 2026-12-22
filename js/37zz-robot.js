@@ -31,14 +31,23 @@
     const r = R(); pilGuncelle(); const pil = Math.round(r.pil), T0 = turbin(), not = r.sarj ? t(`Şarj oluyor • ~${kalanDk()} dk`, `Charging • ~${kalanDk()} min`) : T0.lv < 1 ? t('Elektrik yok: rüzgâr türbini kur.', 'No power: build the wind turbine.') : T0.hs ? t('Türbin hasarlı: önce onar.', 'Turbine damaged: repair first.') : pil >= 99 ? t('Pil dolu.', 'Battery full.') : t(`Şarj ~${kalanDk()} dk sürer.`, `Charging takes ~${kalanDk()} min.`);
     return `<div class="evK"><b>${t('Pin şarj ünitesi', 'Pin charging dock')}</b><div class="sub" style="margin:4px 0">${t('Elektrik rüzgâr türbininden gelir.', 'Power comes from the wind turbine.')}</div><div style="height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0"><div style="width:${pil}%;height:100%;background:${pil < 20 ? '#f87171' : '#34d399'}"></div></div><div class="sub">${t('Pil', 'Battery')} %${pil} • ${not}</div><button class="evB" style="width:100%;margin-top:8px" onclick="${r.sarj ? 'pinSarjBit()' : 'pinSarj()'};__evPanel&&__evPanel('sarj')">${r.sarj ? t('Şarjı bitir', 'Stop charging') : t('Şarj et', 'Charge')}</button></div>`;
   };
-  window.pinDockCiz = function (x, D, ts) { // evin içinde şarj ünitesi (+ şarjdaysa Pin)
-    const r = R(), pil = pilGuncelle(), cx = D.x + D.w / 2, yb = D.y + D.h;
-    x.save(); x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(cx, yb + 1, D.w * .75, 5, 0, 0, 7); x.fill();
-    const g = x.createLinearGradient(D.x, 0, D.x + D.w, 0); g.addColorStop(0, '#5b6678'); g.addColorStop(.5, '#8b97aa'); g.addColorStop(1, '#3d4656'); x.fillStyle = g; x.beginPath(); x.roundRect ? x.roundRect(D.x - 4, yb - 8, D.w + 8, 9, 3) : x.rect(D.x - 4, yb - 8, D.w + 8, 9); x.fill();   // taban plaka
-    x.fillStyle = '#1f2733'; x.beginPath(); x.roundRect ? x.roundRect(D.x + D.w - 6, D.y + 4, 7, D.h - 10, 2) : x.rect(D.x + D.w - 6, D.y + 4, 7, D.h - 10); x.fill();   // arka direk
-    const led = r.sarj ? (Math.sin(ts / 220) > 0 ? '#34d399' : '#065f46') : pil < 20 ? '#f87171' : '#fbbf24'; x.fillStyle = led; x.shadowColor = led; x.shadowBlur = 6; for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(D.x + D.w - 2.5, D.y + 12 + i * 8, 2, 0, 7); x.fill(); } x.shadowBlur = 0;
-    if (r.sarj) { const gl = x.createRadialGradient(cx, yb - 20, 4, cx, yb - 20, 46); gl.addColorStop(0, 'rgba(52,211,153,.28)'); gl.addColorStop(1, 'rgba(52,211,153,0)'); x.fillStyle = gl; x.fillRect(cx - 50, yb - 70, 100, 80); pinCiz(x, cx - 2, yb - 6, 1.1, ts, { ac: 1, yon: 1, led: .8 + .2 * Math.sin(ts / 300) }); x.fillStyle = '#34d399'; x.font = '800 11px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('⚡', cx + 14, D.y + 8 + Math.sin(ts / 200) * 2); }
-    x.fillStyle = 'rgba(226,255,249,.9)'; x.font = '700 9.5px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('%' + Math.round(pil), cx, yb + 12);
+  window.pinDockCiz = function (x, D, ts) { // lamba duvarına monte şarj ünitesi; şarjdaysa Pin hero ölçeğinde önünde durur
+    const r = R(), pil = pilGuncelle(), cx = D.x + D.w / 2, yt = D.y, yb = D.y + D.h, SC = 1.3 * 1.9 * 1.02;
+    x.save();
+    // duvar plakası (yan duvarda perspektifli: sağ kenar daha kısa)
+    const g = x.createLinearGradient(D.x, 0, D.x + D.w, 0); g.addColorStop(0, '#4a5465'); g.addColorStop(.6, '#8b97aa'); g.addColorStop(1, '#5b6678');
+    x.fillStyle = g; x.beginPath(); x.moveTo(D.x, yt); x.lineTo(D.x + D.w, yt + 6); x.lineTo(D.x + D.w, yb - 4); x.lineTo(D.x, yb); x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(15,20,30,.7)'; x.lineWidth = 1.2; x.stroke();
+    x.fillStyle = '#1a212c'; x.beginPath(); x.moveTo(D.x + 5, yt + 14); x.lineTo(D.x + D.w - 5, yt + 18); x.lineTo(D.x + D.w - 5, yb - 22); x.lineTo(D.x + 5, yb - 18); x.closePath(); x.fill();   // yuva
+    const led = r.sarj ? (Math.sin(ts / 220) > 0 ? '#34d399' : '#065f46') : pil < 20 ? '#f87171' : '#fbbf24'; x.fillStyle = led; x.shadowColor = led; x.shadowBlur = 6; for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(D.x + 7 + i * 6.5, yt + 7 + i * .9, 1.8, 0, 7); x.fill(); } x.shadowBlur = 0;
+    x.fillStyle = '#c7d0de'; [[D.x + 3, yt + 3], [D.x + D.w - 3, yt + 9], [D.x + 3, yb - 3], [D.x + D.w - 3, yb - 7]].forEach(q => { x.beginPath(); x.arc(q[0], q[1], 1.1, 0, 7); x.fill(); });   // vidalar
+    if (r.sarj) { // kablo + Pin
+      const px = D.x + D.w + 6, py = yb + 44; x.strokeStyle = '#111827'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(cx + 6, yb - 14); x.quadraticCurveTo(cx + 14, yb + 18, px - 12, py - 40 * SC * .35); x.stroke();
+      const gl = x.createRadialGradient(px, py - 40, 6, px, py - 40, 70); gl.addColorStop(0, 'rgba(52,211,153,.22)'); gl.addColorStop(1, 'rgba(52,211,153,0)'); x.fillStyle = gl; x.fillRect(px - 80, py - 120, 160, 140);
+      pinCiz(x, px, py, SC, ts, { ac: 1, yon: 1, led: .85 + .15 * Math.sin(ts / 300) });
+      x.font = '800 15px Inter,sans-serif'; x.textAlign = 'center'; x.fillStyle = '#34d399'; x.fillText('⚡', px + 8, py - 100 + Math.sin(ts / 200) * 2);
+    }
+    x.fillStyle = 'rgba(226,255,249,.92)'; x.font = '700 9.5px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('%' + Math.round(pil), cx, yb + 11);
     x.restore();
   };
   const rb = { x: 0, y: 0, ts: 0, soz: '', sozT: 0, sonKonus: 0, yon: 1, var: false, ph: 0, s: 1 };
