@@ -180,3 +180,4 @@ Object.assign(DIL_EN.tam,{'Zemine dokun: yürü.':'Tap the ground to walk.','Kol
 DIL_EN.kalip.push([/^(\d+) yapı hasarlı: Onar\.$/, '$1 damaged: Repair.'],[/^Sıradaki: (.+) \(Bölüm (\d+)\)\.$/, 'Next: $1 (Level $2).']);
 Object.assign(DIL_EN.tam,{'Pin seni takip ediyor.':'Pin follows you.','Pin burada bekliyor.':'Pin waits here.','Peşindeyim.':'Right behind you.','Buradayım. Sor.':'I am here. Ask.','Önce şarjı bitir.':'Stop charging first.','Çağrıya sinyal geldi: telsizi dene.':'A signal answered: try the radio.'});
 Object.assign(DIL_EN.tam,{'Günde 1 kez, enerjiyi anında doldurur.':'Once a day, refills energy instantly.'});
+Object.assign(DIL_EN.tam, { 'Düşünceyle konuşuyor': 'Speaks by thought' });

@@ -21,13 +21,13 @@
     { id: 'mograt', b: 40, ad: 'Mograt', gl: '⌬ ⍟ ⌇',
       sat: [['Pırıltı seviyorum. Sende çok var.', 'I love sparkle. You have plenty.'], ['Takas istemem. Dostluk yeter.', 'No trade. Friendship is enough.'], ['Cebimden bir şey düştü: senin olsun.', 'Something fell from my pocket: it is yours.']],
       hed: [['altin', 80], ['Na', 8], ['Cl', 8]] },
-    { id: 'selu', b: 45, ad: 'Selü', gl: '≈ ◌ ≈',
+    { id: 'selu', b: 45, ad: 'Selü', gl: '≈ ◌ ≈', dus: 1,
       sat: [['Sudan geldim. Buranın suyu şarkı söylüyor.', 'I came from water. Your water sings.'], ['Dinlersen kalbin yavaşlar.', 'Listen, and your heart slows.'], ['Sana dinlenme bırakıyorum.', 'I leave you rest.']],
       hed: [['altin', 80], ['enerji', 100], ['tokluk', 100]] },
     { id: 'brogo', b: 50, ad: 'Brogo', gl: '▤ ▥ ▤',
       sat: [['Ben yürüyen dağım. Yavaşım, unutmam.', 'I am a walking mountain. Slow, but I never forget.'], ['Sen çabuksun. Birlikte iyi oluruz.', 'You are quick. We make a good pair.'], ['Bu taş yolda sana yakıt olsun.', 'May this stone fuel your road.']],
       hed: [['altin', 100], ['yakit', 20]] },
-    { id: 'ahsa', b: 55, ad: 'Ahşa', gl: '✦ ᛟ ✦',
+    { id: 'ahsa', b: 55, ad: 'Ahşa', gl: '✦ ᛟ ✦', dus: 1,
       sat: [['Çok eski bir ışığın kızıyım.', 'I am the daughter of a very old light.'], ['Kapının öbür yanını gördüm.', 'I have seen the other side of the gate.'], ['Senin için son bir armağan.', 'One last gift for you.']],
       hed: [['altin', 500], ['H', 10], ['C', 10], ['O', 10], ['N', 10]] }
   ];
@@ -166,15 +166,15 @@
     d.style.cssText = 'position:fixed;inset:0;z-index:99960;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,4,16,.55);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 90px)';
     d.innerHTML = `<div style="width:min(92vw,360px);background:#0b1626;border:1.5px solid #2dd4bf;border-radius:18px;padding:12px;box-shadow:0 12px 40px rgba(0,0,0,.6);font-family:Figtree,system-ui;color:#e2fff9">
       <div style="display:flex;gap:10px;align-items:center"><canvas id="uzPort" width="150" height="190" style="width:75px;height:95px;flex:none;background:radial-gradient(circle at 50% 70%,#1d3b4d,#0b1626);border-radius:12px"></canvas>
-      <div style="flex:1;min-width:0"><div style="font:800 16px Figtree">${a.ad}</div><div id="uzGl" style="font:700 15px monospace;color:#5eead4;opacity:.7;margin:2px 0 6px;letter-spacing:2px">${a.gl}</div><div style="display:flex;align-items:center;gap:6px;font:700 11px Figtree;color:#99f6e4"><canvas id="uzPin" width="40" height="40" style="width:20px;height:20px"></canvas>${t('Pin çeviriyor', 'Pin translates')}</div></div></div>
-      <div id="uzSoz" style="min-height:52px;margin:10px 0;font:800 17px/1.3 Figtree;color:#fff"></div>
+      <div style="flex:1;min-width:0"><div style="font:800 16px Figtree">${a.ad}</div><div id="uzGl" style="font:700 15px monospace;color:#5eead4;opacity:.7;margin:2px 0 6px;letter-spacing:2px">${a.gl}</div><div style="display:flex;align-items:center;gap:6px;font:700 11px Figtree;color:#99f6e4">${a.dus ? '<span style="font-size:15px">💭</span>' : '<canvas id="uzPin" width="40" height="40" style="width:20px;height:20px"></canvas>'}${a.dus ? t('Düşünceyle konuşuyor', 'Speaks by thought') : t('Pin çeviriyor', 'Pin translates')}</div></div></div>
+      <div id="uzSoz" style="min-height:52px;margin:10px 0;${a.dus ? 'padding:10px 14px;border:1.5px dashed #a5f3fc;border-radius:26px;background:rgba(165,243,252,.10);font:italic 700 16px/1.3 Figtree;color:#ecfeff;text-align:center' : 'font:800 17px/1.3 Figtree;color:#fff'}"></div>
       <button type="button" id="uzIleri" style="width:100%;height:46px;border-radius:13px;border:0;background:#14b8a6;color:#04201c;font:800 15px Figtree"></button></div>`;
     document.body.appendChild(d);
-    const pc = G('uzPort').getContext('2d'), pn = G('uzPin').getContext('2d'); let raf = 0;
-    const tick = ts => { if (!G('uzSohbet')) return; pc.clearRect(0, 0, 150, 190); alienCiz(pc, a.id, 75, 178, 2.3, ts, false); pn.clearRect(0, 0, 40, 40); try { window.__pinCiz && __pinCiz(pn, 20, 37, .85, ts, { ac: 1 }); } catch (e) { } raf = requestAnimationFrame(tick); };
+    const pc = G('uzPort').getContext('2d'), pn = a.dus ? { clearRect() { } } : G('uzPin').getContext('2d'); let raf = 0;
+    const tick = ts => { if (!G('uzSohbet')) return; pc.clearRect(0, 0, 150, 190); alienCiz(pc, a.id, 75, 178, 2.3, ts, false); pn.clearRect(0, 0, 40, 40); try { !a.dus && window.__pinCiz && __pinCiz(pn, 20, 37, .85, ts, { ac: 1 }); } catch (e) { } raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     const goster = () => {
-      const son = i >= a.sat.length; G('uzSoz').textContent = son ? '🎁 ' + hedText(a) : t(a.sat[i][0], a.sat[i][1]); G('uzIleri').textContent = son ? t('Hediyeyi al', 'Take gift') : t('Devam', 'Next');
+      const son = i >= a.sat.length; G('uzSoz').textContent = son ? '🎁 ' + hedText(a) : (a.dus ? '“' : '') + t(a.sat[i][0], a.sat[i][1]) + (a.dus ? '”' : ''); G('uzIleri').textContent = son ? t('Hediyeyi al', 'Take gift') : t('Devam', 'Next');
       try { window.__pinTitre && 0; } catch (e) { }
     };
     G('uzIleri').onclick = () => {
