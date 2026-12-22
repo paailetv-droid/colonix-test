@@ -96,17 +96,17 @@
     ['Gece mantarı', 'Night mushroom', 'Karanlıkta yeşil parlayan bir mantar. Yemeyin; sadece bakın.', 'A mushroom glowing green in the dark. Do not eat; just look.']
   ];
   const KAPI = [
-    ['Mira', 'Kapının ilk parçası: 119 numaralı kapı, tabloda olmayan bir elementin kapısı. Başka kimse bunu bilmiyor mu?', 'First piece: door number 119, the door of an element missing from the table. Does no one else know?'],
-    ['Tano', 'Kayıtlarıma göre kapı iki yönlü açılır. İçeri girebilirsin, ama bir şey de çıkabilir.', 'My records say the door opens both ways. You can go in, but something can also come out.'],
-    ['Sefa', 'Rotaları çizerken fark ettim: bütün sinyaller aynı noktadan bir kez geçiyor. Kapıdan.', 'Charting routes I noticed: every signal passes through one point once. The door.'],
-    ['Yuna', 'Kapının çevresindeki bitkiler hiç solmuyor. Zaman orada başka işliyor olmalı.', 'Plants around the door never wilt. Time must run differently there.'],
-    ['Leyla', 'Kapıyı ilk bulanlar onu kilitlemiş. Anahtar bir element değil, bir nota.', 'Whoever found the door first locked it. The key is not an element but a note.'],
-    ['Bora', 'Gök gürültüsü gibi bir ses duyuldu; sonra kapının üstündeki işaretler yandı. Anlamlarını çözemedim.', 'A thunder-like sound, then the marks above the door lit up. I could not read them.'],
+    ['Boreas-2', 'Kapının ilk parçası: 119 numaralı kapı, tabloda olmayan bir elementin kapısı. Başka kimse bunu bilmiyor mu?', 'First piece: door number 119, the door of an element missing from the table. Does no one else know?'],
+    ['Rigel-9', 'Kayıtlarıma göre kapı iki yönlü açılır. İçeri girebilirsin, ama bir şey de çıkabilir.', 'My records say the door opens both ways. You can go in, but something can also come out.'],
+    ['Triton-5', 'Rotaları çizerken fark ettim: bütün sinyaller aynı noktadan bir kez geçiyor. Kapıdan.', 'Charting routes I noticed: every signal passes through one point once. The door.'],
+    ['Flora-4', 'Kapının çevresindeki bitkiler hiç solmuyor. Zaman orada başka işliyor olmalı.', 'Plants around the door never wilt. Time must run differently there.'],
+    ['Quasar-6', 'Kapıyı ilk bulanlar onu kilitlemiş. Anahtar bir element değil, bir nota.', 'Whoever found the door first locked it. The key is not an element but a note.'],
+    ['Zephyr-1', 'Gök gürültüsü gibi bir ses duyuldu; sonra kapının üstündeki işaretler yandı. Anlamlarını çözemedim.', 'A thunder-like sound, then the marks above the door lit up. I could not read them.'],
     ['Zil', 'Bizim dilimizde 119 "uyuyan"  demek. Kapı uyuyor, ama uyku sonsuz değil.', 'In our tongue 119 means "sleeper". The door sleeps, but not forever.'],
     ['Orru', 'Kapı yalnızca dört kişi aynı anda hatırladığında görünür. Şimdi kaç kişisiniz?', 'The door shows only when four remember it at once. How many of you are there now?'],
     ['Vael', 'Arşivdeki ilk mektup bir uyarıydı: "Kapıyı açma; ama yok sayma da." İkisini de yapamazsın.', 'The first letter in the Archive was a warning: "Don\'t open the door; don\'t ignore it either."'],
     ['Arşiv', 'Göletin dibindeki eski kayıt, kapının koloniden önce burada olduğunu söylüyor. Koloniyi o çağırmış.', 'The old record at the bottom of the pond says the door was here before the colony. It called you.'],
-    ['Mira', 'Sekiz sesin ortak cümlesi: "Kapı tek başına açılmaz." Bizi bir araya o getirdi.', 'The shared sentence of eight voices: "The door does not open alone." It brought us together.'],
+    ['Boreas-2', 'Sekiz sesin ortak cümlesi: "Kapı tek başına açılmaz." Bizi bir araya o getirdi.', 'The shared sentence of eight voices: "The door does not open alone." It brought us together.'],
     ['Hepsi', 'Son parça: 119. Kapı bir tehdit değil, bir davet. Kapıyı açma kararı senin; ama artık yalnız değilsin.', 'Final piece: Door 119 is not a threat but an invitation. Opening it is up to you, but you are no longer alone.']
   ];
   function sirKonum(gi) { const gn = gunNo(); const i = hs('sir' + gn + ':' + gi) % ADAY.length; return { x: ADAY[i][0], y: ADAY[i][1] }; }

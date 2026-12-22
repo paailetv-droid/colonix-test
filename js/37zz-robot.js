@@ -166,7 +166,7 @@
     const geldi = r.cgGeldi; r.cg = n + CG_MS; r.cgGeldi = 0; v3Yaz();
     return { m: geldi ? t('Yeni çağrı gönderdim. Sinyal ~4 dk sürer. Bu arada Tetris oyna.', 'New call sent. The signal takes ~4 min. Play Tetris meanwhile.') : t('Çağrı gönderiyorum: “Kimse var mı?” Sinyal ~4 dk sürer. Bu arada Tetris oyna, koloniyi büyüt.', 'Sending a call: “Anyone there?” The signal takes ~4 min. Play Tetris and grow the colony meanwhile.'), yeni: 1 };
   };
-  function cagriKontrol() { const r = R(); if (r.cg && Date.now() >= r.cg && !r.cgGeldi) { r.cgGeldi = 1; r.cg = 0; v3Yaz(); try { pinBildir(t('Çağrıya sinyal geldi: telsizi dene.', 'A signal answered: try the radio.'), 'cagri', 1000); } catch (e) { } } }
+  function cagriKontrol() { const r = R(); if (r.cg && Date.now() >= r.cg && !r.cgGeldi) { r.cgGeldi = 1; r.cg = 0; v3Yaz(); try { pinBildir(t('Sinyal geldi: İletişim Paneli’ne bak.', 'A signal answered: check the Comms Panel.'), 'cagri', 1000); } catch (e) { } } }
   setInterval(() => { try { cagriKontrol(); } catch (e) { } }, 15000);
   /* Dönüm noktaları: Pin bir kez anlamlı bir şey söyler (yapı kurulunca, ilk hasat) */
   const MS = [
@@ -229,7 +229,7 @@
     if (!oyunda && !kol) return; let m = null, key = '';
     if (kol && !oyunda) {
       if (hasarVar()) { m = T('Bir yapı hasarlı: Onar.', 'A structure is damaged: Repair.'); key = 'hasar'; }
-      else if (window.hkBekle && hkBekle()) { m = T('Telsizde mesaj var: Öncü-1’e gir.', 'Radio message: board Pioneer-1.'); key = 'telsiz'; }
+      else if (window.hkBekle && hkBekle()) { m = T('Yeni mesaj var: Öncü-1’e gir.', 'New message: board Pioneer-1.'); key = 'telsiz'; }
     }
     try { const r0 = R(); pilGuncelle(); v3Yaz(); if (!m && !r0.sarj && r0.pil < 20) { m = t('Pin’in pili düşük: dokun, Şarj et.', 'Pin battery low: tap, Charge.'); key = 'pil'; } } catch (x) { }
     if (!m && e) {

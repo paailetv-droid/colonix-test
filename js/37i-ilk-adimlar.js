@@ -14,7 +14,7 @@
     let bag = 0; try { const c = __tls.S().c; bag = Object.keys(c).reduce((a, k) => a + (c[k].bag || 0), 0); } catch (e) { /* telsiz henüz yok */ }
     return [bilgi().yapi >= 1, !!(v3.gk && v3.gk.tum >= 1), !!(v3.sir && v3.sir.defter && v3.sir.defter.length), bag >= 1];
   };
-  const ADIM = [['İlk yapını kur', 'Build your first structure', 'Arazideki + işaretine dokun.', 'Tap a + on the terrain.'], ['Günün Meydan Okuması', 'Daily Challenge', 'Ana ekrandaki karta dokun.', 'Tap the card on the home screen.'], ['Bugünün sırrını bul', "Find today's secret", 'Arazide parlayan nesneye dokun.', 'Tap the glowing object on the terrain.'], ['Bir kişiyle tanış', 'Meet someone', 'Telsizi aç ve bir cevap seç.', 'Open the radio and pick a reply.']];
+  const ADIM = [['İlk yapını kur', 'Build your first structure', 'Arazideki + işaretine dokun.', 'Tap a + on the terrain.'], ['Günün Meydan Okuması', 'Daily Challenge', 'Ana ekrandaki karta dokun.', 'Tap the card on the home screen.'], ['Bugünün sırrını bul', "Find today's secret", 'Arazide parlayan nesneye dokun.', 'Tap the glowing object on the terrain.'], ['Bir kişiyle tanış', 'Meet someone', 'İletişim Paneli’ni aç, cevap yaz.', 'Open the Comms Panel and reply.']];
   function guncelle() {
     const a = IA(), d = durum(); let yeni = [];
     d.forEach((v, i) => { if (v && kilitAcik(AC[i]) && !a.a[i]) { a.a[i] = 1; oyunDurumu.altin += ODUL[i]; yeni.push(i); } });

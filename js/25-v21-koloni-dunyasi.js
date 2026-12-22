@@ -798,7 +798,7 @@
     { b: 'Yüz on dokuz', m: "Titreşimin periyodu tam 119 saniye. Kayıtları karşılaştırdım: başka hiçbir gezegende bu kadar düzenli bir sinyal bulunmuyor. Ya da vardı ve kimse saymadı." },
     { b: 'Levha', m: "Keşif ekibi toprağın altında bir metal levha çıkardı. Yüzeyinde 118 hücrelik bir ızgara oyulu. Her hücrede bir elementin işareti var. Yalnızca bir hücre boş." },
     { b: 'Boş hücre', m: "Boş hücrenin sırası 119. Periyodik tablo burada bitmiyor, bir adım daha ileri gidiyor. Levhayı bırakan her kimse, tabloyu bizden fazla biliyordu." },
-    { b: 'Spektrum', m: "Telsizde gürültü sandığımız şey, element spektral çizgilerinin sıralı bir dizisi. Hidrojenden başlıyor, yüz on sekizde kesiliyor. Sonra sessizlik, sonra yeniden başa dönüyor." },
+    { b: 'Spektrum', m: "Alıcıda gürültü sandığımız şey, element spektral çizgilerinin sıralı bir dizisi. Hidrojenden başlıyor, yüz on sekizde kesiliyor. Sonra sessizlik, sonra yeniden başa dönüyor." },
     { b: 'İzler', m: "Kolonin kenarında ağırlıksız bir yürüyüşün izleri var. Toprak basılmamış, yalnızca hafifçe eğilmiş. Birileri bizi izliyor. Saldırgan değil. Sabırlı." },
     { b: 'Vael', m: "Ziyaretçi kendine ad vermedi; biz ona Vael dedik. Ağzı yok, konuşmuyor, ama ne dediğini anlıyoruz. Bize 'eksik halka sizsiniz' dedi. Ne demek istediğini hâlâ bilmiyorum." },
     { b: 'Hesap', m: "Gezegenlerin yörünge aralıkları tesadüf değil. Oranlar elementlerin atom ağırlıklarıyla örtüşüyor. Bu gezegenler yerleştirilmiş. Yaşanabilir olmaları bir amaçmış." },
@@ -1025,7 +1025,7 @@
   function olayHtml() {
     const st = S(); if (!st.olay || st.olay.g !== gunNo()) st.olay = { g: gunNo(), al: 0 };
     const t = gunNo() % 2, kt = Object.keys(KAT)[gunNo() % Object.keys(KAT).length];
-    const A = [{ ad: 'Göktaşı düştü', m: 'Dün gece vadiye bir göktaşı düştü. İçi metal ve kristal dolu.', b: 'Topla' }, { ad: 'Telsiz sinyali', m: '119 saniyelik düzenli bir sinyal yakalandı. Ekip dinlemeye hazır.', b: 'Dinle' }, { ad: 'Gezgin tüccar', m: `Bir tüccar indirimli ${KAT[kt].ad.toLowerCase()} sunuyor: 12 birim yalnızca 60 altın.`, b: '60 altına al' }][t];
+    const A = [{ ad: 'Göktaşı düştü', m: 'Dün gece vadiye bir göktaşı düştü. İçi metal ve kristal dolu.', b: 'Topla' }, { ad: 'Uzak sinyal', m: '119 saniyelik düzenli bir sinyal yakalandı. Ekip dinlemeye hazır.', b: 'Dinle' }, { ad: 'Gezgin tüccar', m: `Bir tüccar indirimli ${KAT[kt].ad.toLowerCase()} sunuyor: 12 birim yalnızca 60 altın.`, b: '60 altına al' }][t];
     if (st.olay.al) return `<div class="card" style="margin-top:6px;opacity:.75"><b>Günün olayı alındı</b><div class="sub">Yarın yeni bir olay olacak.</div></div>`;
     return `<div class="card" style="margin-top:6px;border-color:#38bdf8"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0"><b>${A.ad}</b><div class="sub">${A.m}</div></div><button class="btn-pri" onclick="kolonOlay()">${A.b}</button></div></div>`;
   }

@@ -116,4 +116,4 @@ Object.assign(DIL_EN.parca, {
   'Tüm istatistikler': 'All statistics', 'Adın güncellendi:': 'Name updated:', 'Kaydet': 'Save'
 });
 Object.assign(DIL_EN.parca, { 'Dokun: adı değiştir • Basılı tutup sürükle: taşı': 'Tap: rename • Press and drag: move' });
-Object.assign(DIL_EN.parca, { 'Tamamlanan gezegenler çalışıyor': 'Completed planets are working', 'gezegenden': 'planets:', 'altın birikti': 'gold accumulated', 'Tamamlanan gezegenlerden': 'From completed planets', 'Topla': 'Collect', 'Telsiz': 'Radio' });
+Object.assign(DIL_EN.parca, { 'Tamamlanan gezegenler çalışıyor': 'Completed planets are working', 'gezegenden': 'planets:', 'altın birikti': 'gold accumulated', 'Tamamlanan gezegenlerden': 'From completed planets', 'Topla': 'Collect', 'İletişim Paneli': 'Comms Panel', 'Frekans Tarayıcı': 'Frequency Scanner', 'Uzak sinyal': 'Distant signal' });

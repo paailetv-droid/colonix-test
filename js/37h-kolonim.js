@@ -2,7 +2,7 @@
    1) Kimlik: bayrak (renk+amblem) ve marş (4 kısa melodi). Bayrak arazide direkte dalgalanır; dokununca marş çalar + kimlik penceresi.
       Koloni adı/sloganı mevcut tabeladır (js/25).
    2) Fotoğraf modu: arazi görüntüsü + çerçeve (koloni adı, gezegen, tarih, bayrak) → paylaş/indir.
-   3) Hediyeler: bir telsiz karakteriyle bağ 3/6/9'a ulaşınca onun hediyesi arazide kalıcı bir nesne olur (Yuna'nın ağacı vb.); bağ arttıkça büyür.
+   3) Hediyeler: bir telsiz karakteriyle bağ 3/6/9'a ulaşınca onun hediyesi arazide kalıcı bir nesne olur (Flora-4'ün ağacı vb.); bağ arttıkça büyür.
    4) Yaratık gezintisi: arşivde (js/37c) keşfedilen su altı yaratıkları arazide süzülür.
    5) Karakterler birbirini bilir: telsiz sohbeti açılışında (günde 1) bağı ≥3 olan komşu karakterden söz eder.
    Durum: v3.kim = { bayrak, marsi }. Test: __khTest. */
@@ -84,9 +84,9 @@
 
   /* ---------- 3) Hediyeler (kalıcı arazi nesneleri) ---------- */
   const HED = {
-    mira: { x: 100, y: 292, ad: ['Mira\'nın feneri', "Mira's lantern"], c: '#fbbf24' }, tano: { x: 350, y: 290, ad: ['Tano\'nun küçük robotu', "Tano's little robot"], c: '#94a3b8' },
-    sefa: { x: 640, y: 236, ad: ['Sefa\'nın pusulası', "Sefa's compass post"], c: '#38bdf8' }, yuna: { x: 700, y: 290, ad: ['Yuna\'nın ağacı', "Yuna's tree"], c: '#4ade80' },
-    bora: { x: 990, y: 236, ad: ['Bora\'nın paratoneri', "Bora's lightning rod"], c: '#facc15' },
+    mira: { x: 100, y: 292, ad: ['Boreas-2\'nin feneri', "Boreas-2's lantern"], c: '#fbbf24' }, tano: { x: 350, y: 290, ad: ['Rigel-9\'un küçük robotu', "Rigel-9's little robot"], c: '#94a3b8' },
+    sefa: { x: 640, y: 236, ad: ['Triton-5\'in pusulası', "Triton-5's compass post"], c: '#38bdf8' }, yuna: { x: 700, y: 290, ad: ['Flora-4\'ün ağacı', "Flora-4's tree"], c: '#4ade80' },
+    bora: { x: 990, y: 236, ad: ['Zephyr-1\'in paratoneri', "Zephyr-1's lightning rod"], c: '#facc15' },
     zil: { x: 200, y: 212, ad: ['Zil\'in kristali', "Zil's crystal"], c: '#a78bfa' }, orru: { x: 580, y: 212, ad: ['Orru\'nun totemi', "Orru's totem"], c: '#fb923c' }
   };
   const bag = k => { try { return __tls.S().c[k].bag || 0; } catch (e) { return 0; } };
@@ -128,10 +128,10 @@
 
   /* ---------- 5) Karakterler birbirini bilir ---------- */
   const KOM = { mira: ['tano', 'leyla'], tano: ['mira', 'sefa'], sefa: ['yuna', 'tano'], yuna: ['sefa', 'zil'], leyla: ['bora', 'mira'], bora: ['leyla', 'orru'], zil: ['orru', 'yuna'], orru: ['zil', 'bora'] };
-  const ORT = { 'mira-tano': ['Tano\'yla geçen hafta bir şeyi ölçmeye çalıştık; sonuç "biraz" çıktı. Robotlar için yeterince kesin değilmiş.', 'Tano and I tried to measure something last week; the result was "a bit". Apparently not precise enough for robots.'], 'mira-leyla': ['Leyla bana bir melodi gönderdi; adını koymamış. Sen dinledin mi?', 'Leyla sent me a melody without a name. Did you hear it?'],
-    'tano-sefa': ['Sefa\'nın rotaları benim hesaplarımdan hep %2 farklı çıkıyor. Ya o yanlış ya evren.', "Sefa's routes always differ 2% from my calculations. Either he is wrong or the universe is."], 'sefa-yuna': ['Yuna bana bir tohum yolladı. Rotaya koydum; kokusu bütün gemiye yayıldı.', 'Yuna sent me a seed. I put it on the route; the smell filled the whole ship.'],
-    'yuna-zil': ['Zil\'le yaprak kokusu üzerine konuştuk. Onların dilinde yeşil bir kelimeyle hem "sakin" hem "uzak" deniyormuş.', 'Zil and I talked about leaf scent. In their language one green word means both "calm" and "far".'], 'leyla-bora': ['Bora\'nın fırtına sesini kaydedip müziğe çevirdim. Kendisi bayıldı, ben de.', 'I turned Bora\'s storm recordings into music. He loved it, so did I.'],
-    'bora-orru': ['Orru, fırtınanın "dev bir nefes" olduğunu söylüyor. Bora\'ysa bir "hesap meselesi" diyor. İkisi de haklı olabilir.', 'Orru says a storm is a "giant breath". Bora says it is "a matter of calculation". Both could be right.'], 'zil-orru': ['Orru ile Zil aynı yıldıza bakıp farklı isimler söylüyor. Bence ikisi de güzel.', 'Orru and Zil name the same star differently. I think both are lovely.'] };
+  const ORT = { 'mira-tano': ['Rigel-9\'la geçen hafta bir şeyi ölçmeye çalıştık; sonuç "biraz" çıktı. Robotlar için yeterince kesin değilmiş.', 'Rigel-9 and I tried to measure something last week; the result was "a bit". Apparently not precise enough for robots.'], 'mira-leyla': ['Quasar-6 bana bir melodi gönderdi; adını koymamış. Sen dinledin mi?', 'Quasar-6 sent me a melody without a name. Did you hear it?'],
+    'tano-sefa': ['Triton-5\'in rotaları benim hesaplarımdan hep %2 farklı çıkıyor. Ya o yanlış ya evren.', "Triton-5's routes always differ 2% from my calculations. Either he is wrong or the universe is."], 'sefa-yuna': ['Flora-4 bana bir tohum yolladı. Rotaya koydum; kokusu bütün gemiye yayıldı.', 'Flora-4 sent me a seed. I put it on the route; the smell filled the whole ship.'],
+    'yuna-zil': ['Zil\'le yaprak kokusu üzerine konuştuk. Onların dilinde yeşil bir kelimeyle hem "sakin" hem "uzak" deniyormuş.', 'Zil and I talked about leaf scent. In their language one green word means both "calm" and "far".'], 'leyla-bora': ['Zephyr-1\'in fırtına sesini kaydedip müziğe çevirdim. Kendisi bayıldı, ben de.', 'I turned Zephyr-1\'s storm recordings into music. He loved it, so did I.'],
+    'bora-orru': ['Orru, fırtınanın "dev bir nefes" olduğunu söylüyor. Zephyr-1\'se bir "hesap meselesi" diyor. İkisi de haklı olabilir.', 'Orru says a storm is a "giant breath". Zephyr-1 says it is "a matter of calculation". Both could be right.'], 'zil-orru': ['Orru ile Zil aynı yıldıza bakıp farklı isimler söylüyor. Bence ikisi de güzel.', 'Orru and Zil name the same star differently. I think both are lovely.'] };
   window.tlsCapraz = function (k) {
     const s = __tls.S().c[k], b = (() => { const d = new Date(); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); })(); if (s.xref === b) return null;
     const ad = o => __tls.KIM[o] && __tls.KIM[o].ad, cand = (KOM[k] || []).filter(o => bag(o) >= 3); if (!cand.length) return null;
