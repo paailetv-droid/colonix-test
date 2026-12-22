@@ -41,7 +41,7 @@
     if (T.tohum) { const n = window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2; ev.tohum[T.tohum] = (ev.tohum[T.tohum] || 0) + n; ev.rec[T.tohum] = 1; }
     l.forEach(s => { ev.dolap[s] -= m; }); try { IC().saatEkle(15); } catch (x) { } v3Yaz(); SEL.length = 0;
     const nm = T.tohum ? t(`${ad(T)} tohumu`, `${ad(T)} seed`) : ad(T);
-    son = `<div class="sub" style="color:#86efac;margin-bottom:6px">${nm} ✓</div>` + (T.tohum && !seraOz(T) ? `<button class="evB" style="width:100%;margin-bottom:8px" onclick="git('pencere')">${t('Deneme kutusuna git', 'Go to the seed box')}</button>` : '');
+    son = `<div class="sub" style="color:#86efac;margin-bottom:6px">${nm} ✓</div>` + (() => { const k = anahtar(l), Q = { 'Cl+Na': 1, 'C+H+P': 1, 'C+H+O': 1, 'C+H': 1 }, d = T.tohum ? null : Q[k] ? ["git('mutfak')", t('Ocağa git', 'Go to the stove')] : k === 'H+O' && seraVar() ? ['evSeraya()', t('Seraya git', 'Go to greenhouse')] : null; return d ? `<button class="evB" style="width:100%;margin-bottom:8px" onclick="${d[0]}">${d[1]}</button>` : ''; })();
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 30, 20]); toastGoster(`${nm} • ${yerOf(T)}`, 'emerald'); } catch (x) { hataKaydi(x, 'bil-ses'); }
     bilesimPanel();
   };
@@ -52,6 +52,7 @@
     sheet(`<div class="evK"><b>${t('Element dolabı', 'Element locker')}</b><div class="evSat" style="margin-top:6px">${tupler().map(s => { const c = e.dolap[s] || 0; return `<button type="button" class="evEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'};${c ? '' : 'opacity:.4'}" data-sec="${SEL.includes(s) ? 1 : 0}" onclick="bilSec('${s}')" aria-label="${s}"><b>${c}</b></button>`; }).join('')}</div></div>`
       + `<div class="evK">${son}<div style="display:flex;align-items:center;gap:8px">${Array.from({ length: n }, (_, i) => `<span class="evSlot">${SEL[i] || '·'}</span>`).join('<b>+</b>')}</div><div class="sub" style="margin:6px 0;color:#e9e6ff">${onizle}</div>${eksYazi ? `<div style="margin:0 0 6px;color:#fbbf24;font:800 13px Figtree,system-ui">${eksYazi}</div>` : ''}`
       + `<button class="evB" onclick="bilKaristir()" style="width:100%${eksYazi ? ';opacity:.5' : ''}" ${T && !kl ? '' : 'disabled'}>${t('Karıştır', 'Mix')}</button></div>`);
+    try { window.evAdimBas && evAdimBas('dolap'); } catch (x) { hataKaydi(x, 'bil-adim'); }
   };
   const css = document.createElement('style'); css.textContent = '.evEl[data-sec="1"]{outline:3px solid #fde68a;outline-offset:1px;transform:translateY(-2px)}.evSlot{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:10px;border:2px dashed rgba(255,255,255,.3);font:800 18px Figtree,system-ui;color:#fde68a}'; document.head.appendChild(css);
   /* Bölüm sonu: dolap açık bir tarife yetiyorsa tek satır ipucu. */

@@ -462,7 +462,7 @@
     }
 
     function hakYenileAc(tur) {
-      oyunDurumu.yenilemeTuru = tur;
+      oyunDurumu.yenilemeTuru = tur; { const hb = document.getElementById('hakBedel'); if (hb) hb.textContent = ZORLUK.ekonomi.hak[tur] || 40; }
       oyunDurumu.duraklatildi = true;
       const baslikHarita = {
         kalkan: ['🛡️', 'Kalkan Hakkı Bitti'],
@@ -518,11 +518,12 @@
     }
 
     function altinlaHakAl() {
-      if (oyunDurumu.altin < 30) {
-        toastGoster('Yetersiz Altın (30 Gerekli)', 'rose');
+      const bedel = ZORLUK.ekonomi.hak[oyunDurumu.yenilemeTuru] || 40;
+      if (oyunDurumu.altin < bedel) {
+        toastGoster(`${bedel - oyunDurumu.altin} altın eksik`, 'rose');
         return;
       }
-      oyunDurumu.altin -= 30;
+      oyunDurumu.altin -= bedel;
       if (oyunDurumu.yenilemeTuru === 'kalkan') oyunDurumu.kalkanHak += 1;
       else if (oyunDurumu.yenilemeTuru === 'karadelik') oyunDurumu.karaDelikHak += 1;
       ayarlariYaz(muzikMotoru.ayarlar);

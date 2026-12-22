@@ -188,7 +188,7 @@
   /* Oyun bitişi (süre doldu / tahta doldu) */
   kayipOnce('istatistik', function () {
     const d = D(); if (d.aktifEkran === 'blackhole') return false;
-    d.bitis = d.kalanSure <= 0 ? 'sure' : 'tavan'; d.reklamBorc = true;
+    d.bitis = d.kalanSure <= 0 ? 'sure' : 'tavan'; d.reklamBorc = !!ZORLUK.ekonomi.zorunluAra; // reklam yalnız oyuncunun isteğiyle
     if (!d.sayildi) { d.sayildi = true; ST.oyun++; ST.kayip++; ST.sn += Math.round((Date.now() - (d.t0 || Date.now())) / 1000); rekor(d.oyunPuan || 0); stY(); }
   }, 30);
   kayipSonra('kayip-ekrani-metni', function () {

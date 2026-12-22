@@ -22,7 +22,7 @@ window.DIL_EN = {
     'Bir satır veya sütunda iki hedef varsa hangisi daha fazlaysa o sayı kadar hanesine eklenir.': 'If a row or column has two targets, the one with more tiles gets that many points.',
     'OYUNA GİR': 'ENTER GAME', 'Sıradaki': 'Next', '⇄ TUT': '⇄ HOLD', 'Sera dengesi': 'Greenhouse balance', 'Güvenli': 'Safe', 'METEOR': 'METEOR',
     'Kalkan Hakkı Bitti': 'Out of Shield Charges', 'Reklam izleyerek veya altınınla hemen yeni hak kazanabilirsin.': 'Watch an ad or spend gold to get a new charge right away.',
-    'Reklam İzle (Yeni Hak)': 'Watch Ad (New Charge)', '30 Altın ile Yenile': 'Refill for 30 Gold', 'Vazgeç': 'Cancel', 'Ödüllü Reklam Oynatılıyor...': 'Playing rewarded ad…',
+    'Reklam İzle (Yeni Hak)': 'Watch Ad (New Charge)', 'Altın ile Yenile': 'Gold: refill', 'Vazgeç': 'Cancel', 'Ödüllü Reklam Oynatılıyor...': 'Playing rewarded ad…',
     'Sol': 'Left', 'Döndür': 'Rotate', 'İndir': 'Drop', 'Sağ': 'Right', 'Fırlat': 'Launch', 'Sola': 'Move left', 'Sağa': 'Move right',
     'KARA DELİK VAKUMU AKTİF': 'BLACK HOLE VACUUM ACTIVE', 'Kara Deliğe Çekildin': 'Pulled into the Black Hole', 'Süre doldu ve kara delik gezegenini yörüngeden çekti.': 'Time ran out and the black hole pulled your planet out of orbit.',
     'Altınla Devam Et (100)': 'Continue with Gold (100)', 'Reklam İzle — İkinci Şans': 'Watch Ad — Second Chance', '↻ Yeniden Başla': '↻ Restart',

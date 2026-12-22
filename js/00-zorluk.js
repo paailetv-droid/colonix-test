@@ -23,17 +23,22 @@ const ZORLUK_VARSAYILAN = {
     bolumKesinti: 0.08, seraKesinti: 0.04,        // her biten bölüm: tüm bitkilerin süresinin %8'i (+ sera varsa %4) kadar kısalır
     uykuDk: 0.5, uykuEsik: 75, uykuDkSaat: 4, uykuAclik: [[30, .5], [50, .8]], uykuGunduz: .6, uykuReklamDk: 15,                    // uyku: geri gelen her enerji puanı için 0,5 dk atlatır; enerji ≥90 iken uyunmaz
     sulamaOran: 0.1, sulamaEng: 2, suMal: 4,      // sula: süre %10 kısalır, bitki başına ≤2, 4 su
-    kutuCarpan: 0.7, seraLv: [1, 1, 1.15, 1.3, 1.5], // hasat altını: deneme kutusu ×0,7; sera seviyesine göre ×1…1,5
+    kutuCarpan: 0.4, seraLv: [0.4, 0.44, 0.48, 0.52, 0.56], // hasat altını: kutu ×0,4; sera ×0,4…0,56. HEP buyutOran'dan (0,6) küçük kalmalı: yoksa altınla büyüt → hasat = sonsuz altın
     bitki: { filiz: { dk: 30, altin: 4, n: 3 }, golet: { dk: 120, altin: 12, n: 3 }, isik: { dk: 480, altin: 40, n: 4 }, misir: { dk: 600, altin: 52, n: 4 }, patates: { dk: 720, altin: 70, n: 5 }, kabak: { dk: 960, altin: 95, n: 5 }, turp: { dk: 90, altin: 9, n: 3 }, salatalik: { dk: 300, altin: 30, n: 4 }, fasulye: { dk: 420, altin: 45, n: 4 }, ispanak: { dk: 540, altin: 58, n: 4 }, patlican: { dk: 780, altin: 78, n: 5 }, sogan: { dk: 840, altin: 85, n: 5 }, acibiber: { dk: 1020, altin: 100, n: 5 }, brokoli: { dk: 1200, altin: 115, n: 5 } }, // süre (dk), hasat altını, kutu hasadında sebze adedi (sera +1, sera sv4 +1); altın/dk ≈ .13 .10 .083 .087 .097 .099
     buyutOran: 0.6,                               // altınla hemen büyütme: ceil(kalan dk × altın/dk × 0.6) altın (hasat değerinin en çok %60'ı)
   },
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
-    iscilik: 1.2, kurulumK: 2.2, reklamAltin: 100, zorunluAra: false,                                  // yapı kurma/yükseltme işçilik ücreti = malzeme × 3 altın (kolonide altın harcama kolu)
+    iscilik: 1.2, kurulumK: 2.2, reklamAltin: 60, reklamGun: 5, zorunluAra: false, tasmaBol: 5,                                  // yapı kurma/yükseltme işçilik ücreti = malzeme × 3 altın (kolonide altın harcama kolu)
     insaatDk: [4, 8, 15, 30, 55, 90, 150, 240], // n. yapının inşaat süresi (dk)
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok
     bolumMin: 1, bolumK: 0.25, bolumMax: 4,      // bölüm sonu: her inşaattan clamp(1 + 0.25 × element, 1, 4) dk düşer
-    bolumAltin: 15, ilkGunAltin: 20,             // bölüm kazancı round(25 × (sıraÇarpanı − 1)); günün ilk galibiyeti +30
-    tamam: { taban: 15, artis: 0.5, ust: 40 }, sureBolu: 12, sureUst: 20, // bölüm tamamlama: min(60, 30 + bölüm); kalan süre: ⌊sn/6⌋ (≤40)
+    bolumAltin: 16, ilkGunAltin: 20,             // sıralama bonusu round(16 × (sıraÇarpanı − 1)); günün ilk galibiyeti +20
+    tamam: { taban: 24, artis: 0.5, ust: 50 }, sureBolu: 10, sureUst: 20, // bölüm tamamlama: min(50, 24 + bölüm/2); kalan süre: ⌊sn/10⌋ (≤20)
+    koloniAltin: 4,                              // türbin ve sera: seviye başına bölüm sonu altını
+    hak: { kalkan: 40, karadelik: 60 },          // bölüm içinde altınla hak (mağaza fiyatıyla aynı)
+    duelloGun: 3, duello: { oyna: 15, kazan: 50, rekor: 20 }, // düello altını günde ilk 3 oyunda
+    meydan: { taban: 40, seri: 5 },              // Günün Meydan Okuması: taban + seri × min(gün, 7)
+    haftaAltin: 200, sandikAltin: 30,
     komboAltin: 1, komboTavan: 2,                // kombo ≥3: +1…+3 altın
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
     hedefAltin: 1, seri: [10, 15, 20, 25, 30, 40, 75],

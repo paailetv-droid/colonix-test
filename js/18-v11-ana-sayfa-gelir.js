@@ -28,7 +28,7 @@
   /* ---------- Görev havuzu ---------- */
   const HAV = { play: ['3 oyun başlat', 3, 25], win: ['1 bölümü bitir', 1, 35], lines: ['20 satır veya sütun temizle', 20, 30], combo: ['3\'lü kombo yap', 1, 35], ad: ['1 ödüllü reklam izle', 1, 25], elem: ['1 yeni element keşfet', 1, 35] };
   function gunGorevleri() {
-    const seed = parseInt(iso().replace(/-/g, ''), 10); const idler = ['play', 'lines', 'combo', 'ad', 'elem']; const a = [];
+    const seed = parseInt(iso().replace(/-/g, ''), 10); const idler = ['play', 'lines', 'combo', 'elem']; /* reklam görevi yok: sandık reklama bağlı olmasın */ const a = [];
     a.push({ id: 'win', have: 0, claimed: 0 });
     const ilk = idler[seed % idler.length], ikinci = idler[(seed * 7 + 3) % idler.length];
     a.push({ id: ilk, have: 0, claimed: 0 }); a.push({ id: ikinci === ilk ? idler[(idler.indexOf(ilk) + 1) % idler.length] : ikinci, have: 0, claimed: 0 });
@@ -62,8 +62,8 @@
 
   /* ---------- Görev / sandık ödülleri ---------- */
   window.gorevAl = function (i) { const v = V(), q = v.q.a[i], h = HAV[q.id]; if (q.claimed) return toastGoster('Bu ödülü zaten aldın', 'amber'); if (q.have < h[1]) return toastGoster(`Görev sürüyor: ${q.have}/${h[1]}`, 'amber'); q.claimed = 1; oyunDurumu.altin += h[2]; v11Xp(20); toastGoster('+' + h[2] + ' altın'); kay(); gorevYenile(); };
-  window.sandikAl = function () { const v = V(); if (v.q.chest) return toastGoster('Günlük sandığı zaten aldın', 'amber'); if (!v.q.a.every(q => q.claimed)) return toastGoster('Önce 3 görevi bitirip ödüllerini al', 'amber'); v.q.chest = 1; oyunDurumu.altin += 40; v3.ek.kalkan += 1; v11Xp(30); toastGoster('Günlük sandık: 40 altın + Kalkan'); kay(); gorevYenile(); };
-  window.haftaAl = function () { const v = V(); if (v.wk.ok || v.wk.n < 10) return; v.wk.ok = 1; oyunDurumu.altin += 300; v.freeze = Math.min(3, v.freeze + 1); v11Xp(60); toastGoster('Haftalık görev: 300 altın + seri koruma'); kay(); gorevYenile(); };
+  window.sandikAl = function () { const v = V(); if (v.q.chest) return toastGoster('Günlük sandığı zaten aldın', 'amber'); if (!v.q.a.every(q => q.claimed)) return toastGoster('Önce 3 görevi bitirip ödüllerini al', 'amber'); v.q.chest = 1; oyunDurumu.altin += ZORLUK.ekonomi.sandikAltin; v3.ek.kalkan += 1; v11Xp(30); toastGoster(`Günlük sandık: ${ZORLUK.ekonomi.sandikAltin} altın + Kalkan`); kay(); gorevYenile(); };
+  window.haftaAl = function () { const v = V(); if (v.wk.ok || v.wk.n < 10) return; v.wk.ok = 1; oyunDurumu.altin += ZORLUK.ekonomi.haftaAltin; v.freeze = Math.min(3, v.freeze + 1); v11Xp(60); toastGoster(`Haftalık görev: ${ZORLUK.ekonomi.haftaAltin} altın + seri koruma`); kay(); gorevYenile(); };
 
   /* ---------- Seri koruma / kurtarma ---------- */
   gunlukOdul = function () {
@@ -82,11 +82,12 @@
 
   reklamIzle = function () {
     if (v3.rek.t !== bugunStr()) v3.rek = { t: bugunStr(), n: 0 };
-    if (v3.rek.n >= 5) return toastGoster('Bugünlük reklam hakkın bitti');
-    reklamGoster('ALTIN KAZAN', () => { const g = (ZORLUK.ekonomi.reklamAltin || 100) * (gecisAktif() ? 2 : 1); v3.rek.n++; oyunDurumu.altin += g; toastGoster('+' + g + ' altın'); kay(); yenile(); }, 5);
+    if (v3.rek.n >= ZORLUK.ekonomi.reklamGun) return toastGoster('Bugünlük reklam hakkın bitti');
+    reklamGoster('ALTIN KAZAN', () => { const g = ZORLUK.ekonomi.reklamAltin * (gecisAktif() ? 2 : 1); v3.rek.n++; oyunDurumu.altin += g; toastGoster('+' + g + ' altın'); kay(); yenile(); }, 5);
   };
 
   /* ---------- Reklam kuralları ---------- */
+  reklamOnce('reklamsiz-odul', function (ctx) { if (!ctx.ara && (V().na || gecisAktif())) return 'atla'; }, 4); // Reklamsız paket / Kozmik Geçiş: ödül reklam izlemeden gelir (günlük sınırlar aynı)
   reklamOnce('v11-kurallari', function (ctx) { // ara reklam sıklık/paket kuralları
     if (!ctx.ara) return;
     const v = V(), now = Date.now();
@@ -124,7 +125,7 @@
   }
 
   /* ---------- Başlangıç paketi / Reklamsız / ödeme taslağı ---------- */
-  const URUN = { starter: ['Başlangıç paketi', '₺79,99', '1.500 altın • 3 Kalkan • 3 Kara delik • Neon blok teması'], noads: ['Reklamsız paket', '₺149,99', 'Reklam aralarını kaldırır. İstediğin ödüllü reklamlar açık kalır.'] };
+  const URUN = { starter: ['Başlangıç paketi', '₺79,99', '1.500 altın • 3 Kalkan • 3 Kara delik • Neon blok teması'], noads: ['Reklamsız paket', '₺149,99', 'Ödülleri reklam izlemeden al.'] };
   window.__URUN = URUN; // yerel fiyatlar için (js/31b)
   window.v11Odeme = function (id) {
     const u = URUN[id], el = $id('odemeSheet');
@@ -134,7 +135,7 @@
   window.v11Satin = function (id) {
     const v = V();
     if (id === 'starter' && !v.sb) { v.sb = 1; oyunDurumu.altin += 1500; v3.ek.kalkan += 3; v3.ek.kara += 3; if (!v3.sahip.includes('🎨 Neon Bloklar')) v3.sahip.push('🎨 Neon Bloklar'); toastGoster('Başlangıç paketi açıldı'); }
-    if (id === 'noads' && !v.na) { v.na = 1; toastGoster('Reklam araları kaldırıldı'); }
+    if (id === 'noads' && !v.na) { v.na = 1; toastGoster('Artık ödüller reklamsız gelir'); }
     odemeKapat(); kay(); yenile();
   };
 
@@ -202,8 +203,8 @@
     const koleksiyon = SETS.map((s, i) => { const var_ = s[1].filter(e => v3.kesif.includes(e)).length, tam = var_ === s[1].length, al = v.sets.includes(i); return `<div class="card" style="margin-bottom:8px"><div class="rowx" style="justify-content:space-between"><div><b>${s[0]}</b><div class="sub">${var_}/${s[1].length} element • ${s[2]} altın</div></div>${al ? `<span class="sub" style="color:var(--ion)">${ik('check')} Alındı</span>` : tam ? `<button class="btn-sec" onclick="setAl(${i})">Al</button>` : ''}</div><div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap">${s[1].map(e => `<span style="opacity:${v3.kesif.includes(e) ? 1 : .3}">${tileHtml(e, 30)}</span>`).join('')}</div></div>`; }).join('');
     return `<h2 class="h1" style="text-align:center;margin-bottom:12px">Görevler</h2>
     <div class="h2">Bugün</div>${v.q.a.map(satir).join('')}
-    <div class="card" style="margin-bottom:8px;border-color:${tumu && !v.q.chest ? 'var(--sun)' : 'var(--line)'}"><div class="rowx" style="justify-content:space-between"><div><b>Günlük sandık</b><div class="sub">3 görevi bitir: 40 altın + Kalkan</div></div>${v.q.chest ? `<span class="sub" style="color:var(--ion)">${ik('check')} Alındı</span>` : `<button class="${tumu ? 'btn-sec' : 'btn-ion btn-dis'}" onclick="sandikAl()">${ik('gift')} Aç</button>`}</div></div>
-    <div class="h2">Bu hafta</div><div class="card"><div class="rowx" style="justify-content:space-between"><div><b>10 bölüm bitir</b><div class="sub">${v.wk.n}/10 • 300 altın + seri koruma</div></div>${v.wk.ok ? `<span class="sub" style="color:var(--ion)">${ik('check')} Alındı</span>` : v.wk.n >= 10 ? `<button class="btn-sec" onclick="haftaAl()">Al</button>` : ''}</div><div class="bar" style="margin-top:8px"><i style="width:${v.wk.n * 10}%"></i></div></div>
+    <div class="card" style="margin-bottom:8px;border-color:${tumu && !v.q.chest ? 'var(--sun)' : 'var(--line)'}"><div class="rowx" style="justify-content:space-between"><div><b>Günlük sandık</b><div class="sub">3 görevi bitir: ${ZORLUK.ekonomi.sandikAltin} altın + Kalkan</div></div>${v.q.chest ? `<span class="sub" style="color:var(--ion)">${ik('check')} Alındı</span>` : `<button class="${tumu ? 'btn-sec' : 'btn-ion btn-dis'}" onclick="sandikAl()">${ik('gift')} Aç</button>`}</div></div>
+    <div class="h2">Bu hafta</div><div class="card"><div class="rowx" style="justify-content:space-between"><div><b>10 bölüm bitir</b><div class="sub">${v.wk.n}/10 • ${ZORLUK.ekonomi.haftaAltin} altın + seri koruma</div></div>${v.wk.ok ? `<span class="sub" style="color:var(--ion)">${ik('check')} Alındı</span>` : v.wk.n >= 10 ? `<button class="btn-sec" onclick="haftaAl()">Al</button>` : ''}</div><div class="bar" style="margin-top:8px"><i style="width:${v.wk.n * 10}%"></i></div></div>
     <div class="h2">Kozmik sezon: ${AYLAR[new Date().getMonth()]}</div>
     <div class="card"><div class="rowx" style="justify-content:space-between;margin-bottom:8px"><b>${basamak}. basamak</b><span class="sub tabular-nums">${xp}/1000 puan</span></div><div class="bar"><i style="width:${xp / 10}%"></i></div><div class="sub" style="margin:8px 0">Görev, bölüm ve yeni element sezon puanı verir. Ücretsiz ödüller solda${prem ? '' : '; sağdaki ödüller Kozmik Geçiş ile açılır'}.</div>${sezon}${prem ? '' : `<button class="btn-ion" style="width:100%;margin-top:10px" onclick="navGit('magaza')">Kozmik Geçiş'i gör</button>`}</div>
     <div class="h2">Koleksiyon bonusları</div>${koleksiyon}<div style="height:12px"></div>`;
@@ -220,7 +221,7 @@
       html = html.replace('Kilitli bir elementi açar', 'Kilitli elementlerden birini eşit şansla açar');
       const ekstra = `<div class="h2">Özel teklifler</div>` +
         (v.sb ? `<div class="card" style="border-color:rgba(125,255,176,.5)"><b>Başlangıç paketi</b><div class="sub">Alındı • teşekkürler</div></div>` : `<div style="flex:none;position:relative;overflow:hidden;margin:6px 0 10px;padding:16px 14px 14px;border-radius:20px;border:1.5px solid #ffd25c;background:radial-gradient(120% 140% at 85% 0%,rgba(255,170,60,.38),transparent 60%),linear-gradient(135deg,#2a1450,#14103a);box-shadow:0 0 22px rgba(255,170,60,.35)"><span style="position:absolute;top:12px;right:12px;background:#f0a02c;color:#3a2605;font:800 10px Figtree,system-ui;padding:4px 10px;border-radius:10px;letter-spacing:.06em">EN İYİ DEĞER</span><div style="font:800 10px Figtree,system-ui;letter-spacing:.16em;color:#ffd58a">BAŞLANGIÇ PAKETİ</div><div style="font:900 22px Unbounded,Figtree,system-ui;margin:2px 0 8px">Hepsi bir arada</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">1.500 altın</span><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">3 Kalkan</span><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">3 Kara delik</span><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">Neon blok teması</span></div><button class="btn-pri" style="width:100%;min-height:46px" onclick="v11Odeme('starter')">₺79,99 • Al</button></div>`) +
-        `<div class="card"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Reklamsız paket</b><div class="sub">${v.na ? 'Aktif. Ödüllü reklamlar istersen açık.' : 'Reklam aralarını kaldırır, ödüllü reklamlar açık kalır'}</div></div>${v.na ? `<span class="sub" style="color:var(--ion)">Aktif</span>` : `<button class="btn-sec" onclick="v11Odeme('noads')">${URUN.noads[1]}</button>`}</div></div>` +
+        `<div class="card"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Reklamsız paket</b><div class="sub">${v.na ? 'Aktif. Ödüller reklamsız gelir.' : 'Ödülleri reklam izlemeden al'}</div></div>${v.na ? `<span class="sub" style="color:var(--ion)">Aktif</span>` : `<button class="btn-sec" onclick="v11Odeme('noads')">${URUN.noads[1]}</button>`}</div></div>` +
         `<div class="card"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Seri koruma</b><div class="sub">Bir gün kaçırırsan serini korur • Sende: ${v.freeze}/2</div></div><button class="btn-sec" onclick="seriKoruAl()">${ik('coin')} 60</button></div></div>`;
       const i = html.search(/<div class="font-display"[^>]*>[^<]*(<svg[\s\S]*?<\/svg>)?\s*Altın Paketleri/);
       html = i > 0 ? html.slice(0, i) + ekstra + html.slice(i) : html + ekstra;

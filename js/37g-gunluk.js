@@ -43,7 +43,7 @@
     const g = GK(), bg = gunNo(); let oduller = [];
     if (g.gun !== bg) { // günün ilk denemesi
       g.seri = (g.son === bg - 1) ? g.seri + 1 : 1; g.son = bg; g.gun = bg; g.puan = puan; g.n = 1; g.tum++;
-      const bon = 60 + 10 * Math.min(g.seri, 7); altinEkle(bon); oduller.push(`+${bon} ${t('altın', 'gold')}`);
+      const bon = ZORLUK.ekonomi.meydan.taban + ZORLUK.ekonomi.meydan.seri * Math.min(g.seri, 7); altinEkle(bon); oduller.push(`+${bon} ${t('altın', 'gold')}`);
     } else { g.n++; if (puan > g.puan) g.puan = puan; }
     try { v3Yaz(); } catch (e) { hataKaydi(e, 'gk-yaz'); }
     const eniyi = g.puan === puan;

@@ -23,7 +23,7 @@
   yasamKanca('denge-kap', _y => function () {
     _y.apply(this, arguments);
     try { const e = ev(); if (!e || !e.dolap) return; let fazla = 0; Object.keys(e.dolap).forEach(s => { const n = e.dolap[s] || 0; if (n > kap()) { fazla += n - kap(); e.dolap[s] = kap(); } });
-      if (fazla > 0) { const a = Math.max(1, Math.floor(fazla / 2)); oyunDurumu.altin += a; setTimeout(() => { try { toastGoster(t(`Dolap dolu: fazla element ${a} altına döndü.`, `Locker full: surplus became ${a} gold.`), 'sky'); } catch (x) { } }, 1500); v3Yaz(); }
+      if (fazla > 0) { const a = Math.max(1, Math.floor(fazla / ZORLUK.ekonomi.tasmaBol)); oyunDurumu.altin += a; setTimeout(() => { try { toastGoster(t(`Dolap dolu: fazla element ${a} altına döndü.`, `Locker full: surplus became ${a} gold.`), 'sky'); } catch (x) { } }, 1500); v3Yaz(); }
     } catch (e) { hataKaydi(e, 'denge-kap'); }
   });
   /* Dönem atlama: tek kısa mesaj. */

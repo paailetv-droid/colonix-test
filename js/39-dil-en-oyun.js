@@ -6,7 +6,7 @@ Object.assign(DIL_EN.tam, {
   'Yabancı element patladı: sera sarsıldı': 'Foreign element burst: the greenhouse shook', 'kesişim bonusu': 'intersection bonus', 'Satır': 'Row', 'Sütun': 'Column',
   '✦ Kesişim bonusu: ortak hücreler iki kez sayıldı': '✦ Intersection bonus: shared cells counted twice',
   '🛡️ Kalkan Devreye Alındı!': '🛡️ Shield Activated!', '🕳️ Kara Delik Alt 3 Satırı Emdi!': '🕳️ Black Hole Swallowed the Bottom 3 Rows!',
-  'Kara Delik Hakkı Bitti': 'Out of Black Hole Charges', 'Yetersiz Altın (30 Gerekli)': 'Not enough gold (30 needed)', '+1 Yeni Hak Alındı!': '+1 New Charge Gained!',
+  'Kara Delik Hakkı Bitti': 'Out of Black Hole Charges', '+1 Yeni Hak Alındı!': '+1 New Charge Gained!',
   '✨ İkinci Şans! Kaldığın süreden devam ediyorsun': "✨ Second Chance! Continuing from where you left off",
   '1/4 • Sıcak güneş ışığı altında okyanuslar parlıyor...': '1/4 • Oceans glitter under warm sunlight…', '2/4 • Kıyılardan uzanan yemyeşil ovalar uyanıyor...': '2/4 • Lush green plains stretch inland from the shores…',
   '3/4 • Rüzgârda salınan ağaçlar ve süzülen kuşlar...': '3/4 • Trees sway in the wind and birds glide by…', '4/4 • Altın gün ışığı altında çiçeklenen canlı dünya!': '4/4 • A living world blooming in golden daylight!',
