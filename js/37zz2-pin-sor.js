@@ -191,17 +191,20 @@
     if (!L || r.canli) return r;
     const [a, p] = L[0]; if (CANLI.has(k) && !((k === 'durum' || (k === 'harita' && !r.go && !/nere?de/.test(norm(raw)))) && p > .75 && a !== 'bilmiyorum')) return r; // kural canlı bilgi verir; yapay zekâ çok eminse o geçer
     const kp = (L.find(x => x[0] === k) || [0, 0])[1], emin = /^(Emin olam|I am not sure)/.test(r.m); r.ai = L;
-    if (a === k && !emin) return r;
-    if (r.guc >= 6 && p < .75) return r; // kuralda uzun, kesin kalıp var
-    if (p >= AIE.al || (p >= AIE.zayif && (emin || k === 'bilmiyorum' && p >= .25 || k !== 'bilmiyorum' && kp < AIE.zayif / 3))) {
-      if (a === 'bilmiyorum') { if (r.guc >= 4 && p < .8) return r; son = a; return Object.assign(bilmem({ m: '', c: [] }, []), { id: a, ai: L }); }
+    if (a === k && !emin && (a !== 'bilmiyorum' || p < AIE.red)) return r;
+    if (r.guc >= AIE.guc && p < .75) return r; // kuralda uzun, kesin kalıp var
+    if (p >= AIE.al || (a === 'bilmiyorum' && p >= AIE.red)) {
+      if (a === 'bilmiyorum') { if (r.guc >= 4 && p < .8) return r; son = a; return Object.assign(bilmem({ m: '', c: [] }, []), { m: T('Bu konuda yetkim yok, komutan. Oyunu, koloniyi ya da uzayı sor.', 'I am not authorized on that topic, commander. Ask about the game, the colony or space.'), id: a, ai: L }); } // oyunla ilgisiz soru
       if (a === 'simdi' || a === 'kilit' || a === 'durum') { son = a; return { m: a === 'simdi' ? simdi() : a === 'durum' ? durum() : kilitCevap(norm(raw)), c: ['simdi', 'yapilar'].filter(x => x !== a), id: a, ai: L }; }
-      if (BY[a]) { const o = Object.assign(konuCevap(a, { m: '', c: [] }), { id: a, ai: L }), y = L[1]; if (p < .6 && y[1] > .12 && BASLIK[y[0]]) o.c = [y[0]].concat(o.c.filter(x => x !== y[0])).slice(0, 3); return o; } // ikinci ihtimal düğme olarak sunulur
+      if (BY[a]) { const o = Object.assign(konuCevap(a, { m: '', c: [] }), { id: a, ai: L }), y = L[1]; if (p < .7 && y[1] > .12 && BASLIK[y[0]]) o.c = [y[0]].concat(o.c.filter(x => x !== y[0])).slice(0, 3); return o; } // ikinci ihtimal düğme olarak sunulur
     }
-    if (k === 'bilmiyorum' || emin) { son = k; const c = L.filter(x => x[1] > .08 && BASLIK[x[0]] && x[0] !== 'bilmiyorum').slice(0, 3).map(x => x[0]); if (c.length > 1) { r.m = T('Tam anlayamadım. Bunlardan biri mi?', 'I did not quite get it. Is it one of these?'); r.c = c.concat(['simdi']); r.id = 'bilmiyorum'; } }
-    return r;
+    if (k !== 'bilmiyorum' && !emin && kp >= AIE.kural) return r; // kural ile yapay zekâ aynı şeyi düşünüyor
+    // emin değil: alakasız cevap yerine seçenek sun, o da yoksa bilmediğini söyle
+    const c = L.filter(x => x[1] >= AIE.sec && BASLIK[x[0]] && x[0] !== 'bilmiyorum').slice(0, 3).map(x => x[0]); son = 'bilmiyorum';
+    if (c.length) return { m: T('Tam anlayamadım. Bunu mu soruyorsun?', 'I did not quite get it. Do you mean this?'), c, id: 'bilmiyorum', ai: L };
+    return Object.assign(bilmem({ m: '', c: [] }, []), { id: 'bilmiyorum', ai: L });
   }
-  const AIE = { al: .35, zayif: .2 };
+  const AIE = { al: .45, kural: .12, sec: .15, red: .3, guc: 6 }; // eşikler: tools/pin-ai/sinav*.txt ile ölçüldü
   function bilmem(out, yak) { out.m = T('Bunu bilmiyorum, komutan. Oyunu, koloniyi, elementleri ve uzayı sorabilirsin.', 'I do not know that one, commander. Ask me about the game, the colony, elements or space.'); out.c = yak.concat(['simdi', 'pin_yetenek', 'yer', 'uzay']).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4); return out; }
   function konuCevap(id, out) { const x = BY[id]; son = id; out.m = metin(x.a); out.c = (x.r || []).slice(0, 3); return out; }
   function cevap0(raw, duz) {
