@@ -534,7 +534,7 @@
       return `<div class="card" style="margin:0 0 8px;padding:8px 12px;border-color:#5eead4"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="flex:1;min-width:0">${t1}</div><button class="btn-pri" style="flex:none;width:88px;min-width:88px;max-width:88px;height:42px;padding:0" onclick="kolonKapat();oyunuHemenBaslat()">Oyna</button></div></div>`; } catch (er) { hataKaydi(er, 'bag'); return ''; }
   }
   function dincHtml() { // enerji/tokluk → bölüm süre bonusu/cezası bağlantısı
-    try { if (!window.__evDurum) return ''; const e = __evDurum().ev, b = window.__zindelikSn ? __zindelikSn() : 0; const ub = window.__uykuBilgi && __uykuBilgi(); return bagHtml() + (ub ? `<div class="card" style="margin:0 0 8px;padding:8px 12px;border-color:#7dd3fc"><b>Uyuyorsun</b><div class="sub">Kalan ${Math.ceil(ub.kalanMs / 60000)} dk • uyanınca +${ub.gel} enerji.</div></div>` : '') + `<div class="card" style="margin:0 0 8px;padding:8px 12px"><div class="rowx" style="justify-content:space-between"><b>Dinçlik</b><b style="color:${b > 0 ? '#86efac' : b < 0 ? '#fca5a5' : '#e5e7eb'}">${b > 0 ? '+' + b + ' sn / bölüm' : b < 0 ? b + ' sn / bölüm' : 'Etki yok'}</b></div><div class="sub">Enerji ${Math.round(e.enerji)} • Tokluk ${Math.round(e.tokluk)} • 40 üstü: +8 sn. 20 altı: −8 sn. Evde dinlen, ye.</div></div>`; } catch (er) { hataKaydi(er, 'dinc'); return ''; }
+    try { if (!window.__evDurum) return ''; const e = __evDurum().ev, b = window.__zindelikSn ? __zindelikSn() : 0; const ub = window.__uykuBilgi && __uykuBilgi(); return bagHtml() + (window.rbKart ? rbKart() : '') + (ub ? `<div class="card" style="margin:0 0 8px;padding:8px 12px;border-color:#7dd3fc"><b>Uyuyorsun</b><div class="sub">Kalan ${Math.ceil(ub.kalanMs / 60000)} dk • uyanınca +${ub.gel} enerji.</div></div>` : '') + `<div class="card" style="margin:0 0 8px;padding:8px 12px"><div class="rowx" style="justify-content:space-between"><b>Dinçlik</b><b style="color:${b > 0 ? '#86efac' : b < 0 ? '#fca5a5' : '#e5e7eb'}">${b > 0 ? '+' + b + ' sn / bölüm' : b < 0 ? b + ' sn / bölüm' : 'Etki yok'}</b></div><div class="sub">Enerji ${Math.round(e.enerji)} • Tokluk ${Math.round(e.tokluk)} • 40 üstü: +8 sn. 20 altı: −8 sn. Evde dinlen, ye.</div></div>`; } catch (er) { hataKaydi(er, 'dinc'); return ''; }
   }
   function listeHtml() {
     const st = S(), onar = onarHtml();
@@ -611,7 +611,7 @@
     const tap = e => {
       const r = cv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * VW, vy = (e.clientY - r.top) / r.height * VHD - OY, wx = vx + cam;
       if (view !== S().cur) return; const gez = GZ(view); if (eylem) window.kolEylemKapat(); av.gir = false;
-      if (anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy)) || tabelaTikla(wx, vy, e)) return;
+      if ((window.rbTikla && window.rbTikla(wx, vy)) || anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy)) || tabelaTikla(wx, vy, e)) return;
       if (Math.abs(wx - GOL.x) < GOL.rx * 1.25 && Math.abs(vy - GOL.y) < GOL.ry * 1.45) { const q = golIt(cl(wx, 24, WW - 24), cl(vy, YT, YB), 1.04); av.tx = q.x; av.ty = q.y; av.hedefPlot = -1; av.ins = 0; window.kolEylemGoster(GOL.x - 70, GOL.y - 20, [[(() => { const g = window.gazDurum ? gazDurum() : null; return g && g.seviye !== 'normal' ? t(`Metan Dalışı • %${g.pct} → %100`, `Methane Dive • ${g.pct}% → 100%`) : t('Metan Dalışı', 'Methane Dive'); })(), () => (window.suAltiAc ? window.suAltiAc() : window.arsGolTikla())]]); return; } // su birikintisi: kıyıya yürü, üstünde seçenek
       if (Math.abs(wx - TEL.x) < 30 && vy > TEL.y - 85 * sc(TEL.y) && vy < TEL.y + 12) { if (telYakin) { teleskopKisayol(); return; } av.tx = TEL.x - 34; av.ty = TEL.y; av.hedefPlot = -1; av.ins = 0; return; } // teleskoba yürü
       if (vy < 130 && geceMi() && yapiSay() >= 3) { gokAc(); return; }
@@ -1334,6 +1334,7 @@
     if (window.arsGolCiz) N.push({ y: -5, c: () => window.arsGolCiz(x, GOL.x, GOL.y, GOL.rx, GOL.ry, ts, golYakin && gi === st.cur, pal.su, gece, gi === st.cur) });
     if (window.telSahneCiz && KA('teleskop')) N.push({ y: TEL.y, c: () => window.telSahneCiz(x, TEL.x, TEL.y, sc(TEL.y), ts, telYakin && gi === st.cur, gece) });
     if (window.zyCiz && gi === st.cur) { try { window.zyCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
+    if (window.rbCiz && gi === st.cur) { try { window.rbCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     if (window.rkCiz && gi === st.cur) { try { window.rkCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     { const pl = GZ(gi).plots, ie = pl.findIndex(q => q && q.t === 'ev' && q.born), it = pl.findIndex(q => q && q.t === 'bahce' && q.born);
       if (ie >= 0 && it >= 0) N.push({ y: Math.max(POS[it].y, POS[ie].y) + 12, c: () => { // türbin → ev elektrik hattı: yerde kablo + akan ışık noktaları
@@ -1430,7 +1431,7 @@
     const st = S(); if (view !== st.cur || evIcinde) return; av.gir = true; av.tx = POS[ip].x; av.ty = POS[ip].y + 14; av.hedefPlot = -1; av.ins = 0; let n = 0;
     const iv = setInterval(() => { n++; if (!kolAcik() || n > 80) { clearInterval(iv); return; } if (Math.hypot(av.x - av.tx, av.y - av.ty) < 6) { clearInterval(iv); avGizli = true; evIcinde = true; setTimeout(() => { if (G('kolEkran')) { if (window.evIcAc) evIcAc(ip); else esyaAc(); } }, 350); } }, 100);
   }
-  window.__kolIc = { S, GZ, lvOf, cizAvatar, G, esyaAc: () => esyaAc(), kapat: () => kolModalKapat(), gece: () => false };
+  window.__kolIc = { S, GZ, lvOf, cizAvatar, G, av: () => av, esyaAc: () => esyaAc(), kapat: () => kolModalKapat(), gece: () => false };
   window.__kolSc = sc;
   window.__kolRoketGir = function (tx, ty, cb) { // karakter roketin rampasına yürür, içeri girince (koloni karakteri gizlenir) cb çalışır
     const st = S(); if (view !== st.cur || evIcinde) return; av.gir = true; av.tx = cl(tx, 24, WW - 24); av.ty = cl(ty, YT, YB); av.hedefPlot = -1; av.ins = 0; let n = 0;

@@ -153,6 +153,7 @@
       const sn = d.querySelector('#hkKartSn'); if (sn) sn.onclick = kapat;
     }
     window.__hkKart = kart;
+    setInterval(() => { try { const k = document.getElementById('hkKart'); if (k && document.getElementById('tlsEkran')) k.remove(); } catch (e) { } }, 400); // sohbet açılırsa kart kalkar
     const icerdeMi = () => ['evIc', 'seraIc', 'suEkran', 'rkIc', 'kolModal'].some(id => { const q = document.getElementById(id); return !!q && getComputedStyle(q).display !== 'none'; });
     const kolAcikMi = () => { const e = document.getElementById('kolEkran'); return !!e && e.style.display !== 'none' && !document.getElementById('avSec') && !icerdeMi(); };
     window.kolonAc = function () {
