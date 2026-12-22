@@ -57,7 +57,7 @@
       donemKontrol(); const d = dengeDurum(), b = document.getElementById('kolBant'), ip = document.getElementById('kolIp'), k = document.getElementById('kolKart');
       if (b) { if (d.taraf) b.dataset.dg = d.taraf; else delete b.dataset.dg; }
       if (ip) { const bayat = ip.dataset.dgM && ip.textContent === ip.dataset.dgM;
-        if (d.metin && (bayat || /^(Koloni Tetris ile yaşar|Kaynak yeterli|Sıradaki yapı|Tüm arsalar dolu|Koloni güçlendi)/.test(ip.textContent))) { ip.textContent = d.metin; ip.dataset.dgM = d.metin; }
+        if (d.metin && (bayat || /^(Koloni Tetris ile yaşar|Tetris oyna: koloni|Yapı kurabilirsin|Kaynak yeterli|Sıradaki|Arsalar dolu|Sıradaki yapı|Tüm arsalar dolu|Koloni güçlendi)/.test(ip.textContent))) { ip.textContent = d.metin; ip.dataset.dgM = d.metin; }
         else if (!d.metin && bayat) { ip.textContent = t('Koloni Tetris ile yaşar.', 'The colony lives on Tetris.'); delete ip.dataset.dgM; } }
       if (k) { if (d.taraf) { k.dataset.dg = d.taraf; if (!k.querySelector('.kk-nokta')) k.insertAdjacentHTML('beforeend', '<i class="kk-nokta"></i>'); const al = k.querySelector('.kk-alt'); if (al && d.metin && /^(Koloni Tetris ile yaşar|Bir ziyaretçi|Koloni Tetris bekliyor|)$/.test(al.textContent.trim()) ) al.textContent = d.metin; } else delete k.dataset.dg; }
     } catch (e) { hataKaydi(e, 'denge-tazele'); }

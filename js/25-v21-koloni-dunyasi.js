@@ -508,13 +508,13 @@
   function mesaj() {
     const st = S(), gez = GZ(st.cur), ks = gez.kesif.filter(Boolean).length;
     if (view !== st.cur) return 'Bu koloni tamamlandı.';
-    if (!st.ogr) return 'Zemine dokun: yürü. Eve dokun: içeri gir.';
-    { const hy = window.__kolHayat(); if (hy <= 25) return 'Koloni nefes alamıyor. Hayatta kalmak için Tetris oyna.'; if (hy <= 60) return 'Koloni Tetris bekliyor. Bölüm oyna.'; }
-    if (hasarlar().length) return `Hasarlı yapı: ${hasarlar().length}. Durum panelinden onarım yap.`;
-    if (!bosVar()) return 'Tüm arsalar dolu. Yapıları yükselt, sefer düzenle.';
-    if (yapilabilir().length) return 'Kaynak yeterli: boş arsaya dokunup yapı kur.';
-    const sn = siradakiYapi(); if (sn) return `Sıradaki yapı: ${YAPI[sn[0]].ad}, Bölüm ${sn[1]} bitince açılır. Keşif: ${ks}/5.`;
-    return `Koloni Tetris ile yaşar. Bölüm oyna. Keşif: ${ks}/5.`;
+    if (!st.ogr) return 'Zemine dokun: yürü.';
+    { const hy = window.__kolHayat(); if (hy <= 25) return 'Koloni zayıf: Tetris oyna.'; if (hy <= 60) return 'Koloni Tetris bekliyor.'; }
+    if (hasarlar().length) return `${hasarlar().length} yapı hasarlı: Onar.`;
+    if (!bosVar()) return 'Arsalar dolu: yükselt.';
+    if (yapilabilir().length) return 'Yapı kurabilirsin.';
+    const sn = siradakiYapi(); if (sn) return `Sıradaki: ${YAPI[sn[0]].ad} (Bölüm ${sn[1]}).`;
+    return 'Tetris oyna: koloni büyür.';
   }
   /* ---------- Karşılıklı bağ: koloninin Tetris'ten beklediği malzeme (bölümde +%50) ---------- */
   function ihtiyac() {

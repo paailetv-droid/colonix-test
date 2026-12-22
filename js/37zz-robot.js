@@ -23,7 +23,7 @@
     if (r.pil >= 99) return bil(t('Pil dolu.', 'Battery full.'));
     if (T0.lv < 1) return bil(t('Önce rüzgâr türbini kur.', 'Build the wind turbine first.'));
     if (T0.hs) return bil(t('Türbin hasarlı: önce onar.', 'Turbine damaged: repair it first.'));
-    r.sarj = 1; r.pilT = Date.now(); v3Yaz(); try { toastGoster(t('Pin şarj oluyor.', 'Pin is charging.'), 'emerald'); } catch (e) { } return true;
+    r.sarj = 1; r.tk = 0; rb.dur = null; r.pilT = Date.now(); v3Yaz(); try { toastGoster(t('Pin şarj oluyor.', 'Pin is charging.'), 'emerald'); } catch (e) { } return true;
   };
   window.pinSarjBit = function () { const r = R(); pilGuncelle(); r.sarj = 0; v3Yaz(); try { toastGoster(t('Şarj bitti.', 'Charging stopped.'), 'sky'); } catch (e) { } };
   const kalanDk = () => Math.max(1, Math.ceil((100 - R().pil) / sarjHiz()));
@@ -132,7 +132,10 @@
     let ev = -1; try { ev = K.GZ(K.S().cur).plots.findIndex(q => q && q.t === 'ev' && q.born); } catch (e) { }
     const P = ev >= 0 && K.pos ? K.pos()[ev] : null, ox = P ? P.x + 100 : rb.x0 != null ? rb.x0 : av.x - 58, oy = P ? P.y + 12 : rb.y0 != null ? rb.y0 : av.y;
     if (!rb.var) { rb.x0 = ox; rb.y0 = oy; rb.x = ox; rb.y = oy; rb.var = true; }
-    const hx = ox + 16 * Math.sin(ts / 7000), hy = oy, k = 1 - Math.exp(-1.2 * dt), dx = hx - rb.x;
+    const rr0 = R(), tk = !!rr0.tk && !rr0.sarj; let hx = ox + 16 * Math.sin(ts / 7000), hy = oy, kk = 1.2;
+    if (!tk && rb.dur) { hx = rb.dur.x; hy = rb.dur.y; }                                                   // takibi bıraktığı yerde durur
+    if (tk) { const yan = rb.x < av.x ? -1 : 1, uz = Math.hypot(av.x - rb.x, av.y - rb.y); if (uz > 70 || Math.abs(av.y - rb.y) > 22) { hx = av.x + yan * 54; hy = av.y; kk = 2.6; } else { hx = rb.x; hy = rb.y; } }
+    const k = 1 - Math.exp(-kk * dt), dx = hx - rb.x;
     rb.x += dx * k; rb.y += (hy - rb.y) * k; const yakin = Math.abs(av.x - rb.x) < 170; rb.yon = yakin ? (av.x < rb.x ? 1 : -1) : rb.yon;
     pilGuncelle();
     const hareket = Math.abs(dx) > 5 || Math.abs(hy - rb.y) > 5; rb.ph = hareket ? rb.ph + dt * .9 : 0;
@@ -151,14 +154,30 @@
       }
     } });
   }
+  /* "Ben tek miyim?" → Pin çağrı gönderir; birkaç dakika sonra sinyal gelir (isteğe bağlı ritim, zorunluluk yok) */
+  const CG_MS = 4 * 60000;
+  window.pinCagri = function () {
+    const r = R(), n = Date.now();
+    if (r.cg && n < r.cg) { const dk = Math.max(1, Math.ceil((r.cg - n) / 60000)); return { m: t(`Çağrı yolda. Cevap ~${dk} dk. Bu arada Tetris oyna ya da sefer gönder.`, `Call is on its way. Reply in ~${dk} min. Meanwhile play Tetris or send a trip.`), yeni: 0 }; }
+    const geldi = r.cgGeldi; r.cg = n + CG_MS; r.cgGeldi = 0; v3Yaz();
+    return { m: geldi ? t('Yeni çağrı gönderdim. Sinyal ~4 dk sürer. Bu arada Tetris oyna.', 'New call sent. The signal takes ~4 min. Play Tetris meanwhile.') : t('Çağrı gönderiyorum: “Kimse var mı?” Sinyal ~4 dk sürer. Bu arada Tetris oyna, koloniyi büyüt.', 'Sending a call: “Anyone there?” The signal takes ~4 min. Play Tetris and grow the colony meanwhile.'), yeni: 1 };
+  };
+  function cagriKontrol() { const r = R(); if (r.cg && Date.now() >= r.cg && !r.cgGeldi) { r.cgGeldi = 1; r.cg = 0; v3Yaz(); try { pinBildir(t('Çağrıya sinyal geldi: telsizi dene.', 'A signal answered: try the radio.'), 'cagri', 1000); } catch (e) { } } }
+  setInterval(() => { try { cagriKontrol(); } catch (e) { } }, 15000);
+  window.pinTakip = function () {
+    const r = R(); if (r.sarj) { try { toastGoster(t('Önce şarjı bitir.', 'Stop charging first.'), 'amber'); } catch (e) { } return; }
+    r.tk = r.tk ? 0 : 1; if (!r.tk) rb.dur = { x: rb.x, y: rb.y }; else rb.dur = null; v3Yaz(); try { toastGoster(r.tk ? t('Pin seni takip ediyor.', 'Pin follows you.') : t('Pin burada bekliyor.', 'Pin waits here.'), 'emerald'); } catch (e) { }
+    soyle(r.tk ? t('Peşindeyim.', 'Right behind you.') : t('Buradayım. Sor.', 'I am here. Ask.'), 2600);
+  };
   window.pinMenu = function () {
     if (G('pinMenu')) return; const r = R(); pilGuncelle(); const pil = Math.round(r.pil), d = document.createElement('div'); d.id = 'pinMenu'; d.setAttribute('role', 'dialog');
     d.style.cssText = 'position:fixed;inset:0;z-index:99940;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 170px);background:rgba(0,0,0,.25)';
     const bt = 'flex:1;height:44px;border-radius:12px;font:800 14px Figtree,system-ui;border:1px solid rgba(94,234,212,.6);';
-    d.innerHTML = `<div style="width:min(86vw,320px);background:#0b1626;border:1px solid #2dd4bf;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)"><div style="display:flex;justify-content:space-between;align-items:center;color:#99f6e4;font:800 15px Figtree,system-ui"><span>Pin</span><span style="font-size:12px;color:#cbd5e1">${t('Pil', 'Battery')} %${pil}${r.sarj ? ' ⚡' : ''}</span></div><div style="height:7px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;margin:7px 0 10px"><div style="width:${pil}%;height:100%;background:${pil < 20 ? '#f87171' : '#34d399'}"></div></div><div style="display:flex;gap:8px"><button type="button" id="pmSor" style="${bt}background:#14b8a6;color:#04201c">${t('Soru sor', 'Ask')}</button><button type="button" id="pmSarj" style="${bt}background:rgba(94,234,212,.1);color:#99f6e4">${r.sarj ? t('Şarjı bitir', 'Stop charge') : t('Şarj et', 'Charge')}</button></div></div>`;
+    d.innerHTML = `<div style="width:min(86vw,320px);background:#0b1626;border:1px solid #2dd4bf;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)"><div style="display:flex;justify-content:space-between;align-items:center;color:#99f6e4;font:800 15px Figtree,system-ui"><span>Pin</span><span style="font-size:12px;color:#cbd5e1">${t('Pil', 'Battery')} %${pil}${r.sarj ? ' ⚡' : ''}</span></div><div style="height:7px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;margin:7px 0 10px"><div style="width:${pil}%;height:100%;background:${pil < 20 ? '#f87171' : '#34d399'}"></div></div><div style="display:flex;gap:8px"><button type="button" id="pmSor" style="${bt}background:#14b8a6;color:#04201c">${t('Soru sor', 'Ask')}</button><button type="button" id="pmSarj" style="${bt}background:rgba(94,234,212,.1);color:#99f6e4">${r.sarj ? t('Şarjı bitir', 'Stop charge') : t('Şarj et', 'Charge')}</button></div><button type="button" id="pmTak" style="${bt}width:100%;margin-top:8px;background:${r.tk ? 'rgba(251,191,36,.16)' : 'rgba(94,234,212,.1)'};color:${r.tk ? '#fde68a' : '#99f6e4'}">${r.tk ? t('Takibi bırak', 'Stop following') : t('Takip et', 'Follow me')}</button></div>`;
     document.body.appendChild(d); const k = () => d.remove(); d.addEventListener('pointerdown', e => { if (e.target === d) k(); });
     G('pmSor').onclick = () => { k(); window.pinSorAc && pinSorAc(); };
     G('pmSarj').onclick = () => { k(); R().sarj ? pinSarjBit() : pinSarj(); };
+    G('pmTak').onclick = () => { k(); pinTakip(); };
   };
   window.rbCiz = ciz;
 
