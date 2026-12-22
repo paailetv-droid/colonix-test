@@ -112,10 +112,11 @@
       lab: { x: 176, y: 256, w: 104, h: 92, ax: 228, ay: 376 },
       masa: { x: 284, y: 300, w: 80, h: 56, ax: 298, ay: 342 },
       minibar: { x: 214, y: 192, w: 38, h: 58, ax: 233, ay: 272 },
-      dus: { x: 126, y: 156, w: 48, h: 98, ax: 152, ay: 278 }
+      dus: { x: 126, y: 156, w: 48, h: 98, ax: 152, ay: 278 },
+      sarj: { x: 146, y: 336, w: 26, h: 50, ax: 162, ay: 390 }
     };
   }
-  const ETKT = { yatak: 'Yatak', dolap: 'Element dolabı', pencere: 'Pencere: deneme kutusu', recete: 'Tohum reçetesi', lab: 'Laboratuvar tezgâhı', mutfak: 'Mutfak ocağı', lamba: 'Gaz lambası', raf: 'Erzak deposu', masa: 'Seyyar masa', minibar: 'Minibar', dus: 'Duşakabin' };
+  const ETKT = { sarj: 'Pin şarj ünitesi', yatak: 'Yatak', dolap: 'Element dolabı', pencere: 'Pencere: deneme kutusu', recete: 'Tohum reçetesi', lab: 'Laboratuvar tezgâhı', mutfak: 'Mutfak ocağı', lamba: 'Gaz lambası', raf: 'Erzak deposu', masa: 'Seyyar masa', minibar: 'Minibar', dus: 'Duşakabin' };
   const OB = [[0, 288, 152, 396], [166, 290, 290, 352], [312, 306, 378, 348]]; // engeller (yatak, tezgâh) — pay bırakılmış
   const xMin = y => 14 + Math.max(0, 40 - (y - 250) * .2667), xMax = y => W - xMin(y);
   const kisit = (x, y) => { y = cl(y, 264, 392); return { x: cl(x, xMin(y), xMax(y)), y }; };
@@ -217,6 +218,7 @@
     const els = ['H', 'C', 'O', 'N', 'P', 'K']; els.forEach((s2, i) => { const n = e.dolap[s2] || 0, cx = D.x + 17 + (i % 3) * 16, cy = D.y + 16 + Math.floor(i / 3) * 68, h = n > 0 ? 8 + Math.min(34, n * 3) : 0, col = (ELEMENTLER[s2] || {}).orta || '#8bd';
       rect(x, '#9aa7b8', cx - 4.5, cy - 3, 9, 3, 1.2); rect(x, 'rgba(190,225,245,.2)', cx - 4.5, cy, 9, 48, 4.5); if (h) { rect(x, col, cx - 3.6, cy + 47 - h, 7.2, h, 3.6); rect(x, 'rgba(255,255,255,.45)', cx - 2.2, cy + 49 - h, 1.6, Math.max(2, h - 6), .8); } x.strokeStyle = 'rgba(220,240,255,.85)'; x.lineWidth = 1; x.beginPath(); x.roundRect(cx - 4.5, cy, 9, 48, 4.5); x.stroke(); rect(x, '#e2e8f0', cx - 5.5, cy + 53, 11, 8, 1.6); x.fillStyle = '#0b1220'; x.font = '800 7px Figtree'; x.textAlign = 'center'; x.fillText(s2, cx, cy + 59.6); });
     x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.moveTo(D.x + 7, D.y + 10); x.lineTo(D.x + 30, D.y + 10); x.lineTo(D.x + 7, D.y + 66); x.closePath(); x.fill(); x.strokeStyle = 'rgba(200,225,245,.6)'; x.lineWidth = 1; x.strokeRect(D.x + 5.5, D.y + 8.5, D.w - 11, D.h - 17); rect(x, '#c0c8d6', D.x + D.w - 9, D.y + D.h / 2 - 8, 2.6, 16, 1.3);
+    if (window.pinDockCiz) { try { window.pinDockCiz(x, L.sarj, ts); } catch (er) { hataKaydi(er, 'pin-dock'); } }
     // duşakabin: metal çerçeve, buzlu cam kapı, yağmurlama başlığı; duş sırasında su damlaları + buhar
     if (dusGor() && !dusKur()) { const D = L.dus, cx = D.x + D.w / 2, cy = D.y + D.h / 2; x.save(); x.setLineDash([5, 4]); x.strokeStyle = 'rgba(190,215,240,.65)'; x.lineWidth = 1.5; x.strokeRect(D.x, D.y, D.w, D.h - 4); x.setLineDash([]); x.fillStyle = 'rgba(15,23,42,.55)'; x.beginPath(); x.arc(cx, cy, 13, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(cx - 6, cy); x.lineTo(cx + 6, cy); x.moveTo(cx, cy - 6); x.lineTo(cx, cy + 6); x.stroke(); x.restore(); }
     if (dusGor() && dusKur()) { const D = L.dus, su = E().su | 0, don = A.dus && performance.now() - A.dus < DUS_MS; golge(x, D.x + D.w / 2, D.y + D.h - 1, D.w * .62, 4);
@@ -386,6 +388,7 @@
   function panel0(k) {
     const e = E(); zamanDus();
     if (k === 'yatak') yatakGir();
+    else if (k === 'sarj') sheet(window.pinSarjHtml ? pinSarjHtml() : '');
     else if (k === 'masa') { const m = mut(); if (m.tabak) yemeyeBasla(); else if (m.pis) sheet(`<div class="evK"><b>Masa</b><div class="sub" style="margin:4px 0;color:#b9b4f5">${m.pis.ad} pişiyor • kalan ${kalanTxt(m.pis.bit - Date.now())}</div>${hizBtn(m)}</div>`); else sheet('<div class="evK"><b>Masa</b><div class="sub" style="margin-top:4px;color:#b9b4f5">Boş. Mutfakta yemek pişir.</div></div>'); }
     else if (k === 'mutfak') {
       const sb = topla(e.sebze), gz = gaz().depo >= 5, m = mut(), mesgul = !!(m.pis || m.tabak);
@@ -544,6 +547,7 @@
   function kapat(izin) { if (!A) return; if (!izin && uykuAktif()) { try { muzikMotoru.titret(25); } catch (x) { } return toastGoster('Uyuyorsun: uyan ya da bekle', 'sky'); } if (A.uyku || A.yeme || (A.dus && performance.now() - A.dus < DUS_MS)) return; if (A.yatakta) { A.yatakta = false; A.av.x = 158; A.av.y = 374; } { const e0 = E(); if (e0.pijama) { e0.pijama = 0; v3Yaz(); } } konumKaydet(); cancelAnimationFrame(A.raf); A = null; G('evIc').style.display = 'none'; G('evModal').style.display = 'none'; try { K.kapat(); } catch (x) { hataKaydi(x, 'ev-kapat'); } }
   G('evCik').onclick = () => kapat();
   window.evIcKapat = () => kapat();
+  window.__evPanel = k => { if (A) panel(k); };
 
   /* ---------- yapı seviye görünümleri (tüm yapılar): 2 çiçek/çit, 3 fener + tür eki, 4 bayrak, 5 altın ışıltı ---------- */
   window.yapiLvDekor = function (x, t, px, py, s, lv, gece, ts) {

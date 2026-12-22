@@ -175,3 +175,4 @@ Object.assign(DIL_EN.tam,{'Mizah':'Humor','konuşma tarzı':'talking style','İz
 Object.assign(DIL_EN.tam,{'Sor':'Ask'});
 Object.assign(DIL_EN.tam,{'Bir yapı hasarlı: Onar.':'A structure is damaged: Repair.','Enerji düşük: uyu ya da içecek iç.':'Low energy: sleep or drink the energy drink.','Karnın aç: bir şey ye.':'You are hungry: eat something.','Gaz azaldı: metan dalışı.':'Gas is low: go methane diving.'});
 DIL_EN.kalip.push([/^(.+) için (.+) topla$/, 'Collect $2 for $1']);
+Object.assign(DIL_EN.tam,{'Pin şarj ünitesi':'Pin charging dock','Pin’in pili düşük: dokun, Şarj et.':'Pin battery low: tap, Charge.','Pin şarj oldu.':'Pin is charged.','Şarj bitti.':'Charging stopped.','Pin şarj oluyor.':'Pin is charging.'});
