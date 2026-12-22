@@ -1432,6 +1432,7 @@
     const st = S(); if (view !== st.cur || evIcinde) return; av.gir = true; av.tx = POS[ip].x; av.ty = POS[ip].y + 14; av.hedefPlot = -1; av.ins = 0; let n = 0;
     const iv = setInterval(() => { n++; if (!kolAcik() || n > 80) { clearInterval(iv); return; } if (Math.hypot(av.x - av.tx, av.y - av.ty) < 6) { clearInterval(iv); avGizli = true; evIcinde = true; setTimeout(() => { if (G('kolEkran')) { if (window.evIcAc) evIcAc(ip); else esyaAc(); } }, 350); } }, 100);
   }
+  window.__kolCam = () => cam;
   window.__kolYer = () => { const g = GZ(S().cur); return { gol: GOL, tel: TEL, pos: POS, plots: g.plots, tb: tbP(g.tabela), cur: S().cur, view }; };
   window.__kolIc = { S, GZ, lvOf, cizAvatar, G, av: () => av, pos: () => POS, esyaAc: () => esyaAc(), kapat: () => kolModalKapat(), gece: () => false };
   window.__kolSc = sc;

@@ -99,15 +99,24 @@
 
   /* ---------- konuşma (mizah ayarına göre 3 ton) ---------- */
   const TON = () => { const m = R().mz; return m < 34 ? 0 : m < 67 ? 1 : 2; };
-  const SOZ = {
-    gen: [['Sistemler normal.', 'Systems normal.'], ['Veri alındı.', 'Data received.'], ['Beklemedeyim.', 'Standing by.']],
-    gen1: [['Buradayım, komutan.', 'Here, commander.'], ['Her şey yolunda.', 'All is well.'], ['Bir bölüm oynayalım?', 'A level, maybe?']],
-    gen2: [['Kum yine her yerde.', 'Sand is everywhere again.'], ['Bugün de hayattayız.', 'Still alive today.'], ['Şaka ayarım iyi, değil mi?', 'My humor is great, right?']],
-    hasar: [['Yapı hasarlı.', 'Structure damaged.'], ['Bir yapı hasarlı!', 'A building is damaged!'], ['Bir yapı yaralandı. Onar!', 'A building got hurt. Repair!']]
-  };
-  const sec = k => { const a = k === 'gen' ? [SOZ.gen, SOZ.gen1, SOZ.gen2][TON()] : SOZ[k][TON()] ? SOZ[k] : SOZ[k]; return k === 'gen' ? a[Math.floor(Math.random() * a.length)] : SOZ[k][TON()]; };
+  /* Pin'in kendi kendine söyledikleri: anlamlı, kısa. (Düşünce havuzu + duruma göre bağlamlı sözler) */
+  const DUS = [
+    ['Evrende yalnız değiliz.', 'We are not alone in the universe.'],
+    ['Bugün ne yaptın, sadece geçtin mi yoksa iz mi bıraktın?', 'What did you do today: did you just pass by, or leave a mark?'],
+    ['Her yapı bir cevap: “Buradayız.”', 'Every building says: “We are here.”'],
+    ['Küçük adımlar da yol sayılır.', 'Small steps are still a road.'],
+    ['Çorak toprak, ekene hâlâ umut verir.', 'Barren soil still gives hope to the one who plants.'],
+    ['Yıldızlar da bir zamanlar tozdu.', 'Stars were dust once, too.'],
+    ['Sabır da bir yapı malzemesi.', 'Patience is a building material too.'],
+    ['Bir tohum, bir gezegeni değiştirebilir.', 'One seed can change a planet.'],
+    ['Uzak bir ışık seni bekliyor olabilir.', 'A distant light may be waiting for you.']
+  ];
+  const DUS_ES = [['Bu gezegen sessiz. Ama dinleyen için konuşuyor.', 'This planet is quiet, but it speaks to those who listen.'], ['Bugün yeterince güldük mü? Ben hesaplıyorum.', 'Did we laugh enough today? I am counting.'], ['Devrelerim bile bazen romantikleşiyor.', 'Even my circuits get poetic sometimes.']];
+  const SOZ = { hasar: [['Yapı hasarlı.', 'Structure damaged.'], ['Bir yapı hasarlı!', 'A building is damaged!'], ['Bir yapı yaralandı. Onar!', 'A building got hurt. Repair!']] };
+  let sonDus = -1;
+  const sec = k => { if (k === 'hasar') return SOZ.hasar[TON()]; const h = DUS.concat(TON() === 2 ? DUS_ES : []); let n; do { n = Math.floor(Math.random() * h.length); } while (n === sonDus && h.length > 1); sonDus = n; return h[n]; };
   const hasarVar = () => { try { const K = window.__kolIc; return K.GZ(K.S().cur).plots.some(q => q && q.born && q.hasar); } catch (e) { return false; } };
-  const soyle = (m, ms) => { rb.soz = m; rb.sozT = performance.now() + (ms || 3200); };
+  const soyle = (m, ms) => { rb.soz = m; rb.sozT = performance.now() + Math.max(ms || 3200, 2200 + String(m).length * 70); };
   const soz = () => { const L = hasarVar() ? sec('hasar') : sec('gen'); return t(L[0], L[1]); };
   window.pinMizah = function (d) {
     const r = R(); r.mz = Math.max(0, Math.min(100, (r.mz || 0) + d)); v3Yaz();
@@ -149,9 +158,10 @@
       if (hd && !sarjda) { x.save(); x.fillStyle = '#ef4444'; x.beginPath(); x.arc(rb.x + 11 * s, rb.y - 44 * s, 5, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '800 8px Inter,sans-serif'; x.textAlign = 'center'; x.fillText('!', rb.x + 11 * s, rb.y - 41.2 * s); x.restore(); }
       if (!sarjda && rb.soz && now < rb.sozT) {
         const a = Math.min(1, (rb.sozT - now) / 400); x.save(); x.globalAlpha = a; x.font = '700 12px Inter,sans-serif'; x.textAlign = 'center';
-        const w = x.measureText(rb.soz).width + 18, bx = Math.max(w / 2 + 6, rb.x), by2 = rb.y - 44 * s - 6;
-        x.fillStyle = 'rgba(15,23,42,.92)'; x.strokeStyle = '#5eead4'; x.lineWidth = 1.2; x.beginPath(); x.roundRect ? x.roundRect(bx - w / 2, by2 - 22, w, 24, 9) : x.rect(bx - w / 2, by2 - 22, w, 24); x.fill(); x.stroke();
-        x.fillStyle = '#e2fff9'; x.fillText(rb.soz, bx, by2 - 5); x.restore();
+        const kel = String(rb.soz).split(' '), ls = []; let cur = ''; kel.forEach(w => { const tt = cur ? cur + ' ' + w : w; if (x.measureText(tt).width > 170 && cur) { ls.push(cur); cur = w; } else cur = tt; }); ls.push(cur);
+        const w = Math.max(...ls.map(q => x.measureText(q).width)) + 18, hh = 8 + ls.length * 15, bx = Math.min(Math.max(w / 2 + 6, rb.x), 390 + (window.__kolCam ? __kolCam() : 0) - w / 2 - 6), by2 = rb.y - 44 * s - 6;
+        x.fillStyle = 'rgba(15,23,42,.92)'; x.strokeStyle = '#5eead4'; x.lineWidth = 1.2; x.beginPath(); x.roundRect ? x.roundRect(bx - w / 2, by2 - hh + 2, w, hh, 9) : x.rect(bx - w / 2, by2 - hh + 2, w, hh); x.fill(); x.stroke();
+        x.fillStyle = '#e2fff9'; ls.forEach((q, i) => x.fillText(q, bx, by2 - hh + 15 + i * 15)); x.restore();
       }
     } });
   }
@@ -165,6 +175,18 @@
   };
   function cagriKontrol() { const r = R(); if (r.cg && Date.now() >= r.cg && !r.cgGeldi) { r.cgGeldi = 1; r.cg = 0; v3Yaz(); try { pinBildir(t('Çağrıya sinyal geldi: telsizi dene.', 'A signal answered: try the radio.'), 'cagri', 1000); } catch (e) { } } }
   setInterval(() => { try { cagriKontrol(); } catch (e) { } }, 15000);
+  /* Dönüm noktaları: Pin bir kez anlamlı bir şey söyler (yapı kurulunca, ilk hasat) */
+  const MS = [
+    ['sera', p => p.t === 'sera' && p.born, ['İşte şimdi oldu! Hayat bu çorak topraklara bakalım tutunacak mı?', 'Now it is real! Let us see if life holds on to this barren soil.']],
+    ['kule', p => p.t === 'kule' && p.born, ['Su depolandı. Hayat suyla başlar.', 'Water is stored. Life begins with water.']],
+    ['bahce', p => p.t === 'bahce' && p.born, ['Rüzgâr artık bizim için çalışıyor.', 'The wind now works for us.']],
+    ['panel', p => p.t === 'panel' && p.born, ['Güneş artık yalnız parlamıyor, çalışıyor.', 'The sun no longer just shines; it works.']]
+  ];
+  setInterval(() => { try {
+    const K = window.__kolIc, e0 = G('kolEkran'); if (!K || !e0 || e0.style.display === 'none' || (navigator.webdriver && !window.__pinBildirZorla) || engel()) return; const r = R(); r.ms = r.ms || {}; const pl = K.GZ(K.S().cur).plots;
+    for (const m of MS) if (!r.ms[m[0]] && pl.some(p => p && m[1](p))) { r.ms[m[0]] = 1; v3Yaz(); pinBildir(t(m[2][0], m[2][1]), 'ms-' + m[0], 1000); return; }
+    if (!r.ms.hasat) { let n = 0; try { n = Object.values(__evIc.E().sebze || {}).reduce((a, b) => a + b, 0); } catch (e) { } if (n > 0) { r.ms.hasat = 1; v3Yaz(); pinBildir(t('İlk hasat! Çorak toprak sana cevap verdi.', 'First harvest! The barren soil answered you.'), 'ms-hasat', 1000); } }
+  } catch (e) { } }, 6000);
   window.pinTakip = function () {
     const r = R(); if (r.sarj) { try { toastGoster(t('Önce şarjı bitir.', 'Stop charging first.'), 'amber'); } catch (e) { } return; }
     r.tk = r.tk ? 0 : 1; if (!r.tk) rb.dur = { x: rb.x, y: rb.y }; else rb.dur = null; v3Yaz(); try { toastGoster(r.tk ? t('Pin seni takip ediyor.', 'Pin follows you.') : t('Pin burada bekliyor.', 'Pin waits here.'), 'emerald'); } catch (e) { }
@@ -200,7 +222,7 @@
   function bGoster(m) {
     let c = G('pinBild'); if (!c) { c = document.createElement('div'); c.id = 'pinBild'; c.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);transform:translate(-50%,10px);z-index:99950;width:max-content;max-width:92vw;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:14px;background:rgba(8,14,30,.94);border:1px solid #5eead4;box-shadow:0 6px 20px rgba(0,0,0,.45);color:#e2fff9;font:700 13px Figtree,system-ui;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none'; c.innerHTML = '<canvas width="40" height="40" style="width:26px;height:26px;flex:none"></canvas><span></span>'; document.body.appendChild(c); }
     try { const x = c.querySelector('canvas').getContext('2d'); x.clearRect(0, 0, 40, 40); pinCiz(x, 20, 37, .9, performance.now(), { ac: 1 }); } catch (e) { }
-    c.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + ' + (oyunDurumu && oyunDurumu.aktifEkran === 'game' ? 100 : 210) + 'px)'; c.style.background = 'rgba(8,14,30,.88)'; c.querySelector('span').textContent = m; c.style.opacity = 1; c.style.transform = 'translate(-50%,0)'; clearTimeout(bSure); bSure = setTimeout(() => { c.style.opacity = 0; c.style.transform = 'translate(-50%,10px)'; setTimeout(bSira, 400); }, 4200);
+    c.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + ' + (oyunDurumu && oyunDurumu.aktifEkran === 'game' ? 100 : 210) + 'px)'; c.style.background = 'rgba(8,14,30,.88)'; c.querySelector('span').textContent = m; c.style.opacity = 1; c.style.transform = 'translate(-50%,0)'; clearTimeout(bSure); bSure = setTimeout(() => { c.style.opacity = 0; c.style.transform = 'translate(-50%,10px)'; setTimeout(bSira, 400); }, Math.max(4200, 2400 + m.length * 75));
   }
   function bSira() { if (!bq.length || (G('pinBild') && G('pinBild').style.opacity === '1')) return; const m = bq.shift(); bGoster(m); }
   window.pinBildir = function (m, key, bekle) { // key: aynı hatırlatma 'bekle' ms içinde tekrarlanmaz
