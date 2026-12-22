@@ -153,7 +153,8 @@
       const sn = d.querySelector('#hkKartSn'); if (sn) sn.onclick = kapat;
     }
     window.__hkKart = kart;
-    const kolAcikMi = () => { const e = document.getElementById('kolEkran'); return !!e && e.style.display !== 'none' && !document.getElementById('avSec'); };
+    const icerdeMi = () => ['evIc', 'seraIc', 'suEkran', 'rkIc'].some(id => { const q = document.getElementById(id); return !!q && getComputedStyle(q).display !== 'none'; });
+    const kolAcikMi = () => { const e = document.getElementById('kolEkran'); return !!e && e.style.display !== 'none' && !document.getElementById('avSec') && !icerdeMi(); };
     window.kolonAc = function () {
       const r = _ka.apply(this, arguments);
       try {

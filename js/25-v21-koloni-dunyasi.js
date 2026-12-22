@@ -347,7 +347,7 @@
   window.kolonKatBul = katBul;
   window.kolonOnar = function (gi, i) {
     const st = S(), p = st.gez[gi] && st.gez[gi].plots[i]; if (!p || !p.hasar) return;
-    const y = YAPI[p.t], mal = onarMal(p.t) * 3; if (oyunDurumu.altin < mal) return toastGoster(`${mal - oyunDurumu.altin} altın eksik`, 'amber');
+    const y = YAPI[p.t], mal = onarMal(p.t) * 3; if (oyunDurumu.altin < mal) return adTeklif(mal - oyunDurumu.altin);
     oyunDurumu.altin -= mal; p.hasar = 0; v3Yaz(); try { KM.stinger(2); } catch (e) { hataKaydi(e); } if (+gi === view) patla(POS[i].x, POS[i].y);
     toastGoster(`${y.ad} onarıldı: bonus geri geldi`, 'emerald'); yenile(); try { menuYenile(); } catch (e) { hataKaydi(e); }
   };
@@ -909,6 +909,8 @@
       if (yap) { const kalan = p.bitis - t0, c = hizlaAltin(kalan);
         sag = `<div style="text-align:right;flex:none"><div class="sub">${p.born ? 'Yükseltme' : 'İnşaat'}</div><b data-bt="${p.bitis}">${fmt(kalan)}</b></div>`;
         alt = `<div class="kol-al"><button class="btn-sec" onclick="kolonHizla(${view},${i},'altin')">${IC.coin} ${c ? c + ' altın: bitir' : 'Ücretsiz bitir'}</button><button class="btn-ion" onclick="kolonHizla(${view},${i},'reklam')">${IC.ad} −15 dk</button></div>`;
+      } else if (p.hasar) { const om = onarMal(p.t) * 3;
+        sag = `<div class="sub" style="margin-top:6px;color:#fca5a5">Hasarlı: bonusu durdu.</div><button class="${oyunDurumu.altin >= om ? 'btn-pri' : 'btn-sec'}" style="display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:44px;margin-top:6px;font-size:17px" onclick="kolonOnar(${view},${i})">Onar • ${om} altın</button>`;
       } else if (lv >= 5) sag = '<span class="sub" style="color:var(--sun);flex:none">En üst seviye</span>';
       else { const mal = yukMal(p.t, lv), dk = yukDk(lv), var_ = st.depo[y.kat], yeter = var_ >= mal, nok = yeter ? 0 : mal - var_;
         sag = `<div class="sub" style="margin-top:6px">Sv ${lv + 1}: ${ucretYuk(p.t, lv)} altın${dk ? ' • ' + dk + ' dk' : ''}</div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:44px;margin-top:6px;font-size:17px;${yeter ? '' : 'opacity:.7'}" onclick="kolonYukselt(${view},${i})">Yükselt</button>`;
