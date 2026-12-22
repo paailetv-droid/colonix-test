@@ -63,7 +63,7 @@
     try { navigator.vibrate && navigator.vibrate(15); } catch (e) { }
     const r = R();
     if (!r.hd) { r.hd = 1; oyunDurumu.altin += 5; try { hudYenile(); } catch (e) { } v3Yaz(); soyle('+5 ' + t('altın', 'gold'), 2600); try { toastGoster('Pin: ' + t('Hediye', 'Gift') + ' +5 ' + t('altın', 'gold'), 'emerald'); } catch (e) { } }
-    else soyle(soz(), 3000);
+    else if (window.pinSorAc) pinSorAc(); else soyle(soz(), 3000);
     return true;
   };
   function ciz(N, x, ts, gece, sc) {
@@ -93,7 +93,7 @@
   window.rbKart = function () {
     try {
       if (!KA('robot')) return ''; const r = R();
-      return `<div class="card" style="margin:0 0 8px;padding:8px 12px;border-color:#5eead4"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0;flex:1"><b>Pin</b><div class="sub">${t('Mizah', 'Humor')} <b id="pinMz">%${r.mz}</b> • ${t('konuşma tarzı', 'talking style')}</div></div><div style="display:flex;gap:6px;flex:none"><button class="btn-sec" style="width:42px;min-width:42px;height:38px;padding:0" onclick="pinMizah(-25)" aria-label="−">−</button><button class="btn-sec" style="width:42px;min-width:42px;height:38px;padding:0" onclick="pinMizah(25)" aria-label="+">+</button><button class="btn-sec" style="width:64px;min-width:64px;height:38px;padding:0;font-size:12px" onclick="kolCekmeceKapat&&kolCekmeceKapat();pinIzle()">${t('İzle', 'Watch')}</button></div></div></div>`;
+      return `<div class="card" style="margin:0 0 8px;padding:8px 12px;border-color:#5eead4"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0;flex:1"><b>Pin</b><div class="sub">${t('Mizah', 'Humor')} <b id="pinMz">%${r.mz}</b> • ${t('konuşma tarzı', 'talking style')}</div></div><div style="display:flex;gap:6px;flex:none"><button class="btn-sec" style="width:42px;min-width:42px;height:38px;padding:0" onclick="pinMizah(-25)" aria-label="−">−</button><button class="btn-sec" style="width:42px;min-width:42px;height:38px;padding:0" onclick="pinMizah(25)" aria-label="+">+</button><button class="btn-pri" style="width:58px;min-width:58px;height:38px;padding:0;font-size:12px" onclick="kolCekmeceKapat&&kolCekmeceKapat();pinSorAc()">${t('Sor', 'Ask')}</button><button class="btn-sec" style="width:54px;min-width:54px;height:38px;padding:0;font-size:12px" onclick="kolCekmeceKapat&&kolCekmeceKapat();pinIzle()">${t('İzle', 'Watch')}</button></div></div></div>`;
     } catch (e) { return ''; }
   };
   (function css() { const s = document.createElement('style'); s.textContent = '#kolIp::before{content:"PIN";display:inline-block;margin-right:7px;padding:1px 6px;border-radius:6px;background:rgba(94,234,212,.18);border:1px solid rgba(94,234,212,.55);color:#5eead4;font:800 9.5px Figtree,system-ui;letter-spacing:.12em;vertical-align:1px}'; document.head.appendChild(s); })();
