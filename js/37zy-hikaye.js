@@ -1,41 +1,18 @@
 /* ColoniX — 60 bölümlük hikâye: Öncü-1 telsizi.
-   Akış: Bölüm 5'te oyuncu çağrı yapar → 8'de cevap gelir → seçenekli sohbet sürer → 50–60 arası yakıt (H+N+O) → 60'ta kalkış.
+   Akış: Bölüm 5'te oyuncu çağrı yapar → 9'da cevap gelir (Aren, Soluk Ay) → seçenekli sohbet sürer → 50–60 arası yakıt (H+N+O) → 60'ta kalkış.
    Durum: v3.hk = { log[], i (sıradaki bölüm), bek (cevap bekleyen id), cagri, yakit, bit, bild }. Panel: Öncü-1 kokpiti → Telsiz. */
 (function () {
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (a, b) => EN() ? b : a;
   const HK = () => (v3.hk = v3.hk || { log: [], i: 0, bek: null, cagri: 0, yakit: 0, bit: 0, bild: null }), Z = () => v3.zirve || 0;
-  const KIM = { ben: ['Sen', 'You', '#5eead4'], mira: ['Mira', 'Mira', '#8fd0ff'], tano: ['Tano-9', 'Tano-9', '#c4b5fd'], yuna: ['Yuna', 'Yuna', '#86efac'], sefa: ['Sefa', 'Sefa', '#fbbf24'], bora: ['Bora', 'Bora', '#fb923c'], leyla: ['Leyla', 'Leyla', '#67e8f9'] };
+  const KIM = { aren: ['Aren', 'Aren', '#f0abfc'], ben: ['Sen', 'You', '#5eead4'], mira: ['Mira', 'Mira', '#8fd0ff'], tano: ['Tano-9', 'Tano-9', '#c4b5fd'], yuna: ['Yuna', 'Yuna', '#86efac'], sefa: ['Sefa', 'Sefa', '#fbbf24'], bora: ['Bora', 'Bora', '#fb923c'], leyla: ['Leyla', 'Leyla', '#67e8f9'] };
   /* b: bu bölüm bitince gelir. sec: seçenekler {tr,en, ode:{altin,el}, yt:{tr,en} anında gelen karşılık} */
   const CH = [
     { id: 'c0', b: 5, kim: 'ben', cagri: 1, tr: 'Öncü-1’den arıyorum. Kızıl Vadi’deyim, tek başımayım. Beni duyan var mı?', en: 'Calling from Pioneer-1. I am in Red Valley, alone. Can anyone hear me?' },
-    { id: 'c1', b: 8, kim: 'mira', tr: 'Sesin geldi! Ben Mira, Buz Havzası’ndan. Yalnız değilsin. Ne istersin?', en: 'We hear you! I am Mira, from Ice Basin. You are not alone. What do you need?',
-      sec: [{ tr: 'Yardım et, tek başımayım.', en: 'Help me, I am alone.', ode: { altin: 80 }, yt: { tr: 'Buradayız. Önce güvende ol, sonra kur.', en: 'We are here. Stay safe first, build next.' } },
-            { tr: 'Koloniler birleşsin.', en: 'Let the colonies unite.', ode: { altin: 80 }, yt: { tr: 'Güzel fikir. Hepimiz konuşalım.', en: 'Good idea. Let us all talk.' } }] },
-    { id: 'c2', b: 11, kim: 'tano', tr: 'Ben Tano-9, Pembe Ova’nın onarım robotu. Onarım verimi gönderebilirim.', en: 'I am Tano-9, repair robot of Pink Plain. I can send repair data.',
-      sec: [{ tr: 'Gönder.', en: 'Send it.', ode: { altin: 100 }, yt: { tr: 'Paket gönderildi. Bip.', en: 'Packet sent. Beep.' } },
-            { tr: 'Kendim öğrenirim.', en: 'I will learn myself.', ode: { el: { K: 3 } }, yt: { tr: 'Anlaşıldı. Yine de bir kutu K gönderdim.', en: 'Understood. I still sent a box of K.' } }] },
-    { id: 'c3', b: 15, kim: 'yuna', tr: 'Ben Yuna, Kök Şehir’den. Tohum paylaşmak isterim. Hangisi?', en: 'I am Yuna, from Root City. I want to share seeds. Which one?',
-      sec: [{ tr: 'Havuç ve marul.', en: 'Carrot and lettuce.', ode: { el: { C: 3, O: 3 } }, yt: { tr: 'Güzel seçim. Sabırla büyür.', en: 'Nice pick. It grows with patience.' } },
-            { tr: 'Domates.', en: 'Tomato.', ode: { el: { K: 3, N: 3 } }, yt: { tr: 'Domates enerji verir. Afiyet olsun.', en: 'Tomatoes give energy. Enjoy.' } }] },
-    { id: 'c4', b: 19, kim: 'sefa', tr: 'Ben Sefa. Kıyıya toz fırtınası yaklaşıyor. Yapılarını kontrol et.', en: 'Sefa here. A dust storm is nearing the shore. Check your structures.',
-      sec: [{ tr: 'Hazırım.', en: 'I am ready.', ode: { altin: 60 }, yt: { tr: 'Aferin evlat.', en: 'Well done, kid.' } },
-            { tr: 'Nereden biliyorsun?', en: 'How do you know?', ode: { altin: 60 }, yt: { tr: 'Denizci burnu. Bir de rüzgâr.', en: 'Sailor’s nose. And the wind.' } }] },
-    { id: 'c5', b: 23, kim: 'bora', tr: 'Bora Tek, gezgin tüccar. Söylentiye göre gökte “119. Kapı” diye bir geçit var.', en: 'Bora Tek, wandering trader. Rumor says there is a gate in the sky: the “119th Gate”.',
-      sec: [{ tr: 'Kapı mı? Anlat.', en: 'A gate? Tell me.', ode: { altin: 90 }, yt: { tr: 'Işıktan bir kapı derler. Kimse geçmedi.', en: 'They say a gate of light. No one passed.' } },
-            { tr: 'Söylenti işte.', en: 'Just a rumor.', ode: { altin: 90 }, yt: { tr: 'Belki. Ama sinyal gerçek.', en: 'Maybe. But the signal is real.' } }] },
-    { id: 'c6', b: 28, kim: 'leyla', tr: 'Dr. Leyla. Kapının sinyalini yakaladım. Düzenli, mors gibi. Çağrın senden gelmiş olabilir.', en: 'Dr. Leyla. I caught the gate signal. Regular, like Morse. It may answer your call.',
-      sec: [{ tr: 'Çağrıyı ben yaptım.', en: 'I made that call.', ode: { altin: 100 }, yt: { tr: 'O zaman seni bekliyor.', en: 'Then it waits for you.' } },
-            { tr: 'Korkuyorum.', en: 'I am scared.', ode: { altin: 100 }, yt: { tr: 'Normal. Biz yanındayız.', en: 'Normal. We are with you.' } }] },
-    { id: 'c7', b: 34, kim: 'mira', tr: 'Tüm koloniler seni dinliyor. Kapı seni çağırıyor ama Öncü-1 yakıtsız kalkamaz.', en: 'All colonies are listening. The gate calls you, but Pioneer-1 cannot lift off without fuel.',
-      sec: [{ tr: 'Yakıtı nasıl yaparım?', en: 'How do I make fuel?', ode: { altin: 100 }, yt: { tr: 'Tano sana formülü verecek.', en: 'Tano will give you the formula.' } },
-            { tr: 'Gitmek istemiyorum.', en: 'I do not want to go.', ode: { altin: 100 }, yt: { tr: 'Karar senin. Ama kapı beklemez.', en: 'Your call. But the gate will not wait.' } }] },
-    { id: 'c8', b: 40, kim: 'tano', tr: 'Yakıt formülü: Hidrojen + Azot + Oksijen. Bileşim tezgâhında üçünü birleştir: her biri %10 yakıt. 50. bölümden sonra bu elementler bol.', en: 'Fuel formula: Hydrogen + Nitrogen + Oxygen. Combine all three at the lab: each is 10% fuel. After level 50 these elements are plentiful.',
-      sec: [{ tr: 'Anladım.', en: 'Got it.', ode: { altin: 150 }, yt: { tr: 'Bip. Başarılar.', en: 'Beep. Good luck.' } },
-            { tr: 'Yetmezse?', en: 'What if it is not enough?', ode: { altin: 150 }, yt: { tr: 'Bölümler sana hep H, N ve O verecek. Söz.', en: 'Levels will keep giving you H, N and O. Promise.' } }] },
-    { id: 'c9', b: 46, kim: 'sefa', tr: 'Giderken bizi unutma evlat. Kapının ardında ne varsa bize anlat.', en: 'Do not forget us when you go, kid. Tell us what lies beyond the gate.',
-      sec: [{ tr: 'Söz veriyorum.', en: 'I promise.', ode: { altin: 120 }, yt: { tr: 'Rüzgâr arkandan olsun.', en: 'Fair winds.' } },
-            { tr: 'Hepinizi alırım.', en: 'I will take you all.', ode: { altin: 120 }, yt: { tr: 'Ha ha! Tekne fazla büyük olmalı.', en: 'Ha ha! The boat must be huge.' } }] },
+    { id: 'c1', b: 9, kim: 'aren', tr: 'Sinyalin ulaştı! Ben Aren, Soluk Ay kolonisinden. Kelen’e gidiyordum, yolda düştüm.', en: 'Your signal reached me! I am Aren, from Pale Moon colony. I was headed to Kelen and went down on the way.',
+      sec: [{ tr: 'Neredesin?', en: 'Where are you?', ode: { altin: 80 }, yt: { tr: 'Kelen’in ikinci uydusunda. Halkalı gezegenin arkası. Tam konumu sonra veririm.', en: 'On Kelen’s second moon. Behind the ringed planet. I will send the exact spot later.' } },
+            { tr: 'Görevin neydi?', en: 'What was your mission?', ode: { altin: 80 }, yt: { tr: 'Kelen’e röle bırakacaktım. Başaramadım. Gemim yarım.', en: 'I was to leave a relay on Kelen. I failed. My ship is broken.' } }] },
+    { id: 'c1b', b: 12, kim: 'aren', tr: 'Telsizim zayıf. Soluk Ay’dan biriyle bağlanırsam seni de çağırırım. Kanalı açık tut.', en: 'My radio is weak. If I reach someone at Pale Moon, I will call you in. Keep the channel open.' },
     { id: 'c10', b: 50, kim: 'leyla', tr: 'Yakıt zamanı! Bileşim tezgâhına H+N+O koy. Her tarif %10 yakıt. Bölümler artık bu elementleri verir.', en: 'Fuel time! Put H+N+O on the lab bench. Each batch is 10% fuel. Levels now give these elements.', ode: { el: { H: 3, N: 3, O: 3 } } },
     { id: 'c11', b: 55, kim: 'yuna', tr: 'Neredeyse hazırsın. Yolculuk için yemek sakla.', en: 'Almost ready. Keep some food for the journey.',
       sec: [{ tr: 'Saklarım.', en: 'I will.', ode: { altin: 150 }, yt: { tr: 'Tokluk yolun yarısı.', en: 'A full belly is half the road.' } },
