@@ -2,7 +2,7 @@
    Tasarım: tasarim/ev-ici.md. Klasik betik. Giriş: koloni → ev → girEv (js/25) → evIcAc(). Durum: v3.kol3.ev
    • Erzak: "Dünya'dan kalan erzak" sınırlı (6) ve azalır; bitmeye yakın laboratuvar/deneme kutusu anlam kazanır. Taze sebze sera/deneme kutusundan.
    • Uyku: ekran kararır, yeni gün: filiz büyür, enerji dolar. Yemek: tokluk. Dinç+tok → bölüm başında küçük süre bonusu.
-   • Laboratuvar: dolaptan 3 element seç → doğru birleşim tohum verir (reçete duvarda). Dolap: bölümlerde toplanan elementler. */
+   • Laboratuvar: dolaptan 3 element seç → doğru birleşim tohum verir (reçete kartı element dolabında, elde). Dolap: bölümlerde toplanan elementler. */
 (function () {
   'use strict';
   const K = window.__kolIc; if (!K) return;
@@ -94,7 +94,7 @@
 #evIc .evB{height:42px;padding:0 16px;border-radius:12px;border:0;background:linear-gradient(#ffd25c,#f0a02c);color:#3a2605;font:800 14px Figtree;cursor:pointer;box-shadow:0 3px 0 #a8681a}#evIc .evB[disabled]{opacity:.4;box-shadow:none}
 #evIc .evS{height:34px;padding:0 12px;border-radius:10px;border:1px solid #3b4a9a;background:#141a44;color:#fde68a;font:800 12px Figtree;cursor:pointer}
 #evIc .evEl{position:relative;width:42px;height:42px;flex:none;border:0;border-radius:8px;cursor:pointer}#evIc .evEl b{position:absolute;right:-4px;bottom:-4px;min-width:17px;height:17px;border-radius:9px;background:#0b0818;border:1px solid #fde68a;color:#fde68a;font:800 10px Figtree;display:flex;align-items:center;justify-content:center}
-#evIc .evAdim{position:sticky;top:-2px;z-index:3;display:flex;align-items:center;gap:10px;background:#12343a;border:1.5px solid #2dd4bf}#evIc .evAdim span{flex:1;min-width:0;font:700 14px/1.3 Figtree,system-ui;color:#d9fffa}#evIc .evAdim .evB{flex:none;background:linear-gradient(#5eead4,#14b8a6);color:#04201c;box-shadow:0 3px 0 #0b6b60;padding:0 12px}
+#evIc .evAdim{position:sticky;top:-2px;z-index:3;display:flex;align-items:center;gap:10px;background:#12343a;border:1.5px solid #2dd4bf}#evIc .evAdim span{flex:1;min-width:0;font:700 14px/1.3 Figtree,system-ui;color:#d9fffa}#evIc .evAdim .evB{flex:none;background:linear-gradient(#5eead4,#14b8a6);color:#04201c;box-shadow:0 3px 0 #0b6b60;padding:0 12px}#evIc .evAdim .evIki{flex:1 1 0;min-width:0;height:auto;min-height:48px;padding:5px 8px;font-size:14px;line-height:1.2}#evIc .evIki small{display:block;font:700 11px/1.3 Figtree,system-ui;opacity:.8}#evIc .evIki[data-haz]{background:linear-gradient(#ffd25c,#f0a02c);color:#3a2605;box-shadow:0 3px 0 #a8681a}#evIc.dlAcik .evSheet{position:relative;z-index:2;margin-top:-84px;background:#0a0718;border-radius:18px 18px 0 0}
 #evIc .evHs.evIsik{animation:evIsik 1.8s ease-in-out infinite}@keyframes evIsik{0%,100%{box-shadow:0 0 0 2px rgba(94,234,212,.25),0 0 10px rgba(94,234,212,.2)}50%{box-shadow:0 0 0 2px rgba(94,234,212,.9),0 0 20px rgba(94,234,212,.6)}}@media (prefers-reduced-motion:reduce){#evIc .evHs.evIsik{animation:none;box-shadow:0 0 0 2px rgba(94,234,212,.9)}}
 #evIc .evSaat{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:14px;background:rgba(10,10,40,.75);border:1px solid rgba(253,230,138,.5);color:#fde68a;font:800 12px Figtree,system-ui;pointer-events:none;white-space:nowrap}
 #evIc .evModal{position:absolute;inset:0;z-index:5;background:rgba(3,3,20,.72);display:none;align-items:center;justify-content:center;padding:18px}#evIc .evMc{width:100%;max-width:340px;background:#17163a;border:1.5px solid rgba(253,230,138,.5);border-radius:18px;padding:16px}
@@ -109,7 +109,6 @@
     return {
       yatak: { x: 6, y: 296, w: 134, h: 90, ax: 158, ay: 374 },
       dolap: { x: 50, y: 88, w: 66, h: 162, ax: 84, ay: 272 },
-      recete: { x: 130, y: 66, w: 60, h: 116, ax: 160, ay: 272 },
       lamba: { x: 8, y: 104, w: 26, h: 52, ax: 54, ay: 282 },
       pencere: { x: 204, y: 64, w: 78, h: 104, ax: 243, ay: 272 },
       raf: { x: 290, y: 56, w: 56, h: 104, ax: 318, ay: 268 },
@@ -121,7 +120,7 @@
       sarj: { x: 3, y: 160, w: 36, h: 170, ax: 104, ay: 276 }
     };
   }
-  const ETKT = { sarj: 'Pin şarj ünitesi', yatak: 'Yatak', dolap: 'Element dolabı', pencere: 'Pencere: deneme kutusu', recete: 'Tohum reçetesi', lab: 'Laboratuvar tezgâhı', mutfak: 'Mutfak ocağı', lamba: 'Gaz lambası', raf: 'Erzak deposu', masa: 'Seyyar masa', minibar: 'Minibar', dus: 'Duşakabin' };
+  const ETKT = { sarj: 'Pin şarj ünitesi', yatak: 'Yatak', dolap: 'Element dolabı', pencere: 'Pencere: deneme kutusu', lab: 'Laboratuvar tezgâhı', mutfak: 'Mutfak ocağı', lamba: 'Gaz lambası', raf: 'Erzak deposu', masa: 'Seyyar masa', minibar: 'Minibar', dus: 'Duşakabin' };
   const OB = [[0, 288, 152, 396], [166, 290, 290, 352], [312, 306, 378, 348]]; // engeller (yatak, tezgâh) — pay bırakılmış
   const xMin = y => 14 + Math.max(0, 40 - (y - 250) * .2667), xMax = y => W - xMin(y);
   const kisit = (x, y) => { y = cl(y, 264, 392); return { x: cl(x, xMin(y), xMax(y)), y }; };
@@ -202,16 +201,18 @@
     return dk;
   }
   const yg2 = (x0, y0, x1, y1, st) => { const g = A.cx.createLinearGradient(x0, y0, x1, y1); st.forEach((c, i) => g.addColorStop(i / (st.length - 1), c)); return g; };
+  /* reçete kartı: element dolabı açıkken karakterin elinde (duvarda ayrı tahta yok) */
+  function receteElde(x, a, sc) {
+    x.save(); x.translate(a.x + 12.5 * sc, a.y - 25 * sc); x.rotate(.07); golge(x, 1, 25, 15, 3, .25); rect(x, '#9a6b3c', -15, -21, 30, 42, 3); rect(x, '#fbf3dc', -12.5, -17, 25, 35.5, 1.5); rect(x, '#8b97a8', -6, -23.5, 12, 6, 2); rect(x, '#dbe3ee', -5, -23, 10, 1.6, .8);
+    [['#e8b93c', '#c94a4a'], ['#7b5cf0', '#e8b93c'], ['#3fae5a', '#d946a8'], ['#3fa9d8', '#c94a4a']].forEach(([p, q], i) => { const y = -13 + i * 7.6; rect(x, p, -10.5, y, 5, 5, 1.2); rect(x, q, -4, y, 5, 5, 1.2); rect(x, '#7a6a4c', 3.5, y + 1.7, 7, 1.7, .8); });
+    x.fillStyle = '#343b48'; x.beginPath(); x.ellipse(-13.5, 9, 5, 3.8, .3, 0, 7); x.fill(); rect(x, '#4a5364', -13, 5.2, 7, 2.8, 1.4); rect(x, '#4a5364', -13, 8.8, 6, 2.8, 1.4); x.restore();
+  }
   function odaCiz(x, ts) {
     A.cx = x;
     senk(); const e = E(), lv = A.lv, L = A.L, lux = lv >= 4, t = ts / 1000, saat = A.uyku ? A.uyku.s0 + A.uyku.h * cl(A.uyku.p, 0, 1) : e.saat, dk = odaKabuk(x, lv, saat, t);
     // pencere önü: deneme kutusu
     const P = L.pencere, by = P.y + P.h - 22; rect(x, '#6b4a2a', P.x + 14, by - 8, P.w - 28, 12, 3); rect(x, '#3b2414', P.x + 16, by - 10, P.w - 32, 5, 2);
     e.kutu.slice(0, 1).filter(Boolean).forEach(k => { const oran = cl(k.buy / k.gerek, 0, 1), h = 4 + oran * 22; x.strokeStyle = oran >= 1 ? '#86efac' : '#4ade80'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(P.x + P.w / 2, by - 10); x.quadraticCurveTo(P.x + P.w / 2 + Math.sin(t) * 2, by - 10 - h * .6, P.x + P.w / 2 + 2, by - 10 - h); x.stroke(); if (oran >= 1) { x.fillStyle = '#f87171'; x.beginPath(); x.arc(P.x + P.w / 2 + 2, by - 12 - h, 4, 0, 7); x.fill(); } else { x.fillStyle = '#4ade80'; x.beginPath(); x.ellipse(P.x + P.w / 2 + 6, by - 10 - h * .6, 6, 3, .5, 0, 7); x.fill(); } });
-    // reçete kâğıdı (duvarda asılı)
-    const R = L.recete; x.save(); x.translate(R.x, R.y); golge(x, R.w / 2 + 2, R.h + 3, R.w * .6, 4, .3); rect(x, '#11161f', 0, 0, R.w, R.h, 4); rect(x, yg2(0, 0, R.w, R.h, ['#58657a', '#2b3446']), 0, 0, R.w, 2.4, 1.2); rect(x, '#070b12', 3, 3, R.w - 6, R.h - 6, 3); x.strokeStyle = 'rgba(140,200,230,.5)'; x.lineWidth = 1; x.strokeRect(3.5, 3.5, R.w - 7, R.h - 7);
-    x.fillStyle = '#7dd3fc'; x.font = '800 6px Figtree'; x.textAlign = 'center'; x.fillText('TOHUM REÇETESİ', R.w / 2, 13); rect(x, 'rgba(125,211,252,.45)', 8, 16, R.w - 16, 1, 0);
-    { const acL = SIRA.filter(acik), gos = acL.slice(-3).concat(SIRA.filter(q => !acik(q)).slice(0, 5 - Math.min(3, acL.length))).slice(0, 5); gos.forEach((k, i) => { const yy = 20 + i * 10, ac = acik(k); rect(x, 'rgba(255,255,255,.05)', 5, yy, R.w - 10, 9, 2); x.globalAlpha = ac ? 1 : .4; x.fillStyle = '#fef3c7'; x.font = '800 6.2px Figtree'; x.textAlign = 'left'; x.fillText(TOHUM[k].mal.join('+'), 8, yy + 6.6); x.fillStyle = '#fbbf24'; x.font = '700 5.6px Figtree'; x.textAlign = 'right'; x.fillText(TOHUM[k].sebze, R.w - 8, yy + 6.6); x.globalAlpha = 1; x.textAlign = 'center'; }); [['Cl+Na', 'Tuz', 10], ['C+H+O', 'Şeker', 15], ['C+H+P', 'Yağ', 18], ['K+P', 'Enerji', 0]].forEach(([m, ad, bl], i) => { const yy = 23 + (gos.length + i) * 10, ac = bolumNo() >= bl; rect(x, 'rgba(125,211,252,.12)', 5, yy, R.w - 10, 9, 2); x.globalAlpha = ac ? 1 : .4; x.fillStyle = '#fef3c7'; x.font = '800 6.2px Figtree'; x.textAlign = 'left'; x.fillText(m, 8, yy + 6.6); x.fillStyle = '#7dd3fc'; x.font = '700 5.6px Figtree'; x.textAlign = 'right'; x.fillText(ad, R.w - 8, yy + 6.6); x.globalAlpha = 1; x.textAlign = 'center'; }); } x.restore();
     // erzak deposu (duvar rafı)
     const F = L.raf; [F.y + 36, F.y + 90].forEach(yy => { rect(x, 'rgba(0,0,0,.28)', F.x, yy + 3, F.w, 5, 2); rect(x, '#7a5636', F.x, yy, F.w, 6, 2); });
     for (let i = 0; i < ERZAK_BASLA; i++) { const var_ = i < e.erzak, cx = F.x + 5 + (i % 3) * 17, cy = i < 3 ? F.y + 36 : F.y + 90; if (var_) { rect(x, ['#c0562b', '#4a8f5a', '#b8932b'][i % 3], cx, cy - 24, 13, 24, 2); rect(x, '#e8e0cf', cx + 1, cy - 15, 11, 7, 1); } else { x.strokeStyle = 'rgba(255,255,255,.14)'; x.setLineDash([2, 3]); x.strokeRect(cx, cy - 24, 13, 24); x.setLineDash([]); } }
@@ -279,7 +280,7 @@
     { const hk = (mbGorunur() ? 1 : 0) + '' + (dusGor() ? 1 : 0) + (dusKur() ? 1 : 0); if (A.hk !== hk) { A.hk = hk; hsKur(); parlat(); } } // minibar/duş sonradan görünür olunca dokunma düğmesi de oluşsun
     mutKontrol(); if (A.pk === 'mutfak' && !A.yeme && Date.now() - A.pkT > 3000 && (mut().pis || A.pkS !== E().gaz.depo)) { const sh0 = G('evSheet'), st0 = sh0.scrollTop; A.pkS = E().gaz.depo; panel('mutfak'); sh0.scrollTop = st0; } // yalnız yemek pişerken tazele; kaydırma yerinde kalsın
     const avCiz = () => { if (uy || (A.dus && performance.now() - A.dus < DUS_MS)) return; const a = A.av, sc = AV_OL * (1 + (a.y - 264) / 128 * .14), ye = A.yeme, ay = ye ? 361 + Math.sin(ts / 260) * .6 : a.y; golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3); if (ye) { x.save(); x.beginPath(); x.rect(0, 0, W, 326); x.clip(); }
-      window.__avPijama = !!E().pijama; try { K.cizAvatar(x, K.S().avatar, a.x, ay, sc, a.dir, ye ? 0 : a.yur, ts, !!A.pisir); } finally { window.__avPijama = false; }
+      window.__avPijama = !!E().pijama; try { K.cizAvatar(x, K.S().avatar, a.x, ay, sc, a.dir, ye ? 0 : a.yur, ts, !!A.pisir); } finally { window.__avPijama = false; } if (A.yer === 'dolap' && !A.yol.length && !ye) receteElde(x, a, sc);
       if (ye) { x.restore(); rect(x, yg2(0, 322, 0, 330, ['#8693b0', '#566179']), 283, 322, 32, 8, 3); rect(x, 'rgba(255,255,255,.25)', 284, 322, 30, 1.4, 1); const u = (ts / 950) % 1, e2 = u < .5 ? u * 2 : (1 - u) * 2, sx = 344 + (a.x + 9 * sc - 344) * e2, sy = 302 + (ay - 41 * sc - 302) * e2 - Math.sin(e2 * Math.PI) * 7; x.strokeStyle = '#e5e7eb'; x.lineWidth = 1.8; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + 6, sy - 3.5); x.stroke(); x.fillStyle = '#e5e7eb'; x.beginPath(); x.ellipse(sx - 1, sy + .6, 2.8, 1.9, 0, 0, 7); x.fill(); } };
     const masaCiz = () => { const tx = 344, tb = 346, TOP = 307, m = E().mut || {}, d = m.tabak, ye = A.yeme, kal = ye ? Math.max(0, 1 - (ts - ye.t0) / 3600) : 1;
       golge(x, tx, tb + 1, 36, 5, .3); [-27, 23.4].forEach(o => rect(x, yg2(tx + o, 0, tx + o + 3.6, 0, ['#c3cbd6', '#5d6879']), tx + o, TOP + 7, 3.6, tb - TOP - 7, 1)); rect(x, '#47536a', tx - 25, 330, 50, 2.2, 1);
@@ -364,7 +365,7 @@
       + `<button class="evS" style="width:100%;height:42px" onclick="evKalk()">Kalk</button></div>`; g.style.display = 'flex'; A.modal = 1;
   }
   window.evKalk = () => { if (!A) return; G('evModal').style.display = 'none'; A.modal = 0; A.yatakta = false; A.av.x = 158; A.av.y = 374; A.av.dir = 1; konumKaydet(); sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Yürümek için zemine, kullanmak için eşyaya dokun.</div>'); };
-  const sheet = h => { if (A) A.pk = null; const sh = G('evSheet'); sh.innerHTML = h; sh.scrollTop = 0; };
+  const sheet = h => { if (A) { A.pk = null; A.yer = null; } G('evIc').classList.remove('dlAcik'); const sh = G('evSheet'); sh.innerHTML = h; sh.scrollTop = 0; };
   /* ---------- uyku: GERÇEK ZAMANLI + koşullu verim (aç: ×0,5/0,8 • gündüz: ×0,6 • ev seviyesi +%5/sv) ---------- */
   const uykuAktif = () => { const u = E().uy2; return !!(u && u.bit > Date.now()); };
   function uykuKalite(e, s0) { let q = 1; const n = []; const ac = C.uykuAclik.find(([es]) => e.tokluk < es); if (ac) { q *= ac[1]; n.push('aç ×' + ac[1]); } const sa = s0 % 24; if (sa >= 8 && sa < 20) { q *= C.uykuGunduz; n.push('gündüz ×' + C.uykuGunduz); } return { q, n }; }
@@ -399,11 +400,12 @@
     const ekK = var_.find(id => !seraOzel(id)), ekS = var_.find(seraOzel), sebzeler = Object.keys(e.sebze || {}).filter(id => TOHUM[id] && e.sebze[id] > 0);
     const pis = Object.keys(YEMEK).filter(id => !YEMEK[id].cig && yemekAcik(id) && yemekHesap(id, e).tamam).sort((a, b) => yemekHesap(b, e).tok - yemekHesap(a, e).tok)[0], cigV = sebzeler.some(id => TOHUM[id].cig), kat = !pis && Object.keys(YEMEK).map(id => { const y = YEMEK[id]; if (y.cig || !yemekAcik(id)) return 0; const h = yemekHesap(id, Object.assign({}, e, { tuz: 9, seker: 9 })); return h.tamam ? (y.tuz && !(e.tuz >= 1) ? 'tuz' : 'seker') : 0; }).find(Boolean), mesgul = !!(m.pis || m.tabak);
     const acik_ = SIRA.filter(acik), uretir = acik_.find(id => eksik(id, e).length === 0 && !(seraOzel(id) && !seraN())), stok = id => Math.min(...TOHUM[id].mal.map(s => e.dolap[s] || 0)), az = acik_.slice().sort((a, b) => stok(a) - stok(b))[0];
+    const hazT = acik_.filter(id => !(e.tohum[id] > 0) && eksik(id, e).length === 0 && !(seraOzel(id) && !seraN())).slice(0, 3), hazL = (hazT.length ? hazT : [uretir]).filter(Boolean).map(sebAd), ekL = var_.filter(id => !seraOzel(id)).slice(0, 2).map(sebAd); // hazT: elementi hazır, tohumu henüz yok → hepsi gösterilir
     const S1 = {
       tabak: m.tabak && { m: Y('Yemek hazır. Masaya otur.', 'Meal is ready. Take a seat.'), b: Y('Masaya git', 'Go to table'), k: 'masa' },
       hasat: hazir && { m: Y('Ürün hazır. Topla.', 'Crop is ready. Harvest it.'), b: Y('Hasada git', 'Go harvest'), k: 'pencere' },
-      ek: ekK && bos && { m: Y(`${sebAd(ekK)} tohumunu ek.`, `Plant the ${sebAd(ekK)} seed.`), b: Y('Deneme kutusuna git', 'Go to the seed box'), k: 'pencere' },
-      ekS: ekS && bos && (seraN() ? { m: Y(`${sebAd(ekS)} serada yetişir.`, `${sebAd(ekS)} grows in the greenhouse.`), b: Y('Seraya git', 'Go to greenhouse'), f: 'evSeraya()' } : { m: Y(`${sebAd(ekS)} için sera kur.`, `Build a greenhouse for ${sebAd(ekS)}.`), b: Y('Koloniye çık', 'Go to colony'), f: 'evIcKapat()' }),
+      ek: ekK && bos && { m: Y(`${ekL.join(' ve ')} tohumunu ek.`, `Plant the ${ekL.join(' and ')} seed${ekL.length > 1 ? 's' : ''}.`), s: Y('Kutuya ek', 'Plant in the box'), ad: ekL.join(', '), b: Y('Deneme kutusuna git', 'Go to the seed box'), k: 'pencere' },
+      ekS: ekS && bos && (seraN() ? { s: Y('Seraya ek', 'Plant in greenhouse'), ad: sebAd(ekS), m: Y(`${sebAd(ekS)} serada yetişir.`, `${sebAd(ekS)} grows in the greenhouse.`), b: Y('Seraya git', 'Go to greenhouse'), f: 'evSeraya()' } : { s: Y('Sera kur', 'Build a greenhouse'), ad: sebAd(ekS), m: Y(`${sebAd(ekS)} için sera kur.`, `Build a greenhouse for ${sebAd(ekS)}.`), b: Y('Koloniye çık', 'Go to colony'), f: 'evIcKapat()' }),
       pisir: ac && pis && gz && !mesgul && { m: Y('Pişirmeye hazır yemek var.', 'A meal is ready to cook.'), b: Y('Ocağa git', 'Go to the stove'), k: 'mutfak' },
       katki: ac && kat && !mesgul && { m: kat === 'tuz' ? Y('Tuz gerekli: Na + Cl.', 'Salt needed: Na + Cl.') : Y('Şeker gerekli: C + H + O.', 'Sugar needed: C + H + O.'), b: Y('Dolaba git', 'Go to the locker'), k: 'dolap' },
       dus: !(E().su >= DUS_SU) ? { m: Y('Su gerekli: H + O.', 'Water needed: H + O.'), b: Y('Dolaba git', 'Go to the locker'), k: 'dolap' } : !panelVar() && { m: Y('Sıcak su için güneş paneli kur.', 'Build a solar panel for hot water.'), b: Y('Koloniye çık', 'Go to colony'), f: 'evIcKapat()' },
@@ -411,15 +413,18 @@
       cig: ac && cigV && { m: Y('Çiğ yenecek sebzen var.', 'You have veggies to eat raw.'), b: Y('Minibara git', 'Go to the minibar'), k: 'minibar' },
       erzak: e.tokluk < 50 && (e.erzak | 0) > 0 && gz && !mesgul && { m: Y('Acıktın. Erzaktan pişir.', 'Hungry? Cook from supplies.'), b: Y('Ocağa git', 'Go to the stove'), k: 'mutfak' },
       sakla: sebzeler.length && { m: Y('Sebzeler minibarda.', 'Vegetables are in the minibar.'), b: Y('Minibara git', 'Go to the minibar'), k: 'minibar' },
-      uret: uretir && bos && !ekK && { m: Y(`${sebAd(uretir)} için element hazır.`, `Elements ready for ${sebAd(uretir)}.`), b: Y('Laboratuvara git', 'Go to the lab'), k: 'lab' },
+      uret: uretir && bos && !ekK && { m: Y(`${hazL.join(', ')} için element hazır.`, `Elements ready for ${hazL.join(', ')}.`), b: Y('Laboratuvara git', 'Go to the lab'), k: 'lab' },
       oyna: az && !uretir && !var_.length && !buyuyen && { m: Y(`Eksik: ${TOHUM[az].mal.join(' + ')}. Tetris'te topla.`, `Missing: ${TOHUM[az].mal.join(' + ')}. Collect in Tetris.`), b: Y('Bölüm oyna', 'Play a level'), f: 'evOyna()' }
     };
-    const SR = { genel: 'tabak hasat pisir cig ek ekS uret erzak gaz oyna', lab: 'ek ekS hasat oyna', recete: 'uret ek ekS oyna', dolap: 'ek ekS', pencere: hazir ? '' : A && A.hs ? 'tabak pisir cig sakla' : bos && ekK ? '' : 'tabak pisir cig ekS uret oyna', minibar: 'tabak pisir gaz katki hasat ek ekS uret erzak oyna', mutfak: m.pis || m.tabak || (pis && gz) ? '' : 'gaz katki cig hasat ek ekS uret oyna', dus: dusKur() ? 'dus' : '', masa: m.pis || m.tabak ? '' : 'pisir cig erzak hasat ek uret oyna' }[yer];
-    if (!SR) return null; const s = SR.split(' ').find(q => S1[q] && S1[q].k !== yer); return s ? Object.assign({ id: s }, S1[s]) : null;
+    const SR = { genel: 'tabak hasat pisir cig ek ekS uret erzak gaz oyna', lab: 'ek ekS hasat oyna', dolap: 'ek ekS', pencere: hazir ? '' : A && A.hs ? 'tabak pisir cig sakla' : bos && ekK ? '' : 'tabak pisir cig ekS uret oyna', minibar: 'tabak pisir gaz katki hasat ek ekS uret erzak oyna', mutfak: m.pis || m.tabak || (pis && gz) ? '' : 'gaz katki cig hasat ek ekS uret oyna', dus: dusKur() ? 'dus' : '', masa: m.pis || m.tabak ? '' : 'pisir cig erzak hasat ek uret oyna' }[yer];
+    if (!SR) return null; const s = SR.split(' ').find(q => S1[q] && S1[q].k !== yer); return s ? Object.assign({ id: s, haz: /^ekS?$/.test(s) && /^(genel|dolap|lab)$/.test(yer) ? hazT : [] }, S1[s]) : null;
   }
-  const adimHtml = d => d ? `<div class="evK evAdim" data-adim="${d.id}"><span>${d.m}</span><button class="evB" onclick="${d.k ? `git('${d.k}')` : d.f}">${d.b} ›</button></div>` : '';
-  function parlat() { try { const d = adim('genel'), s = G('evSahne'); s.querySelectorAll('.evHs').forEach(b => b.classList.toggle('evIsik', !!(d && d.k && b.getAttribute('aria-label') === ETKT[d.k]))); } catch (x) { hataKaydi(x, 'ev-parlat'); } }
-  function adimBas(yer) { const sh = G('evSheet'); if (!A || !sh) return; const o = sh.querySelector('.evAdim'); if (o) o.remove(); sh.insertAdjacentHTML('afterbegin', adimHtml(adim(yer))); parlat(); }
+  /* Elementi hazır başka sebze varsa tek satırda iki düğme: "ek" ve "üret" (biri diğerini gizlemesin) */
+  const adimHtml = d => { if (!d) return ''; const is = d.k ? `git('${d.k}')` : d.f, ikili = d.haz.length > 0;
+    return `<div class="evK evAdim" data-adim="${d.id}">${ikili ? `<button class="evB evIki" onclick="${is}"><small>${d.s}</small>${d.ad} ›</button><button class="evB evIki" data-haz="${d.haz[0]}" onclick="evHazirla('${d.haz[0]}')"><small>${Y('Elementi hazır', 'Elements ready')}</small>${d.haz.map(sebAd).join(', ')} ›</button>` : `<span>${d.m}</span><button class="evB" onclick="${is}">${d.b} ›</button>`}</div>`; };
+  window.evHazirla = id => { if (!A) return; const q = TOHUM[id].mal.slice().sort().join('+'); if (A.yer === 'dolap') return bilTarif(q); A.secT = q; git('dolap'); };
+  function parlat() { try { const d = adim(A.yer || 'genel'), s = G('evSahne'); s.querySelectorAll('.evHs').forEach(b => b.classList.toggle('evIsik', !!(d && d.k && b.getAttribute('aria-label') === ETKT[d.k]))); } catch (x) { hataKaydi(x, 'ev-parlat'); } }
+  function adimBas(yer) { const sh = G('evSheet'); if (!A || !sh) return; const o = sh.querySelector('.evAdim'); if (o) o.remove(); A.yer = yer; G('evIc').classList.toggle('dlAcik', yer === 'dolap'); sh.insertAdjacentHTML('afterbegin', adimHtml(adim(yer))); parlat(); }
   window.evOyna = () => { if (!A) return; if (uykuAktif()) return kapat(); kapat(); if (A) return; try { kolonKapat(); } catch (x) { hataKaydi(x, 'ev-oyna'); } oynaBasla(); };
   window.evSeraya = () => { const i = K.GZ(K.S().cur).plots.findIndex(p => p && p.t === 'sera' && p.born); if (i < 0) return toastGoster(Y('Önce sera kur.', 'Build a greenhouse first.'), 'amber'); kapat(); if (!A) seraGir(i); };
   window.evAdim = adim; window.evAdimHtml = adimHtml; window.evAdimBas = adimBas;
@@ -444,9 +449,7 @@
     } else if (k === 'raf') {
       sheet(`<div class="evK"><b>Erzak rafı</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Dünya'dan gelen konserveler: ${e.erzak}/${ERZAK_BASLA}. Her yemekte biri azalır.</div><button class="evS" onclick="evEsya()">Eşyalarım</button></div>`);
     } else if (k === 'dolap') {
-      if (window.bilesimPanel) bilesimPanel();
-    } else if (k === 'recete') {
-      sheet(`<div class="evK"><b>Tohum reçetesi</b><div class="sub" style="margin:4px 0 8px;color:#b9b4f5">Her sebze iki elementten ${TARIF_ADET}'şer ister, 2 tohum verir.</div>${SIRA.map(id => { const T = TOHUM[id]; if (!acik(id)) return `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.1);opacity:.55"><b>${T.sebze}</b> <span class="sub">Bölüm ${T.bolum}</span></div>`; return `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.1)"><b>${T.mal.join(' + ')} → ${T.sebze}</b><div class="sub" style="color:#fbbf24">Büyüme ${sureTxt(T.dk)} • hasat ${hasatAltin(id, false)} altın (sera ${hasatAltin(id, true, 1)}+)</div><div class="sub" style="color:#b9b4f5">${T.not}</div></div>`; }).join('')}${[['Cl + Na', 'Tuz', 10, 'Yemeğe katkı: +%25 tokluk.'], ['C + H + O', 'Şeker', 15, 'Tatlıya katkı: +%25 tokluk.'], ['C + H + P', 'Yemeklik yağ', 18, 'Yağlı yemeğe katkı: +%25 tokluk.'], ['K + P', 'Enerji içeceği', 0, 'Günde 1 kez, enerjiyi anında doldurur.']].map(([m, ad, bl, nt]) => bolumNo() >= bl ? `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.1)"><b>${m} → ${ad}</b><div class="sub" style="color:#b9b4f5">Laboratuvarda karıştır. ${nt}</div></div>` : `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.1);opacity:.55"><b>${ad}</b> <span class="sub">Bölüm ${bl}</span></div>`).join('')}</div>`);
+      if (A.secT) { const q = A.secT; A.secT = null; bilTarif(q); } else bilesimPanel();
     } else if (k === 'lab') labPanel();
     else if (k === 'pencere') kutuPanel();
   }
