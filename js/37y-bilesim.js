@@ -89,7 +89,7 @@
     };
     baslatKanca('akilli-hedef-ipucu', _ob => function () {
       const r = _ob.apply(this, arguments);
-      try { const s = bolumElSec(oyunDurumu.bolumNo); if (s._tohum && !window.__duel) setTimeout(() => { try { const c = s.cift.join('+'); const EK = { tuz: ['🧂 Tuz', '🧂 salt'], yapi: ['🏗️ Yükseltme', '🏗️ upgrade'], su: ['💧 Su', '💧 water'], seker: ['🍬 Şeker', '🍬 sugar'], yag: ['🫒 Yağ', '🫒 oil'] }[s._tohum]; toastGoster(EK ? t(EK[0] + ' için ' + c + ' topla', 'Collect ' + c + ' for ' + EK[1]) : t('🌱 ' + tohumAd(s._tohum) + ' için ' + c + ' topla', '🌱 Collect ' + c + ' for ' + tohumAd(s._tohum)), 'emerald'); } catch (x) { } }, 1200); } catch (x) { }
+      try { const s = bolumElSec(oyunDurumu.bolumNo); if (s._tohum && !window.__duel) setTimeout(() => { try { const c = s.cift.join('+'); const EK = { tuz: ['🧂 Tuz', '🧂 salt'], yapi: ['🏗️ Yükseltme', '🏗️ upgrade'], su: ['💧 Su', '💧 water'], seker: ['🍬 Şeker', '🍬 sugar'], yag: ['🫒 Yağ', '🫒 oil'] }[s._tohum]; const ms = (EK ? t(EK[0] + ' için ' + c + ' topla', 'Collect ' + c + ' for ' + EK[1]) : t('🌱 ' + tohumAd(s._tohum) + ' için ' + c + ' topla', '🌱 Collect ' + c + ' for ' + tohumAd(s._tohum))).replace(/^[^\wÇĞİÖŞÜçğıöşü]+/, ''); window.pinBildir ? pinBildir(ms, 'hedef-' + c, 90000) : toastGoster(ms, 'emerald'); } catch (x) { } }, 1200); } catch (x) { }
       return r;
     });
   })();

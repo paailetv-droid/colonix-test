@@ -173,3 +173,5 @@ Object.assign(DIL_EN.tam,{'Günün ritmi':'Daily rhythm','Bu vakit tamam.':'This
 DIL_EN.kalip.push([/^Pip: (.+) \+(\d+) altın$/, 'Pip: $1 +$2 gold']);
 Object.assign(DIL_EN.tam,{'Mizah':'Humor','konuşma tarzı':'talking style','İzle':'Watch','Atla':'Skip','KOMUTAN':'COMMANDER'});
 Object.assign(DIL_EN.tam,{'Sor':'Ask'});
+Object.assign(DIL_EN.tam,{'Bir yapı hasarlı: Onar.':'A structure is damaged: Repair.','Enerji düşük: uyu ya da içecek iç.':'Low energy: sleep or drink the energy drink.','Karnın aç: bir şey ye.':'You are hungry: eat something.','Gaz azaldı: metan dalışı.':'Gas is low: go methane diving.'});
+DIL_EN.kalip.push([/^(.+) için (.+) topla$/, 'Collect $2 for $1']);

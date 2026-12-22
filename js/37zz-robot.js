@@ -92,6 +92,37 @@
   }
   window.rbCiz = ciz;
 
+  /* ---------- Pin bildirimleri: görev hatırlatmaları (koloni + Tetris) Pin'in ağzından, tek satır, kısa ---------- */
+  const bq = []; let bSon = 0, bSure = 0; const bKey = {};
+  function bGoster(m) {
+    let c = G('pinBild'); if (!c) { c = document.createElement('div'); c.id = 'pinBild'; c.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);transform:translate(-50%,10px);z-index:99950;width:max-content;max-width:92vw;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:14px;background:rgba(8,14,30,.94);border:1px solid #5eead4;box-shadow:0 6px 20px rgba(0,0,0,.45);color:#e2fff9;font:700 13px Figtree,system-ui;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none'; c.innerHTML = '<canvas width="40" height="40" style="width:26px;height:26px;flex:none"></canvas><span></span>'; document.body.appendChild(c); }
+    try { const x = c.querySelector('canvas').getContext('2d'); x.clearRect(0, 0, 40, 40); pinCiz(x, 20, 37, .9, performance.now(), { ac: 1 }); } catch (e) { }
+    c.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + ' + (oyunDurumu && oyunDurumu.aktifEkran === 'game' ? 100 : 150) + 'px)'; c.style.background = 'rgba(8,14,30,.88)'; c.querySelector('span').textContent = m; c.style.opacity = 1; c.style.transform = 'translate(-50%,0)'; clearTimeout(bSure); bSure = setTimeout(() => { c.style.opacity = 0; c.style.transform = 'translate(-50%,10px)'; setTimeout(bSira, 400); }, 4200);
+  }
+  function bSira() { if (!bq.length || (G('pinBild') && G('pinBild').style.opacity === '1')) return; const m = bq.shift(); bGoster(m); }
+  window.pinBildir = function (m, key, bekle) { // key: aynı hatırlatma 'bekle' ms içinde tekrarlanmaz
+    if (!m) return; const n = Date.now(), kk = key || m; if (bKey[kk] && n - bKey[kk] < (bekle || 480000)) return; bKey[kk] = n;
+    if (bq.length > 1) bq.shift(); bq.push(m); bSira(); try { if (rb.var) soyle(m, 3600); } catch (e) { }
+  };
+  function engel() { return !!(G('pinSinema') || G('pinSor') || G('hkKart') || G('tlsEkran') || G('avSec') || document.hidden || window.__duel); }
+  function hatirla() { // 30 sn'de bir: en önemli tek iş
+    if (navigator.webdriver && !window.__pinBildirZorla) return; if (engel() || !KA('robot')) return; const n = Date.now(); if (n - bSon < 40000) return;
+    const oyunda = oyunDurumu && oyunDurumu.aktifEkran === 'game', kol = G('kolEkran') && G('kolEkran').style.display !== 'none', e = (() => { try { return window.__evIc ? __evIc.E() : null; } catch (x) { return null; } })();
+    if (!oyunda && !kol) return; let m = null, key = '';
+    if (kol && !oyunda) {
+      if (hasarVar()) { m = T('Bir yapı hasarlı: Onar.', 'A structure is damaged: Repair.'); key = 'hasar'; }
+      else if (window.hkBekle && hkBekle()) { m = T('Telsizde mesaj var: Öncü-1’e gir.', 'Radio message: board Pioneer-1.'); key = 'telsiz'; }
+    }
+    if (!m && e) {
+      if ((e.enerji || 0) < 20) { m = T('Enerji düşük: uyu ya da içecek iç.', 'Low energy: sleep or drink the energy drink.'); key = 'enerji'; }
+      else if ((e.tokluk || 0) < 20) { m = T('Karnın aç: bir şey ye.', 'You are hungry: eat something.'); key = 'tokluk'; }
+      else if (e.gaz && (e.gaz.depo || 0) <= 10 && kol) { m = T('Gaz azaldı: metan dalışı.', 'Gas is low: go methane diving.'); key = 'gaz'; }
+    }
+    if (m) { bSon = n; pinBildir(m, key, 480000); }
+  }
+  setInterval(() => { try { hatirla(); } catch (e) { } }, 30000);
+
+
   /* ---------- Durum panelinde Pin kartı: mizah ayarı + tanışmayı yeniden izle ---------- */
   window.rbKart = function () {
     try {
