@@ -157,7 +157,7 @@
       if (k === 'altin') { oyunDurumu.altin += n; try { hudYenile(); } catch (e) { } }
       else if (k === 'enerji' || k === 'tokluk') { try { const e = __evIc.E(); e[k] = Math.min(100, Math.max(e[k] || 0, n)); } catch (e) { } }
       else if (k === 'yakit') { try { window.hkYakitEkle ? hkYakitEkle(n) : (oyunDurumu.altin += n * 5); } catch (e) { } }
-      else { try { const e = __evIc.E(); e.dolap[k] = Math.min(30, (e.dolap[k] || 0) + n); } catch (e) { } }
+      else { try { const e = __evIc.E(); e.dolap[k] = Math.min(Math.max(e.dolap[k] || 0, window.__denge ? __denge.kap() : 30), (e.dolap[k] || 0) + n); } catch (e) { } }
     });
     v3Yaz(); try { window.hkLogEkle && hkLogEkle('sis', `Uzaylı ${a.ad} geldi, hediye bıraktı.`, `Alien ${a.ad} visited and left a gift.`); } catch (e) { }
   }

@@ -16,7 +16,7 @@
   const ev = () => { try { return window.__evIc && __evIc.E(); } catch (e) { return null; } };
   /* Tetris verimi: bugün 8 satır temizlenince 1.0; hiç oynanmadıysa 0.5 (koloni yavaşlar, durmaz). */
   const verim = () => .5 + .5 * Math.min(1, DG().satir / HEDEF);
-  const kap = () => KAP0 + DG().kap;
+  const kap = () => { let n = 0; try { n = evOzellik(__evIc.evLv()).dolap; } catch (e) { } return KAP0 + n + DG().kap; }; // ev seviyesi dolabı büyütür (js/37t2)
   satirOnce('denge-say', function (ctx) { const n = ctx.satirlar.length + ctx.sutunlar.length; if (n) { DG().satir += n; } });
 
   /* Dolap kapasitesi: taşan fazlalık altına çevrilir (kayıp yok). */
@@ -44,7 +44,8 @@
     } catch (x) { return { taraf: null, metin: '' }; }
   }
   const css = document.createElement('style'); css.id = 'dgStil';
-  css.textContent = `#kolBant[data-dg]::before{content:'';position:absolute;left:8px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%}
+  css.textContent = `#kolModal .kol-yapi button[onclick^="kolonYukselt"],#kolModal .kol-yapi button[onclick^="kolonOnar"]{width:100%!important;max-width:none!important}
+#kolBant[data-dg]::before{content:'';position:absolute;left:8px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%}
 #kolBant[data-dg=tetris]::before{background:#fbbf24;box-shadow:0 0 8px #fbbf24}#kolBant[data-dg=koloni]::before{background:#2dd4bf;box-shadow:0 0 8px #2dd4bf}
 #kolBant[data-dg] #kolIp{padding-left:14px}
 #kolKart[data-dg=tetris] .kk-nokta{background:#fbbf24!important;box-shadow:0 0 0 3px rgba(18,13,51,.8),0 0 12px #fbbf24!important}
@@ -94,9 +95,10 @@
     if ((v3.su || {}).sandik !== gn) return { m: t('Derin sandığı aç.', 'Open the deep chest.'), r: '#2dd4bf' };
     return { m: t('Yan hedef tamam.', 'Side goal done.'), r: '#86efac', ok: 1 };
   }
+  const hdf = () => { try { const h = __kolIc.altinHedef(); if (!h) return ''; const a = oyunDurumu.altin, en = EN(), ad = en ? (DIL_EN.tam[h.ad] || h.ad) : h.ad; return `<div class="s" data-hedef="1"><i style="background:#fde047"></i><span>${t('Hedef', 'Goal')}: ${ad}${h.sv ? ' ' + t('Sv', 'Lv') + ' ' + h.sv : ''} • ${Math.min(a, h.uc)}/${h.uc} ${t('altın', 'gold')}</span></div><div class="b"><b style="width:${Math.round(Math.min(1, a / h.uc) * 100)}%"></b></div>`; } catch (e) { return ''; } }; // birikecek altın hedefi
   function gorevKart() {
     const l = document.getElementById('kolListe'); if (!l) return; const d = DG(), y = yanHedef(), p = Math.min(1, d.satir / HEDEF);
-    const h = `<div class="s"><i style="background:#fbbf24"></i><span>${t('Ana', 'Main')}: ${t(`Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} satır`, `Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} lines`)}</span></div><div class="b"><b style="width:${Math.round(p * 100)}%"></b></div><div class="s"><i style="background:${y.r}"></i><span>${t('Yan', 'Side')}: ${y.m}</span>${y.ad ? `<button type="button" onclick="adHooks.acilReaktor()">${t('Reaktör (reklam)', 'Reactor (ad)')}</button>` : ''}</div>`;
+    const h = `${hdf()}<div class="s"><i style="background:#fbbf24"></i><span>${t('Ana', 'Main')}: ${t(`Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} satır`, `Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} lines`)}</span></div><div class="b"><b style="width:${Math.round(p * 100)}%"></b></div><div class="s"><i style="background:${y.r}"></i><span>${t('Yan', 'Side')}: ${y.m}</span>${y.ad ? `<button type="button" onclick="adHooks.acilReaktor()">${t('Reaktör (reklam)', 'Reactor (ad)')}</button>` : ''}</div>`;
     let c = document.getElementById('dgGorev'); if (!c) { c = document.createElement('div'); c.id = 'dgGorev'; l.insertBefore(c, l.firstChild); } if (c.dataset.h !== h) { c.innerHTML = h; c.dataset.h = h; }
   }
   setInterval(gorevKart, 700);

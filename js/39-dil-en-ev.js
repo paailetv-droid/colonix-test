@@ -189,3 +189,5 @@ Object.assign(DIL_EN.tam, { 'Gaz': 'Gas', 'Gaz tüpü': 'Gas tank', 'Su ister. G
 DIL_EN.kalip.push([/^Gaz %(\d+) • (\d+) yemek$/, 'Gas $1% • $2 meals']);
 
 Object.assign(DIL_EN.tam, { 'Buluntu rafı': 'Finds shelf', 'Rafa koy': 'Put on shelf', 'Raftan al': 'Take', 'Geri al': 'Take back', 'Rafa kondu': 'On the shelf', 'Raf dolu': 'Shelf is full', 'Raf boş. Arazide kıpırdayan ve parlayan şeylere dokun.': 'The shelf is empty. Tap things that stir or glow on the terrain.', 'Çantana girdi. Evdeki rafa koyabilirsin.': 'It is in your bag. You can put it on the shelf at home.' });
+/* ev seviyeleri (js/37t2) */
+[['Cilalı ahşap oda', 'Polished wood room'], ['Metal modül', 'Metal module'], ['Konfor odası', 'Comfort room'], ['Yıldız odası', 'Star room']].forEach(([a, b]) => { DIL_EN.kalip.push([new RegExp('^Ev Sv (\\d): ' + a + '$'), 'House Lv $1: ' + b], [new RegExp('^Sv (\\d): ' + a + ' • uyku \\+%(\\d+) • dolap (\\d+) • gaz −%(\\d+)$'), 'Lv $1: ' + b + ' • sleep +$2% • locker $3 • gas −$4%']); });
