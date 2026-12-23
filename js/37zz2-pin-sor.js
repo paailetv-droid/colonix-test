@@ -3,7 +3,7 @@
 (function () {
   const G = id => document.getElementById(id), T = (a, b) => (EN() ? b : a);
   const EN = () => { try { return window.dilAl && window.dilAl() === 'en'; } catch (e) { return false; } };
-  const Z = () => (window.v3 && v3.zirve) || 0;
+  const Z = () => { try { return v3.zirve || 0; } catch (e) { return 0; } };
   const norm = s => String(s || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase().replace(/[çÇ]/g, 'c').replace(/[ğĞ]/g, 'g').replace(/[ıİ]/g, 'i').replace(/[öÖ]/g, 'o').replace(/[şŞ]/g, 's').replace(/[üÜâ]/g, m => m === 'â' ? 'a' : 'u').replace(/[^a-z0-9% ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const LISTE = { Hidrojen: 'H', Karbon: 'C', Oksijen: 'O', Azot: 'N', Fosfor: 'P', Potasyum: 'K', Sodyum: 'Na', Klor: 'Cl' };
 
@@ -207,9 +207,12 @@
   const AIE = { al: .45, kural: .12, sec: .15, red: .3, guc: 6 }; // eşikler: tools/pin-ai/sinav*.txt ile ölçüldü
   function bilmem(out, yak) { out.m = T('Bunu bilmiyorum, komutan. Oyunu, koloniyi, elementleri ve uzayı sorabilirsin.', 'I do not know that one, commander. Ask me about the game, the colony, elements or space.'); out.c = yak.concat(['simdi', 'pin_yetenek', 'yer', 'uzay']).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4); return out; }
   function konuCevap(id, out) { const x = BY[id]; son = id; out.m = metin(x.a); out.c = (x.r || []).slice(0, 3); return out; }
+  /* Yapay zekânın karıştırdığı, anlamı tek olan sorular */
+  const KESIN = [[/^(benim )?gorevim (ne|nedir)$/, 'nasil_geldik'], [/\bmars ?a (gid|git)/, 'mars'], [/dunyadan (bir )?ses/, 'dunya_haber'], [/icim (daral|sikil)/, 'moral'], [/burada (hangi )?mevsim/, 'sicaklik']];
   function cevap0(raw, duz) {
     const q = norm(duz || raw), out = { m: '', c: [] };
     if (!q) { out.m = T('Bir şey yaz ya da aşağıdan seç.', 'Type something or pick below.'); out.c = ['simdi', 'oyun', 'element_genel']; return out; }
+    { const k = KESIN.find(x => x[0].test(q) && BY[x[1]]); if (k) { out.canli = 1; return konuCevap(k[1], out); } }
     // -2) geniş bilgi (js/37zz2b): güçlü eşleşme her kuraldan önce gelir
     { const b = BASID(q); if (b) { out.canli = 1; return konuCevap(b, out); } // başlığın kendisi yazıldıysa doğrudan o konu
       const L = Object.entries(puanla(q)).sort((a, b) => b[1] - a[1]), e = L[0], oz = L.find(a => (out.guc = Math.max(out.guc || 0, e[1])) && a[1] >= 4 && BY[a[0]].ek && !GEN.has(a[0])); // "güneş kaç yaşında": özne (güneş) genel kalıptan (kaç yaşında) önce gelir
@@ -217,8 +220,6 @@
     { const h = hesap(raw); if (h) { son = 'hesap'; out.m = h; out.c = ['simdi']; return out; } const s = sebzeCevap(q); if (s) { out.canli = 1; son = 'tohum'; out.m = s; out.c = ['tohum', 'sera', 'lab']; return out; } }
     // -1) HARİTA: "X nerede / nasıl giderim / göster" → yön söyler, "Götür" ile kahramanı yürütür
     if (/(nerede|nerde|nereye|nasil giderim|nasil gidilir|yolu|goster|gotur|harita|neler var|nelerim var)/.test(q)) { const y = yerCevap(q, raw); if (y) { son = 'harita'; return y; } }
-    // 0) yalnızlık / çağrı: Pin çağrı gönderir, sinyal birkaç dk sonra gelir
-    if (/(ben tek miyim|tek miyim|yalniz miyim|yalniz miyiz|tek basima miyim|evrende yalniz|baska kimse|kimse var mi|kimse yok mu|baska insan|baska canli|baska yasam|baska koloni var|bizden baska)/.test(q) && window.pinCagri) { const c = pinCagri(); son = 'telsiz'; out.canli = 1; out.m = c.m; out.c = ['telsiz', 'simdi']; return out; }
     // 1) şimdi ne yapmalı
     const sc0 = puanla(q), en0 = Math.max(0, ...Object.values(sc0));
     if (/(simdi|su an|sirada|siradaki|bundan sonra|sonra ne|ne yap(ay|sam|mali|acagim|ayim)|ne yapmam|gorev|hedefim|nereden basla|nasil ilerle|ilerleyeyim|baslayayim|hangi element|ne toplamaliyim)/.test(q) && (en0 < 2 || /(simdi|su an|siradaki|bundan sonra|nereden basla)/.test(q))) { son = 'simdi'; out.m = simdi(); out.c = ['yukselt', 'oyun', 'kilit']; return out; }

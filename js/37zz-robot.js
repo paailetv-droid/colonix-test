@@ -162,16 +162,6 @@
       }
     } });
   }
-  /* "Ben tek miyim?" → Pin çağrı gönderir; birkaç dakika sonra sinyal gelir (isteğe bağlı ritim, zorunluluk yok) */
-  const CG_MS = 4 * 60000;
-  window.pinCagri = function () {
-    const r = R(), n = Date.now();
-    if (r.cg && n < r.cg) { const dk = Math.max(1, Math.ceil((r.cg - n) / 60000)); return { m: t(`Çağrı yolda. Cevap ~${dk} dk. Bu arada Tetris oyna ya da sefer gönder.`, `Call is on its way. Reply in ~${dk} min. Meanwhile play Tetris or send a trip.`), yeni: 0 }; }
-    const geldi = r.cgGeldi; r.cg = n + CG_MS; r.cgGeldi = 0; v3Yaz();
-    return { m: geldi ? t('Yeni çağrı gönderdim. Sinyal ~4 dk sürer. Bu arada Tetris oyna.', 'New call sent. The signal takes ~4 min. Play Tetris meanwhile.') : t('Çağrı gönderiyorum: “Kimse var mı?” Sinyal ~4 dk sürer. Bu arada Tetris oyna, koloniyi büyüt.', 'Sending a call: “Anyone there?” The signal takes ~4 min. Play Tetris and grow the colony meanwhile.'), yeni: 1 };
-  };
-  function cagriKontrol() { const r = R(); if (r.cg && Date.now() >= r.cg && !r.cgGeldi) { r.cgGeldi = 1; r.cg = 0; v3Yaz(); try { pinBildir(t('Sinyal geldi: İletişim Paneli’ne bak.', 'A signal answered: check the Comms Panel.'), 'cagri', 1000); } catch (e) { } } }
-  setInterval(() => { try { cagriKontrol(); } catch (e) { } }, 15000);
   /* Dönüm noktaları: Pin bir kez anlamlı bir şey söyler (yapı kurulunca, ilk hasat) */
   const MS = [
     ['sera', p => p.t === 'sera' && p.born, ['İşte şimdi oldu! Hayat bu çorak topraklara bakalım tutunacak mı?', 'Now it is real! Let us see if life holds on to this barren soil.']],
