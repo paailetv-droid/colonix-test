@@ -1361,6 +1361,7 @@
   }
   function esyaCiz(x, id) {
     x.lineJoin = 'round'; x.lineCap = 'round';
+    if (ESY[id].ciz) return ESY[id].ciz(x);
     if (id === 'metal') { const g = x.createLinearGradient(-9, -12, 9, 0); g.addColorStop(0, '#c3cad6'); g.addColorStop(1, '#6f7a8c'); x.fillStyle = g; x.beginPath(); x.moveTo(-9, 0); x.lineTo(-6, -9); x.lineTo(4, -12); x.lineTo(10, -3); x.lineTo(7, 0); x.closePath(); x.fill(); x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 1; x.beginPath(); x.moveTo(-6, -9); x.lineTo(4, -12); x.stroke(); }
     else if (id === 'tas') { x.fillStyle = '#a39a92'; x.beginPath(); x.ellipse(0, -5, 9, 6, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.28)'; x.beginPath(); x.ellipse(-3, -7, 4, 2, -.3, 0, 7); x.fill(); }
     else if (id === 'cicek') { x.strokeStyle = '#3d7a4d'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(4, -8, 1, -15); x.stroke(); x.fillStyle = '#c98a6b'; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; x.beginPath(); x.arc(1 + Math.cos(a) * 4, -17 + Math.sin(a) * 4, 2.6, 0, 7); x.fill(); } x.fillStyle = '#6b4a2a'; x.beginPath(); x.arc(1, -17, 2, 0, 7); x.fill(); }
@@ -1440,8 +1441,7 @@
   function eylemHtml() {
     const st = S(); if (!st.ogr || yapiSayisi() < 1 || view !== st.cur) return '';
     const b = (ok, ad, fn) => `<button class="${ok ? 'btn-ion' : 'btn-sec'}" style="flex:1;height:40px;font-size:13px;padding:0 4px" ${ok ? 'disabled style="flex:1;height:40px;font-size:13px;padding:0 4px;opacity:.55"' : `onclick="${fn}()"`}>${ok ? '✓ ' : ''}${ad}</button>`;
-    const L = ES(), cn = L.filter(e => e.d === 'canta').length;
-    return `<div class="card" style="margin-top:0"><div class="rowx" style="justify-content:space-between"><b>Sessiz köşe</b><span class="sub">İsteğe bağlı</span></div><div class="sub" style="margin:2px 0 8px">Küçük bir şey bırakmak ister misin? Yapmazsan hiçbir şey kaybetmezsin.</div><div class="rowx" style="gap:6px">${b(oturum.tas, 'Taş koy', 'sKoseTas')}${b(oturum.fener, 'Fener yak', 'sKoseFener')}${b(oturum.satir, 'Cümle bırak', 'sKoseSatir')}</div><div class="rowx" style="justify-content:space-between;gap:8px;margin-top:8px"><span class="sub">Eşyalar: ${L.length}${cn ? ` • çantada ${cn}` : ''}</span><span class="rowx" style="gap:6px"><button class="btn-sec" style="height:34px;font-size:13px" onclick="esyaAc()">Bak</button>${GZ(st.cur).plots.some(p => p && p.t === 'ev' && p.born) ? '<button class="btn-sec" style="height:34px;font-size:13px" onclick="evGirBtn()">Eve gir</button>' : ''}</span></div></div>`;
+    return `<div class="card" style="margin-top:0"><div class="rowx" style="justify-content:space-between"><b>Sessiz köşe</b><span class="sub">İsteğe bağlı</span></div><div class="sub" style="margin:2px 0 8px">Küçük bir şey bırakmak ister misin? Yapmazsan hiçbir şey kaybetmezsin.</div><div class="rowx" style="gap:6px">${b(oturum.tas, 'Taş koy', 'sKoseTas')}${b(oturum.fener, 'Fener yak', 'sKoseFener')}${b(oturum.satir, 'Cümle bırak', 'sKoseSatir')}</div></div>`;
   }
 
   /* --- anlık detaylar --- */
@@ -1461,7 +1461,7 @@
     const a = anlar.find(q => performance.now() - q.t0 < q.om && Math.abs(wx - q.x) < 30 && Math.abs(vy - q.y) < 30); if (!a) return false;
     a.t0 = -1e9; try { KolSes.olay('an'); } catch (e) { hataKaydi(e); } const st = S(); st.an = (st.an || 0) + 1; const L = LN[a.tur], m = L[Math.floor(Math.random() * L.length)]; v3Yaz();
     const e = esyaVer(ES().length ? .22 : .85); toastGoster(m, 'sky');
-    if (e) setTimeout(() => modal(`<div class="sub" style="color:#5eead4">Bir şey buldun</div><div class="h2" style="margin:4px 0 6px">${esc(e.ad)}</div><canvas id="esyaYeni" width="90" height="70" style="display:block;margin:0 auto 6px"></canvas><div style="line-height:1.5;font-style:italic">“${esc(e.yorum)}”</div><div class="sub" style="margin-top:8px">Çantana girdi. Bir eve girip rafa koyabilirsin.</div><button class="btn-pri" style="width:100%;height:44px;margin-top:12px" onclick="kolModalKapat()">Tamam</button>`) || (() => { const c = G('esyaYeni'); if (c) { const q = c.getContext('2d'); q.translate(45, 60); q.scale(2.4, 2.4); esyaCiz(q, e.id); } })(), 900);
+    if (e) setTimeout(() => modal(`<div class="sub" style="color:#5eead4">Bir şey buldun</div><div class="h2" style="margin:4px 0 6px">${esc(e.ad)}</div><canvas id="esyaYeni" width="90" height="70" style="display:block;margin:0 auto 6px"></canvas><div style="line-height:1.5;font-style:italic">“${esc(e.yorum)}”</div><div class="sub" style="margin-top:8px">Çantana girdi. Evdeki rafa koyabilirsin.</div><button class="btn-pri" style="width:100%;height:44px;margin-top:12px" onclick="kolModalKapat()">Tamam</button>`) || (() => { const c = G('esyaYeni'); if (c) { const q = c.getContext('2d'); q.translate(45, 60); q.scale(2.4, 2.4); esyaCiz(q, e.id); } })(), 900);
     return true;
   }
   function esyaTikla(wx, vy) {
@@ -1470,37 +1470,27 @@
   }
 
   /* --- eşyalar ve evin içi --- */
-  const DURUM = { canta: 'Çantanda', raf: 'Rafta', disari: 'Dışarıda' };
-  function icCiz() {
-    const c = G('evCv'); if (!c) return; const x = c.getContext('2d'), pal = palOf(S().cur);
-    const w = x.createLinearGradient(0, 0, 0, 130); w.addColorStop(0, '#3a2a22'); w.addColorStop(1, '#2a1d18'); x.fillStyle = w; x.fillRect(0, 0, 300, 130);
-    x.fillStyle = '#1d140f'; x.fillRect(0, 118, 300, 12); x.fillStyle = rgb(mix(pal.gu, pal.ga, .6)); x.fillRect(222, 16, 58, 46); const wg = x.createLinearGradient(222, 16, 280, 62); wg.addColorStop(0, 'rgba(255,255,255,.25)'); wg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = wg; x.fillRect(222, 16, 58, 46); x.strokeStyle = '#6b4a32'; x.lineWidth = 3; x.strokeRect(222, 16, 58, 46); x.beginPath(); x.moveTo(251, 16); x.lineTo(251, 62); x.moveTo(222, 39); x.lineTo(280, 39); x.stroke();
-    x.fillStyle = '#6b4a32'; x.fillRect(14, 52, 200, 5); x.fillRect(14, 104, 200, 5);
-    const raf = ES().filter(e => e.d === 'raf'); for (let i = 0; i < 8; i++) { const sx = 38 + (i % 4) * 48, sy = i < 4 ? 52 : 104, e = raf[i]; if (e) { x.save(); x.translate(sx, sy); x.scale(1.5, 1.5); esyaCiz(x, e.id); x.restore(); } else { x.strokeStyle = 'rgba(255,255,255,.14)'; x.setLineDash([3, 3]); x.beginPath(); x.arc(sx, sy - 12, 11, 0, 7); x.stroke(); x.setLineDash([]); } }
-    const g = x.createRadialGradient(150, 60, 4, 150, 60, 150); g.addColorStop(0, 'rgba(255,200,120,.12)'); g.addColorStop(1, 'rgba(255,200,120,0)'); x.fillStyle = g; x.fillRect(0, 0, 300, 130);
-  }
-  window.esyaIs = function (id, act) {
-    const st = S(), e = ES().find(q => q.id === id); if (!e) return;
-    if (act === 'raf') { if (!evIcinde) return; if (ES().filter(q => q.d === 'raf').length >= 8) return toastGoster('Raf dolu', 'amber'); e.d = 'raf'; }
+  /* Raf evin duvarındadır (js/37u 'buluntu'). Durum e.d: canta | raf (eski kayıtlarda arazide duran 'disari' olabilir; panelden geri alınır). En çok RAF_GOZ eşya rafta durur. */
+  const RAF_GOZ = 8;
+  function esyaIs(id, act) {
+    const st = S(), e = ES().find(q => q.id === id); if (!e) return false;
+    if (act === 'raf') { if (ES().filter(q => q.d === 'raf').length >= RAF_GOZ) { toastGoster('Raf dolu', 'amber'); return false; } e.d = 'raf'; e.rT = Date.now(); }
     else if (act === 'canta') e.d = 'canta';
-    else if (act === 'disari') { if (view !== st.cur) return; const p = avYakin(); e.d = 'disari'; e.x = p.x; e.y = p.y; e.gi = st.cur; e.yT = Date.now(); }
-    v3Yaz(); esyaAc();
-  };
-  window.esyaAc = function () {
-    const ic = evIcinde, L = ES();
-    const satir = L.map(e => { const k = esyaAsama(e), btn = (a, t) => `<button class="btn-sec" style="height:32px;font-size:12px;padding:0 10px" onclick="esyaIs('${e.id}','${a}')">${t}</button>`;
-      const bt = e.d === 'canta' ? (ic ? btn('raf', 'Rafa koy') : '') + btn('disari', 'Dışarı bırak') : e.d === 'raf' ? btn('canta', 'Çantaya al') + btn('disari', 'Dışarı bırak') : btn('canta', 'Geri al');
-      return `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${ESY[e.id].ad}</b><span class="sub" style="color:#5eead4">${DURUM[e.d]}</span></div><div style="font-style:italic;line-height:1.4;margin:3px 0 6px;color:#e5e7eb">“${esc(ESY[e.id].y[k])}”</div><div class="rowx" style="gap:6px;justify-content:space-between"><span class="sub" style="font-size:10px">${['İlk bakış', 'Alışıyor', 'Bağ kuruyor', 'Anlamı değişti'][k]}</span><span class="rowx" style="gap:6px">${bt}</span></div></div>`; }).join('');
-    modal(`<div class="h2" style="margin:0 0 4px">${ic ? 'Evin içi' : 'Eşyaların'}</div>${ic ? '<canvas id="evCv" width="300" height="130" style="width:100%;border-radius:12px;display:block"></canvas>' : ''}<div class="sub" style="margin:6px 0 0">${ic ? 'Raftaki eşyalar güvende. Zamanla onlara bakışın değişir.' : 'Rafa koymak için bir eve girmen gerekir. Eşyaları dışarıda da bırakabilirsin.'}</div>${L.length ? satir : '<div class="sub" style="margin-top:10px">Henüz bir şeyin yok. Kolonide kıpırdayan şeylere dikkat et.</div>'}<button class="btn-pri" style="width:100%;height:44px;margin-top:12px" onclick="kolModalKapat()">${ic ? 'Dışarı çık' : 'Kapat'}</button>`);
-    icCiz();
+    v3Yaz(); return true;
+  }
+  window.__esya = {
+    GOZ: RAF_GOZ, liste: () => ES().filter(e => ESY[e.id]), is: esyaIs, ciz: esyaCiz, ad: id => ESY[id].ad, yorum: esyaYorum,
+    raf: () => ES().filter(e => e.d === 'raf' && ESY[e.id]).sort((a, b) => (a.rT || 0) - (b.rT || 0)),
+    tanit: (id, ad, metin, ciz) => { ESY[id] = { ad, y: [metin, metin, metin, metin], ciz }; },            // başka dosyadan yeni eşya türü (js/37g sır buluntuları)
+    ekle: id => { if (!ESY[id] || ES().some(e => e.id === id)) return false; ES().push({ id, bul: Date.now(), g0: S().giris || 0, d: 'canta' }); return true; }
   };
   function girEv(ip) {
     const st = S(); if (view !== st.cur || evIcinde) return; av.gir = true; av.tx = POS[ip].x; av.ty = POS[ip].y + 14; av.hedefPlot = -1; av.ins = 0; let n = 0;
-    const iv = setInterval(() => { n++; if (!kolAcik() || !av.gir) { clearInterval(iv); return; } if (n > 350 || Math.hypot(av.x - av.tx, av.y - av.ty) < 6) { clearInterval(iv); avGizli = true; evIcinde = true; setTimeout(() => { if (G('kolEkran')) { if (window.evIcAc) evIcAc(ip); else esyaAc(); } }, 350); } }, 100);
+    const iv = setInterval(() => { n++; if (!kolAcik() || !av.gir) { clearInterval(iv); return; } if (n > 350 || Math.hypot(av.x - av.tx, av.y - av.ty) < 6) { clearInterval(iv); avGizli = true; evIcinde = true; setTimeout(() => { if (G('kolEkran')) { evIcAc(ip); } }, 350); } }, 100);
   }
   window.__kolCam = () => cam;
   window.__kolYer = () => { const g = GZ(S().cur); return { gol: GOL, tel: TEL, pos: POS, plots: g.plots, tb: tbP(g.tabela), cur: S().cur, view }; };
-  window.__kolIc = { S, GZ, lvOf, cizAvatar, cizOturan, G, av: () => av, pos: () => POS, esyaAc: () => esyaAc(), kapat: () => kolModalKapat(), gece: () => false, ucretKur, ucretYuk, SIRA };
+  window.__kolIc = { S, GZ, lvOf, cizAvatar, cizOturan, G, av: () => av, pos: () => POS, kapat: () => kolModalKapat(), gece: () => false, ucretKur, ucretYuk, SIRA };
   window.__kolSc = sc;
   window.__kolRoketGir = function (tx, ty, cb) { // karakter roketin rampasına yürür, içeri girince (koloni karakteri gizlenir) cb çalışır
     const st = S(); if (view !== st.cur || evIcinde) return; av.gir = true; av.tx = cl(tx, 24, WW - 24); av.ty = cl(ty, YT, YB); av.hedefPlot = -1; av.ins = 0; let n = 0;
