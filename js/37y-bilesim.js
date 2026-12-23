@@ -15,7 +15,7 @@
     'H+O': { ad: ['Su Deposu', 'Water Tank'], yer: ['Duş • Sera', 'Shower • Greenhouse'], b: 8, f: () => { const e = E(), cap = window.evSuCap ? evSuCap() : 100; if ((e.su | 0) >= cap) return 'dolu'; e.su = Math.min(cap, (e.su | 0) + 20); } },
     'C+H': { ad: ['Ev gazı +%5', 'House gas +5%'], yer: ['Ocak • Lamba', 'Stove • Lamp'], f: () => { const g = IC().gaz(); if (g.depo >= 99) return 'dolu'; g.depo = Math.min(100, g.depo + 5); } },
     'K+O': { ad: ['Frekans Bandı', 'Frequency Band'], yer: ['Öncü-1', 'Pioneer-1'], f: () => { const R = (v3.rk = v3.rk || { tarGun: -1, n: 0 }); R.bant = gunNo(); } },
-    'C+K': { ad: ['Kalkan İzi', 'Shield Trace'], yer: ['Tetris', 'Tetris'], f: () => { v3.ek = v3.ek || {}; v3.ek.kalkan = (v3.ek.kalkan || 0) + 1; } },
+    'C+K': { ad: ['Kalkan İzi', 'Shield Trace'], yer: ['Maden', 'Mine'], f: () => { v3.ek = v3.ek || {}; v3.ek.kalkan = (v3.ek.kalkan || 0) + 1; } },
     'K+P': { ad: ['Enerji içeceği', 'Energy drink'], yer: ['Enerji', 'Energy'], mal: 1, f: () => { const e = E(); if (e.icecek === gunNo()) return 'bugun'; if (e.enerji >= 99) return 'dolu'; e.enerji = 100; e.icecek = gunNo(); } },
     'Cl+Na': { ad: ['Tuz', 'Salt'], yer: ['Mutfak', 'Kitchen'], b: 10, f: () => { const e = E(); e.tuz = (e.tuz || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
     'C+H+P': { ad: ['Yağ', 'Oil'], yer: ['Mutfak', 'Kitchen'], b: 18, f: () => { const e = E(); e.yag = (e.yag || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
@@ -45,7 +45,7 @@
   window.bilKaristir = () => {
     if (SEL.length < 2) return; const ev = E(), l = SEL.slice(), T = TARIF[anahtar(l)]; if (!T) return;
     if (!window.__kademeHepsi && bolum() < kilit(T)) return toastGoster(t(`Bölüm ${kilit(T)}'de açılır.`, `Unlocks at level ${kilit(T)}.`), 'sky');
-    const m = T.mal || ADET, ek = l.filter(s => (ev.dolap[s] || 0) < m); if (ek.length) { try { muzikMotoru.titret(30); } catch (x) { } return toastGoster(t(`Tetris'te ${ek.map(s => '+' + (m - (ev.dolap[s] || 0)) + ' ' + s).join(' • ')}`, `In Tetris: ${ek.map(s => '+' + (m - (ev.dolap[s] || 0)) + ' ' + s).join(' • ')}`), 'amber'); }
+    const m = T.mal || ADET, ek = l.filter(s => (ev.dolap[s] || 0) < m); if (ek.length) { try { muzikMotoru.titret(30); } catch (x) { } return toastGoster(t(`Madende ${ek.map(s => '+' + (m - (ev.dolap[s] || 0)) + ' ' + s).join(' • ')}`, `In the mine: ${ek.map(s => '+' + (m - (ev.dolap[s] || 0)) + ' ' + s).join(' • ')}`), 'amber'); }
     if (T.f) { const r = T.f(); if (r === 'dolu') return toastGoster(t('Zaten dolu.', 'Already full.'), 'sky'); if (r === 'bugun') return toastGoster(t('Bugün içtin. Yarın yine.', 'Already had one today.'), 'sky'); }
     if (T.tohum) { const n = window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2; ev.tohum[T.tohum] = (ev.tohum[T.tohum] || 0) + n; ev.rec[T.tohum] = 1; }
     l.forEach(s => { ev.dolap[s] -= m; }); (ev.yap = ev.yap || {})[anahtar(l)] = 1; try { IC().saatEkle(15); } catch (x) { } v3Yaz(); SEL.length = 0;
@@ -56,7 +56,7 @@
   };
   window.bilesimPanel = () => {
     const e = E(), n = yuva(), k = anahtar(SEL), T = SEL.length >= 2 ? TARIF[k] : null, kl = T && !window.__kademeHepsi && bolum() < kilit(T);
-    const mm = T ? (T.mal || ADET) : 0, eks = T && !kl ? SEL.filter(q => (e.dolap[q] || 0) < mm).map(q => '+' + (mm - (e.dolap[q] || 0)) + ' ' + q) : [], eksYazi = eks.length ? t('Eksik: ', 'Missing: ') + eks.join(' • ') + t(' (Tetris\'ten)', ' (from Tetris)') : '';
+    const mm = T ? (T.mal || ADET) : 0, eks = T && !kl ? SEL.filter(q => (e.dolap[q] || 0) < mm).map(q => '+' + (mm - (e.dolap[q] || 0)) + ' ' + q) : [], eksYazi = eks.length ? t('Eksik: ', 'Missing: ') + eks.join(' • ') + t(' (madenden)', ' (from the mine)') : '';
     const onizle = eksYazi ? `${SEL.join('+')} → ${ad(T)} • ${yerOf(T)}` : SEL.length < 2 ? t('Reçeteden seç.', 'Pick a recipe.') : kl ? `${SEL.join('+')} → ${ad(T)} • ${t('Bölüm', 'Level')} ${kilit(T)}` : T ? `${SEL.join('+')} → ${ad(T)} • ${yerOf(T)}` : `${SEL.join('+')} → ${t('tepkime yok', 'no reaction')}`;
     const sh = document.getElementById('evSheet'), st = sh && sh.querySelector('.rcKart') ? sh.scrollTop : 0;
     sheet(`<div class="evK dlRc"><div class="dlSol"><b>${t('Element dolabı', 'Element locker')}</b><div class="dlTup" data-n="${tupler().length}">${tupler().map(s => { const c = e.dolap[s] || 0; return `<button type="button" class="evEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'};${c ? '' : 'opacity:.4'}" data-sec="${SEL.includes(s) ? 1 : 0}" onclick="bilSec('${s}')" aria-label="${s}"><b>${c}</b></button>`; }).join('')}</div>`

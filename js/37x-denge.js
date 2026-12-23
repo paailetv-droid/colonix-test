@@ -39,7 +39,7 @@
       const tamS = Object.keys(e.dolap || {}).filter(k => ['H','C','O','N','P','K','Na','Cl'].includes(k)).find(k => (e.dolap[k] || 0) >= kap()), tam = !!tamS;
       if (tam) { const EA = { H: ['Hidrojen', 'Hydrogen'], C: ['Karbon', 'Carbon'], O: ['Oksijen', 'Oxygen'], N: ['Azot', 'Nitrogen'], P: ['Fosfor', 'Phosphorus'], K: ['Potasyum', 'Potassium'], Na: ['Sodyum', 'Sodium'], Cl: ['Klor', 'Chlorine'] }[tamS] || [tamS, tamS]; return { taraf: 'koloni', metin: t(`${EA[0]} dolabı dolu (${kap()}): evde kullan.`, `${EA[1]} locker full (${kap()}): use it at home.`) }; }
       if ((e.enerji || 0) < 25 && !(e.icecek === gunNo())) return { taraf: 'koloni', metin: t('Enerji düşük: dolapta içecek hazırla.', 'Low energy: brew a drink in the lab.') };
-      if (verim() < 1) return { taraf: 'tetris', metin: t(`Tetris bekleniyor: bugün ${DG().satir}/${HEDEF} satır.`, `Tetris needed: ${DG().satir}/${HEDEF} lines today.`) };
+      if (verim() < 1) return { taraf: 'tetris', metin: t(`Maden bekliyor: bugün ${DG().satir}/${HEDEF} satır.`, `Elements needed: ${DG().satir}/${HEDEF} lines today.`) };
       return { taraf: null, metin: '' };
     } catch (x) { return { taraf: null, metin: '' }; }
   }
@@ -58,9 +58,9 @@
       donemKontrol(); const d = dengeDurum(), b = document.getElementById('kolBant'), ip = document.getElementById('kolIp'), k = document.getElementById('kolKart');
       if (b) { if (d.taraf) b.dataset.dg = d.taraf; else delete b.dataset.dg; }
       if (ip) { const bayat = ip.dataset.dgM && ip.textContent === ip.dataset.dgM;
-        if (d.metin && (bayat || /^(Koloni Tetris ile yaşar|Tetris oyna: koloni|Yapı kurabilirsin|Kaynak yeterli|Sıradaki|Arsalar dolu|Sıradaki yapı|Tüm arsalar dolu|Koloni güçlendi)/.test(ip.textContent))) { ip.textContent = d.metin; ip.dataset.dgM = d.metin; }
-        else if (!d.metin && bayat) { ip.textContent = t('Koloni Tetris ile yaşar.', 'The colony lives on Tetris.'); delete ip.dataset.dgM; } }
-      if (k) { if (d.taraf) { k.dataset.dg = d.taraf; if (!k.querySelector('.kk-nokta')) k.insertAdjacentHTML('beforeend', '<i class="kk-nokta"></i>'); const al = k.querySelector('.kk-alt'); if (al && d.metin && /^(Koloni Tetris ile yaşar|Bir ziyaretçi|Koloni Tetris bekliyor|)$/.test(al.textContent.trim()) ) al.textContent = d.metin; } else delete k.dataset.dg; }
+        if (d.metin && (bayat || /^(Koloni madenle yaşar|Madene in: koloni|Yapı kurabilirsin|Kaynak yeterli|Sıradaki|Arsalar dolu|Sıradaki yapı|Tüm arsalar dolu|Koloni güçlendi)/.test(ip.textContent))) { ip.textContent = d.metin; ip.dataset.dgM = d.metin; }
+        else if (!d.metin && bayat) { ip.textContent = t('Koloni madenle yaşar.', 'The colony lives on the mine.'); delete ip.dataset.dgM; } }
+      if (k) { if (d.taraf) { k.dataset.dg = d.taraf; if (!k.querySelector('.kk-nokta')) k.insertAdjacentHTML('beforeend', '<i class="kk-nokta"></i>'); const al = k.querySelector('.kk-alt'); if (al && d.metin && /^(Koloni madenle yaşar|Bir ziyaretçi|Koloni element bekliyor|)$/.test(al.textContent.trim()) ) al.textContent = d.metin; } else delete k.dataset.dg; }
     } catch (e) { hataKaydi(e, 'denge-tazele'); }
   };
   setInterval(tazele, 700);
@@ -84,10 +84,10 @@
 #dgGorev .b{height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:2px}#dgGorev .b b{display:block;height:100%;background:#fbbf24}
 #dgGorev button{margin-left:auto;border:0;border-radius:10px;padding:5px 10px;font:700 12px Figtree,system-ui;background:#fbbf24;color:#1b1426}`;
   document.head.appendChild(css2);
-  /* Görev kartı: 1 ana (Tetris satırı) + 1 yan hedef. Acil mod: enerji 0 → Tetris açık, kart acil enerji sunar. */
+  /* Görev kartı: 1 ana (Tetris satırı) + 1 yan hedef. Acil mod: enerji 0 → maden açık, kart acil enerji sunar. */
   function yanHedef() {
     const e = ev() || {}, g = window.gazDurum ? gazDurum() : { seviye: 'normal', pct: 100 }, gn = gunNo();
-    if ((e.enerji || 0) <= 0) return { m: t('Enerji bitti. Tetris açık; içecek hazırla.', 'Out of energy. Tetris stays open; brew a drink.'), r: '#f87171', ad: 'acilReaktor' };
+    if ((e.enerji || 0) <= 0) return { m: t('Enerji bitti. Maden açık; içecek hazırla.', 'Out of energy. The mine stays open; brew a drink.'), r: '#f87171', ad: 'acilReaktor' };
     if (window.hkBekle && hkBekle()) return { m: t('📡 Yeni mesaj: Öncü-1’e gir.', '📡 New message: board Pioneer-1.'), r: '#5eead4' };
     if (g.seviye !== 'normal') return { m: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`), r: '#2dd4bf' };
     if (Object.values(e.dolap || {}).some(n => n >= kap())) return { m: t('Dolap dolu: elementleri kullan.', 'Locker full: use elements.'), r: '#2dd4bf' };
@@ -98,11 +98,11 @@
   const hdf = () => { try { const h = __kolIc.altinHedef(); if (!h) return ''; const a = oyunDurumu.altin, en = EN(), ad = en ? (DIL_EN.tam[h.ad] || h.ad) : h.ad; return `<div class="s" data-hedef="1"><i style="background:#fde047"></i><span>${t('Hedef', 'Goal')}: ${ad}${h.sv ? ' ' + t('Sv', 'Lv') + ' ' + h.sv : ''} • ${Math.min(a, h.uc)}/${h.uc} ${t('altın', 'gold')}</span></div><div class="b"><b style="width:${Math.round(Math.min(1, a / h.uc) * 100)}%"></b></div>`; } catch (e) { return ''; } }; // birikecek altın hedefi
   function gorevKart() {
     const l = document.getElementById('kolListe'); if (!l) return; const d = DG(), y = yanHedef(), p = Math.min(1, d.satir / HEDEF);
-    const h = `${hdf()}<div class="s"><i style="background:#fbbf24"></i><span>${t('Ana', 'Main')}: ${t(`Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} satır`, `Tetris ${Math.min(d.satir, HEDEF)}/${HEDEF} lines`)}</span></div><div class="b"><b style="width:${Math.round(p * 100)}%"></b></div><div class="s"><i style="background:${y.r}"></i><span>${t('Yan', 'Side')}: ${y.m}</span>${y.ad ? `<button type="button" onclick="adHooks.acilReaktor()">${t('Reaktör (reklam)', 'Reactor (ad)')}</button>` : ''}</div>`;
+    const h = `${hdf()}<div class="s"><i style="background:#fbbf24"></i><span>${t('Ana', 'Main')}: ${t(`Maden ${Math.min(d.satir, HEDEF)}/${HEDEF} satır`, `Mine ${Math.min(d.satir, HEDEF)}/${HEDEF} lines`)}</span></div><div class="b"><b style="width:${Math.round(p * 100)}%"></b></div><div class="s"><i style="background:${y.r}"></i><span>${t('Yan', 'Side')}: ${y.m}</span>${y.ad ? `<button type="button" onclick="adHooks.acilReaktor()">${t('Reaktör (reklam)', 'Reactor (ad)')}</button>` : ''}</div>`;
     let c = document.getElementById('dgGorev'); if (!c) { c = document.createElement('div'); c.id = 'dgGorev'; l.insertBefore(c, l.firstChild); } if (c.dataset.h !== h) { c.innerHTML = h; c.dataset.h = h; }
   }
   setInterval(gorevKart, 700);
-  baslatKanca('denge-acil', _b => function () { _b.apply(this, arguments); try { const e = ev(); if (e && (e.enerji || 0) <= 0 && !window.__duel) setTimeout(() => toastGoster(t('Enerji bitti: Tetris açık. Fosfor+potasyumla içecek yap.', 'Out of energy: Tetris stays open. Brew a P+K drink.'), 'amber'), 900); } catch (x) { hataKaydi(x, 'denge-acil'); } });
+  baslatKanca('denge-acil', _b => function () { _b.apply(this, arguments); try { const e = ev(); if (e && (e.enerji || 0) <= 0 && !window.__duel) setTimeout(() => toastGoster(t('Enerji bitti: maden açık. Fosfor+potasyumla içecek yap.', 'Out of energy: the mine stays open. Brew a P+K drink.'), 'amber'), 900); } catch (x) { hataKaydi(x, 'denge-acil'); } });
   window.__denge = { ASAMA, asama, verim, kap, HEDEF, DG, dengeDurum, tazele };
   window.dgVerim = verim; window.dgVent = () => asama().vent; window.dgSandik = () => asama().sandik;
 })();

@@ -3,7 +3,7 @@
      yanıp sönen LED'ler, açık rampa, gövde yazısı. Dokununca karakter rampaya yürür, "Rokete Gir" ile içeri girer.
    • İÇ SAHNE (#rkIc): kokpit ve kontrol güvertesi — kavisli ön cam (dışarıdaki Kızıl Vadi), konsol, ekranlar, koltuk, element tüpleri.
      Serbestçe yürünür; konsollara dokunulur: Yörüngeyi Tara (günde 1), İletişim Paneli, Element Dönüştürücü (3→1), Dışarı Çık.
-   • Element tüpleri Tetris'ten gelen element deposunu (v3.kol3.ev.dolap: H, C, O, N, P, K) gösterir. Durum: v3.rk = { tarGun, n }. Klasik betik. */
+   • Element tüpleri madenden gelen element deposunu (v3.kol3.ev.dolap: H, C, O, N, P, K) gösterir. Durum: v3.rk = { tarGun, n }. Klasik betik. */
 (function () {
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
@@ -318,7 +318,7 @@
   function panel(k) {
     const D = dolap(), R = RK();
     if (k === 'reak') {
-      md(`<h3>${t('Element reaktörü', 'Element reactor')}</h3><p>${t('Tetris’te topladığın elementler buraya dolar.', 'Elements you collect in Tetris fill these tubes.')}</p><div>${EL6.map(s => `<span class="rkCh" style="color:${ELR[s]};cursor:default">${s}<span style="color:#94a3b8">${D[s] || 0}</span></span>`).join('')}</div><p style="color:#fde68a">${t('Yolculuk hazır. Yeni element için bölüm oyna.', 'Journey ready. Play a level for more elements.')}</p><button class="rkB" style="width:100%" onclick="rkModalKapat()">${t('Tamam', 'OK')}</button>`);
+      md(`<h3>${t('Element reaktörü', 'Element reactor')}</h3><p>${t('Madende topladığın elementler buraya dolar.', 'Elements you collect in the mine fill these tubes.')}</p><div>${EL6.map(s => `<span class="rkCh" style="color:${ELR[s]};cursor:default">${s}<span style="color:#94a3b8">${D[s] || 0}</span></span>`).join('')}</div><p style="color:#fde68a">${t('Yolculuk hazır. Yeni element için bölüm oyna.', 'Journey ready. Play a level for more elements.')}</p><button class="rkB" style="width:100%" onclick="rkModalKapat()">${t('Tamam', 'OK')}</button>`);
     } else if (k === 'tara') {
       const bitti = R.tarGun === gunNo();
       md(`<h3>${t('Yörüngeyi Tara', 'Scan Orbit')}</h3><p>${bitti ? t('Bugünkü tarama tamam. Yarın yeniden dene.', 'Today’s scan is done. Try again tomorrow.') : t('Tarama 3 saniye sürer ve element toplar.', 'The scan takes 3 seconds and finds elements.')}</p><button class="rkB" style="width:100%;margin-bottom:8px" ${bitti ? 'disabled style="opacity:.4;width:100%;margin-bottom:8px"' : ''} onclick="rkTaraBasla()">${t('Taramayı başlat', 'Start scan')}</button>${window.bilEtiket ? bilEtiket('O+K') : ''}<button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
@@ -328,7 +328,7 @@
   }
   function donusPanel() {
     const D = dolap(), ok = (D[A.src] || 0) >= 3 && A.src !== A.hdf;
-    md(`<h3>${t('Element dönüştürücü', 'Element converter')}</h3><p style="font-size:17px;font-weight:800;color:#e2e8f0">3 ${A.src} → 1 ${A.hdf}</p><p style="color:#fbbf24;font-size:13px;min-height:18px">${A.src === A.hdf ? t('Farklı bir element seç.', 'Pick a different element.') : (D[A.src] || 0) < 3 ? t(`Eksik: ${3 - (D[A.src] || 0)} ${A.src}. Tetris’te topla.`, `Missing: ${3 - (D[A.src] || 0)} ${A.src}. Collect in Tetris.`) : t('Hazır.', 'Ready.')}</p><div style="font-size:11px;color:#64748b;margin-bottom:4px">${t('Harca (3 tane gider)', 'Spend (uses 3)')}</div><div>${chipHtml(D, A.src, 'rkSec1')}</div><div style="font-size:11px;color:#64748b;margin:2px 0 4px">${t('Al (1 tane gelir)', 'Get (gives 1)')}</div><div>${chipHtml({}, A.hdf, 'rkSec2')}</div><button class="rkB" style="width:100%;margin:6px 0 8px" ${ok ? '' : 'disabled style="opacity:.4;width:100%;margin:6px 0 8px"'} onclick="rkDonustur()">${t('Dönüştür', 'Convert')}</button><button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
+    md(`<h3>${t('Element dönüştürücü', 'Element converter')}</h3><p style="font-size:17px;font-weight:800;color:#e2e8f0">3 ${A.src} → 1 ${A.hdf}</p><p style="color:#fbbf24;font-size:13px;min-height:18px">${A.src === A.hdf ? t('Farklı bir element seç.', 'Pick a different element.') : (D[A.src] || 0) < 3 ? t(`Eksik: ${3 - (D[A.src] || 0)} ${A.src}. Madende topla.`, `Missing: ${3 - (D[A.src] || 0)} ${A.src}. Collect in the mine.`) : t('Hazır.', 'Ready.')}</p><div style="font-size:11px;color:#64748b;margin-bottom:4px">${t('Harca (3 tane gider)', 'Spend (uses 3)')}</div><div>${chipHtml(D, A.src, 'rkSec1')}</div><div style="font-size:11px;color:#64748b;margin:2px 0 4px">${t('Al (1 tane gelir)', 'Get (gives 1)')}</div><div>${chipHtml({}, A.hdf, 'rkSec2')}</div><button class="rkB" style="width:100%;margin:6px 0 8px" ${ok ? '' : 'disabled style="opacity:.4;width:100%;margin:6px 0 8px"'} onclick="rkDonustur()">${t('Dönüştür', 'Convert')}</button><button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
   }
 
   /* ---- İletişim paneli: yalnızca Web Audio ile üretilen düşük sesli frekans ayarı (diyalog/altyazı/çeviri yok) ----

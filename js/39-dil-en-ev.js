@@ -44,7 +44,7 @@ Object.assign(DIL_EN.tam, {
   'Karbon ve oksijen: ilk yeşil sürgün.': 'Carbon and oxygen: the first green shoot.', 'Hidrojen ve azot: sulak yerde büyüyen ot.': 'Hydrogen and nitrogen: a weed of wet ground.', 'Fosfor ve potasyum: karanlıkta hafif parlar.': 'Phosphorus and potassium: glows faintly in the dark.',
   'Henüz tohum yok.': 'No seeds yet.', 'Tohumların': 'Your seeds'
 });
-DIL_EN.kalip.push([/^Tetris'te (.+)$/, (m, a) => "In Tetris " + a], [/^Elementler bölümlerde Tetris'ten gelir\. Tarif sabit: (\d+) \+ (\d+) element → 2 tohum\.$/, 'Elements come from Tetris levels. Fixed recipe: $1 + $2 elements → 2 seeds.'], [/^Üç sabit tarif\. Her biri iki elementten (\d+)'şer alır, 2 tohum verir\. Üretmek için laboratuvar tezgâhına git\.$/, 'Three fixed recipes. Each takes $1 of two elements and gives 2 seeds. Go to the lab bench to make them.'], [/^(.+) tohumu ×2 elde edildi$/, '$1 seed ×2 obtained']);
+DIL_EN.kalip.push([/^Madende (.+)$/, (m, a) => "In the mine " + a], [/^Elementler bölümlerde madenden gelir\. Tarif sabit: (\d+) \+ (\d+) element → 2 tohum\.$/, 'Elements come from mine levels. Fixed recipe: $1 + $2 elements → 2 seeds.'], [/^Üç sabit tarif\. Her biri iki elementten (\d+)'şer alır, 2 tohum verir\. Üretmek için laboratuvar tezgâhına git\.$/, 'Three fixed recipes. Each takes $1 of two elements and gives 2 seeds. Go to the lab bench to make them.'], [/^(.+) tohumu ×2 elde edildi$/, '$1 seed ×2 obtained']);
 /* EN: sebzeler, yemekler, bileşim tezgâhı (37u/37y) */
 Object.assign(DIL_EN.tam, {
   'Havuç': 'Carrot', 'Marul': 'Lettuce', 'Domates': 'Tomato', 'Mısır': 'Corn', 'Patates': 'Potato', 'Kabak': 'Pumpkin',
@@ -65,7 +65,7 @@ DIL_EN.kalip.push([/^BÖLÜM (\d+)$/, 'LEVEL $1']);
 Object.assign(DIL_EN.tam, { 'Pijamanı giydin.': 'You put on your pajamas.' });
 DIL_EN.kalip.push([/^☄️ Meteor satırı ve sütunu sildi: (\d+) blok$/, '☄️ Meteor wiped the row and column: $1 blocks']);
 
-Object.assign(DIL_EN.tam, { 'Yeni gezegen! Tetris burada sürer. Koloni yeni arsa ve yapı kazandı.': 'New planet! Tetris continues here. Your colony gains new plots and buildings.', 'Koloni büyüdü!': 'Colony grew!', 'Koloni tamamlandı!': 'Colony complete!', 'Gelişim hedefi tamam. +150 altın. Yeni gezegen, yeni arsa açar.': 'Growth goal reached. +150 gold. Each new planet opens new plots.' });
+Object.assign(DIL_EN.tam, { 'Yeni gezegen! Maden burada sürer. Koloni yeni arsa ve yapı kazandı.': 'New planet! The mine continues here. Your colony gains new plots and buildings.', 'Koloni büyüdü!': 'Colony grew!', 'Koloni tamamlandı!': 'Colony complete!', 'Gelişim hedefi tamam. +150 altın. Yeni gezegen, yeni arsa açar.': 'Growth goal reached. +150 gold. Each new planet opens new plots.' });
 DIL_EN.kalip.push([/^(\d+)\. gezegen$/, 'Planet $1'], [/^Bu arsa (\d+)\. gezegende açılır\.$/, 'This plot opens on planet $1.'], [/İstediğin bölüme dokun\. Her yeni gezegen kolonine arsa açar\./, 'Tap any level. Each new planet opens colony plots.']);
 
 Object.assign(DIL_EN.tam, { '🌱 Tohum üretebilirsin': '🌱 You can make seeds', 'Koloniye git: yapı kur, tohum üret': 'Go to colony: build, make seeds', 'Koloniye git: tohum üret': 'Go to colony: make seeds' });
@@ -149,13 +149,13 @@ Object.assign(DIL_EN.tam,{'Deneme kutusu • Sera':'Seed box • Greenhouse'});
 Object.assign(DIL_EN.tam,{'Bu tohum yalnız seraya ekilir.':'This seed can only be planted in the greenhouse.','Bazı tohumlar yalnız seraya ekilir.':'Some seeds can only be planted in the greenhouse.'});
 Object.assign(DIL_EN.tam,{'Kuru fasulye':'Bean stew','Turp salatası':'Radish salad','Ispanak sote':'Sautéed spinach','Patlıcan kızartma':'Fried eggplant','Soğan çorbası':'Onion soup','Brokoli biber sote':'Broccoli pepper sauté'});
 Object.assign(DIL_EN.tam,{'Duşakabin kur':'Build shower','Enerji yenile. Su deposu ve panel ister.':'Restore energy. Needs water tank and panel.','Duşakabin kuruldu':'Shower built','Bugün sulandı':'Watered today','Yarın yine sula.':'Water again tomorrow.','Depodaki sudan tüm bitkilere.':'Waters all plants from the tank.','Günlük sulama tüm bitkileri sular.':'Daily watering waters all plants.','Sulanacak bitki yok':'No plant to water'});
-Object.assign(DIL_EN.tam,{'Uyuyorsun: Tetris oyna':'Sleeping: play Tetris','Dışarı çıkmak için Tetris oyna.':'Play Tetris to go out.'});
+Object.assign(DIL_EN.tam,{'Uyuyorsun: madene in':'Sleeping: go mining','Dışarı çıkmak için madene in.':'Go mining to go out.'});
 Object.assign(DIL_EN.tam,{'Yemeğe katkı: +%25 tokluk.':'Adds +25% fullness to a meal.','Tatlıya katkı: +%25 tokluk.':'Adds +25% fullness to a dessert.','Laboratuvarda karıştır. Yemeğe katkı: +%25 tokluk.':'Mix in the lab. Adds +25% fullness to a meal.'});
 Object.assign(DIL_EN.tam,{'Yemeklik yağ':'Cooking oil','Yağlı yemeğe katkı: +%25 tokluk.':'Adds +25% fullness to oily dishes.'});
 Object.assign(DIL_EN.tam,{'Çiğ kombinasyon':'Raw combos','Salata pişmez: hemen ye.':'Salads are not cooked: eat now.','Ye':'Eat'});
 DIL_EN.kalip.push([/^Bölüm (\d+)\/(\d+)$/, "Level $1/$2"]);
 Object.assign(DIL_EN.tam,{'Önce su deposunu kur':'Build the water tank first','Önce koloniye su deposu kur.':'Build a water tank in the colony first.'});
-DIL_EN.kalip.push([/^Dolapta (.+) eksik: Tetris'te topla$/, 'Locker lacks $1: collect in Tetris']);
+DIL_EN.kalip.push([/^Dolapta (.+) eksik: madende topla$/, 'Locker lacks $1: collect in the mine']);
 Object.assign(DIL_EN.tam,{'🏗️ Yükseltme':'🏗️ Upgrade'});
 Object.assign(DIL_EN.tam,{'Uyuyorsun: oyun kapalı':'Sleeping: game locked','Uyuyorsun: uyan ya da bekle':'Sleeping: wake up or wait','Uyurken oyun oynanmaz.':'No playing while asleep.'});
 Object.assign(DIL_EN.tam,{
@@ -163,7 +163,7 @@ Object.assign(DIL_EN.tam,{
 'Satırda iki hedef varsa çok olan sayılır.':'If a row has two targets, the larger one counts.','Hedef dışı element çoğalırsa sera bozulur. Yapı hasar alır: koloniden onar.':'Too many non-target elements break the greenhouse. A building is damaged: repair it in the colony.','Tahta dolarsa yardımcı meteor düşer.':'If the board fills up, a helper meteor falls.','Hedef dışı elementi fırlatabilirsin. Hedef elementi fırlatamazsın.':'You can launch non-target elements. You cannot launch target elements.',
 'Sera Dengesi':'Greenhouse Balance','Yardımcı Meteor':'Helper Meteor','Fırlatma Kuralı':'Launch Rule'});
 DIL_EN.kalip.push([/^Ekip meşgul \((\d+)\/(\d+)\)\. Birini hızlandır\.$/, 'Crew busy ($1/$2). Speed one up.']);
-DIL_EN.kalip.push([/^Eksik: (.+)\. Tetris'te topla$/, 'Missing: $1. Collect in Tetris']);
+DIL_EN.kalip.push([/^Eksik: (.+)\. Madende topla$/, 'Missing: $1. Collect in the mine']);
 DIL_EN.kalip.push([/^Gerek: (\d+) sezon puanı \(sende (\d+)\)$/, 'Need: $1 season points (you have $2)']);
 DIL_EN.kalip.push([/^(\d+) altın eksik$/, '$1 gold missing']);
 Object.assign(DIL_EN.tam,{'🪨 Taş bölümü! Taşlı satırı tamamla.':'🪨 Stone level! Complete rows with stones.'});
@@ -174,13 +174,13 @@ Object.assign(DIL_EN.tam,{'Sor':'Ask'});
 Object.assign(DIL_EN.tam,{'Bir yapı hasarlı: Onar.':'A structure is damaged: Repair.','Enerji düşük: uyu ya da içecek iç.':'Low energy: sleep or drink the energy drink.','Karnın aç: bir şey ye.':'You are hungry: eat something.'});
 DIL_EN.kalip.push([/^(.+) için (.+) topla$/, 'Collect $2 for $1']);
 Object.assign(DIL_EN.tam,{'Pin şarj ünitesi':'Pin charging dock','Pin’in pili düşük: dokun, Şarj et.':'Pin battery low: tap, Charge.','Pin şarj oldu.':'Pin is charged.','Şarj bitti.':'Charging stopped.','Pin şarj oluyor.':'Pin is charging.'});
-Object.assign(DIL_EN.tam,{'Zemine dokun: yürü.':'Tap the ground to walk.','Koloni zayıf: Tetris oyna.':'Colony is weak: play Tetris.','Koloni Tetris bekliyor.':'The colony waits for Tetris.','Arsalar dolu: yükselt.':'Plots full: upgrade.','Yapı kurabilirsin.':'You can build.','Tetris oyna: koloni büyür.':'Play Tetris: the colony grows.'});
+Object.assign(DIL_EN.tam,{'Zemine dokun: yürü.':'Tap the ground to walk.','Koloni zayıf: madene in.':'Colony is weak: go mining.','Koloni element bekliyor.':'The colony waits for elements.','Arsalar dolu: yükselt.':'Plots full: upgrade.','Yapı kurabilirsin.':'You can build.','Madene in: koloni büyür.':'Go mining: the colony grows.'});
 DIL_EN.kalip.push([/^(\d+) yapı hasarlı: Onar\.$/, '$1 damaged: Repair.'],[/^Sıradaki: (.+) \(Bölüm (\d+)\)\.$/, 'Next: $1 (Level $2).']);
 Object.assign(DIL_EN.tam,{'Pin seni takip ediyor.':'Pin follows you.','Pin burada bekliyor.':'Pin waits here.','Peşindeyim.':'Right behind you.','Buradayım. Sor.':'I am here. Ask.','Önce şarjı bitir.':'Stop charging first.','Sinyal geldi: İletişim Paneli’ne bak.':'A signal answered: check the Comms Panel.'});
 Object.assign(DIL_EN.tam,{'Günde 1 kez, enerjiyi anında doldurur.':'Once a day, refills energy instantly.'});
 Object.assign(DIL_EN.tam, { 'Düşünceyle konuşuyor': 'Speaks by thought' });
 Object.assign(DIL_EN.tam, { 'Parmağını kaydır: yürü.': 'Slide your finger to walk.' });
-Object.assign(DIL_EN.tam, { 'Kodu arkadaşına gönder. Aynı parçalarla oynayıp seni geçmeye çalışsın.': 'Send the code to a friend. They play the same pieces and try to beat you.', "Ev, sera, türbin için. Tetris'te her element madde olur.": 'For house, greenhouse, turbine. Every element becomes material.', "Güneş paneli (sıcak su) için. Tetris'te Si, Na, Cl topla.": 'For solar panels (hot water). Collect Si, Na, Cl in the puzzle.' });
+Object.assign(DIL_EN.tam, { 'Kodu arkadaşına gönder. Aynı parçalarla oynayıp seni geçmeye çalışsın.': 'Send the code to a friend. They play the same pieces and try to beat you.', "Ev, sera, türbin için. Madende her element madde olur.": 'For house, greenhouse, turbine. Every element becomes material.', "Güneş paneli (sıcak su) için. Madende Si, Na, Cl topla.": 'For solar panels (hot water). Collect Si, Na, Cl in the puzzle.' });
 Object.assign(DIL_EN.tam, { 'Aktif. Ödüller reklamsız gelir.': 'Active. Rewards come without ads.', 'Ödülleri reklam izlemeden al': 'Claim rewards without watching ads', 'Tohum yok.': 'No seeds.', 'Ödülleri reklam izlemeden al.': 'Claim rewards without watching ads.', 'Artık ödüller reklamsız gelir': 'Rewards now come without ads', 'Su üret: laboratuvar': 'Make water: lab', 'Duş al': 'Take a shower', 'Duşakabin kur': 'Build the shower', 'Pin’i şarj et': 'Charge Pin', 'Havuçlu salata': 'Carrot salad', 'Domates salatası': 'Tomato salad', 'Ispanak salatası': 'Spinach salad', 'Acılı salata': 'Spicy salad', 'Çiğ ye ya da ocakta pişir.': 'Eat raw or cook on the stove.', 'Minibar boş.': 'The minibar is empty.', 'Masa boş.': 'The table is empty.', 'Pişir': 'Cook', 'Türbin ve sera': 'Turbine and greenhouse', 'Keşif: maden damarı, +8 altın': 'Discovery: ore vein, +8 gold', 'Ödüller reklamsız gelir • günlük ödül x2 • +100 altın': 'Rewards without ads • daily reward x2 • +100 gold', '7 günlük seri: 10 → 75 altın': '7-day streak: 10 → 75 gold', 'bugünkü altın alındı': 'today’s gold already claimed' });
 DIL_EN.kalip.push([/^Çiğ \+(\d+) • yemekte \+(\d+) tokluk$/, 'Raw +$1 • cooked +$2 fullness'], [/^Pişince \+(\d+) tokluk$/, 'Cooked: +$1 fullness'], [/^Sıcak su • Duş \+(\d+) enerji$/, 'Hot water • Shower +$1 energy'], [/^\+(\d+) altın bölüm sonu • Uyku \+%(\d+)$/, '+$1 gold per level • Sleep +$2%'], [/^Haftalık görev: (\d+) altın \+ seri koruma$/, 'Weekly quest: $1 gold + streak freeze'], [/^Günlük sandık: (\d+) altın \+ Kalkan$/, 'Daily chest: $1 gold + Shield']);
 DIL_EN.kalip.push([/^(Havuç|Marul|Turp|Domates|Salatalık|Fasulye|Mısır|Ispanak|Patates|Patlıcan|Soğan|Kabak|Biber|Acı biber|Brokoli) ×(\d+)$/, (m, a, n) => (DIL_EN.tam[a] || a) + ' ×' + n]);

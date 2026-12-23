@@ -554,23 +554,23 @@
   window.kolonGez = function (d) { const st = S(), n = cl(view + d, 0, st.cur); if (n === view) return; view = n; cam = 0; GZ(view); yenile(); };
 
   /* ---------- Arayüz ---------- */
-  const KAYNAK_BILGI = { su: ['Ev, sera, türbin için. Tetris\'te her element madde olur.', 'For home, greenhouse, turbine. Every Tetris element becomes matter.'], kristal: ['Güneş paneli (sıcak su) için. Tetris\'te Si, Na, Cl topla.', 'For the solar panel (hot water). Collect Si, Na, Cl in Tetris.'] };
+  const KAYNAK_BILGI = { su: ['Ev, sera, türbin için. Madende her element madde olur.', 'For home, greenhouse, turbine. Every mined element becomes matter.'], kristal: ['Güneş paneli (sıcak su) için. Madende Si, Na, Cl topla.', 'For the solar panel (hot water). Collect Si, Na, Cl in the mine.'] };
   window.kaynakBilgi = k => { try { toastGoster(t(KAYNAK_BILGI[k][0], KAYNAK_BILGI[k][1]), 'sky'); } catch (e) { } };
   const resHtml = () => ''; const _resHtmlEski = () => Object.keys(KAT).map(k => `<div class="kr" style="cursor:pointer" onclick="kaynakBilgi('${k}')"><i style="background:${KAT[k].renk}"></i><b>${S().depo[k]}</b><span>${KAT[k].ad}</span></div>`).join('');
-  /* Hayat desteği: koloni Tetris ile yaşar. Her bölüm sonu %100'e döner, 48 saatte sıfıra iner (yalnız mesaj; ceza yok). */
+  /* Hayat desteği: koloni madenle yaşar. Her bölüm sonu %100'e döner, 48 saatte sıfıra iner (yalnız mesaj; ceza yok). */
   window.__kolHayat = function () { const h = v3.hd = v3.hd || { t: Date.now() }; return Math.max(0, Math.min(100, Math.round(100 - (Date.now() - h.t) / 36e5 / 48 * 100))); };
   function mesaj() {
     const st = S(), gez = GZ(st.cur), ks = gez.kesif.filter(Boolean).length;
     if (view !== st.cur) return 'Bu koloni tamamlandı.';
     if (!st.ogr) return 'Parmağını kaydır: yürü.';
-    { const hy = window.__kolHayat(); if (hy <= 25) return 'Koloni zayıf: Tetris oyna.'; if (hy <= 60) return 'Koloni Tetris bekliyor.'; }
+    { const hy = window.__kolHayat(); if (hy <= 25) return 'Koloni zayıf: madene in.'; if (hy <= 60) return 'Koloni element bekliyor.'; }
     if (hasarlar().length) return `${hasarlar().length} yapı hasarlı: Onar.`;
     if (!bosVar()) return 'Arsalar dolu: yükselt.';
     if (yapilabilir().length) return 'Yapı kurabilirsin.';
     const sn = siradakiYapi(); if (sn) return `Sıradaki: ${YAPI[sn[0]].ad} (Bölüm ${sn[1]}).`;
-    return 'Tetris oyna: koloni büyür.';
+    return 'Madene in: koloni büyür.';
   }
-  /* ---------- Karşılıklı bağ: koloninin Tetris'ten beklediği malzeme (bölümde +%50) ---------- */
+  /* ---------- Karşılıklı bağ: koloninin madenden beklediği malzeme (bölümde +%50) ---------- */
   function ihtiyac() {
     const st = S(), g = GZ(st.cur); let en = null;
     const aday = (kat, mal, ad) => { const ek = mal - st.depo[kat]; if (ek > 0 && (!en || ek < en.eksik)) en = { kat, eksik: ek, ad, katAd: KAT[kat].ad, ornek: kat === 'su' ? 'H, O, C' : KAT[kat].el.slice(0, 3).join(', ') }; };
@@ -582,9 +582,9 @@
     try { const g = GZ(S().cur), i = g.plots.findIndex(q => q && q.t === 'ev' && q.born); let x0 = 372; if (i >= 0) { const hx = POS[i].x, rx = hx + 138; x0 = [372, 70, 480, 660, 760].find(c => Math.abs(c - rx) > 120 && Math.abs(c - hx) > 130 && !g.plots.some((q, k) => q && POS[k] && POS[k].y > 250 && Math.abs(POS[k].x - c) < 70)) || 372; } TEL.x = x0; } catch (e) { hataKaydi(e, 'tel-yerles'); }
   }
   window.__kolIhtiyac = ihtiyac;
-  function bagHtml() { // çekmece: koloni Tetris'e muhtaç, Tetris koloniye muhtaç
+  function bagHtml() { // çekmece: koloni madene muhtaç, Tetris koloniye muhtaç
     try { const ih = ihtiyac(), z = window.__zindelikSn ? __zindelikSn() : 0;
-      const t1 = ih ? `<b>Tetris'ten bekleniyor</b><div class="sub">${ih.ad} için ${ih.eksik} ${ih.katAd} eksik. Tetris'te <b>${ih.ornek}</b> topla: <b>+%50</b>.</div>` : `<b>Tetris'ten bekleniyor</b><div class="sub">Her bölüm koloniye element ve altın getirir.</div>`;
+      const t1 = ih ? `<b>Madenden bekleniyor</b><div class="sub">${ih.ad} için ${ih.eksik} ${ih.katAd} eksik. Madende <b>${ih.ornek}</b> topla: <b>+%50</b>.</div>` : `<b>Madenden bekleniyor</b><div class="sub">Her bölüm koloniye element ve altın getirir.</div>`;
       return `<div class="card" style="margin:0 0 8px;padding:8px 12px;border-color:#5eead4"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="flex:1;min-width:0">${t1}</div><button class="btn-pri" style="flex:none;width:88px;min-width:88px;max-width:88px;height:42px;padding:0" onclick="kolonKapat();oyunuHemenBaslat()">Oyna</button></div></div>`; } catch (er) { hataKaydi(er, 'bag'); return ''; }
   }
   function dincHtml() { // enerji/tokluk → bölüm süre bonusu/cezası bağlantısı
@@ -811,7 +811,7 @@
     const st = S(), yb = ekipMesgul() ? 0 : yapilabilir().length, n = GZ(st.cur).plots.filter(p => p && p.born).length;
     const sfx = SEF(), sefHazir = sfx.aktif && sfx.aktif.bitis <= Date.now(), zvh = zvBekle();
     const insN = aktifInsaat(), insKalan = (() => { let m = 1e15; Object.values(S().gez).forEach(g => g.plots.forEach(p => { if (p && p.bitis && p.bitis > Date.now()) m = Math.min(m, p.bitis - Date.now()); })); return m; })();
-    const alt = hasarlar().length ? `${hasarlar().length} yapı hasarlı: onar` : insN && insKalan < 1e15 ? `🔨 İnşaat sürüyor • en yakın ${fmt(insKalan)}` : zvh ? 'Bir ziyaretçi seni bekliyor' : window.__kolHayat() <= 60 ? 'Koloni Tetris bekliyor' : sefHazir ? 'Keşif ekibi döndü: teslim al' : !st.ogr ? 'Yeni! Gezegende koloni kur' : yb ? 'Yeni yapı kurabilirsin' : `${isim(st.cur)} • ${n}/${NP} yapı`;
+    const alt = hasarlar().length ? `${hasarlar().length} yapı hasarlı: onar` : insN && insKalan < 1e15 ? `🔨 İnşaat sürüyor • en yakın ${fmt(insKalan)}` : zvh ? 'Bir ziyaretçi seni bekliyor' : window.__kolHayat() <= 60 ? 'Koloni element bekliyor' : sefHazir ? 'Keşif ekibi döndü: teslim al' : !st.ogr ? 'Yeni! Gezegende koloni kur' : yb ? 'Yeni yapı kurabilirsin' : `${isim(st.cur)} • ${n}/${NP} yapı`;
     oy.insertAdjacentHTML('beforebegin', window.kolKartHtml('Kolonin', alt, { dot: !st.ogr || yb || zvh || sefHazir }));
   }
   function bolgeMujde() { // yeni gezegen = koloniye yeni arsa; oyuncuya bir kez, kısa söylenir
@@ -968,7 +968,7 @@
     if (p.hasar) return toastGoster('Önce yapıyı onar', 'amber');
     const y = YAPI[p.t], mal = yukMal(p.t, lv), dk = Math.round(yukDk(lv) * (st.avatar === 3 ? .8 : 1));
     if (st.depo[y.kat] < mal) return toastGoster(`${mal - st.depo[y.kat]} ${KAT[y.kat].ad} eksik`, 'amber');
-    const elE = elSart() ? elEksik(p.t, lv).filter(q => q[2] > 0) : []; if (elE.length) return toastGoster(`Eksik: ${elE.map(q => q[2] + ' ' + q[0]).join(', ')}. Tetris'te topla`, 'amber');
+    const elE = elSart() ? elEksik(p.t, lv).filter(q => q[2] > 0) : []; if (elE.length) return toastGoster(`Eksik: ${elE.map(q => q[2] + ' ' + q[0]).join(', ')}. Madende topla`, 'amber');
     const ucY = ucretYuk(p.t, lv); if (oyunDurumu.altin < ucY) return adTeklif(ucY - oyunDurumu.altin);
     if (dk > 0 && ekipMesgul()) return toastGoster(`Ekip meşgul (${aktifInsaat()}/${ekipSayisi()}). Birini hızlandır.`, 'amber');
     if (elSart()) { const dl = elDolap(); elMal(p.t, lv).forEach(([x, n]) => { dl[x] = Math.max(0, (dl[x] || 0) - n); }); }

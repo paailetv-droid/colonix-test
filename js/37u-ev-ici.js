@@ -65,11 +65,11 @@
   yasamKanca('ev-dolap', _y => function () {
     const once = oyunDurumu.aktifEkran === 'life', d = oyunDurumu; _y.apply(this, arguments); if (once || window.__duel) return;
     try { const e = E(); zamanDus(); Object.entries(d.ilerleme || {}).forEach(([s, n]) => { if (n > 0 && ELEMENTLER[s]) e.dolap[s] = (e.dolap[s] || 0) + n; });
-      const kaz = Math.min(10, Math.round(d.enerjiKaz || 0)); e.tokluk = cl(e.tokluk - 6, 0, 100); e.enerji = cl(e.enerji - 8 + kaz, 0, 100); if (kaz > 0) setTimeout(() => { try { toastGoster(`Enerji: −8 +${kaz} (Tetris'ten) = ${kaz - 8 >= 0 ? '+' : ''}${kaz - 8}`, kaz >= 8 ? 'emerald' : 'sky'); } catch (x) { hataKaydi(x, 'enerji-toast'); } }, 1100); saatEkle(45); senk(); e.kutu.forEach(k => { if (k) ilerlet(k, Math.max(2, k.gerek * C.bolumKesinti)); }); v3Yaz(); } catch (er) { hataKaydi(er, 'ev-dolap'); }
+      const kaz = Math.min(10, Math.round(d.enerjiKaz || 0)); e.tokluk = cl(e.tokluk - 6, 0, 100); e.enerji = cl(e.enerji - 8 + kaz, 0, 100); if (kaz > 0) setTimeout(() => { try { toastGoster(`Enerji: −8 +${kaz} (madenden) = ${kaz - 8 >= 0 ? '+' : ''}${kaz - 8}`, kaz >= 8 ? 'emerald' : 'sky'); } catch (x) { hataKaydi(x, 'enerji-toast'); } }, 1100); saatEkle(45); senk(); e.kutu.forEach(k => { if (k) ilerlet(k, Math.max(2, k.gerek * C.bolumKesinti)); }); v3Yaz(); } catch (er) { hataKaydi(er, 'ev-dolap'); }
   });
-  /* Enerji Tetris'ten de gelir: temizlenen her satır/sütun +1, kombo ≥3'te +1 daha (bölümde en çok +10; bölüm bedeli −8). Uyku koloniden. */
+  /* Enerji madenden de gelir: temizlenen her satır/sütun +1, kombo ≥3'te +1 daha (bölümde en çok +10; bölüm bedeli −8). Uyku koloniden. */
   satirOnce('enerji-hucre', function (ctx) { const d = oyunDurumu, n = ctx.satirlar.length + ctx.sutunlar.length; if (!n || window.__duel || window.__ogr) return; d.enerjiKaz = Math.min(10, (d.enerjiKaz || 0) + n + ((d.kombo || 0) >= 3 ? 1 : 0)); });
-  const ZD = v => v >= 40 ? 8 : v < 20 ? -8 : 0;   // dinçlik: ≥40 +8 sn, <20 −8 sn (koloni, Tetris'e karşılıklı muhtaç)
+  const ZD = v => v >= 40 ? 8 : v < 20 ? -8 : 0;   // dinçlik: ≥40 +8 sn, <20 −8 sn (koloni, madene karşılıklı muhtaç)
   window.__zindelikSn = () => { const e = E(); return ZD(e.tokluk) + ZD(e.enerji); };
   baslatKanca('ev-zindelik', _ob => function () {
     _ob(); oyunDurumu.enerjiKaz = 0; try { const e = E(); zamanDus(); const b = ZD(e.tokluk) + ZD(e.enerji); if (b !== 0 && !window.__duel) { oyunDurumu.kalanSure = Math.max(30, oyunDurumu.kalanSure + b); oyunDurumu.evBonus = b; } else oyunDurumu.evBonus = 0;
@@ -451,7 +451,7 @@
       erzak: e.tokluk < 50 && (e.erzak | 0) > 0 && gz && !mesgul && { m: Y('Acıktın. Erzaktan pişir.', 'Hungry? Cook from supplies.'), b: Y('Ocağa git', 'Go to the stove'), k: 'mutfak' },
       sakla: sebzeler.length && { m: Y('Sebzeler minibarda.', 'Vegetables are in the minibar.'), b: Y('Minibara git', 'Go to the minibar'), k: 'minibar' },
       uret: uretir && bos && !ekK && { m: Y(`${hazL.join(', ')} için element hazır.`, `Elements ready for ${hazL.join(', ')}.`), b: seraOzel(uretir) ? Y('Tezgâha git', 'Go to the bench') : Y('Dolaba git', 'Go to the locker'), k: seraOzel(uretir) ? 'lab' : 'dolap' },
-      oyna: az && !uretir && !var_.length && !buyuyen && { m: Y(`Eksik: ${TOHUM[az].mal.join(' + ')}. Tetris'te topla.`, `Missing: ${TOHUM[az].mal.join(' + ')}. Collect in Tetris.`), b: Y('Bölüm oyna', 'Play a level'), f: 'evOyna()' }
+      oyna: az && !uretir && !var_.length && !buyuyen && { m: Y(`Eksik: ${TOHUM[az].mal.join(' + ')}. Madende topla.`, `Missing: ${TOHUM[az].mal.join(' + ')}. Collect in the mine.`), b: Y('Bölüm oyna', 'Play a level'), f: 'evOyna()' }
     };
     const SR = { genel: 'tabak hasat pisir cig ek ekS uret erzak gaz oyna', lab: 'ekS ek uret hasat oyna', dolap: 'ek ekS uret', pencere: hazir ? '' : A && A.hs ? 'tabak pisir cig sakla' : bos && ekK ? '' : 'tabak pisir cig ekS uret oyna', minibar: 'tabak pisir gaz katki hasat ek ekS uret erzak oyna', mutfak: m.pis || m.tabak || (pis && gz) ? '' : 'gaz katki cig hasat ek ekS uret oyna', dus: dusKur() ? 'dus' : '', masa: m.pis || m.tabak ? '' : 'pisir cig erzak hasat ek uret oyna' }[yer];
     if (!SR) return null; const s = SR.split(' ').find(q => S1[q] && S1[q].k !== yer); return s ? Object.assign({ id: s, haz: /^ekS?$/.test(s) && /^(genel|dolap|lab)$/.test(yer) ? hazT : [] }, S1[s]) : null;
@@ -509,7 +509,7 @@
   }
   window.evUret = id => {
     const e = E(), T = TOHUM[id]; if (!T || !A || A.lab) return; if (!acik(id)) return toastGoster(`${T.sebze}: Bölüm ${T.bolum}`, 'sky');
-    const ek = eksik(id, e); if (ek.length) { A.lab = { p: 0, ok: false }; try { muzikMotoru.titret(30); } catch (x) { hataKaydi(x, 'ev-tit'); } panel('lab'); return toastGoster(`Tetris'te ${ek.map(([s, n]) => '+' + n + ' ' + s).join(' • ')}`, 'amber'); }
+    const ek = eksik(id, e); if (ek.length) { A.lab = { p: 0, ok: false }; try { muzikMotoru.titret(30); } catch (x) { hataKaydi(x, 'ev-tit'); } panel('lab'); return toastGoster(`Madende ${ek.map(([s, n]) => '+' + n + ' ' + s).join(' • ')}`, 'amber'); }
     T.mal.forEach(s => { e.dolap[s] -= TARIF_ADET; }); saatEkle(20); const nT = window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2; e.tohum[id] = (e.tohum[id] || 0) + nT; e.rec[id] = 1; A.lab = { p: 0, ok: true }; v3Yaz();
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 30, 20]); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(`${T.ad} ×${nT} elde edildi`, 'emerald'); panel('lab');
   };

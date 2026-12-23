@@ -1,6 +1,6 @@
 /* ColoniX — v3: kayıt şeması, hook kayıtları, sıralama, menü
    Klasik betik: tüm js/*.js dosyaları index.html'deki sırayla TEK ortak kapsamda çalışır (modül değil). */
-  /* ===== KOZMOS TETRİS v3 YAMASI ===== */
+  /* ===== v3 YAMASI ===== */
 const TABLO = "H Hidrojen,He Helyum,Li Lityum,Be Berilyum,B Bor,C Karbon,N Azot,O Oksijen,F Flor,Ne Neon,Na Sodyum,Mg Magnezyum,Al Alüminyum,Si Silisyum,P Fosfor,S Kükürt,Cl Klor,Ar Argon,K Potasyum,Ca Kalsiyum,Sc Skandiyum,Ti Titanyum,V Vanadyum,Cr Krom,Mn Mangan,Fe Demir,Co Kobalt,Ni Nikel,Cu Bakır,Zn Çinko,Ga Galyum,Ge Germanyum,As Arsenik,Se Selenyum,Br Brom,Kr Kripton,Rb Rubidyum,Sr Stronsiyum,Y İtriyum,Zr Zirkonyum,Nb Niyobyum,Mo Molibden,Tc Teknesyum,Ru Rutenyum,Rh Rodyum,Pd Paladyum,Ag Gümüş,Cd Kadmiyum,In İndiyum,Sn Kalay,Sb Antimon,Te Tellür,I İyot,Xe Ksenon,Cs Sezyum,Ba Baryum,La Lantan,Ce Seryum,Pr Praseodim,Nd Neodim,Pm Prometyum,Sm Samaryum,Eu Evropiyum,Gd Gadolinyum,Tb Terbiyum,Dy Disprosyum,Ho Holmiyum,Er Erbiyum,Tm Tulyum,Yb İterbiyum,Lu Lütesyum,Hf Hafniyum,Ta Tantal,W Tungsten,Re Renyum,Os Osmiyum,Ir İridyum,Pt Platin,Au Altın,Hg Cıva,Tl Talyum,Pb Kurşun,Bi Bizmut,Po Polonyum,At Astatin,Rn Radon,Fr Fransiyum,Ra Radyum,Ac Aktinyum,Th Toryum,Pa Protaktinyum,U Uranyum,Np Neptünyum,Pu Plütonyum,Am Amerisyum,Cm Küriyum,Bk Berkelyum,Cf Kaliforniyum,Es Aynştaynyum,Fm Fermiyum,Md Mendelevyum,No Nobelyum,Lr Lavrensiyum,Rf Rutherfordyum,Db Dubniyum,Sg Seaborgiyum,Bh Bohriyum,Hs Hassiyum,Mt Meitneriyum,Ds Darmstadtiyum,Rg Röntgenyum,Cn Kopernikyum,Nh Nihonyum,Fl Flerovyum,Mc Moskovyum,Lv Livermoryum,Ts Tennesin,Og Oganesson".split(',').map(s => s.split(' '));
 /* 119–393: kozmik elementler (IUPAC sistematik adlandırma: Uue, Ubn … Tet). Gerçek tablo 118'dir; ilk 118 gerçek, kalanı oyuna özgü koleksiyon hedefidir. */
 { const K = ['nil', 'un', 'bi', 'tri', 'quad', 'pent', 'hex', 'sept', 'oct', 'enn'], Sm = 'nubtqpsohe'.split(''); const Sm2 = ['n', 'u', 'b', 't', 'q', 'p', 'h', 's', 'o', 'e'];
@@ -161,7 +161,7 @@ SicakOrgMuzikMotoru.prototype.donguyuBaslat = function () {
 if (muzikMotoru.donguNo) { muzikMotoru.donguyuDurdur(); muzikMotoru.donguyuBaslat(); }
 
 /* 8) Yeni menü, alt çubuk ve paneller */
-const ced = 'KOZMOS|TETRİS'.split('|'), renk = ['#3b82f6', '#f59e0b', '#22c55e', '#ef4444', '#3b82f6', '#f97316', '#3b82f6', '#f59e0b', '#22c55e', '#ef4444', '#a855f7', '#f97316'];
+const ced = 'COLO|NIX'.split('|'), renk = ['#3b82f6', '#f59e0b', '#22c55e', '#ef4444', '#3b82f6', '#f97316', '#3b82f6', '#f59e0b', '#22c55e', '#ef4444', '#a855f7', '#f97316'];
 function menuKur() {
   document.getElementById('baslikTaslar').innerHTML = ced.map((w, r) => `<div style="display:flex;justify-content:center;gap:3px;margin:3px 0">${[...w].map((h, i) => `<span class="tas" style="background:${renk[r * 6 + i]};transform:rotate(${(i % 2 ? 3 : -3)}deg);width:${r ? 40 : 46}px;height:${r ? 40 : 46}px;font-size:${r ? 24 : 28}px">${h}</span>`).join('')}</div>`).join('');
   kasaEl.insertAdjacentHTML('beforeend', `

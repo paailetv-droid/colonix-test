@@ -260,7 +260,7 @@
     [21.5, 23.7, 'p', ['Bu ev eskiden kalma.', 'This house is left over.']],
     [24, 26.2, 'p', ['Burada yaşayabiliriz.', 'We can live here.']],
     [26.5, 28.5, 'p', ['Yapıları geliştiririz.', 'We will upgrade it.']],
-    [28.8, 31.5, 'p', ["Önce Tetris'te element topla.", 'First, collect elements in Tetris.']]
+    [28.8, 31.5, 'p', ["Önce madende element topla.", 'First, collect elements in the mine.']]
   ];
   const TOPLAM = 33.3;
   window.pinGiris = function (bitince) {
