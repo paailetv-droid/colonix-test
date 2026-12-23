@@ -70,13 +70,13 @@
     const e = E(), tp = tupler(), kaz = tp.filter(s => (d.ilerleme || {})[s] > 0), say = q => (e.dolap[q] || 0) + ((d.ilerleme || {})[q] || 0), yap = e.yap || {}, sor = e.sor = e.sor || {}, zr = Math.max(bolum(), d.bolumNo || 1);
     const ac = Object.entries(TARIF).filter(([, T]) => window.__kademeHepsi || zr >= kilit(T)).map(([k, T]) => ({ k, T, el: T.tohum ? IC().TOHUM[T.tohum].mal : k.split('+'), kes: !(yap[k] || (T.tohum && e.rec[T.tohum])) }));
     const eks = r => r.el.filter(s => say(s) < (r.T.mal || ADET)), tam = ac.filter(r => !eks(r).length), yeni = tam.filter(r => r.kes).sort((a, b) => (sor[a.k] || 0) - (sor[b.k] || 0))[0];
-    const kare = (s, x) => `<i class="skEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'}">${x ? `<b>${x}</b>` : ''}</i>`, satir = (sol, m) => `<div class="sk-satir">${sol}<span>${m}</span></div>`, kazH = kaz.map(s => kare(s, '+' + d.ilerleme[s])).join('');
+    const kare = (s, x) => `<i class="skEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'}">${x ? `<b>${x}</b>` : ''}</i>`, satir = (sol, m) => sol + (m ? `<span>${m}</span>` : ''), kazH = kaz.map(s => kare(s, '+' + d.ilerleme[s])).join('');
     const bas = kaz.length ? t('Dolaba yeni elementler girdi', 'New elements in your locker') : t('Dolabında bir sır var', 'Your locker hides a secret');
-    if (yeni) { sor[yeni.k] = zr; v3Yaz(); return { k: yeni.k, bas, ic: satir(`<div class="skF">${yeni.el.map(s => kare(s)).join('<em>+</em>')}<em>=</em><i class="skEl skSoru">?</i></div>`, t('Birleşince ne çıkacak?', 'What will they make?')) }; }
+    if (yeni) { sor[yeni.k] = zr; v3Yaz(); return { k: yeni.k, bas, ic: satir(`<div class="skF">${yeni.el.map(s => kare(s)).join('<em>+</em>')}<em>=</em><i class="skEl skSoru">?</i></div>`) }; }
     if (!kaz.length) return null;
     const az = ac.filter(r => r.kes && eks(r).length === 1).sort((a, b) => eks(a).length - eks(b).length)[0];
-    if (az) { const s = eks(az)[0]; return { k: '', bas, ic: satir(`<div class="skF">${kazH}</div>`, t(`Yeni bir keşfe tek element kaldı: ${s}`, `One element from a discovery: ${s}`)) }; }
-    const m = [['Bugün ne üreteceksin?', 'What will you make today?'], ['Dolap doluyor. Sırada ne var?', 'The locker is filling. What is next?'], ['Yeni bir karışımın tam zamanı.', 'Time for a new mix.']][zr % 3]; return { k: '', bas, ic: satir(`<div class="skF">${kazH}</div>`, t(m[0], m[1])) };
+    if (az) { const s = eks(az)[0]; return { k: '', bas, ic: satir(`<div class="skF">${kazH}</div>`, t(`Keşfe tek element kaldı: ${s}`, `One element to go: ${s}`)) }; }
+    return { k: '', bas, ic: satir(`<div class="skF">${kazH}</div>`) };
   };
   /* Kart düğmesi: koloni → ev → element dolabı (varsa sorulan karışım seçili) */
   window.bilDolabaGit = k => { try { kolonAc(); setTimeout(() => { try { const K = window.__kolIc, g = K.GZ(K.S().cur), i = g.plots.findIndex(q => q && q.t === 'ev' && q.born); if (i >= 0 && window.evIcAc) { evIcAc(i); setTimeout(() => { try { evDolapAc(k); } catch (x) { hataKaydi(x, 'bil-dolap'); } }, 700); } } catch (x) { hataKaydi(x, 'bil-dolap'); } }, 500); } catch (x) { hataKaydi(x, 'bil-dolap'); } };

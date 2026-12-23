@@ -177,7 +177,6 @@ mzSentez = function (mod) {
     d.yasamGecen = Math.min(d.yasamSure, d.yasamGecen + dt); const t = d.yasamGecen, yz = Math.round(t / d.yasamSure * 100);
     document.getElementById('yasamZamanEtiket').textContent = `${t.toFixed(1)} / 12.0 sn`;
     document.getElementById('yasamYuzdeDeger').textContent = yz; document.getElementById('yasamIlerlemeCubuk').style.width = yz + '%';
-    document.getElementById('yasamAciklamaYazi').textContent = t < 3 ? '1/4 • Cansız, sessiz bir dünya… yaklaşıyoruz' : t < 6 ? '2/4 • İlk kıvılcım: atmosfer ve okyanuslar uyanıyor' : t < 9 ? '3/4 • Kıtalar yeşeriyor, bulutlar oluşuyor' : '4/4 • İlk yaşam izleri: gezegen uyandı!';
     const W = yasamTuval.width, H = yasamTuval.height, x = yasamCtx; fondo(x, W, H, t);
     const z = Math.min(1, t / 4), R = Math.min(W, H) * (.2 + .2 * z * z * (3 - 2 * z)) * (t > 10 ? 1 - .06 * (t - 10) : 1), cx = W * .5 - W * .06 * (1 - z), cy = H * .4;
     gezegenCiz(x, cx, cy, R, t * .012, Math.max(0, Math.min(1, (t - 3) / 4.5)), Math.max(0, Math.min(1, (t - 8) / 2)));

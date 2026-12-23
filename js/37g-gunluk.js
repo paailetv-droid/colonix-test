@@ -2,16 +2,15 @@
    1) Günün Meydan Okuması: herkes için aynı parçalar (düello motoru, tarih tohumu), 90 sn, seri, paylaşılabilir ŞEKİLLİ GÖRSEL (spoiler yok).
    2) Bugünün Sırrı: arazide her gün başka yerde parlayan bir nesne; bulunca küçük ödül + hikâye. 12 "Kapı parçası" ana hikâyeyi
       (119. Kapı) tamamlar; “Sır Defteri”nde birikir.
-   3) Biliyor muydun?: bölüm sonu elementlerinden biri için tek satır bilgi (yeni olan öne çıkar).
-   4) Boss bölümü: her 10. bölüm bitince özel afiş + bonus altın.
-   Durum: v3.gk = { gun, puan, n, seri, son, tum, bilgi:[], boss }, v3.sir = { gun, al, defter:[], kapi }.
-   Test kancaları: __gkTest.{seed, sonuc(puan), ac, sirKonum, sirBul, bilgi(sym)}. */
+   3) Boss bölümü: her 10. bölüm bitince özel afiş + bonus altın.
+   Durum: v3.gk = { gun, puan, n, seri, son, tum, boss }, v3.sir = { gun, al, defter:[], kapi }.
+   Test kancaları: __gkTest.{seed, sonuc(puan), ac, sirKonum, sirBul}. */
 (function () {
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
   const $ = id => document.getElementById(id);
   const gunNo = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
-  const GK = () => { const g = (v3.gk = v3.gk || {}); g.bilgi = g.bilgi || []; if (g.seri == null) g.seri = 0; if (g.tum == null) g.tum = 0; if (g.boss == null) g.boss = 0; return g; };
+  const GK = () => { const g = (v3.gk = v3.gk || {}); if (g.seri == null) g.seri = 0; if (g.tum == null) g.tum = 0; if (g.boss == null) g.boss = 0; return g; };
   const SR = () => { const s = (v3.sir = v3.sir || {}); s.defter = s.defter || []; return s; };
   const hs = s => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   const seed = () => 'G' + gunNo().toString(36).toUpperCase().padStart(5, '0');
@@ -164,67 +163,16 @@
   window.sirDefteri = function () {
     kpSenkron(); const s = SR(), k = kpSay(), g = GK();
     const sat = s.defter.slice().reverse().map(e => `<div style="padding:8px 0;border-bottom:1px solid var(--line);${e.kapi ? 'color:#ddd6fe' : ''}"><b>${e.ad}</b>${e.kim ? ` <span class="sub">• ${e.kim}</span>` : ''}<div class="sub">${e.m}</div></div>`).join('') || `<div class="sub">${t('Henüz bir şey bulmadın. Koloni arazisinde parlayan nesneyi ara.', 'Nothing yet. Look for the glowing object on the colony terrain.')}</div>`;
-    kutu('sirDef', `<div class="card" style="width:100%;max-width:360px;margin:0;max-height:82vh;overflow:auto"><div class="h2" style="margin:0 0 4px;text-align:center">${t('Sır Defteri', 'Secret Journal')}</div><div class="sub" style="text-align:center;margin-bottom:8px">${t('Kapı parçaları', 'Door pieces')}: <b>${k}/12</b> • ${t('Öğrendiğin bilgi', 'Facts learned')}: <b>${g.bilgi.length}</b>${k >= 12 ? ' • ' + t('Kapı Bekçisi', 'Door Keeper') : ''}</div>${sat}<button class="btn" style="width:100%;margin-top:10px" onclick="document.getElementById('sirDef').remove()">${t('Kapat', 'Close')}</button></div>`);
+    kutu('sirDef', `<div class="card" style="width:100%;max-width:360px;margin:0;max-height:82vh;overflow:auto"><div class="h2" style="margin:0 0 4px;text-align:center">${t('Sır Defteri', 'Secret Journal')}</div><div class="sub" style="text-align:center;margin-bottom:8px">${t('Kapı parçaları', 'Door pieces')}: <b>${k}/12</b>${k >= 12 ? ' • ' + t('Kapı Bekçisi', 'Door Keeper') : ''}</div>${sat}<button class="btn" style="width:100%;margin-top:10px" onclick="document.getElementById('sirDef').remove()">${t('Kapat', 'Close')}</button></div>`);
   };
 
-  /* ======================= 3) BİLİYOR MUYDUN? ======================= */
-  const BILGI = {
-    H: ['Evrendeki atomların yaklaşık %90\'ı hidrojendir.', 'About 90% of all atoms in the universe are hydrogen.'],
-    He: ['Helyumu önce Güneş\'te buldular, Dünya\'dan yıllar önce.', 'Helium was found on the Sun years before it was found on Earth.'],
-    Li: ['Lityum o kadar hafiftir ki suyun üstünde yüzer.', 'Lithium is so light it floats on water.'],
-    Be: ['Berilyum, zümrüt ve akuamarinin renginin kaynağıdır.', 'Beryllium is behind the colour of emeralds and aquamarines.'],
-    B: ['Bor, camın ısıya dayanıklı olmasını sağlar.', 'Boron makes glass resistant to heat.'],
-    C: ['Elmas ve kurşun kalem ucu aynı elementten yapılır: karbon.', 'Diamond and pencil lead are both made of carbon.'],
-    N: ['Soluduğun havanın yaklaşık %78\'i azottur.', 'About 78% of the air you breathe is nitrogen.'],
-    O: ['Dünya kabuğunun neredeyse yarısı oksijendir, çoğu kayaların içinde.', 'Almost half of Earth\'s crust is oxygen, mostly inside rocks.'],
-    F: ['Flor, diş macunuyla dişlerini güçlendirir.', 'Fluorine in toothpaste makes teeth stronger.'],
-    Ne: ['Neon tabelaların kırmızı-turuncu ışığı neon gazından gelir.', 'The red-orange glow of neon signs comes from neon gas.'],
-    Na: ['Sodyum suya düşünce şiddetle tepki verir; sofra tuzunun yarısıdır.', 'Sodium reacts wildly with water; it is half of table salt.'],
-    Mg: ['Magnezyum yanınca göz kamaştırıcı beyaz bir ışık verir.', 'Burning magnesium gives a dazzling white light.'],
-    Al: ['Alüminyum bir zamanlar altından daha değerliydi.', 'Aluminium was once more valuable than gold.'],
-    Si: ['Bilgisayar çiplerinin ham maddesi silisyum, kumdan elde edilir.', 'Silicon, the base of computer chips, comes from sand.'],
-    P: ['Fosfor DNA\'nın ve kemiklerinin yapı taşıdır.', 'Phosphorus is a building block of DNA and bones.'],
-    S: ['Kükürt kokusu çürük yumurtayı hatırlatır, ama saf kükürtün kendisi kokmaz.', 'Sulphur smells like rotten eggs only in its compounds; pure sulphur is odourless.'],
-    Cl: ['Havuz suyundaki klor mikropları öldürür.', 'Chlorine in pools kills germs.'],
-    Ar: ['Argon, ampullerin içinde teli korur.', 'Argon protects the filament inside light bulbs.'],
-    K: ['Muz potasyum açısından zengindir; kalbin ritmine yardım eder.', 'Bananas are rich in potassium, which helps your heartbeat.'],
-    Ca: ['Kemiklerin ve dişlerin kalsiyum ister.', 'Your bones and teeth need calcium.'],
-    Ti: ['Titanyum çelik kadar güçlü ama çok daha hafiftir.', 'Titanium is as strong as steel but much lighter.'],
-    Fe: ['Kanındaki demir, oksijeni vücuduna taşır.', 'The iron in your blood carries oxygen around your body.'],
-    Ni: ['Nikel, madeni paralarda ve pillerde kullanılır.', 'Nickel is used in coins and batteries.'],
-    Cu: ['Bakır, elektriği en iyi ileten ucuz metaldir.', 'Copper is the best cheap conductor of electricity.'],
-    Zn: ['Çinko, demiri paslanmaktan korumak için kaplama olarak kullanılır.', 'Zinc is used as a coating to protect iron from rust.'],
-    Br: ['Brom, oda sıcaklığında sıvı olan iki elementten biridir.', 'Bromine is one of only two elements liquid at room temperature.'],
-    Ag: ['Gümüş, bütün metaller içinde ısıyı ve elektriği en iyi iletendir.', 'Silver conducts heat and electricity better than any other metal.'],
-    Sn: ['Kalay, eski teneke kutuların kaplamasıydı.', 'Tin once coated old "tin" cans.'],
-    I: ['İyot, boğazındaki tiroid bezinin hormon yapması için gerekir.', 'Iodine helps your thyroid make hormones.'],
-    W: ['Tungsten tüm metaller içinde en yüksek erime noktasına sahiptir.', 'Tungsten has the highest melting point of all metals.'],
-    Au: ['Bütün altın, çarpışan nötron yıldızlarında doğmuş olabilir.', 'All gold may have been born in colliding neutron stars.'],
-    Hg: ['Cıva oda sıcaklığında sıvı olan tek metaldir.', 'Mercury is the only metal that is liquid at room temperature.'],
-    Pb: ['Kurşun çok yoğundur; X-ray odalarında koruma için kullanılır.', 'Lead is very dense and shields X-ray rooms.'],
-    U: ['Bir parça uranyum, büyük bir şehri günlerce aydınlatabilir.', 'A small amount of uranium can power a big city for days.']
-  };
-  function bilgiSec(d) {
-    const g = GK(), el = Object.entries(d.ilerleme || {}).filter(([s, n]) => n > 0 && ELEMENTLER[s]).map(([s]) => s);
-    if (!el.length) return null; const yeni = el.filter(s => !g.bilgi.includes(s)); return (yeni.length ? yeni : el)[0];
-  }
-  function bilgiMetin(s) {
-    const e = ELEMENTLER[s], z = TUM_EL.indexOf(s) + 1;
-    if (BILGI[s]) return t(BILGI[s][0], BILGI[s][1]);
-    return t(`${e.ad} (${s}), periyodik tablonun ${z}. elementidir.`, `${e.ad} (${s}) is element number ${z} of the periodic table.`);
-  }
-  const bilgiHtml = (s, yeni) => `<div class="kol-gel" id="gkBilgi" data-noemoji="1" style="display:block;border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><b style="color:#5eead4">${t('Biliyor muydun?', 'Did you know?')}</b> <span class="sub">${s} ${yeni ? '• ' + t('yeni bilgi', 'new') : ''}</span><div style="margin-top:2px">${bilgiMetin(s)}</div></div>`;
-
-  /* ======================= 4) BOSS BÖLÜMÜ + bölüm sonu kancası ======================= */
-  yasamKanca('gunluk-bilgi-boss', _y => function () {
+  /* ======================= 3) BOSS BÖLÜMÜ ======================= */
+  yasamKanca('gunluk-boss', _y => function () {
     const once = oyunDurumu.aktifEkran === 'life', d = oyunDurumu;
     _y.apply(this, arguments); if (once || window.__duel) return;
     try {
-      const b = $('kolBanner'); if (!b) return; const g = GK(); let ek = '';
-      const s = bilgiSec(d); if (s) { const yeni = !g.bilgi.includes(s); if (yeni) { g.bilgi.push(s); } ek += bilgiHtml(s, yeni); }
-      if (d.bolumNo % 10 === 0) { g.boss++; altinEkle(50); ek = `<div class="kol-gel" data-noemoji="1" style="border-top:2px solid #f59e0b"><span><b style="color:#f59e0b">${t('BOSS bölümü bitti!', 'BOSS level cleared!')}</b></span><b style="color:var(--sun)">+50 ${t('altın', 'gold')}</b></div>` + ek; }
-      v3Yaz(); b.insertAdjacentHTML('beforeend', ek);
-    } catch (e) { hataKaydi(e, 'gk-bilgi'); }
+      d.bossAltin = 0; if (d.bolumNo % 10 !== 0) return; GK().boss++; d.bossAltin = 50; altinEkle(50); v3Yaz(); // kazanç kartında ayrı satır (js/37r)
+    } catch (e) { hataKaydi(e, 'gk-boss'); }
   });
-  window.__gkTest = { kpVer, kpSay, seed, sonuc: p => { if (!window.__duel) { window.__duel = { gunluk: true, seed: seed() }; } gunSonuc(p); }, ac: () => window.gunlukAc(), sirKonum: gi => sirKonum(gi), sirDurum, sirBul: () => window.sirBul(), bilgi: s => bilgiMetin(s), BILGI, KAPI, BULGU, gunNo };
+  window.__gkTest = { kpVer, kpSay, seed, sonuc: p => { if (!window.__duel) { window.__duel = { gunluk: true, seed: seed() }; } gunSonuc(p); }, ac: () => window.gunlukAc(), sirKonum: gi => sirKonum(gi), sirDurum, sirBul: () => window.sirBul(), KAPI, BULGU, gunNo };
 })();

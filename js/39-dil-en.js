@@ -27,7 +27,7 @@ window.DIL_EN = {
     'KARA DELİK VAKUMU AKTİF': 'BLACK HOLE VACUUM ACTIVE', 'Kara Deliğe Çekildin': 'Pulled into the Black Hole', 'Süre doldu ve kara delik gezegenini yörüngeden çekti.': 'Time ran out and the black hole pulled your planet out of orbit.',
     'Altınla Devam Et (100)': 'Continue with Gold (100)', 'Reklam İzle — İkinci Şans': 'Watch Ad — Second Chance', '↻ Yeniden Başla': '↻ Restart',
     'Sıcak gün ışığı altında okyanuslar parlıyor, kıyı ovaları yeşeriyor...': 'Oceans glitter under warm daylight, coastal plains turn green…',
-    'Ödülü reklamla 2× yap': 'Double the reward with an ad', '↻ Tekrar': '↻ Retry', 'Sonraki Gezegen →': 'Next Planet →',
+    '↻ Tekrar': '↻ Retry', 'Sonraki Gezegen →': 'Next Planet →',
     'Ayarlar': 'Settings', 'Oyun müziği': 'Game music', 'Arka plan müziğini aç veya kapat': 'Turn background music on or off', 'Açık': 'On', 'Kapalı': 'Off',
     'Müzik parçası': 'Music track', 'Kozmos Teması': 'Cosmos Theme', 'Hiperuzay': 'Hyperspace', 'Olay Ufku': 'Event Horizon', 'Derin Uzay': 'Deep Space',
     'Yeni: 112 BPM, akan bas, havadar arp, uzay ritmi': 'New: 112 BPM, flowing bass, airy arp, space groove',
@@ -59,7 +59,7 @@ window.DIL_EN = {
     [/^(\d+) \/ (\d+) • Güneş ve Dünya Yörüngesi$/, '$1 / $2 • Sun and Earth Orbit'],
     [/^GIF (\d)\/(\d) • (.+)$/, (m, a, b, r) => `GIF ${a}/${b} • ` + (window.DIL_EN.tam[r] || r)],
     [/^Olay Ufku Vakumu: (.+)$/, 'Event Horizon Vacuum: $1'], [/^(.+) Canlandı!$/, '$1 Came Alive!'],
-    [/^YAŞAM BAŞLADI • \+(\d+) ALTIN$/, 'LIFE BEGAN • +$1 GOLD'], [/^Canlılık: %$/, 'Vitality: %'],
+    [/^Canlılık: %$/, 'Vitality: %'],
     [/^Güneş'in altın ışıkları.*$/, "The Sun's golden rays, the blue Earth and the target planet's orbit — we're approaching the habitable zone…"],
     [/^(\d+)\/(\d+) → (\d+)\/(\d+) Hedef:$/, '$1/$2 → $3/$4 Target:'], [/^Alaşım \+(\d+) puan$/, 'Alloy +$1 points'], [/^(\d+)\. gün serisi: \+(\d+) altın$/, 'Day-$1 streak: +$2 gold'],
     [/^(\d+) Altın ile Yenile$/, 'Refill for $1 Gold']

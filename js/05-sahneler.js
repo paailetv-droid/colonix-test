@@ -131,17 +131,6 @@
       document.getElementById('yasamYuzdeDeger').textContent = yuzde;
       document.getElementById('yasamIlerlemeCubuk').style.width = `${yuzde}%`;
 
-      const yazi = document.getElementById('yasamAciklamaYazi');
-      if (t < 3.0) {
-        yazi.textContent = '1/4 • Sıcak güneş ışığı altında okyanuslar parlıyor...';
-      } else if (t < 6.0) {
-        yazi.textContent = '2/4 • Kıyılardan uzanan yemyeşil ovalar uyanıyor...';
-      } else if (t < 9.0) {
-        yazi.textContent = '3/4 • Rüzgârda salınan ağaçlar ve süzülen kuşlar...';
-      } else {
-        yazi.textContent = '4/4 • Altın gün ışığı altında çiçeklenen canlı dünya!';
-      }
-
       const w = yasamTuval.width;
       const h = yasamTuval.height;
       yasamCtx.clearRect(0, 0, w, h);

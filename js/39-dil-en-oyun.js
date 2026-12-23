@@ -8,8 +8,8 @@ Object.assign(DIL_EN.tam, {
   '🛡️ Kalkan Devreye Alındı!': '🛡️ Shield Activated!', '🕳️ Kara Delik Alt 3 Satırı Emdi!': '🕳️ Black Hole Swallowed the Bottom 3 Rows!',
   'Kara Delik Hakkı Bitti': 'Out of Black Hole Charges', '+1 Yeni Hak Alındı!': '+1 New Charge Gained!',
   '✨ İkinci Şans! Kaldığın süreden devam ediyorsun': "✨ Second Chance! Continuing from where you left off",
-  '1/4 • Sıcak güneş ışığı altında okyanuslar parlıyor...': '1/4 • Oceans glitter under warm sunlight…', '2/4 • Kıyılardan uzanan yemyeşil ovalar uyanıyor...': '2/4 • Lush green plains stretch inland from the shores…',
-  '3/4 • Rüzgârda salınan ağaçlar ve süzülen kuşlar...': '3/4 • Trees sway in the wind and birds glide by…', '4/4 • Altın gün ışığı altında çiçeklenen canlı dünya!': '4/4 • A living world blooming in golden daylight!',
+  
+  
   '1 / 3 • Güneş ve Sıcak Yörünge': '1 / 3 • The Sun and the Hot Orbit', "Güneş'in altın ışıkları ve gezegen yörüngeleri arasından süzülüyoruz...": "We glide between the Sun's golden rays and the planetary orbits…",
   '2 / 3 • Dünya & Yaşam Kuşağı': '2 / 3 • Earth & the Habitable Zone', 'Mavi Dünya ve yaşam kuşağı boyunca ilerleyerek hedef koordinata kilitleniyoruz...': 'Moving past blue Earth and the habitable zone, we lock onto the target coordinates…',
   'GIF 2/4 • Sera Dengesi & Kırmızı Alarm': 'GIF 2/4 • Greenhouse Balance & Red Alert', 'GIF 3/4 • Yardımcı Meteor Temizliği': 'GIF 3/4 • Helper Meteor Cleanup',
@@ -36,8 +36,8 @@ Object.assign(DIL_EN.tam, {
   '⚡ Güçlendiriciler': '⚡ Power-ups', '🎨 Görünümler': '🎨 Skins', '✓ Kullanımda': '✓ In use', 'ÇIKAR': 'UNEQUIP', '🧪 Keşif': '🧪 Discovery', '📦 Element Keşif Kutusu': '📦 Element Discovery Box',
   'Yetersiz altın! Mağazadan alabilirsin': 'Not enough gold! You can buy more in the shop', "Dünya'dan kalkış… 🚀": 'Leaving Earth… 🚀', 'Gezegenler arasında yolculuk 🪐': 'Traveling between planets 🪐',
   'Her bölüm bir gezegene yaşam getirir 🌱': 'Every level brings life to a planet 🌱', 'Dikkat: Kara delik! Tahtayı doldurma ⚠️': "Careful: black hole! Don't fill the board ⚠️", 'Hazır mısın?': 'Ready?', 'TETRİS': 'TETRIS', 'kilidi açılır': 'unlocks',
-  '1/4 • Cansız, sessiz bir dünya… yaklaşıyoruz': '1/4 • A lifeless, silent world… we approach', '2/4 • İlk kıvılcım: atmosfer ve okyanuslar uyanıyor': '2/4 • First spark: atmosphere and oceans awaken',
-  '3/4 • Kıtalar yeşeriyor, bulutlar oluşuyor': '3/4 • Continents turn green, clouds form', '4/4 • İlk yaşam izleri: gezegen uyandı!': '4/4 • First signs of life: the planet awakens!',
+  
+  
   'Bu bölümde reklam hakkın bitti': "You're out of ads this level", '+30 SANİYE': '+30 SECONDS', '⏱ +30 sn kazandın!': '⏱ You gained +30 s!', 'Yıldız Geçidi': 'Star Gate', '🏆 YENİ REKOR:': '🏆 NEW RECORD:',
   'Reklam şu an gösterilemiyor, ödül verilmedi': 'Ad unavailable right now, no reward given', '🎬 Reklam hakkın bitti': "🎬 You're out of ads", '🎬 Reklam izle → +2 DAKİKA kazan': '🎬 Watch ad → gain +2 MINUTES',
   '🎬 Reklam izle → İkinci şans': '🎬 Watch ad → Second chance', 'Bu oyunda reklam hakkın bitti': "You're out of ads this game", '+2 DAKİKA KAZAN': 'GAIN +2 MINUTES', 'İKİNCİ ŞANS': 'SECOND CHANCE',

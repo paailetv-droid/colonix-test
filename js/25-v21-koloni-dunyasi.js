@@ -729,17 +729,17 @@
     const once = oyunDurumu.aktifEkran === 'life', d = oyunDurumu;
     _y.apply(this, arguments); if (once || window.__duel) return;
     { const h0 = window.__kolHayat(); v3.hd = { t: Date.now() }; if (h0 < 100) setTimeout(() => { try { toastGoster('Koloni nefes aldı: hayat desteği %100', 'emerald'); } catch (er) { hataKaydi(er, 'hayat'); } }, 1500); }
-    const st = S(), alt = Math.round(Math.min(60, ZORLUK.ekonomi.koloniAltin * grupSayi('altin')) * (S().avatar === 2 ? 1.2 : 1)); if (alt) d.altin += alt; const sfk = SEF(); const yk0 = sfk.yakit; sfk.yakit = Math.min(3, sfk.yakit + 1); const yakitEk = sfk.yakit > yk0;
+    const st = S(), alt = Math.round(Math.min(60, ZORLUK.ekonomi.koloniAltin * grupSayi('altin')) * (S().avatar === 2 ? 1.2 : 1)); if (alt) d.altin += alt; const sfk = SEF(); sfk.yakit = Math.min(3, sfk.yakit + 1);
     const gelen = { su: 0, kristal: 0 }, det = {};
     Object.entries(d.ilerleme || {}).forEach(([s, n]) => { if (n > 0 && ELEMENTLER[s]) { gelen[katBul(s)] += n; (det[katBul(s)] = det[katBul(s)] || []).push(`${s} ×${n}`); } });
     const ih0 = ihtiyac(); let ihEk = 0;  // koloninin beklediği malzeme +%50
     v3Yaz();
     const satirlar = '';
     let b = G('kolBanner'); if (!b) { kasaEl.insertAdjacentHTML('beforeend', '<div id="kolBanner" class="card"></div>'); b = G('kolBanner'); }
-    const topEl = Object.values(gelen).reduce((a, c) => a + c, 0), insDk = insaatGucu(topEl);
-    const ek = `${alt ? `<div class="kol-gel"><span>Türbin ve sera</span><b style="color:var(--sun)">+${alt} altın</b></div>` : ''}${yakitEk ? '<div class="kol-gel"><span>Keşif seferi için</span><b style="color:#5eead4">+1 yakıt</b></div>' : ''}${insDk ? `<div class="kol-gel"><span>🔨 İnşaat ekibi çalıştı</span><b style="color:#fbbf24">−${insDk} dk</b></div>` : ''}`;
-    const giris = !!(v3.hk && v3.hk.giris), dg = (y, is) => `<button class="btn-pri" style="width:100%;margin-top:8px;height:46px" onclick="${is}">${y}</button>`, kart = sonucKarti(d, giris);
-    b.innerHTML = `<div class="h2 sk-bas"${kart.yapi ? ` data-yapi="${kart.yapi}"` : ''}>${kart.bas}</div>${kart.ic}${ek}${dg(kart.dg, kart.is)}`;
+    insaatGucu(Object.values(gelen).reduce((a, c) => a + c, 0));
+    d.koloniAltin = alt; // kazanç kartında ve üstteki toplamda gösterilir (js/37r)
+    const giris = !!(v3.hk && v3.hk.giris), kart = sonucKarti(d, giris);
+    b.innerHTML = `<div class="sk-bas"${kart.yapi ? ` data-yapi="${kart.yapi}"` : ''}>${kart.bas}</div><div class="sk-satir"><div class="sk-ic">${kart.ic}</div><button type="button" class="sk-dg" onclick="${kart.is}">${kart.dg}</button></div>`;
     { const cp = G('yasamIlerlemeCubuk'), ku = cp && cp.closest('.sicak-cam'); if (ku) ku.style.visibility = 'hidden'; } // canlılık kutusu kartın altında kalmasın
     b.style.display = 'block';
   });
@@ -752,7 +752,7 @@
       v3.yb = v3.yb || {}; const uc = ucretKur(y, sayi(y)), ek = uc - oyunDurumu.altin, ilk = !v3.yb[y];
       if (ilk || (ek <= 0 && (d.bolumNo || 1) % 3 === 0)) {
         v3.yb[y] = 1; v3Yaz();
-        return { yapi: y, bas: `${t('Yeni yapı', 'New structure')}: ${en ? (DIL_EN.tam[YAPI[y].ad] || YAPI[y].ad) : YAPI[y].ad}`, ic: `<div class="sk-satir"><span>${YAPI_VAAT[y][en ? 1 : 0]}</span><b>${ek > 0 ? t(`${ek} altın eksik`, `${ek} gold short`) : uc + t(' altın', ' gold')}</b></div>`, dg: ek > 0 ? git[0] : t('Yapıyı kur', 'Build it'), is: ek > 0 ? git[1] : `yapiKurGit('${y}')` };
+        return { yapi: y, bas: `${t('Yeni yapı', 'New structure')}: ${en ? (DIL_EN.tam[YAPI[y].ad] || YAPI[y].ad) : YAPI[y].ad}`, ic: `<span>${YAPI_VAAT[y][en ? 1 : 0]}</span><b>${ek > 0 ? t(`${ek} altın eksik`, `${ek} gold short`) : uc + t(' altın', ' gold')}</b>`, dg: ek > 0 ? git[0] : t('Yapıyı kur', 'Build it'), is: ek > 0 ? git[1] : `yapiKurGit('${y}')` };
       }
     }
     const r = window.bilSonuc ? bilSonuc(d) : null;

@@ -47,10 +47,12 @@
     const d = D(), k = s.kalem || {}, iki = d.iki, f = iki ? 2 : 1, L = [];
     L.push([T('Bölüm tamamlama'), k.tamam]); L.push([T('Kalan süre bonusu'), k.sureB]); L.push([T('Sıralama bonusu') + ' ×' + (s.carpan || 1), k.sirab]);
     if (k.devamK) L.push([T('Devam kullandın') + ' ×' + (Math.round(k.devamK * 100) / 100), '−' + k.devamKayip]); if (k.gunB) L.push([T('Günün ilk galibiyeti') + ' (' + T('günde bir') + ')', k.gunB]); L.push([T('Oyun içi: hedef, kombo, taş'), k.oyunIci]);
-    return { L, top: (s.altin || 0) + (k.oyunIci || 0), iki };
+    const kol = d.koloniAltin || 0, boss = d.bossAltin || 0; if (kol) L.push([T('Türbin ve sera'), kol]); if (boss) L.push([T('BOSS bölümü'), boss]);
+    return { L, top: (s.altin || 0) + (k.oyunIci || 0) + kol + boss, iki };
   }
   function ciz() {
     const d = D(), s = d.sira; if (!s || !s.kalem) return; const r = satirlar(s), el = G('kzTop'); if (!el) return;
+    { const sp = G('yasamKazanc'); if (sp) sp.textContent = `+${r.top} ${T('altın')}`; }
     G('kzBas').textContent = `${T('BÖLÜM')} ${d.bolumNo} ${T('TAMAMLANDI')}`;
     G('kzAlt').textContent = T('Kazandığın altın') + (r.iki ? ' • 2×' : '');
     let h = ''; const f = r.iki ? 2 : 1; r.L.forEach(([ad, v], i) => { const val = i < 4 && r.iki ? v : v; h += `<div class="kzSat${v ? '' : ' yok'}"><span>${ad}</span><b>${typeof v === 'string' ? v : '+' + (v || 0)}</b></div>`; });
@@ -65,7 +67,6 @@
     const d = D(); if (d.aktifEkran === 'life') return; const r = _y.apply(this, arguments);
     try {
       kartOlustur(); const k = G('kzKart'); if (!k || !d.sira) return;
-      const sp = document.querySelector('#ekranYasam span.sicak-cam'); if (sp) sp.textContent = `✨ YAŞAM BAŞLADI • +${(d.sira.altin || 0) + (d.sira.kalem ? d.sira.kalem.oyunIci : 0)} ALTIN`;
       G("kzTop").dataset.h = ''; G('kzTop').textContent = '0'; k.classList.remove('kapali'); ciz(); clearInterval(say); say = setInterval(() => { if (k.classList.contains('kapali')) clearInterval(say); else ciz(); }, 250);
     } catch (e) { if (window.hataKaydi) hataKaydi(e); }
     return r;

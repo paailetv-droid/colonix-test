@@ -213,14 +213,12 @@
   altinlaDevam = function () { const d = D(), a = d.altin; _a(); if (d.altin < a) { d.reklamBorc = false; if (d.bitis === 'sure') d.kalanSure = 120; } };
 
   /* ---------- 4) Bölüm sonu: ödülü reklamla ikiye katla ---------- */
-  const yb = document.querySelector('#ekranYasam button[onclick="sonrakiGezegeneIlerle()"]');
-  if (yb) { const row = yb.parentElement; row.style.flexWrap = 'wrap'; row.insertAdjacentHTML('afterbegin', '<button id="btnIki" type="button" onclick="odulIki()" class="lingo-btn lingo-altin" style="flex:1 0 100%;padding:12px;border-radius:18px;font:900 14px \'Figtree\'">🎬 Ödülü reklamla 2× yap</button>'); }
   window.odulIki = function () {
     const d = D(), s = d.sira; if (!s || d.iki) return;
     reklamGoster('ÖDÜLÜ 2× YAP', () => {
       d.iki = true; const a = s.altin || 0; d.altin += a; // reklam yalnız ALTINI ikiye katlar; lig puanı/sıra reklamla satın alınmaz
       s.altin = a * 2; v3Yaz(); stY(); ayarlariYaz(muzikMotoru.ayarlar); hudYenile();
-      const b = $('btnIki'); b.textContent = `✓ 2× alındı: +${a} ✦`; b.disabled = true; b.style.opacity = .6; toastGoster('🎁 Ödül ikiye katlandı!', 'emerald');
+      toastGoster('🎁 Ödül ikiye katlandı!', 'emerald');
     }, 5);
   };
   yasamKanca('reklam-ve-rekor', _y => function () {
@@ -228,7 +226,6 @@
     const sn = Math.round((Date.now() - (d.t0 || Date.now())) / 1000); _y();
     d.iki = false;
     if (!d.sayildi) { d.sayildi = true; ST.oyun++; ST.kazan++; ST.sn += sn; ST.rekBolum = Math.max(ST.rekBolum, d.bolumNo); if (!ST.enHizli || sn < ST.enHizli) ST.enHizli = sn; rekor(d.oyunPuan); stY(); }
-    const b = $('btnIki'); if (b && d.sira) { b.disabled = false; b.style.opacity = 1; b.textContent = `🎬 Ödülü reklamla 2× yap (+${d.sira.altin} ✦)`; }
   });
 
   /* ---------- 5) Kısa ilk oyun eğitimi ---------- */
