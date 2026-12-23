@@ -4,7 +4,7 @@
 (function () {
 
   /* 1) Gerçekçi kullanıcı adlarıyla sıralama */
-  RAKIP.splice(0, RAKIP.length, ['zeynepx_', 9400], ['baris.kaya', 8700], ['luna_07', 7900], ['MertCan34', 7100], ['nebula_k', 6400], ['ayse.nur', 5600], ['kaptan_emre', 4900], ['mila.k', 4200], ['deniz_oz', 3500], ['berkay1905', 2900], ['jake_ruiz', 2300], ['selin.ky', 1700], ['orbit.tolga', 1200], ['yagmur_c', 800]);
+  RAKIP.splice(0, RAKIP.length, ['voidwalker_9', 9400], ['luna.07', 8700], ['kozmik34', 7900], ['NovaRider', 7100], ['nebula_k', 6400], ['pixelfox', 5600], ['uranyum92', 4900], ['gece_kusu', 4200], ['astro.x', 3500], ['kuantum_', 2900], ['orbit1905', 2300], ['meteorcu', 1700], ['StarDrift', 1200], ['atom_karinca', 800]);
   const _sl = siraListe; siraListe = function (b, p) { return _sl(b, p).map(x => x.ben ? Object.assign({}, x, { ad: v3.ad || 'Sen' }) : x); };
 
   /* 2) İlk açılışta kullanıcı adı */

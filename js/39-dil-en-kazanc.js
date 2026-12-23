@@ -7,7 +7,7 @@ Object.assign(DIL_EN.tam, {
   'Bulunduğun gezegen': 'Current planet', 'Bu gezegendeki kaşifler': 'Explorers on this planet', 'kaşif': 'explorers', '◎ Bulunduğum gezegene git': '◎ Go to my planet'
 });
 DIL_EN.kalip.push(
-  [/^👥 ([\d.,]+) kaşif bu gezegende \(simülasyon\)$/, '👥 $1 explorers on this planet (simulation)'], [/^👥 ([\d.,]+) kaşif$/, '👥 $1 explorers'], [/^\(simülasyon\)$/, '(simulation)'],
+  
   [/^Reklam izle • 2× \(\+(\d+)\)$/, 'Watch ad • 2× (+$1)'], [/^BÖLÜM (\d+) TAMAMLANDI$/, 'LEVEL $1 COMPLETE'], [/^Sıralama bonusu ×([\d.]+)$/, 'Rank bonus ×$1'], [/^Kazandığın altın • 2×$/, 'Gold earned • 2×']
 );
 Object.assign(DIL_EN.tam, { 'Yarım kalan oyun': 'Unfinished game', 'Kaldığın yerden devam edebilirsin.': 'You can pick up where you left off.', 'KALDIĞIN YERDEN DEVAM ET': 'RESUME WHERE YOU LEFT OFF', 'YENİ BAŞLA': 'START OVER', 'az önce': 'just now', 'dk önce': 'min ago' });

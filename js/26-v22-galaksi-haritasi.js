@@ -14,8 +14,6 @@
   const gezRenk = p => RENK[p % RENK.length];
   window.haritaGez = p => ({ ad: gezAd(p), renk: gezRenk(p), galaksi: Math.floor(p / PG) });
 
-  /* Gezegendeki kaşif sayısı — sunucu yok; günlük değişen, deterministik SİMÜLASYON (ilerledikçe seyrelir) */
-  window.haritaKasif = function (p) { const g = Math.floor(Date.now() / 864e5), r = rnd(p * 7919 + g * 31 + 11); let n = Math.round(9000 / (1 + p * 0.55) * (0.8 + r() * 0.4)); const benP = Math.floor((oyunDurumu.bolumNo - 1) / KB); if (p === benP) n += 1; return Math.max(p === benP ? 1 : 0, n); };
   const pos = p => { const g = Math.floor(p / PG), i = p % PG; return { x: X[i] + (g % 2 ? -14 : 0), y: (NG - 1 - g) * GH + GH - 70 - i * 102 }; };
   const TOT = NG * GH + 20;
   function spiral(g) {
@@ -43,7 +41,6 @@
       ${b < bas ? `<g><circle cx="${x}" cy="${y}" r="15" fill="#0b0b30" fill-opacity=".78" stroke="#a9b0d6" stroke-width="1.5"/><rect x="${x - 6}" y="${y - 1}" width="12" height="9" rx="2" fill="#e5e7eb"/><path d="M ${x - 3.5} ${y - 1} v-3 a3.5 3.5 0 0 1 7 0 v3" fill="none" stroke="#e5e7eb" stroke-width="2"/></g>` : ''}
       <text x="${x}" y="${y + r + 24}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Figtree,sans-serif">${gezAd(p)}</text>
       <text x="${x}" y="${y + r + 39}" text-anchor="middle" fill="#a9b0d6" font-size="11" font-family="Figtree,sans-serif">Bölüm ${bas}-${son} • ${biten}/${KB}</text>
-      <text x="${x}" y="${y + r + 53}" text-anchor="middle" fill="#7fd6ff" font-size="11" font-weight="700" font-family="Figtree,sans-serif">👥 ${haritaKasif(p).toLocaleString('tr-TR')} kaşif</text>
       ${cur ? `<g><rect x="${x - 30}" y="${y - r - 26}" width="60" height="18" rx="9" fill="#FFC93C"/><text x="${x}" y="${y - r - 13}" text-anchor="middle" fill="#2a1a00" font-size="11" font-weight="800" font-family="Figtree,sans-serif">Buradasın</text></g>` : ''}
     </g>`;
   }
@@ -67,7 +64,7 @@
   window.haritaMerkez = function () { const p = G('panelEkran'); if (p) p.scrollTo({ top: Math.max(0, (window.__haritaCur || 0) - 300) * (p.querySelector('svg').clientWidth / W), behavior: 'smooth' }); };
   window.haritaAc = function (p) {
     const b = oyunDurumu.bolumNo, bas = p * KB + 1, [c1] = gezRenk(p), sh = G('haritaSheet'); if (!sh) return;
-    sh.innerHTML = `<div class="card" style="width:100%;margin:0;border-radius:20px 20px 0 0;padding:16px 16px 22px;border-bottom:0"><div class="rowx" style="justify-content:space-between"><div><div class="h2" style="margin:0">${gezAd(p)}</div><div class="sub">${GAL[Math.floor(p / PG)]} • Gezegen ${p % PG + 1}/${PG}</div><div style="margin-top:6px;font:800 13px 'Figtree',sans-serif;color:#7fd6ff">👥 ${haritaKasif(p).toLocaleString('tr-TR')} kaşif bu gezegende <span style="opacity:.6;font-weight:600">(simülasyon)</span></div></div><span style="width:34px;height:34px;border-radius:50%;background:${c1};box-shadow:0 0 16px ${c1}"></span></div>
+    sh.innerHTML = `<div class="card" style="width:100%;margin:0;border-radius:20px 20px 0 0;padding:16px 16px 22px;border-bottom:0"><div class="rowx" style="justify-content:space-between"><div><div class="h2" style="margin:0">${gezAd(p)}</div><div class="sub">${GAL[Math.floor(p / PG)]} • Gezegen ${p % PG + 1}/${PG}</div></div><span style="width:34px;height:34px;border-radius:50%;background:${c1};box-shadow:0 0 16px ${c1}"></span></div>
       <div class="sub" style="margin:10px 0 8px">Bir bölüme dokun ve oyna</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${Array.from({ length: KB }, (_, i) => { const n = bas + i, tm = n < b, cu = n === b, kl = n > b; return `<button class="${cu ? 'btn-pri' : 'btn-sec'}" style="height:44px;padding:0;font-size:15px;${tm ? 'border-color:#38D26B' : ''}${kl ? ';opacity:.45' : ''}" ${kl ? 'aria-label="Kilitli"' : ''} onclick="mapTik(${n})">${tm ? '✓ ' : ''}${kl ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> ' : ''}${n}</button>`; }).join('')}</div></div>`;
     const pn = G('panelEkran'); if (pn) { sh.style.top = pn.scrollTop + 'px'; sh.style.bottom = 'auto'; sh.style.height = (pn.clientHeight - 84) + 'px'; }
     sh.style.display = 'flex';

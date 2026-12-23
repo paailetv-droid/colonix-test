@@ -198,7 +198,7 @@
               : 'bg-slate-950/75 border-amber-200/15 text-amber-50/90 font-bold'
           }">
             <span class="truncate">
-              <strong style="color:${satir.renk}">${satir.sira}.</strong> ${satir.ben ? satir.ad : satir.ad + ' (bot)'} <span class="text-slate-400">(${satir.yorunge})</span>
+              <strong style="color:${satir.renk}">${satir.sira}.</strong> ${satir.ad} <span class="text-slate-400">(${satir.yorunge})</span>
             </span>
             <span class="font-black text-amber-300 ml-1">${satir.carpan}</span>
           </div>

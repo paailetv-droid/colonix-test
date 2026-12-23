@@ -93,14 +93,14 @@
     const DEPO_ANAHTARI = 'cosmos_block_kayit_v2';
 
     const TURNUVA_LISTE = [
-      { sira: 1, yorunge: 'Merkür',  ad: 'Elif',  carpan: '×3',   renk: '#fbbf24' },
-      { sira: 2, yorunge: 'Venüs',   ad: 'Kaan',  carpan: '×2',   renk: '#38bdf8' },
-      { sira: 3, yorunge: 'Dünya',   ad: 'Derya', carpan: '×2',   renk: '#34d399' },
+      { sira: 1, yorunge: 'Merkür',  ad: 'voidwalker_9',  carpan: '×3',   renk: '#fbbf24' },
+      { sira: 2, yorunge: 'Venüs',   ad: 'luna.07',  carpan: '×2',   renk: '#38bdf8' },
+      { sira: 3, yorunge: 'Dünya',   ad: 'kozmik34', carpan: '×2',   renk: '#34d399' },
       { sira: 4, yorunge: 'Mars',    ad: 'Sen',   carpan: '×1.5', renk: '#fb923c', ben: true },
-      { sira: 5, yorunge: 'Jüpiter', ad: 'Mert',  carpan: '×1.5', renk: '#f472b6' },
-      { sira: 6, yorunge: 'Satürn',  ad: 'Ada',   carpan: '×1.5', renk: '#fde047' },
-      { sira: 7, yorunge: 'Uranüs',  ad: 'Can',   carpan: '×1.5', renk: '#a78bfa' },
-      { sira: 8, yorunge: 'Neptün',  ad: 'Selin', carpan: '×1.5', renk: '#2dd4bf' }
+      { sira: 5, yorunge: 'Jüpiter', ad: 'NovaRider',  carpan: '×1.5', renk: '#f472b6' },
+      { sira: 6, yorunge: 'Satürn',  ad: 'nebula_k',   carpan: '×1.5', renk: '#fde047' },
+      { sira: 7, yorunge: 'Uranüs',  ad: 'pixelfox',   carpan: '×1.5', renk: '#a78bfa' },
+      { sira: 8, yorunge: 'Neptün',  ad: 'uranyum92', carpan: '×1.5', renk: '#2dd4bf' }
     ];
 
     function ayarlariOku() {

@@ -730,7 +730,7 @@
     ciz(); iz.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { secim = +b.dataset.i; ciz(); } });
     G('avTamam').onclick = () => { st.avatar = secim; v3Yaz(); G('avSec').remove(); avKucuk(); if (sonra) sonra(); else if (degis) yenile(); };
   };
-  menuSonra('avatar-secimi', function () { const ei = G('ekranIntro'), introAcik = ei && ei.style.display !== 'none'; if (S().avatar < 0 && v3.ad && !G('adEkran') && !introAcik && G('v11Ana') && oyunDurumu.aktifEkran === 'splash' && !G('avSec')) avatarSec(false); });
+  menuSonra('avatar-secimi', function () { const ei = G('ekranIntro'), introAcik = ei && ei.style.display !== 'none'; if ((v3.zirve || 0) >= 1 && S().avatar < 0 && v3.ad && !G('adEkran') && !introAcik && G('v11Ana') && oyunDurumu.aktifEkran === 'splash' && !G('avSec')) avatarSec(false); });
   /* ---------- Bölümden koloniye akış ---------- */
   baslatKanca('koloni-bonuslari', _oh => function () {
     const r = _oh.apply(this, arguments), d = oyunDurumu; const b = G('kolBanner'); if (b) b.style.display = 'none';

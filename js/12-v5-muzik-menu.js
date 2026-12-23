@@ -58,7 +58,7 @@ navRota('yorunge', function (k) { // Sıralama (simüle) paneli
   ['gezegen', 'yorunge', 'ana', 'element', 'magaza'].forEach(x => { const b = document.getElementById('nav_' + x); if (b) b.style.background = x === k ? '#2563eb' : 'transparent'; });
   let h;
     const ls = siraListe(oyunDurumu.bolumNo, v3.puan), sr = siraNo(oyunDurumu.bolumNo, v3.puan), cp = carpanAl();
-    h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">🚀 Sıralama</h2>` + `<p style="text-align:center;font-size:12px;color:#fde68a">Rakipler yapay zekâ kaşifleridir (simülasyon); gerçek oyunculu sıralama değildir.</p>` +
+    h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">🚀 Sıralama</h2>` + `<p style="text-align:center;font-size:12px;color:#fde68a">Rakipleri oyun yönetir.</p>` +
       kart(`<div style="text-align:center"><div style="font:900 44px 'Unbounded';color:#fcd34d">#${sr}</div><b>SIRA ÇARPANI x${cp}</b><br><small>Lig puanı: bölümü ne kadar hızlı bitirirsen o kadar artar. Sıran çarpanını belirler:<br>Bölüm sonunda kazandığın altın bu çarpanla artar.<br>🥇 1. sıra: x3 • 🥈🥉 2-3. sıra: x2 • diğerleri: x1.5</small></div>`) +
       kart(ls.map((x, i) => `<div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:10px;font-weight:800;${x.ben ? 'background:#f59e0b;color:#1c1003' : ''}"><span>#${i + 1} ${x.ad}</span><span>${x.p}</span></div>`).join('')) +
       `<button class="lingo-btn lingo-yesil w-full py-3 rounded-2xl font-display font-black" onclick="oynaBasla()">OYNA VE YÜKSEL</button>`;

@@ -98,7 +98,7 @@ parcayiSabitle = function () { _sab(); oyunDurumu.tutKilit = false; tutGuncelle(
 window.addEventListener('keydown', e => { if (e.code === 'KeyC' || e.code === 'ShiftLeft') tutma(); });
 
 /* 5) Puan → yörünge sırası + uzay videosu */
-const RAKIP = [['Elif', 9000], ['Kaan', 7400], ['Derya', 6000], ['Mert', 4700], ['Ada', 3500], ['Can', 2400], ['Selin', 1500]];
+const RAKIP = [['voidwalker_9', 9000], ['luna.07', 7400], ['kozmik34', 6000], ['NovaRider', 4700], ['nebula_k', 3500], ['pixelfox', 2400], ['uranyum92', 1500]];
 function siraListe(b, puan) {
   const k = 0.5 + 0.12 * b;
   return [...RAKIP.map(([ad, s]) => ({ ad, p: Math.round(s * k) })), { ad: 'Sen', p: puan, ben: true }].sort((a, c) => c.p - a.p);
@@ -115,7 +115,7 @@ function siraAc() {
   el.innerHTML = `<div class="yildiz"></div><div style="position:relative;z-index:2;width:100%;max-width:360px">
   <div class="font-display" style="font-size:13px;color:#fcd34d;font-weight:800">BÖLÜM ${b} TAMAMLANDI • +${s.kazanc} PUAN</div>
   <div class="font-display" style="font-size:26px;font-weight:900;margin:2px 0 2px">Yörünge Sıralaması</div>
-  <div style="font-size:12px;color:#fde68a;margin-bottom:8px">Rakipler yapay zekâ kaşifleridir (simülasyon); gerçek oyunculu sıralama değildir.</div>
+  <div style="font-size:12px;color:#fde68a;margin-bottom:8px">Rakipleri oyun yönetir.</div>
   <div id="siraYol" style="position:relative;height:${ls.length * 44}px">${lo.map(satir).join('')}<div class="roket" id="siraRoket">${v3.kuf.roket || '🚀'}</div></div>
   <div id="siraSonuc" class="font-display" style="font-size:22px;font-weight:900;margin:10px 0;color:#6ee7b7">#${s.eski} ➜ #${s.yeni} ${s.yeni < s.eski ? '▲' + (s.eski - s.yeni) : '•'}</div><div style="font-weight:800;color:#fcd34d;margin-bottom:6px">🪙 +${s.altin||0} altın • çarpan x${s.carpan||1}</div>
   <button class="lingo-btn lingo-yesil w-full py-3 rounded-2xl font-display font-black" onclick="siraKapat()">SONRAKİ BÖLÜM ▶</button></div>`;
@@ -196,7 +196,7 @@ function navCekirdek(k) {
   let h = '';
   if (k === 'turnuva' || k === 'lig') {
     const ls = siraListe(oyunDurumu.bolumNo, v3.puan), P = v3.puan, ligler = [['Bronz', 0], ['Gümüş', 5000], ['Altın', 20000], ['Elmas', 75000], ['Kozmik', 185000]] /* ≈ ortalama tempoda 4. / 12. / 30. / 60. bölüm */, li = ligler.filter(l => P >= l[1]).length - 1, sn = ligler[li + 1];
-    h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">${k === 'lig' ? '🥇 Ligler' : '🏆 Günlük Turnuva'}</h2>` + `<p style="text-align:center;font-size:12px;color:#fde68a">Rakipler yapay zekâ kaşifleridir (simülasyon); gerçek oyunculu sıralama değildir.</p>` +
+    h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">${k === 'lig' ? '🥇 Ligler' : '🏆 Günlük Turnuva'}</h2>` + `<p style="text-align:center;font-size:12px;color:#fde68a">Rakipleri oyun yönetir.</p>` +
       (k === 'lig' ? kart(`<b style="color:#fcd34d">${ligler[li][0]} Ligi</b> • ${P} puan${sn ? `<div style="height:8px;background:#0006;border-radius:9px;margin-top:6px"><div style="height:8px;width:${Math.min(100, (P - ligler[li][1]) / (sn[1] - ligler[li][1]) * 100)}%;background:#34d399;border-radius:9px"></div></div><small>${sn[0]} için ${sn[1] - P} puan</small>` : ''}`) : '') +
       kart(ls.map((x, i) => `<div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:10px;font-weight:800;${x.ben ? 'background:#f59e0b;color:#1c1003' : ''}"><span>#${i + 1} ${x.ad}</span><span>${x.p}</span></div>`).join('')) +
       `<button class="lingo-btn lingo-yesil w-full py-3 rounded-2xl font-display font-black" onclick="oynaBasla()">HEMEN OYNA</button>`;

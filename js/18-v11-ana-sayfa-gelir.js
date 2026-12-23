@@ -158,7 +158,8 @@
     const el = $id('v11Ana'); if (!el) return;
     let g, h; try { ({ gezegen: g, hedefler: h } = aktifGezegenVeHedefleriAl()); } catch (e) { return; }
     const v = V(), bitenG = v.q.a.filter(q => q.claimed || q.have >= HAV[q.id][1]).length, alindi = v3.seri.t === iso(), n = v3.seri.n || 0, dolu = alindi ? ((n - 1) % 7) + 1 : (n % 7);
-    const starter = !v.sb && Date.now() < v.st + 48 * 36e5, acikOdul = !alindi && !seriKayip();
+    if ((v3.zirve || 0) >= 5 && !v.stB) { v.stB = 1; v.st = Date.now(); } // teklif 5. bölümden sonra çıkar, 48 saat o an başlar
+    const starter = !!v.stB && !v.sb && Date.now() < v.st + 48 * 36e5, acikOdul = !alindi && !seriKayip();
     const dots = [0, 1, 2, 3, 4, 5, 6].map(i => `<i style="flex:1;height:8px;border-radius:4px;background:${i < dolu ? 'var(--sun)' : 'var(--ink)'};${i === 6 ? 'outline:1px solid var(--sun)' : ''}"></i>`).join('');
     const ust = $id('v11Ust'); if (ust) { const sc = $id('v11SeriChip'); if (sc) sc.innerHTML = `<span style="color:var(--neb)">${ik('flame', 18)}</span> <b>${n}</b>${acikOdul ? '<i style="position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--neb)"></i>' : ''}`; }
     el.style.flex = '1'; el.style.justifyContent = 'space-between';
@@ -174,7 +175,7 @@
       </div>
       <div style="width:132px;display:flex;flex-direction:column;gap:10px;flex:none">
         <button class="card" style="margin:0;text-align:left;color:inherit;cursor:pointer;padding:12px" onclick="navGit('gorev')"><div class="sub">Günlük görevler</div><div class="h2" style="margin:4px 0 8px;font-size:18px">${bitenG}/3</div><div class="bar"><i style="width:${bitenG / 3 * 100}%"></i></div></button>
-        <button class="card" style="margin:0;text-align:left;color:inherit;cursor:pointer;padding:12px" onclick="navGit('yorunge')"><div class="sub">Simüle lig</div><div class="h2" style="margin:4px 0 4px;font-size:18px">#<span id="mSira">8</span></div><div class="sub">Çarpan <b id="mCarpan" style="color:var(--sun)">x1.5</b></div></button>
+        <button class="card" style="margin:0;text-align:left;color:inherit;cursor:pointer;padding:12px" onclick="navGit('yorunge')"><div class="sub">Lig</div><div class="h2" style="margin:4px 0 4px;font-size:18px">#<span id="mSira">8</span></div><div class="sub">Çarpan <b id="mCarpan" style="color:var(--sun)">x1.5</b></div></button>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px">

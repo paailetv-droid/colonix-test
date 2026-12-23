@@ -106,5 +106,5 @@ const LIG_BEKL = [0];
 window.ligBeklenen = function (b) { const L = ZORLUK.lig; for (let i = LIG_BEKL.length; i <= b; i++) LIG_BEKL[i] = LIG_BEKL[i - 1] + Math.round(hedefEsigiHesapla(i) * L.esikK + L.refSure * L.sureK); return LIG_BEKL[b]; };
 siraListe = function (b, puan) { // rakip toplamı: menüde b = SIRADAKİ bölüm → b-1'e kadar; bölüm sonunda (__ligBiten) b = biten bölüm → b'ye kadar
   const L = ZORLUK.lig, top = RAKIP[0][1], E = ligBeklenen(window.__ligBiten ? b : Math.max(0, b - 1)); v3.jit = v3.jit || {};
-  return [...RAKIP.map(([ad, s], n) => { const key = b + '_' + n; if (!v3.jit[key]) v3.jit[key] = 0.92 + Math.random() * 0.16; return { ad: ad + ' (bot)', p: Math.round(s / top * L.hizK * E * v3.jit[key]) }; }), { ad: 'Sen', p: puan, ben: true }].sort((a, c) => c.p - a.p);
+  return [...RAKIP.map(([ad, s], n) => { const key = b + '_' + n; if (!v3.jit[key]) v3.jit[key] = 0.92 + Math.random() * 0.16; return { ad, p: Math.round(s / top * L.hizK * E * v3.jit[key]) }; }), { ad: 'Sen', p: puan, ben: true }].sort((a, c) => c.p - a.p);
 };
