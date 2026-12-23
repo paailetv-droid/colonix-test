@@ -13,11 +13,11 @@
     if (!/^[A-Za-z0-9_.ğüşıöçĞÜŞİÖÇ]{3,14}$/.test(v)) { h.textContent = '3-14 karakter: harf, rakam, _ veya .'; return; }
     v3.ad = v; v3Yaz(); document.getElementById('adEkran').remove(); menuYenile(); toastGoster('🧑‍🚀 Hoş geldin, ' + v + '!');
   };
-  /* ad, oyuna girişi geciktirmesin: 1. bölüm bitip ana sayfaya dönünce sorulur (yeni oyuncu ilk dokunuşta bulmacaya girer, js/30) */
+  /* ad, oyuna girişi geciktirmesin: 1. bölüm bitip ana sayfaya dönünce sorulur (js/18 sade ana sayfa) */
   window.adSor = function () { if (v3.ad || document.getElementById('adEkran')) return; kasaEl.insertAdjacentHTML('beforeend', `<div id="adEkran" class="absolute inset-0 z-[80] flex flex-col items-center p-6 text-center" style="z-index:300;overflow-y:auto;background:radial-gradient(circle at 50% 30%,#2a1b6b,#04030d);gap:14px"><div style="margin-top:auto"></div><div style="font-size:64px">🧑‍🚀</div><div class="font-display" style="font-size:26px;font-weight:900;color:#fde68a">Kozmonot adın ne?</div><div style="font-size:13px;color:#bfdbfe">Bu isim düello ve paylaşımlarında görünür</div><input id="adInput" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false" value="kozmonot${100 + Math.floor(Math.random() * 900)}"><div id="adHata" style="color:#fb7185;font-size:12px;min-height:16px"></div><button class="lingo-btn lingo-yesil font-display" style="width:100%;max-width:300px;padding:14px;border-radius:20px;font-weight:900;font-size:20px" onclick="adKaydet()">BAŞLA</button><div style="margin-bottom:auto"></div></div>`);
     const ai = document.getElementById('adInput'); if (ai) ai.addEventListener('keydown', e => { if (e.key === 'Enter') adKaydet(); });
   };
-  menuSonra('ad-sor', () => { const ei = document.getElementById('ekranIntro'); if ((v3.zirve || 0) >= 1 && !v3.ad && oyunDurumu.aktifEkran === 'splash' && !(ei && ei.style.display !== 'none') && !document.getElementById('avSec')) adSor(); });
+  menuSonra('ad-sor', () => setTimeout(() => { const ei = document.getElementById('ekranIntro'); if ((v3.zirve || 0) >= 1 && !v3.ad && oyunDurumu.aktifEkran === 'splash' && !(ei && ei.style.display !== 'none') && !document.getElementById('avSec')) adSor(); }, 80)); // gecikme: evden doğrudan oyuna geçilirken açılmasın
 
   /* 3) Kalan süreden devam: ikinci şans süreyi sıfırlamaz / uzatmaz (süre bittiyse 30 sn) */
   /* 4) Reklam akışı (test reklamı; gerçek reklam SDK'sı uygulama sürümünde bağlanır) */

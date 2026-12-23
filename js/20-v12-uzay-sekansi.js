@@ -165,7 +165,11 @@
 
   /* ---------- Ana çizim ---------- */
   const YAZI = [[0, 'Dünya\'dan kalkış'], [3.6, 'Birinci kademe ayrılıyor'], [6, 'Yörüngeye giriyoruz'], [8.6, 'Alçak Dünya yörüngesi · 210 km'], [11, 'Yıldızlararası yolculuk'], [14.5, 'Emisyon bulutsusu'], [18, 'Sarmal galaksi'], [21, 'Her bölüm bir gezegene yaşam getirir'], [22.6, 'Topladığın elementlerle koloni kurarsın'], [24.3, 'Hazır mısın?']];
-  let yaziNo = -1;
+  /* Tanıtım 4 kısım: kısım sonunda bekler, dokununca sonraki kısma geçer (kısım bitmeden dokunmak da geçirir). */
+  const KISIM = [0, 5.9, 9.3, 17.4, 25.7];
+  let yaziNo = -1, kisim = 0;
+  const kisimCiz = bekle => { const e = document.getElementById('introKisim'); if (!e) return; const an = kisim + (bekle ? 'b' : ''); if (e.dataset.an === an) return; e.dataset.an = an; e.innerHTML = `<div style="display:flex;gap:6px;justify-content:center">${KISIM.slice(1).map((_, i) => `<i style="width:${i === kisim ? 26 : 10}px;height:6px;border-radius:4px;background:${i <= kisim ? '#fcd34d' : 'rgba(255,255,255,.3)'}"></i>`).join('')}</div><div class="introDokun" style="opacity:${bekle ? 1 : .7}">${window.dilCevir ? dilCevir('Devam için dokun') : 'Devam için dokun'}</div>`; };
+  window.introIleri = function () { if (!IN.on) return; if (kisim >= KISIM.length - 2) return introBitir(); kisim++; IN.t = KISIM[kisim]; ST.son = IN.t; kisimCiz(false); };
   introCiz = function (t) {
     hazirla();
     const cv = document.getElementById('introKanvas'), dpr = Math.min(2, window.devicePixelRatio || 1), cw = cv.clientWidth, ch = cv.clientHeight;
@@ -254,9 +258,11 @@
     let no = 0; YAZI.forEach((y, i) => { if (t >= y[0]) no = i; });
     const el = document.getElementById('introYazi'); if (el && no !== yaziNo) { yaziNo = no; el.style.opacity = 0; setTimeout(() => { el.textContent = YAZI[no][1]; el.style.opacity = 1; }, 120); }
   };
-  introDongu = function (ts) { if (!IN.on) return; IN.t += Math.min(.1, (ts - (IN.son || ts)) / 1000); IN.son = ts; if (IN.t > TAM) return introBitir(); introCiz(IN.t); requestAnimationFrame(introDongu); };
+  introDongu = function (ts) { if (!IN.on) return; const son = KISIM[kisim + 1], kal = son - IN.t; IN.t += Math.min(.1, (ts - (IN.son || ts)) / 1000) * Math.max(0, Math.min(1, kal / .7)); IN.son = ts; /* kısım sonuna yaklaşınca yavaşlar, orada bekler */ kisimCiz(kal < .35); introCiz(IN.t); requestAnimationFrame(introDongu); };
   const _ib = introBasla;
-  introBasla = function () { ST.son = -1; ST.asama = false; ST.duman = []; yaziNo = -1; hazirla(); _ib(); };
+  introBasla = function () { ST.son = -1; ST.asama = false; ST.duman = []; yaziNo = -1; kisim = 0; hazirla(); _ib(); kisimCiz(false); };
+  { const ei = document.getElementById('ekranIntro'); ei.insertAdjacentHTML('beforeend', '<style>#introKisim{position:absolute;left:0;right:0;bottom:calc(4% + env(safe-area-inset-bottom));text-align:center;pointer-events:none}.introDokun{margin-top:9px;font:700 14px Figtree,sans-serif;color:#fff;text-shadow:0 1px 6px #000,0 0 3px #000;animation:introDk 1.6s ease-in-out infinite}@keyframes introDk{50%{transform:translateY(-3px)}}</style><div id="introKisim"></div>');
+    ei.addEventListener('click', e => { if (!e.target.closest('button')) introIleri(); }); }
   // Açılış kapağı
   const kap = document.getElementById('introBasla');
   if (kap) { kap.style.background = 'radial-gradient(circle at 50% 38%,#16203a,#02030a 70%)'; kap.innerHTML = `<div class="cxTile" style="transform:scale(1.45);margin-bottom:14px"><small>119</small>CX<em>Coloniks</em></div><div class="cxWord" style="text-align:center;font-size:34px">Coloni<span>X</span></div><button class="btn-pri" style="width:auto;padding:0 38px" onclick="introBasla()">${ik('play', 22)} Uzaya çık</button><div class="sub" style="display:flex;gap:6px;align-items:center">${ik('music')} Sesi açık oynaman önerilir</div>`; }

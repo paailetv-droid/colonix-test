@@ -200,7 +200,7 @@
     let son = -1;
     setInterval(() => { try {
       const kol = G('kolEkran') && G('kolEkran').style.display !== 'none', ev = gor('evIc'), kendi = gor('hudAltin') || gor('mAltin') || (kol && !ev) || ev;
-      const goster = !kendi && !(window.oyunDurumu && oyunDurumu.aktifEkran === 'splash'); c.style.display = goster ? 'flex' : 'none';
+      const goster = !kendi && !gor('ekranIntro') && !gor('sadeOyna'); // tanıtımda ve sade ana sayfada gösterilmez c.style.display = goster ? 'flex' : 'none';
       if (goster && oyunDurumu.altin !== son) { son = oyunDurumu.altin; c.querySelector('b').textContent = oyunDurumu.altin | 0; }
     } catch (e) { } }, 400);
   })();

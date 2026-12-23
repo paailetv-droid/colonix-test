@@ -110,12 +110,22 @@
       devam();
     }
 
-    function sonrakiGezegeneCekirdek() {
-      if (ZORLUK.sonBolum && oyunDurumu.bolumNo >= ZORLUK.sonBolum && !window.__duel) { try { toastGoster('Galaksi tamam! Yeni bölümler yakında.', 'emerald'); } catch (e) { } return oyunuHemenBaslat(); }
-      oyunDurumu.bolumNo += 1;
+    function bolumArtir() {
+      v3.bitti = 0; oyunDurumu.bolumNo += 1;
       oyunDurumu.gezegenIdx = (oyunDurumu.gezegenIdx + 1) % GEZEGENLER.length;
       gezegenSecimYap(oyunDurumu.gezegenIdx);
       ayarlariYaz(muzikMotoru.ayarlar);
+    }
+    /* Bölüm bitti ama "Sonraki" yerine koloniye/ana sayfaya gidildi ya da oyun kapatıldı: sıradaki bölüme geç (v3.bitti, js/37m yazar) */
+    window.bitenBolumuGec = function () {
+      if (!v3.bitti || window.__duel) return;
+      if (v3.bitti !== oyunDurumu.bolumNo || (ZORLUK.sonBolum && oyunDurumu.bolumNo >= ZORLUK.sonBolum)) { v3.bitti = 0; return; }
+      bolumArtir(); v3Yaz();
+    };
+
+    function sonrakiGezegeneCekirdek() {
+      if (ZORLUK.sonBolum && oyunDurumu.bolumNo >= ZORLUK.sonBolum && !window.__duel) { try { toastGoster('Galaksi tamam! Yeni bölümler yakında.', 'emerald'); } catch (e) { } return oyunuHemenBaslat(); }
+      bolumArtir();
       if (window.gezegenGecisMi && gezegenGecisMi(oyunDurumu.bolumNo) && !window.__duel && !window.__gecisAtla) return gezegenGecisSinema(oyunuHemenBaslat);
       oyunuHemenBaslat();
     }

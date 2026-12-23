@@ -20,7 +20,7 @@
     const once = oyunDurumu.aktifEkran === 'life', d = oyunDurumu;
     _y.apply(this, arguments); if (once || window.__duel || (window.__ogr && window.__ogr.on)) return;
     try {
-      const eski = zirve(); v3.zirve = Math.max(eski, d.bolumNo || 1); const yeni = v3.zirve > eski ? Object.entries(ZORLUK.kilit).filter(([, n]) => n > eski && n <= v3.zirve).map(([k]) => k) : [];
+      const eski = zirve(); v3.zirve = Math.max(eski, d.bolumNo || 1); v3.bitti = d.bolumNo || 1; const yeni = v3.zirve > eski ? Object.entries(ZORLUK.kilit).filter(([, n]) => n > eski && n <= v3.zirve).map(([k]) => k) : [];
       v3Yaz(); const b = $('kolBanner'); if (!b) return;
       if (!acik('koloni')) { b.innerHTML = `<div class="h2" style="margin:0 0 4px;font-size:16px">${t('Elementler saklandı', 'Elements stored')}</div><div class="sub">${t(`Koloni: Bölüm ${ZORLUK.kilit.koloni} bitince açılır.`, `Colony opens after Level ${ZORLUK.kilit.koloni}.`)}</div>`; b.style.display = 'block'; }
       const kartta = (b.querySelector('[data-yapi]') || { dataset: {} }).dataset.yapi, gos = yeni.filter(k => k !== 'yapi_' + kartta); // yeni yapı zaten kart başlığında
@@ -57,6 +57,11 @@
     const s = siradaki(); if (s && (kk || acik('koloni'))) oy.insertAdjacentHTML('beforebegin', `<div id="kilitSatir" class="sub" data-noemoji="1" style="text-align:center;margin:-2px 0 6px">${window.svgIk ? svgIk('lock', 13) : ''} ${t('Sıradaki', 'Next')}: ${grup(s[1]).map(ad).join(', ')} • ${t('Bölüm', 'Level')} ${s[1]}</div>`);
   }
   menuSonra('kilit-menu', menu);
+  /* Biten bölüm: ana sayfaya ya da oyuna geçerken sıradaki bölüm gelir; bölüm sonundan girilen koloniden çıkınca ana sayfa açılır */
+  ekranKanca('biten-bolum', _s => function (h) { if (h === 'splash') { try { bitenBolumuGec(); } catch (e) { hataKaydi(e, 'biten-bolum'); } } return _s.apply(this, arguments); });
+  { const _o = oynaBasla; oynaBasla = function () { if (oyunDurumu.aktifEkran !== 'game') bitenBolumuGec(); return _o.apply(this, arguments); }; }
+  { const _k = window.kolonKapat; window.kolonKapat = function () { if (oyunDurumu.aktifEkran === 'life' && !window.__duel) showScreen('splash'); return _k.apply(this, arguments); }; }
+  try { bitenBolumuGec(); } catch (e) { hataKaydi(e, 'biten-bolum'); }
 
   /* ---- koloni listesi: sıradaki açılış ---- */
   window.kilitKart = function () {
