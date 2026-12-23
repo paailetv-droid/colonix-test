@@ -134,11 +134,15 @@
     let ev = -1; try { ev = K.GZ(K.S().cur).plots.findIndex(q => q && q.t === 'ev' && q.born); } catch (e) { }
     const P = ev >= 0 && K.pos ? K.pos()[ev] : null, ox = P ? P.x + 100 : rb.x0 != null ? rb.x0 : av.x - 58, oy = P ? P.y + 12 : rb.y0 != null ? rb.y0 : av.y;
     if (!rb.var) { rb.x0 = ox; rb.y0 = oy; rb.x = ox; rb.y = oy; rb.var = true; }
-    const rr0 = R(), tk = !!rr0.tk && !rr0.sarj; let hx = ox + 16 * Math.sin(ts / 7000), hy = oy, kk = 1.2;
+    const rr0 = R(), tk = !!rr0.tk && !rr0.sarj; let hx = ox - 8 + 10 * Math.sin(ts / 7000), hy = oy, kk = 1.2;
     if (!tk && rb.dur) { hx = rb.dur.x; hy = rb.dur.y; }                                                   // takibi bıraktığı yerde durur
     if (tk) { const yan = rb.x < av.x ? -1 : 1, uz = Math.hypot(av.x - rb.x, av.y - rb.y); if (uz > 70 || Math.abs(av.y - rb.y) > 22) { hx = av.x + yan * 54; hy = av.y; kk = 2.6; } else { hx = rb.x; hy = rb.y; } }
-    const k = 1 - Math.exp(-kk * dt), dx = hx - rb.x;
-    rb.x += dx * k; rb.y += (hy - rb.y) * k; const yakin = Math.abs(av.x - rb.x) < 170; rb.yon = yakin ? (av.x < rb.x ? 1 : -1) : rb.yon;
+    /* yapı, roket ve göletin içinden geçmez: etrafından dolaşır (js/25 __kolYol) */
+    const Yl = window.__kolYol; if (Yl) { const q = Yl.it(hx, hy); hx = q.x; hy = q.y; }
+    const ara = Yl ? Yl.nokta(rb.x, rb.y, hx, hy) : { x: hx, y: hy }, ex = ara.x - rb.x, ey = ara.y - rb.y, ed = Math.hypot(ex, ey), dx = hx - rb.x, uzk = Math.hypot(dx, hy - rb.y);
+    if (ed > .01) { const k = Math.min(1, Math.min(uzk * (1 - Math.exp(-kk * dt)), 210 * dt) / ed); rb.x += ex * k; rb.y += ey * k; }
+    if (Yl) { const q = Yl.it(rb.x, rb.y); rb.x = q.x; rb.y = q.y; }
+    const yakin = Math.abs(av.x - rb.x) < 170; rb.yon = yakin ? (av.x < rb.x ? 1 : -1) : rb.yon;
     pilGuncelle();
     const hareket = Math.abs(dx) > 5 || Math.abs(hy - rb.y) > 5; rb.ph = hareket ? rb.ph + dt * .9 : 0;
     const s = rb.s = sc(rb.y) * 1.3, now = performance.now();

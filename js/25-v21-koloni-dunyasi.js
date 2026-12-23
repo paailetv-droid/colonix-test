@@ -29,8 +29,23 @@
   window.__kolEylem = () => !!eylem;
   const golIt = (px, py, k) => { k = k || 1; const dx = (px - GOL.x) / (GOL.rx * k), dy = (py - GOL.y) / (GOL.ry * 1.1 * k), d = Math.hypot(dx, dy); if (d >= 1) return { x: px, y: py }; const u = d < .001 ? 1 : 1.03 / d; return { x: GOL.x + (d < .001 ? 1 : dx) * (d < .001 ? 1 : u) * GOL.rx * k, y: GOL.y + (d < .001 ? 0 : dy * u) * GOL.ry * 1.1 * k }; }; // göletin içine girilmez
   /* yapılar engel: üstünden geçilmez; yalnız "gir" ile (av.gir) içeri yürünür */
-  const engeller = () => { const L = []; try { const st = S(), g = GZ(view); g.plots.forEach((q, i) => { if (q && q.born && POS[i]) L.push({ x: POS[i].x, y: POS[i].y - 2, rx: q.t === 'ev' ? 50 : 40, ry: 15 }); }); const ep = window.__kolBilgi && __kolBilgi().evPos; if (ep && g.plots.some(q => q && q.t === 'ev' && q.born) && view === st.cur) L.push({ x: ep.x + 138, y: ep.y + 6, rx: 34, ry: 12 }); } catch (e) {} return L; };
-  const yasakIt = (px, py) => { let q = golIt(px, py, 1.04); if (av.gir) return q; for (let n = 0; n < 2; n++) engeller().forEach(o => { const dx = (q.x - o.x) / o.rx, dy = (q.y - o.y) / o.ry, d = Math.hypot(dx, dy); if (d < 1) { const u = d < .001 ? 1 : 1 / d, ny = dy * u; q = { x: o.x + dx * u * o.rx * 1.04, y: o.y + (d < .001 ? 1 : ny) * o.ry * 1.1 + (Math.abs(ny) < .3 ? 8 : 0) }; } }); return q; };
+  const TABAN = { ev: 50, bahce: 15, panel: 50, kule: 34, sera: 52 }; // yapı tabanının yarı genişliği (ön sıra ölçeğinde)
+  const engeller = pay => { const L = []; pay = pay || 0; try { const st = S(), g = GZ(view); g.plots.forEach((q, i) => { if (!q || !q.born || !POS[i]) return; const k = sc(POS[i].y) / sc(274); L.push({ x: POS[i].x, y: POS[i].y - 2, rx: (TABAN[q.t] || 40) * k + pay, ry: 14 * k }); if (q.t === 'sera') L.push({ x: POS[i].x, y: POS[i].y - 38 * k, rx: 54 * k + pay, ry: 38 * k }); /* cam saydam: arkasından geçen içinde gibi görünür, hep önden dolaşılır */ }); const rk = view === st.cur && window.rkKonum && rkKonum(); if (rk) L.push({ x: rk.x, y: rk.y + 2, rx: 36 + pay, ry: 10 }); } catch (e) {} return L; }; // pay: yürüyenin gövde yarı genişliği
+  /* gir: kapısına yürünen yapı (yalnız o yapı engel sayılmaz) */
+  const girdigi = o => av.gir && Math.hypot((av.tx - o.x) / o.rx, (av.ty - o.y) / o.ry) < 1.5;
+  const yasakIt = (px, py, pin) => { let q = golIt(px, py, 1.04); const L = engeller(pin ? 15 : 7).filter(o => pin || !girdigi(o)); for (let n = 0; n < 2; n++) L.forEach(o => { const dx = (q.x - o.x) / o.rx, dy = (q.y - o.y) / o.ry, d = Math.hypot(dx, dy); if (d < 1) { const u = d < .001 ? 0 : 1.03 / d; q = { x: o.x + dx * u * o.rx, y: d < .001 ? o.y + o.ry * 1.03 : o.y + dy * u * o.ry + (Math.abs(dy / d) < .3 ? 1.5 : 0) }; } }); return q; };
+  /* Yol: hedefe giden doğru bir yapıyı/göleti kesiyorsa, etrafından dolaşan ara noktayı verir (kahraman ve Pin ortak) */
+  const yolNokta = (px, py, tx, ty, pin) => {
+    const L = engeller(pin ? 15 : 7).filter(o => pin || !girdigi(o)); L.push({ x: GOL.x, y: GOL.y, rx: GOL.rx * 1.04, ry: GOL.ry * 1.144 }); let en = null;
+    L.forEach(o => {
+      const ax = (px - o.x) / o.rx, ay = (py - o.y) / o.ry, bx = (tx - o.x) / o.rx, by = (ty - o.y) / o.ry, vx = bx - ax, vy = by - ay, vv = vx * vx + vy * vy; if (vv < 1e-6) return;
+      const u = -(ax * vx + ay * vy) / vv; if (u <= 0 || u >= 1) return; const cx = ax + vx * u, cy = ay + vy * u; if (Math.hypot(cx, cy) >= 1 || (en && en.u <= u)) return;
+      const n = Math.sqrt(vv), sx = -vy / n, sy = vx / n, R = 1.22; let yon = cx * sx + cy * sy >= 0 ? 1 : -1; const yy = k => o.y + sy * k * R * o.ry; // yakın taraftan dolaş; orası arazi dışıysa öbür taraf
+      if (yy(yon) < YT || yy(yon) > YB) yon = -yon; en = { u, x: cl(o.x + sx * yon * R * o.rx, 24, WW - 24), y: cl(yy(yon), YT, YB) };
+    });
+    return en || { x: tx, y: ty };
+  };
+  window.__kolYol = { it: (px, py) => yasakIt(px, py, true), nokta: (px, py, tx, ty) => yolNokta(px, py, tx, ty, true), engeller: () => engeller(), golde: (px, py) => Math.hypot((px - GOL.x) / GOL.rx, (py - GOL.y) / (GOL.ry * 1.1)) < 1 };
   const TEL = { x: 372, y: 256 }, GOL = { x: 1400, y: 290, rx: 210, ry: 80 }; let telYakin = false, golYakin = false, golSecili = 0;
   const KESIF = [{ x: 90, y: 262 }, { x: 520, y: 246 }, { x: 850, y: 252 }, { x: 1110, y: 300 }, { x: 1262, y: 207 }];
   const KOD = ['Kızıl Vadi', 'Pembe Ova', 'Turkuaz Kıyı', 'Mor Çöl', 'Altın Kum', 'Buz Havzası'];
@@ -440,7 +455,7 @@
       const dx = av.tx - av.x, dy = av.ty - av.y, dist = Math.hypot(dx, dy);
       if (av.ins > 0) { av.ins -= dt; av.yur = 0; if (av.ins <= 0 && av.hedefPlot >= 0) { const p = gez.plots[av.hedefPlot]; if (p && !p.born && !p.bitis) { insaatBaslat(p, av.hedefPlot); patla(POS[av.hedefPlot].x, POS[av.hedefPlot].y); try { KM.stinger(1); } catch (e) { hataKaydi(e); } } av.hedefPlot = -1; } }
       else if (cubuk && !avGizli) { const v = 26 + 134 * cubuk.m; av.x = cl(av.x + cubuk.nx * v * dt, 24, WW - 24); av.y = cl(av.y + cubuk.ny * v * dt, YT, YB); if (Math.abs(cubuk.nx) > .12) av.dir = cubuk.nx > 0 ? 1 : -1; av.yur += dt * (.55 + 1.05 * cubuk.m); }   // parmakla sürüş: 360°, hız parmağın uzaklığına göre
-      else if (dist > 2.5) { const h = Math.min(150, 64 + dist * .22), v = h * dt, k = Math.min(1, v / dist); av.x += dx * k; av.y += dy * k; if (Math.abs(dx) > 1) av.dir = dx > 0 ? 1 : -1; av.yur += dt * Math.min(1.6, h / 62); }
+      else if (dist > 2.5) { const h = Math.min(150, 64 + dist * .22), v = h * dt, ara = yolNokta(av.x, av.y, av.tx, av.ty), ex = ara.x - av.x, ey = ara.y - av.y, k = Math.min(1, v / (Math.hypot(ex, ey) || 1)); av.x += ex * k; av.y += ey * k; if (Math.abs(ex) > 1) av.dir = ex > 0 ? 1 : -1; av.yur += dt * Math.min(1.6, h / 62); }
       else { av.yur = 0; if (av.hedefPlot >= 0 && av.ins <= 0 && gez.plots[av.hedefPlot] && !gez.plots[av.hedefPlot].born && !gez.plots[av.hedefPlot].bitis) av.ins = 1.1; }
       { const q = yasakIt(av.x, av.y); av.x = q.x; av.y = q.y; if (cubuk) { av.tx = av.x; av.ty = av.y; } }
       gez.kesif.forEach((k, i) => { if (!k && Math.hypot(av.x - KESIF[i].x, (av.y - KESIF[i].y) * 1.6) < 22) kesfet(i); });
