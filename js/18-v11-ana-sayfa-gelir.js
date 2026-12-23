@@ -162,13 +162,15 @@
     const starter = !!v.stB && !v.sb && Date.now() < v.st + 48 * 36e5, acikOdul = !alindi && !seriKayip();
     const dots = [0, 1, 2, 3, 4, 5, 6].map(i => `<i style="flex:1;height:8px;border-radius:4px;background:${i < dolu ? 'var(--sun)' : 'var(--ink)'};${i === 6 ? 'outline:1px solid var(--sun)' : ''}"></i>`).join('');
     const ust = $id('v11Ust'); if (ust) { const sc = $id('v11SeriChip'); if (sc) sc.innerHTML = `<span style="color:var(--neb)">${ik('flame', 18)}</span> <b>${n}</b>${acikOdul ? '<i style="position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--neb)"></i>' : ''}`; }
+    const ilkOyun = (v3.zirve || 0) < 1; // hiç bölüm bitirmemiş oyuncu: tek ve sade "Oyuna Başla"; alttaki Oyna/Düello satırı 1. bölümden sonra
+    if (!$id('ilkStil')) { const st = document.createElement('style'); st.id = 'ilkStil'; st.textContent = '@keyframes ilkNefes{50%{box-shadow:0 0 34px rgba(255,205,90,.95),0 4px 0 #9a6a18}}.ilkBasla:active{filter:brightness(.88)}'; document.head.appendChild(st); }
     el.style.flex = '1'; el.style.justifyContent = 'space-between';
     el.innerHTML = `
     <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:2px"><div class="cxTile"><small>119</small>CX<em>Coloniks</em></div><div class="cxWord">Coloni<span>X</span></div><div class="sub">Elementlerle gezegen kur</div></div>
     <div style="display:flex;gap:10px;align-items:center">
       <div style="flex:1;min-width:0;text-align:center">
         <svg width="150" height="150" viewBox="0 0 84 84" style="display:block;margin:0 auto;filter:drop-shadow(0 0 18px ${g.anaRenk}66)"><defs><radialGradient id="pg11" cx=".35" cy=".3"><stop offset="0" stop-color="${g.ikincilRenk}"/><stop offset="1" stop-color="${g.anaRenk}"/></radialGradient></defs><circle cx="42" cy="42" r="26" fill="url(#pg11)"/><ellipse cx="42" cy="42" rx="39" ry="9" fill="none" stroke="#EFE9DA" stroke-opacity=".55" stroke-width="1.6" transform="rotate(-18 42 42)"/></svg>
-        <button id="v11BolumRozet" onclick="oynaBasla()" style="border:0;cursor:pointer;margin:6px auto 0;display:inline-flex;flex-direction:column;align-items:center;padding:6px 18px 7px;border-radius:16px;background:linear-gradient(180deg,#ffd778,#f2b84b);color:#3a2204;box-shadow:0 0 18px rgba(242,184,75,.45),0 2px 0 #9a6a18"><small style="font:800 10px Figtree;letter-spacing:.16em;opacity:.8">SIRADAKİ</small><b style="font:800 26px Unbounded,Figtree,sans-serif;line-height:1.05">BÖLÜM ${oyunDurumu.bolumNo}</b></button>
+        ${ilkOyun ? `<button id="v11BolumRozet" class="ilkBasla" onclick="oynaBasla()" style="border:0;cursor:pointer;margin:10px auto 4px;display:block;width:100%;padding:17px 6px;border-radius:18px;background:linear-gradient(180deg,#ffd778,#f2b84b);color:#3a2204;font:800 21px Unbounded,Figtree,sans-serif;white-space:nowrap;box-shadow:0 0 22px rgba(242,184,75,.6),0 4px 0 #9a6a18;animation:ilkNefes 1.8s ease-in-out infinite">Oyuna Başla</button>` : `<button id="v11BolumRozet" onclick="oynaBasla()" style="border:0;cursor:pointer;margin:6px auto 0;display:inline-flex;flex-direction:column;align-items:center;padding:6px 18px 7px;border-radius:16px;background:linear-gradient(180deg,#ffd778,#f2b84b);color:#3a2204;box-shadow:0 0 18px rgba(242,184,75,.45),0 2px 0 #9a6a18"><small style="font:800 10px Figtree;letter-spacing:.16em;opacity:.8">SIRADAKİ</small><b style="font:800 26px Unbounded,Figtree,sans-serif;line-height:1.05">BÖLÜM ${oyunDurumu.bolumNo}</b></button>`}
         <div class="sub" style="margin-top:4px">${window.zorlukAd ? zorlukAd(oyunDurumu.bolumNo) : ''}</div>
         <div class="h2" style="margin:2px 0 8px;font-size:17px">${g.ad}</div>
         <div class="rowx" style="gap:6px;justify-content:center"><span class="sub">Hedef</span>${Object.keys(h).map(e => tileHtml(e, 30)).join('')}</div>
@@ -180,7 +182,7 @@
     </div>
     <div style="display:flex;flex-direction:column;gap:10px">
       ${starter ? `<button style="align-self:center;border:1px solid var(--sun);background:var(--panel);color:var(--sun);border-radius:999px;height:36px;padding:0 14px;display:flex;align-items:center;gap:8px;font:700 13px Figtree;cursor:pointer" onclick="v11Odeme('starter')">${ik('gift', 16)} Başlangıç paketi ${URUN.starter[1]} <span class="tabular-nums" id="v11Sure" style="color:var(--mute)">48:00:00</span></button>` : ''}
-      <div style="display:flex;gap:10px"><button class="btn-pri" style="flex:2;height:64px;font-size:22px" onclick="oynaBasla()">${ik('play', 24)} <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.05">Oyna<small style="font:700 12px Figtree;opacity:.8">Bölüm ${oyunDurumu.bolumNo}</small></span></button><button class="btn-sec" style="flex:1;height:64px;font-size:17px;border:2px solid var(--sun);color:var(--sun);display:flex;align-items:center;justify-content:center;gap:6px" onclick="duelAc()">${ik('bolt', 20)} Düello</button></div>
+      <div style="display:${ilkOyun ? 'none' : 'flex'};gap:10px"><button class="btn-pri" style="flex:2;height:64px;font-size:22px" onclick="oynaBasla()">${ik('play', 24)} <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.05">Oyna<small style="font:700 12px Figtree;opacity:.8">Bölüm ${oyunDurumu.bolumNo}</small></span></button><button class="btn-sec" style="flex:1;height:64px;font-size:17px;border:2px solid var(--sun);color:var(--sun);display:flex;align-items:center;justify-content:center;gap:6px" onclick="duelAc()">${ik('bolt', 20)} Düello</button></div>
       <div style="display:flex;justify-content:center;gap:2px"><button class="chip" style="height:40px;background:transparent;border-color:transparent;color:var(--mute)" onclick="istatAc()">${ik('chart', 16)} İstatistikler</button><button class="chip" style="height:40px;background:transparent;border-color:transparent;color:var(--mute)" onclick="showScreen('rules')">${ik('info', 16)} Kurallar</button></div>
     </div>
     <div id="v11SeriKat" style="display:none;position:absolute;inset:0;z-index:60;background:rgba(13,18,32,.82);align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)v11SeriKapat()">
@@ -193,14 +195,7 @@
     </div>`;
     const s = $id('mSira'), c = $id('mCarpan'); if (s) s.textContent = siraNo(oyunDurumu.bolumNo, v3.puan); if (c) c.textContent = 'x' + carpanAl();
   }
-  menuSonra('v11-ana-sayfa', function () { v11Menu(); navRozet(); sadeAna(); });
-  /* Sade ana sayfa: 1. bölüm bitene kadar yalnız fon + Oyna; koloniden dönünce tam görünüm gelir. */
-  function sadeAna() {
-    const sade = !window.__kademeHepsi && (v3.zirve || 0) < 1, s = $id('ekranSplash'); if (!s) return; kasaEl.classList.toggle('sadeAna', sade);
-    let b = $id('sadeOyna'); if (!sade) { if (b) b.remove(); return; }
-    if (!$id('sadeStil')) { const st = document.createElement('style'); st.id = 'sadeStil'; st.textContent = '.sadeAna #altNav,.sadeAna #ekranSplash>*:not(#sadeOyna){display:none!important}#sadeOyna{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(78%,300px)}#sadeOyna .btn-pri{width:100%;height:74px;font-size:28px;display:flex;align-items:center;justify-content:center;gap:10px}'; document.head.appendChild(st); }
-    if (!b) s.insertAdjacentHTML('beforeend', `<div id="sadeOyna"><button class="btn-pri" onclick="oynaBasla()">${ik('play', 28)} Oyna</button></div>`);
-  }
+  menuSonra('v11-ana-sayfa', function () { v11Menu(); navRozet(); });
 
   /* ---------- Görevler paneli ---------- */
   function gorevHtml() {

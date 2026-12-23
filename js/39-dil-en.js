@@ -36,7 +36,7 @@ window.DIL_EN = {
     'Her elemente renkten bağımsız desen ekler': 'Adds a color-independent pattern to each element', 'Büyük Yazı': 'Large Text', 'Menü ve bilgi yazılarını büyütür': 'Enlarges menu and info text',
     'Ses Seviyesi': 'Volume', 'Zorluk ayarları (geliştirici)': 'Difficulty settings (developer)',
     'Galaksi': 'Galaxy', 'Görevler': 'Missions', 'Ana sayfa': 'Home', 'Elementler': 'Elements', 'Mağaza': 'Shop', 'Atla': 'Skip',
-    'Uzaya çık': 'Blast off', 'Devam için dokun': 'Tap to continue', 'Sesi açık oynaman önerilir': 'Playing with sound on is recommended', 'Kozmonot adın ne?': "What's your astronaut name?",
+    'Uzaya çık': 'Blast off', 'Oyuna Başla': 'Start game', 'Devam için dokun': 'Tap to continue', 'Sesi açık oynaman önerilir': 'Playing with sound on is recommended', 'Kozmonot adın ne?': "What's your astronaut name?",
     'Bu isim düello ve paylaşımlarında görünür': 'This name appears in duels and shares', 'BAŞLA': 'START', 'Duraklatıldı': 'Paused', 'DEVAM': 'RESUME',
     'Seri': 'Streak', 'Ana menü': 'Main menu', 'Müzik aç kapat': 'Toggle music', 'Başlangıç paketi': 'Starter pack',
     'Sera Alarmı:': 'Greenhouse Alert:', 'Yardımcı Meteor & Fırlatma:': 'Helper Meteor & Launch:', 'İlk 5 bölüm': 'The first 5 levels',
