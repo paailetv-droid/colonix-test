@@ -60,25 +60,64 @@
   const DSN = 99999; // süre sınırı yok: kronometre ileri sayar, tahta dolana kadar rekor denemesi
   hedefKanca('duello-hedefleri', _akt => function () {
     const r = _akt.apply(this, arguments), D = window.__duel; if (!D) return r;
-    r.hedefler = { [D.a]: 999, [D.b]: 999 };
-    r.gezegen = Object.assign({}, r.gezegen, { sure: DSN, hedefCifti: [D.a, D.b], havuz: D.havuz, ad: 'Düello' });
+    r.hedefler = {}; D.hedef.forEach(e => { r.hedefler[e] = 999999; });
+    r.gezegen = Object.assign({}, r.gezegen, { sure: DSN, hedefCifti: D.hedef.slice(), havuz: D.havuz, ad: 'Düello' });
     return r;
   });
+  /* zorluk aşaması (ZORLUK.duello.asama): yeni parça üretilirken, geçen süreye göre hedef ve yabancı sayısı artar */
+  function duelAsama(D) {
+    const A = ZORLUK.duello.asama, dk = (D.gecen || 0) / 60; let i = 0; while (i + 1 < A.length && dk >= A[i + 1][0]) i++;
+    if (i === D.asama) return; const [, h, y, pay] = A[i], eski = D.hedef ? D.hedef.length : h; D.asama = i;
+    D.hedef = D.hedefSira.slice(0, h); D.yabanci = D.yabSira.slice(0, y);
+    const yab = Math.max(y, Math.round(60 * pay / 100)), hed = 60 - yab; D.havuz = [];
+    for (let k = 0; k < hed; k++) D.havuz.push(D.hedef[k % h]); for (let k = 0; k < yab; k++) D.havuz.push(D.yabanci[k % y]);
+    if (h > eski) { try { toastGoster(`Yeni hedef: ${D.hedef[h - 1]}`, 'emerald'); muzikMotoru.efektCal('saf'); muzikMotoru.titret([30, 20, 30]); } catch (e) { hataKaydi(e, 'duel-asama'); } }
+  }
   const _po = parcaOlustur;
   parcaOlustur = function () {
     const D = window.__duel; if (!D) return _po.apply(this, arguments);
+    duelAsama(D);
     if (!D.bag.length) { const k = Object.keys(SEKILLER); for (let i = k.length - 1; i > 0; i--) { const j = Math.floor(D.rng() * (i + 1)); [k[i], k[j]] = [k[j], k[i]]; } D.bag = k; }
     const tip = D.bag.pop(), matris = SEKILLER[tip].map(r => [...r]);
     return { sekilTipi: tip, matris, element: D.havuz[Math.floor(D.rng() * D.havuz.length)], x: Math.floor((SUTUN - matris[0].length) / 2), y: 0 };
   };
   kayipOnce('duello', function () { // düello bitişi: normal kayıp ekranı yerine düello sonucu; hattı keser
     const D = window.__duel; if (!D || D.bitti) return;
-    D.bitti = true; const d = oyunDurumu; d.aktifEkran = 'duelend'; duelSonuc((d.oyunPuan || 0)); return false;
+    oyunDurumu.aktifEkran = 'duelend'; duelDevamAc(); return false;
   }, 20);
+  /* tahta doldu: 4 kez reklamla, sonra her seferinde 200 altınla kaldığı yerden devam */
+  function duelDevamAc() {
+    const D = window.__duel, d = oyunDurumu, Z = ZORLUK.duello, kalan = Z.reklamDevam - (D.reklam || 0);
+    try { muzikMotoru.efektCal('karadelik'); muzikMotoru.titret([90, 40, 120]); } catch (e) { hataKaydi(e); }
+    const g = Math.floor(D.gecen || 0), sure = Math.floor(g / 60) + ':' + String(g % 60).padStart(2, '0');
+    const dg = kalan > 0 ? `<button id="duelReklam" class="btn-pri" style="width:100%;font-size:18px!important" onclick="duelReklamDevam()">Reklam izle, devam et</button><div class="sub" style="margin:6px 0 12px">${kalan} hakkın var</div>`
+      : `<button id="duelAltin" class="btn-pri" style="width:100%;font-size:18px!important" onclick="duelAltinDevam()">${Z.devamAltin} altınla devam et</button><div class="sub" style="margin:6px 0 12px">Altının: ${d.altin}</div>`;
+    kutu('duelDevam', `<div class="card" style="width:100%;max-width:340px;margin:0;text-align:center"><div class="h2" style="margin:0 0 4px">Tahta doldu</div><div class="sub">Süre ${sure}</div><div style="font:700 34px Unbounded,sans-serif;color:var(--sun);margin:6px 0 14px">${d.oyunPuan || 0}</div>${dg}<button class="btn-sec" style="width:100%" onclick="duelBitir()">Bitir</button></div>`);
+    $i('duelDevam').onclick = null; // boşluğa dokununca kapanmasın
+  }
+  function duelSurdur() {
+    const d = oyunDurumu, k = $i('duelDevam'); if (k) k.remove();
+    const sil = Math.floor(SATIR / 2); d.izgara.splice(0, sil); for (let i = 0; i < sil; i++) d.izgara.unshift(Array(SUTUN).fill(null));
+    d.sera = 0; d.farkliPatlamaSayisi = 0; d.kirmiziAlarm = false; d.dusmeBirikimi = 0; kasaEl.classList.remove('kirmizi-alarm-ekran');
+    showScreen('game'); hudYenile(); toastGoster('Devam!', 'emerald');
+  }
+  window.duelReklamDevam = function () {
+    const D = window.__duel; if (!D || !$i('duelDevam') || (D.reklam || 0) >= ZORLUK.duello.reklamDevam) return;
+    reklamGoster('DEVAM ET', () => { if (window.__duel !== D || !$i('duelDevam')) return; D.reklam = (D.reklam || 0) + 1; duelSurdur(); }, 5);
+  };
+  window.duelAltinDevam = function () {
+    const D = window.__duel, d = oyunDurumu, b = ZORLUK.duello.devamAltin; if (!D || !$i('duelDevam')) return;
+    if (d.altin < b) return toastGoster(`${b - d.altin} altın eksik`, 'rose');
+    d.altin -= b; ayarlariYaz(muzikMotoru.ayarlar); duelSurdur();
+  };
+  window.duelBitir = function () {
+    const D = window.__duel, k = $i('duelDevam'); if (k) k.remove(); if (!D || D.bitti) return;
+    D.bitti = true; duelSonuc(oyunDurumu.oyunPuan || 0);
+  };
   function duelKur(seed, rakip) {
     const rng = m32(hash(seed)), k = GERCEK_EL.slice(), pick = () => k.splice(Math.floor(rng() * k.length), 1)[0];
-    const a = pick(), b = pick(), f = pick();
-    window.__duel = { seed, rakip, a, b, rng, bag: [], bitti: false, havuz: [a, b, a, b, a, b, f] };
+    const hedefSira = [pick(), pick(), pick(), pick()], yabSira = Array.from({ length: 6 }, pick); // kimlikler tohumdan: aynı kodda herkese aynı
+    window.__duel = { seed, rakip, hedefSira, yabSira, rng, bag: [], bitti: false, gecen: 0, reklam: 0, asama: -1 }; duelAsama(window.__duel);
   }
   const kod = (seed, puan) => `KT-${seed}-${puan}`;
   window.duelBaslat = function (seed, rakip) {
@@ -86,7 +125,7 @@
     duelKur(seed, rakip); navGit('ana');
     try { k2Bitir(); } catch (e) { hataKaydi(e); }
     oyunuHemenBaslat();
-    const d = oyunDurumu; d.kalanSure = DSN; d.kalkanHak = 1; d.karaDelikHak = 1; try { hudYenile(); } catch (e) { hataKaydi(e); }
+    const d = oyunDurumu; d.kalanSure = DSN; d.kalkanHak = 1; d.karaDelikHak = ZORLUK.duello.kara; try { hudYenile(); } catch (e) { hataKaydi(e); }
   };
   window.duelSonuc = function (puan) {
     const D = window.__duel, v = (v3.v11 = v3.v11 || {});
@@ -122,12 +161,12 @@
     let c = document.getElementById('duelChip');
     if (!D) { if (c) c.remove(); return; }
     const k = 'KT-' + D.seed; if (!c) { c = document.createElement('button'); c.id = 'duelChip'; c.type = 'button'; c.className = 'chip'; c.style.cssText = 'margin-left:auto;border-color:var(--sun);color:var(--sun);font:800 12px Figtree,sans-serif;cursor:pointer'; c.setAttribute('data-noemoji', '1'); h.appendChild(c); }
-    c.textContent = k + ' • Paylaş'; c.onclick = () => duelKodPaylas(k);
+    c.textContent = 'Kodu paylaş'; c.onclick = () => duelKodPaylas(k);
   }
   window.duelCip = duelCip;
   baslatKanca('duello-kod-cipi', ic => function () { const r = ic.apply(this, arguments); setTimeout(duelCip, 50); return r; });
   window.duelAc = function () {
-    kutu('duelKutu', `<div class="card" style="width:100%;max-width:340px;margin:0"><div class="h2" style="margin:0 0 4px;text-align:center">Arkadaş düellosu</div><div class="sub" style="text-align:center;margin-bottom:12px">Süre sınırı yok: kronometre ileri sayar. İkiniz de aynı parçaları alırsınız, tahta dolana kadar oynarsınız. En çok puan yapan kazanır.</div><button class="btn-pri" style="width:100%" onclick="duelYeni()">Yeni düello başlat</button><div class="sub" style="margin:14px 0 6px;text-align:center">Ya da arkadaşının kodunu yapıştır</div><input id="duelGirdi" placeholder="KT-AB12CD" autocomplete="off" style="width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--star);padding:0 12px;font:700 16px Figtree;box-sizing:border-box;text-transform:uppercase"><button class="btn-sec" style="width:100%;margin-top:8px" onclick="duelKodGir()">Koda katıl</button><button class="btn-sec" style="width:100%;margin-top:8px;opacity:.8" onclick="document.getElementById('duelKutu').remove()">Kapat</button></div>`);
+    kutu('duelKutu', `<div class="card" style="width:100%;max-width:340px;margin:0"><div class="h2" style="margin:0 0 4px;text-align:center">Arkadaş düellosu</div><div class="sub" style="text-align:center;margin-bottom:12px">Süre sınırı yok, oyun giderek zorlaşır. En çok puan yapan kazanır.</div><button class="btn-pri" style="width:100%" onclick="duelYeni()">Yeni düello başlat</button><div class="sub" style="margin:14px 0 6px;text-align:center">Ya da arkadaşının kodunu yapıştır</div><input id="duelGirdi" placeholder="KT-AB12CD" autocomplete="off" style="width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--star);padding:0 12px;font:700 16px Figtree;box-sizing:border-box;text-transform:uppercase"><button class="btn-sec" style="width:100%;margin-top:8px" onclick="duelKodGir()">Koda katıl</button><button class="btn-sec" style="width:100%;margin-top:8px;opacity:.8" onclick="document.getElementById('duelKutu').remove()">Kapat</button></div>`);
   };
   // düello bittiyse ana ekrana dönerken durumu temizle
   ekranKanca('duello-bitis', _sh => function (h) { if (h === 'splash' && window.__duel) window.__duel = null; /* düello bitti ya da yarıda bırakıldı: normal oyuna dön */ return _sh.apply(this, arguments); });

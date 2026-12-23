@@ -64,6 +64,7 @@
     }
   }
   const bek = () => { ilerle(); const h = HK(); return h.bek ? CH.find(c => c.id === h.bek) : null; };
+  window.hkGorev = () => { try { return !!bek(); } catch (e) { return false; } }; // panelde yapılacak iş (çağrı/cevap) bitene kadar doğru
   window.hkBekle = () => { try { const c = bek(); return !!c && HK().oku !== c.id; } catch (e) { return false; } }; // uyarı: mesaj var ve henüz okunmadı (panel açılınca okundu sayılır)
   window.hkSec = k => {
     const h = HK(), c = bek(); if (!c) return;

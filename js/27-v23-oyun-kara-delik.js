@@ -330,7 +330,7 @@
     d.sonMeteorMs = performance.now();
     meteorSisi();
     if (d.kalkanAktif) {                                    // kalkan her durumda durdurur: hiçbir şey silinmez
-      d.kalkanAktif = false;
+      if (!window.__duel) d.kalkanAktif = false;            // düelloda kalkan oyun boyu açık kalır
       try { parcacikUret((c + 0.5) * cw, top * ch, '#34D399', 24); } catch (e) { hataKaydi(e); }
       toastGoster('🛡️ Kalkan meteoru durdurdu', 'emerald');
     } else if (h <= GUVENLI) {                                    // temiz iniş

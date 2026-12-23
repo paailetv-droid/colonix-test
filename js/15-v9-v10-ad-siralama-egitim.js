@@ -23,9 +23,9 @@
   /* oyun içi: süre kutusuna dokun → reklam izle +30 sn (bölüm başına en çok 3) */
   const sk = document.getElementById('hudSure'), kutu = sk && sk.parentElement; let hakR = 0, sonBolum = -1;
   if (kutu) {
-    kutu.insertAdjacentHTML('beforeend', '<span style="font-size:12px">🎬</span>'); kutu.style.cursor = 'pointer';
+    kutu.insertAdjacentHTML('beforeend', '<span id="sureReklam" style="font-size:12px">🎬</span>'); kutu.style.cursor = 'pointer';
     kutu.addEventListener('click', () => {
-      const d = oyunDurumu; if (d.aktifEkran !== 'game') return; if (sonBolum !== d.bolumNo) { sonBolum = d.bolumNo; hakR = 0; }
+      const d = oyunDurumu; if (d.aktifEkran !== 'game' || window.__duel) return; /* düelloda süre sınırı yok */ if (sonBolum !== d.bolumNo) { sonBolum = d.bolumNo; hakR = 0; }
       if (hakR >= 3) return toastGoster('Bu bölümde reklam hakkın bitti', 'rose');
       reklamGoster('+30 SANİYE', () => { hakR++; d.kalanSure += 30; hudYenile(); toastGoster('⏱ +30 sn kazandın!', 'emerald'); }, 5);
     });

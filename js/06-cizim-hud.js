@@ -294,17 +294,20 @@
     function hudYenile() {
       try {
         const { gezegen, hedefler } = aktifGezegenVeHedefleriAl();
-        document.getElementById('hudGezegenAd').textContent = `Bölüm ${oyunDurumu.bolumNo}${ZORLUK.sonBolum ? '/' + ZORLUK.sonBolum : ''}`;
+        document.getElementById('hudGezegenAd').textContent = window.__duel ? 'Düello' : `Bölüm ${oyunDurumu.bolumNo}${ZORLUK.sonBolum ? '/' + ZORLUK.sonBolum : ''}`;
+        { const sr = document.getElementById('sureReklam'); if (sr) sr.style.display = window.__duel ? 'none' : ''; }
         document.getElementById('hudAltin').textContent = oyunDurumu.altin;
         document.getElementById('splashAltin').textContent = oyunDurumu.altin;
         document.getElementById('splashBolum').textContent = oyunDurumu.bolumNo;
 
         const hedefKutusu = document.getElementById('hudHedefler');
+        hedefKutusu.style.gap = window.__duel ? '4px' : '12px';
         hedefKutusu.innerHTML = Object.entries(hedefler).map(([elKey, hedef]) => {
           const def = ELEMENTLER[elKey] || ELEMENTLER.O;
           const mevcut = oyunDurumu.ilerleme[elKey] || 0;
           const oran = Math.min(100, Math.round((mevcut / hedef) * 100));
           const bitti = mevcut >= hedef;
+          if (window.__duel) return `<div class="hedef" style="gap:${Object.keys(hedefler).length > 2 ? 2 : 5}px"><span class="tile" style="${blokStil(elKey)};flex:none${Object.keys(hedefler).length > 2 ? ';width:24px;height:24px;font-size:11px' : ''}"><small>${TUM_EL.indexOf(elKey) + 1}</small>${def.simge}</span><div class="nm tabular-nums"${Object.keys(hedefler).length > 2 ? ' style="font-size:12px"' : ''}>${mevcut}</div></div>`; // düelloda sayı hedefi yok, toplanan görünür
           return `<div class="hedef"><span class="tile" style="${blokStil(elKey)}"><small>${TUM_EL.indexOf(elKey) + 1}</small>${def.simge}</span><div style="flex:1;min-width:0"><div class="nm tabular-nums">${mevcut}<span>/${hedef}</span></div><div class="bar"><i style="width:${oran}%;background:${bitti ? 'var(--ion)' : def.ust}"></i></div></div></div>`;
         }).join('');
 
@@ -330,7 +333,9 @@
 
         { const sb = document.querySelector('.sera-bar'); if (sb) sb.classList.toggle('sera-kritik', oyunDurumu.sera >= 70); }
         const kalkanYazi = document.getElementById('txtKalkan');
-        if (oyunDurumu.kalkanAktif) {
+        if (window.__duel) {
+          kalkanYazi.textContent = oyunDurumu.kalkanAktif ? 'Kalkan açık' : 'Kalkan';
+        } else if (oyunDurumu.kalkanAktif) {
           kalkanYazi.textContent = 'Kalkan KURULU';
         } else {
           kalkanYazi.textContent = oyunDurumu.kalkanHak > 0 ? `Kalkan (${oyunDurumu.kalkanHak})` : 'Kalkan (+Reklam)';

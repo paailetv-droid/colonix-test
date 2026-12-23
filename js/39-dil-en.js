@@ -6,7 +6,7 @@ window.DIL_EN = {
     'Karakterini seç': 'Choose your character', "Dünya'dan ayrılan koloni ekibinin lideri sensin. Seçtiğin karakter gezegenlerde seninle gelir.": 'You lead the colony crew that left Earth. Your chosen character comes with you to every planet.',
     'Komutan': 'Commander', '+4 sn her bölüm': '+4 s every level', 'Kaşif': 'Explorer', 'Seferler %15 kısa': 'Expeditions 15% shorter', 'Botanikçi': 'Botanist', 'Bölüm sonu altın +%20': 'End-of-level gold +20%',
     'Mühendis': 'Engineer', 'İnşaat %20 kısa': 'Construction 20% faster', 'Pilot': 'Pilot', 'Sefer kaynağı +%15': 'Expedition resources +15%', 'Robot KOZ': 'Robot KOZ', 'Yükseltme %10 ucuz': 'Upgrades 10% cheaper',
-    'Bu karakterle başla': 'Start with this character', 'Arkadaş düellosu': 'Friend duel', '90 saniye. İkiniz de aynı parçaları alırsınız, en çok puan yapan kazanır.': '90 seconds. You both get the same pieces — highest score wins.',
+    'Bu karakterle başla': 'Start with this character', 'Arkadaş düellosu': 'Friend duel',
     'Yeni düello başlat': 'Start a new duel', 'Ya da arkadaşının kodunu yapıştır': "Or paste your friend's code", 'Koda katıl': 'Join with code',
     'Henüz keşfedilmedi': 'Not discovered yet', 'Atom numarası': 'Atomic number', 'Geçiş metali': 'Transition metal', 'Bu elementi oynarken bulduğunda kartı açılır.': 'Its card unlocks when you find this element while playing.',
     'Yeni element keşfettin': 'New element discovered', 'Alaşım': 'Alloy',

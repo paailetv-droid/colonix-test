@@ -117,6 +117,7 @@
 #rkIc .rkHs{position:absolute;background:transparent;border:0;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:rgba(94,234,212,.22)}
 #rkIc .rkAl{flex:1;min-height:0;overflow-y:auto;padding:10px 12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
 #rkIc .rkB{min-height:46px;border-radius:13px;border:1px solid rgba(94,234,212,.4);background:linear-gradient(#10243a,#0a1626);color:#99f6e4;font:800 13px Figtree,system-ui;cursor:pointer;padding:6px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #040a12}#rkIc .rkB:active{transform:translateY(1px)}
+#rkIc .rkB{position:relative}#rkIc .rkNokta{position:absolute;top:-4px;right:-3px;width:14px;height:14px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 3px #05070d,0 0 12px #f87171;animation:rkNok 1.2s ease-in-out infinite}@keyframes rkNok{50%{transform:scale(1.25)}}
 #rkIc .rkB.cik{border-color:rgba(251,191,36,.6);color:#fde68a;background:linear-gradient(#2a2108,#161004)}
 #rkIc .rkMd{position:absolute;inset:0;z-index:5;background:rgba(2,5,12,.78);display:none;align-items:center;justify-content:center;padding:18px}
 #rkIc .rkMc{width:100%;max-width:340px;background:linear-gradient(#0e1a2c,#08111d);border:1.5px solid rgba(94,234,212,.55);border-radius:16px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
@@ -312,7 +313,7 @@
   }
   /* --- paneller --- */
   const md = h => { const m = G('rkMd'); m.innerHTML = `<div class="rkMc">${h}</div>`; m.style.display = 'flex'; A.modal = 1; };
-  window.rkModalKapat = () => { radyoDur(); if (A) { G('rkMd').style.display = 'none'; A.modal = 0; } };
+  window.rkModalKapat = () => { panelNokta(); radyoDur(); if (A) { G('rkMd').style.display = 'none'; A.modal = 0; } };
   const chipHtml = (D, sec, fn) => EL6.map(s => `<button type="button" class="rkCh ${sec === s ? 'on' : ''}" onclick="${fn}('${s}')" style="color:${ELR[s]}">${s}<span style="color:#94a3b8">${D[s] || 0}</span></button>`).join('');
   function panel(k) {
     const D = dolap(), R = RK();
@@ -431,13 +432,15 @@
     const R = RK(), D = dolap(), n = Math.max(1, Math.round((2 + Math.floor((v3.zirve || 0) / 10)) * (window.dgVerim ? dgVerim() : 1))), sec = EL6.slice().sort(() => Math.random() - .5).slice(0, 3), alt = 15;
     sec.forEach(s => { D[s] = (D[s] || 0) + n; }); oyunDurumu.altin += alt; R.tarGun = gunNo(); R.n = (R.n || 0) + 1; try { v3Yaz(); hudYenile(); toastGoster(`${sec.map(s => '+' + n + ' ' + s).join(' ')} • +${alt} ${t('altın', 'gold')}`, 'emerald'); } catch (e) { hataKaydi(e, 'rk-tara'); }
   }
+  const panelYazi = () => t('İletişim Paneli', 'Comms Panel') + ((window.hkBekle && hkBekle()) || (window.hkGorev && hkGorev()) ? '<i class="rkNokta"></i>' : ''); // kırmızı nokta: okunmamış mesaj ya da yapılacak çağrı/cevap
+  const panelNokta = () => { const b = G('rkPanelDg'); if (b) b.innerHTML = panelYazi(); };
   function alanKur() {
     const s = G('rkSahne'); s.querySelectorAll('.rkHs').forEach(b => b.remove());
     Object.entries(ST).forEach(([k, r]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'rkHs'; b.setAttribute('aria-label', t(r.ad[0], r.ad[1])); b.style.cssText = `left:${r.x / W * 100}%;top:${r.y / H * 100}%;width:${r.w / W * 100}%;height:${r.h / H * 100}%`; b.onclick = e => { e.stopPropagation(); git(k); }; s.appendChild(b); });
     G('rkCan').onclick = ev => { if (!A || A.tara > 0 || A.modal) return; const r = G('rkCan').getBoundingClientRect(), p = kisit((ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H); yuru(p.x, p.y, null); };
-    G('rkAl').innerHTML = `<button class="rkB" onclick="rkGit('tara')">${t('Yörüngeyi Tara', 'Scan Orbit')}</button><button class="rkB" onclick="rkGit('iletisim')">${t('Frekans Tarayıcı', 'Frequency Scanner')}</button><button class="rkB" onclick="rkGit('telsiz')">${window.hkBekle && hkBekle() ? '📡 ' : ''}${t('İletişim Paneli', 'Comms Panel')}</button><button class="rkB cik" onclick="rkGit('cikis')">${t('Aşağı İn / Dışarı Çık', 'Descend / Exit')}</button>`;
+    G('rkAl').innerHTML = `<button class="rkB" onclick="rkGit('tara')">${t('Yörüngeyi Tara', 'Scan Orbit')}</button><button class="rkB" onclick="rkGit('iletisim')">${t('Frekans Tarayıcı', 'Frequency Scanner')}</button><button class="rkB" id="rkPanelDg" onclick="rkGit('telsiz')">${panelYazi()}</button><button class="rkB cik" onclick="rkGit('cikis')">${t('Aşağı İn / Dışarı Çık', 'Descend / Exit')}</button>`;
   }
-  window.rkGit = k => git(k); window.rkTelsiz = () => { if (A) { panel('telsiz'); G('rkAl').querySelectorAll('button')[2] && (G('rkAl').querySelectorAll('button')[2].innerHTML = (window.hkBekle && hkBekle() ? '📡 ' : '') + t('İletişim Paneli', 'Comms Panel')); } };
+  window.rkGit = k => git(k); window.rkTelsiz = () => { if (A) { panel('telsiz'); panelNokta(); } };
   function icAc() {
     if (A) return; zamanSenk(); yeniGelis(); A = { av: { x: 92, y: 420, dir: 1, yur: 0 }, yol: null, son: 0, raf: 0, tara: 0, flas: 0 };
     G('rkIc').style.display = 'flex'; G('rkMd').style.display = 'none'; alanKur(); A.raf = requestAnimationFrame(dongu); try { window.analitik && analitik('roket_gir', {}); } catch (e) { hataKaydi(e, 'rk-an'); }
