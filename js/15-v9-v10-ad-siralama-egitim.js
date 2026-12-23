@@ -118,7 +118,7 @@
     if (!n) { d.kombo = 0; return; }
     d.kombo = (d.kombo || 0) + 1; const k = d.kombo, p = n * 100 + (k > 1 ? (k - 1) * 75 * n : 0), sn = k >= 3 ? Math.min(15, 3 * (k - 2)) : 0;
     d.oyunPuan = (d.oyunPuan || 0) + p; d.maxKombo = Math.max(d.maxKombo || 0, k); ST.satir += n; if (k > ST.rekKombo) ST.rekKombo = k;
-    if (k >= 2) { d.altin += k >= 3 ? Math.min(ZORLUK.ekonomi.komboTavan, ZORLUK.ekonomi.komboAltin * (k - 2)) : 0; d.kalanSure += sn; komboGoster(k, p, sn); } else toastGoster('+' + p + ' puan', 'sky');
+    if (k >= 2) { if (k >= 3) oyunAltin(Math.min(ZORLUK.ekonomi.komboTavan, ZORLUK.ekonomi.komboAltin * (k - 2))); d.kalanSure += sn; komboGoster(k, p, sn); } else toastGoster('+' + p + ' puan', 'sky');
     hudP(); stY();
   });
 

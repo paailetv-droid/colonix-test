@@ -38,7 +38,6 @@ const ZORLUK_VARSAYILAN = {
     tamam: { taban: 24, artis: 0.5, ust: 50 }, sureBolu: 10, sureUst: 20, // bölüm tamamlama: min(50, 24 + bölüm/2); kalan süre: ⌊sn/10⌋ (≤20)
     koloniAltin: 4,                              // türbin ve sera: seviye başına bölüm sonu altını
     hak: { kalkan: 40, karadelik: 60 },          // bölüm içinde altınla hak (mağaza fiyatıyla aynı)
-    duelloGun: 3, duello: { oyna: 15, kazan: 50, rekor: 20 }, // düello altını günde ilk 3 oyunda
     meydan: { taban: 40, seri: 5 },              // Günün Meydan Okuması: taban + seri × min(gün, 7)
     haftaAltin: 200, sandikAltin: 30,
     komboAltin: 1, komboTavan: 2,                // kombo ≥3: +1…+3 altın
@@ -60,6 +59,8 @@ const ZORLUK_VARSAYILAN = {
   tas: { ilkBolum: 25, periyot: 5, taban: 3, artisPeriyot: 5, ust: 7, altSatirMax: 5, odulAltin: 5, odulSn: 3 } // taş bölümleri: ilkBolum, sonra her `periyot`; sayı = min(ust, taban + ⌊(b-ilkBolum)/artisPeriyot⌋)
 };
 const ZORLUK = JSON.parse(JSON.stringify(ZORLUK_VARSAYILAN));
+/* Bulmacada kazanılan altın buradan geçer: düelloda (ve Günün Meydan Okuması oynanırken) altın KAZANILMAZ. Eklenen miktarı döndürür. */
+function oyunAltin(n) { if (window.__duel) return 0; oyunDurumu.altin += n; return n; }
 /* Özellik kilidi: bölüm 'kilit[ad]' bitirildi mi? (test bayrağı her şeyi açar) */
 function kilitAcik(ad) { if (window.__kademeHepsi) return true; const n = ZORLUK.kilit[ad]; return !n || (v3.zirve || 0) >= n; }
 /* Kademeli açılış: mekanik 'ad' bu bölümde (ya da sonra) açık mı? Düello ve test bayrağı (window.__kademeHepsi) her şeyi açar. */

@@ -72,7 +72,7 @@
         banner.style.display = 'block';
         banner.style.background = kirmizi ? 'linear-gradient(180deg,#FF6B87,#D81E4A)' : s >= 35 ? 'linear-gradient(180deg,#FFC24A,#E08A00)' : 'linear-gradient(180deg,#C6E34A,#7FAF1B)';
         banner.style.borderColor = kirmizi ? '#FFD0DA' : '#fff'; banner.style.animation = kirmizi ? 'seraAtis .4s infinite alternate' : 'none';
-        banner.innerHTML = (kirmizi ? 'Tehlike: koloni risk altında!' : 'Denge bozuluyor') + ` • ${f} yabancı hücre`;
+        banner.innerHTML = (kirmizi ? (window.__duel ? 'Sera çöküyor!' : 'Tehlike: koloni risk altında!') : 'Denge bozuluyor') + ` • ${f} yabancı hücre`;
       } else banner.style.display = 'none';
     }
     vin.style.opacity = kirmizi ? (Math.sin(Date.now() / 220) * .25 + .55) : 0;

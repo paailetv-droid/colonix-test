@@ -96,7 +96,7 @@
         }
       }
 
-      tahtaCtx.strokeStyle = 'rgba(253, 230, 138, 0.11)';
+      tahtaCtx.strokeStyle = window.__temaCizgi || 'rgba(253, 230, 138, 0.11)';
       tahtaCtx.lineWidth = 1;
       for (let c = 1; c < SUTUN; c++) {
         tahtaCtx.beginPath();

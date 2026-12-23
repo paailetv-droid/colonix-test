@@ -77,7 +77,7 @@
     else if (tur === 'puan') { d.oyunPuan = (d.oyunPuan || 0) + m; const e = document.getElementById('hudPuan'); if (e) e.textContent = d.oyunPuan; }
     else if (tur === 'kalkan') d.kalkanHak += m;
     else if (tur === 'kara') d.karaDelikHak += m;
-    else if (tur === 'altin') d.altin += m;
+    else if (tur === 'altin') oyunAltin(m);
     else if (tur === 'temizle') {
       const hs = new Set(Object.keys(aktifGezegenVeHedefleriAl().hedefler)), aday = [];
       for (let r = 0; r < SATIR; r++) for (let c = 0; c < SUTUN; c++) { const h = d.izgara[r][c]; if (h && h !== TAS && !hs.has(h)) aday.push([r, c]); }
@@ -102,6 +102,7 @@
     let gecikme = 0;
     bulunan.forEach(t => setTimeout(() => {
       if (oyunDurumu.aktifEkran !== 'game') return;
+      if (window.__duel && t[3] === 'altin') { t = t.slice(); t[3] = 'puan'; t[4] *= 5; t[5] = '+' + t[4] + ' puan'; } // düelloda altın yerine puan
       etkiUygula(t); if (window.analitik) analitik('tepkime', { ad: t[2] }); const v = vs(), ilk = !v.bil[t[2]]; v.bil[t[2]] = (v.bil[t[2]] || 0) + 1; try { v3Yaz(); } catch (e) { hataKaydi(e); }
       toastGoster(`${ilk ? 'Yeni bileşik! ' : 'Tepkime: '}${t[2]} (${t[0]} + ${t[1]}) • ${t[5]}`, ilk ? 'emerald' : 'sky');
       try { KM.stinger(3); } catch (e) { hataKaydi(e); }

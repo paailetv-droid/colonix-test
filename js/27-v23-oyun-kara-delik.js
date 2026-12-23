@@ -335,10 +335,10 @@
       toastGoster('🛡️ Kalkan meteoru durdurdu', 'emerald');
     } else if (h <= GUVENLI) {                                    // temiz iniş
       sil();
-      d.altin += 10; v3Yaz();
+      const ka = oyunAltin(10); v3Yaz();
       d.sera = Math.max(0, d.sera - 15);
       try { parcacikUret((c + 0.5) * cw, (SATIR - 0.7) * ch, '#4ADE80', 26); } catch (e) { hataKaydi(e); }
-      toastGoster('☄️ Meteor temiz indi: +10 altın', 'emerald');
+      toastGoster('☄️ Meteor temiz indi' + (ka ? ': +10 altın' : ''), 'emerald');
     } else {                                               // çarpma
       const yok = sil();
       muzikMotoru.titret([60, 30, 80]);
@@ -354,8 +354,8 @@
     if (c < c0 || c >= c0 + 4 || L < r0 || L >= r0 + 4) return false;
     d.meteorUyari = null; try { tahtaCerceve.style.transform = ''; } catch (e0) { hataKaydi(e0); }
     const bn = G('meteorUyariBanner'); if (bn) { bn.classList.remove('katman-acik'); bn.classList.add('katman-kapali'); }
-    d.altin += 15; v3Yaz();
-    toastGoster('🕳️ Meteor yutuldu: +15 altın', 'violet');
+    const ka = oyunAltin(15); v3Yaz();
+    toastGoster('🕳️ Meteor yutuldu' + (ka ? ': +15 altın' : ''), 'violet');
     d.mtGeri = aralik(d.bolumNo || 1);
     return true;
   };
