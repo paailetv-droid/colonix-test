@@ -139,4 +139,6 @@
     return r;
   });
   ekranKanca('ogretici-cikis', ic => function (h) { if (OGR.on && h !== 'game') { OGR.on = false; temizle(); } return ic.apply(this, arguments); });
+  /* Hızlı giriş: yeni oyuncu "Uzaya çık"a dokununca kalkış videosu yerine doğrudan 1. bölüme girer; video sonraki açılışlarda oynar. */
+  { const _ib = introBasla; introBasla = function () { if (!gerekli() || (v3.zirve || 0) > 0) return _ib.apply(this, arguments); muzikMotoru.kilidiAcVeCal(); introBitir(); oynaBasla(); }; }
 })();
