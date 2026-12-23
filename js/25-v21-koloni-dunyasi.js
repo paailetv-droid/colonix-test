@@ -513,7 +513,7 @@
   function kesfet(i) {
     const g = GZ(S().cur); if (g.kesif[i]) return; g.kesif[i] = 1; const st = S(), t = [['kristal', 3], ['su', 3], ['su', 3], ['su', 3], ['altin', 25]][i % 5];
     if (t[0] === 'altin') { oyunDurumu.altin += t[1]; toastGoster(`Keşif: eski bir sandık bulundu, +${t[1]} altın`, 'emerald'); } else { oyunDurumu.altin += 8; toastGoster('Keşif: maden damarı, +8 altın', 'emerald'); }
-    patla(KESIF[i].x, KESIF[i].y); v3Yaz(); yenile(); try { kapsul(S().cur, i); } catch (e) { hataKaydi(e); }
+    patla(KESIF[i].x, KESIF[i].y); v3Yaz(); yenile();
   }
   function tamamKontrol() {
     const st = S(), g = GZ(st.cur);
@@ -1062,7 +1062,7 @@
     const sf = SEF(), zv = ZV(); const list = HIKAYE.map((h, i) => i < sf.parca ? `<div style="margin:8px 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)"><b style="color:var(--sun)">${i + 1}. ${h.b}</b><div class="sub" style="line-height:1.45;color:#e5e7eb">${h.m}</div></div>` : `<div class="sub" style="margin:8px 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)">${i + 1}. Kilitli: sefere çık ya da ziyaretçiyle konuş</div>`).join('');
     modal(`<div class="h2" style="margin:0 0 2px">Kayıt defteri</div><div class="sub">119 Dizisi • ${sf.parca}/${HIKAYE.length} kayıt • Vael güveni ${zv.g}/10</div>${list}${kapHtml()}${satirHtml()}<button class="btn-pri" style="width:100%;height:44px;margin-top:10px" onclick="kolModalKapat()">Kapat</button>`);
   };
-  function kayitHtml() { const sf = SEF(); return `<div class="card rowx" style="justify-content:space-between;gap:8px;margin-top:6px"><div style="min-width:0"><b>Kayıt defteri</b><div class="sub">119 Dizisi • ${sf.parca}/${HIKAYE.length} kayıt • ${kapSayi()} kapsül</div></div><button class="btn-sec" onclick="kayitAc()">Oku</button></div>`; }
+  function kayitHtml() { const sf = SEF(); return `<div class="card rowx" style="justify-content:space-between;gap:8px;margin-top:6px"><div style="min-width:0"><b>Kayıt defteri</b><div class="sub">119 Dizisi • ${sf.parca}/${HIKAYE.length} kayıt • ${kapSayi()} not</div></div><button class="btn-sec" onclick="kayitAc()">Oku</button></div>`; }
 
   /* --- seferler --- */
   function seferHtml() {
@@ -1208,7 +1208,7 @@
   }, 1000);
 
 
-  /* ===== v26: mekik inişi, avatar sözleri/uzmanlığı, yarınki not, zaman kapsülleri ===== */
+  /* ===== v26: mekik inişi, avatar sözleri/uzmanlığı, yarınki not, geçmişten notlar ===== */
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const SOZ = [
     { insa: ['Yapı tamam. Düzen kuruluyor.', 'Bir yapı daha. Koloni sağlam duruyor.', 'Bu gezegen bizi kabul ediyor gibi.'], yuk: ['Güçlendirme tamam. Kayıpsız ilerliyoruz.', 'Daha sağlam. Daha uzun dayanır.'], onar: ['Hasar giderildi. Kontrol bende.', 'Onarıldı. Dikkat dağılmasın.'], ac: ['Rapor ver: sistem sağlam mı?', 'Koloni hazır. Emrinizdeyim.'] },
@@ -1228,25 +1228,31 @@
   }
   AV.forEach((a, i) => { a.p = ['+4 sn her bölüm', 'Seferler %15 kısa', 'Bölüm sonu altın +%20', 'İnşaat %20 kısa', 'Sefer kaynağı +%15', 'Yükseltme %10 ucuz'][i]; });
 
-  /* --- zaman kapsülleri --- */
-  const PN = [
-    ['Bu taşların altını kazmayın. Hâlâ ısınıyor.', 'Su buraya 119 saniyede bir akardı. Kimse nedenini bilmiyordu.', 'Ekimin ilk günü: toprak bizi tanıdı.', 'Gece yıldızları saydım. Biri eksikti.', 'Bir sandığın altına yazdım: beni arayan olursa bulsun.'],
-    ['Çiçekler hep aynı yöne dönüyor. Gökte bir şey var.', 'Ova rüzgârla konuşuyor. Dinlemeyi öğrendim.', 'Bugün ilk kez ağladım. Güzellikten.', 'Pembe, burada yasın rengiydi. Sonra unuttuk.', 'Gidenleri gökten izlerler derdi annem.'],
-    ['Dalga her gece aynı ritimde vuruyor. Ritim yüz on dokuz.', 'Kıyıda parlayan bir taş buldum. Sıcaktı, canlı gibi.', 'Su hafızayı tutar. İnanmıyorsan bir kova doldur.', 'Karşı kıyıya ışık yaktık. Biri cevap verdi.', 'Kıyıyı terk ediyoruz. Bir şey burada beklemeyi sürdürecek.'],
-    ['Kumun altında bir kapı var. Henüz açmaya cesaretimiz yok.', 'Çöl geceleri şarkı söylüyor. Tek nota.', 'Rüya gördüm: yüz on sekiz kapı, bir boş çerçeve.', 'Yön duygum bozuldu. Pusula hep aynı noktaya bakıyor.', 'Mor, burada sessizliğin rengi.'],
-    ['Altın değil bu, tozlaşmış zaman.', 'Bir ayak izi buldum. Bizden büyük, ağırlıksız.', 'Rüzgâr sustu. Sanki bir şey dinliyor.', 'Her yüz on dokuzuncu günde toprak bir an titriyor.', 'Son ateşi söndürdüm. Ayrılırken geri baktım: ışık hâlâ yanıyordu.'],
-    ['Buzun altında bir şey dönüyor. Yavaşça, düzenle.', "Donmuş bir yazı: 'Sayı tamamlanmadan dönmeyin.'", 'Soğuk burada bir uyarı gibi.', 'Gökyüzü açılınca iki ay görünüyor. Biri bizi izliyor.', 'Bu havzayı hazırlayanlar bizi tanıyordu. Adımızı bile biliyorlardı.']
+  /* --- geçmişten notlar: yalnız belirli bölümlerden sonra, koloniye girince BİR kez çıkar (keşif, yalnızlık, birlik) --- */
+  const NOTLAR = [
+    [10, 'Her keşif, karanlığa atılan tek bir adımla başladı.', 'Every discovery began with a single step into the dark.'],
+    [16, 'Evren sessiz değil. Biz dinlemeyi unuttuk.', 'The universe is not silent. We forgot how to listen.'],
+    [24, 'Yalnız kalan, gökyüzüne daha uzun bakar.', 'The one who is alone looks longer at the sky.'],
+    [36, 'Tek ışık yol gösterir. Birlikte yanan ışıklar karanlığı bitirir.', 'One light shows the way. Lights burning together end the dark.'],
+    [44, 'En uzak yıldıza kimse tek başına varmadı.', 'No one ever reached the farthest star alone.'],
+    [55, 'Bizi buraya merak getirdi. Birbirimize tutunduğumuz için kaldık.', 'Curiosity brought us here. We remained because we held on to each other.']
   ];
-  function kapsul(gi, i) {
-    const g = GZ(gi); g.kap = g.kap || []; if (g.kap.includes(i)) return; g.kap.push(i); v3Yaz();
-    setTimeout(() => { if (kolAcik()) modal(`<div class="sub" style="color:#5eead4">Zaman kapsülü • ${esc(ad(gi))}</div><div class="h2" style="margin:4px 0 8px">Geçmişten bir not</div><div style="line-height:1.55;font-style:italic">“${esc(PN[gi % 6][i % 5])}”</div><div class="sub" style="margin-top:8px">Kayıt defterine eklendi.</div><button class="btn-pri" style="width:100%;height:44px;margin-top:12px" onclick="kolModalKapat()">Tamam</button>`); }, 650);
+  const notDil = n => window.dilAl && dilAl() === 'en' ? n[2] : n[1], notDef = () => { const s = S(); if (!Array.isArray(s.notlar)) s.notlar = []; return s.notlar; };
+  let notSay = 0;
+  function gecmisNot() { // sıra: varsa mesaj/tanıtım kartı kapanır, sonra not çıkar; birikmişse yalnız sonuncusu gösterilir, öbürleri deftere girer
+    clearInterval(notSay); const g = notDef(), L = NOTLAR.filter(n => (v3.zirve || 0) >= n[0] && !g.includes(n[0])); if (!L.length || (navigator.webdriver && !window.__notZorla)) return;
+    const t0 = Date.now(), acik = id => { const e = G(id); return !!e && getComputedStyle(e).display !== 'none'; };
+    notSay = setInterval(() => {
+      if (!kolAcik()) return clearInterval(notSay); if (Date.now() - t0 < 2600 || ['kolModal', 'evIc', 'seraIc', 'suEkran', 'rkIc', 'hkKart', 'tlsEkran', 'pinSor', 'avSec', 'kolSin', 'kolTam'].some(acik)) return;
+      clearInterval(notSay); L.forEach(n => g.push(n[0])); v3Yaz(); const en = window.dilAl && dilAl() === 'en';
+      modal(`<div class="h2" style="margin:0 0 8px">${en ? 'A note from the past' : 'Geçmişten bir not'}</div><div style="line-height:1.55;font-style:italic">“${esc(notDil(L[L.length - 1]))}”</div><button class="btn-pri" style="width:100%;height:44px;margin-top:12px" onclick="kolModalKapat()">${en ? 'OK' : 'Tamam'}</button>`);
+    }, 500);
   }
   function kapHtml() {
-    const st = S(); let n = 0, h = '';
-    Object.keys(st.gez).forEach(gi => (st.gez[gi].kap || []).forEach(i => { n++; h += `<div style="margin:8px 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)"><div class="sub" style="color:#5eead4">${esc(ad(+gi))}</div><div style="line-height:1.45;font-style:italic">“${esc(PN[gi % 6][i % 5])}”</div></div>`; }));
-    return `<div class="h2" style="font-size:15px;margin:14px 0 0">Zaman kapsülleri (${n})</div>${n ? h : '<div class="sub" style="margin-top:6px">Gezegende parlayan keşif noktalarına git: geçmişten notlar bulursun.</div>'}`;
+    const en = window.dilAl && dilAl() === 'en', L = NOTLAR.filter(n => notDef().includes(n[0]));
+    return `<div class="h2" style="font-size:15px;margin:14px 0 0">${en ? 'Notes from the past' : 'Geçmişten notlar'} (${L.length})</div>${L.length ? L.map(n => `<div style="margin:8px 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.1);line-height:1.45;font-style:italic">“${esc(notDil(n))}”</div>`).join('') : `<div class="sub" style="margin-top:6px">${en ? 'They appear as you progress.' : 'İlerledikçe ortaya çıkar.'}</div>`}`;
   }
-  const kapSayi = () => Object.values(S().gez).reduce((n, g) => n + (g.kap || []).length, 0);
+  const kapSayi = () => notDef().length;
 
   /* --- yarınki nota --- */
   function notHtml() {
@@ -1321,7 +1327,7 @@
   window.kolModalKapat = function () { const c = zvCikis; zvCikis = false; _mk(); if (c) setTimeout(() => sinema('out', () => { yenile(); }), 250); };
   const _on = window.kolonOnar; window.kolonOnar = function (gi, i) { const h = (S().gez[gi] && S().gez[gi].plots[i] || {}).hasar; _on(gi, i); if (h && !((S().gez[gi].plots[i] || {}).hasar)) avSoz('onar'); try { KolSes.olay('onar'); } catch (e) { hataKaydi(e); } };
   const _ka = window.kolonAc;
-  window.kolonAc = function () { _ka.apply(this, arguments); if (!kolAcik()) return; setTimeout(() => { if (!kolAcik() || G('kolSin')) return; if (!notOku()) avSoz('ac'); }, 700); };
+  window.kolonAc = function () { _ka.apply(this, arguments); if (!kolAcik()) return; setTimeout(() => { if (!kolAcik() || G('kolSin')) return; if (!notOku()) avSoz('ac'); }, 700); try { gecmisNot(); } catch (e) { hataKaydi(e, 'gecmis-not'); } };
 
 
   /* ===== v27: sessiz köşe, anlık detaylar, eşyalar ve evin içi ===== */
