@@ -29,7 +29,7 @@ Object.assign(DIL_EN.tam, {
   'OYUNA BAŞLA ▶': 'START GAME ▶', 'DOKUN: DÖNDÜR ↻': 'TAP: ROTATE ↻', 'AŞAĞI ÇEK ▼': 'PULL DOWN ▼', 'Satırı say: 3 ve 2': 'Count the row: 3 and 2', '⚠ TEHLİKE!': '⚠ DANGER!', '🌱 Denge güvenli': '🌱 Balance is safe',
   'C: PARÇAYI SAKLA': 'C: HOLD PIECE', 'Bölüm 1': 'Level 1', 'Bölüm 5': 'Level 5', 'Bölüm 10': 'Level 10', 'Bölüm 20': 'Level 20', 'MAĞAZA': 'SHOP', '⭐ EN POPÜLER • %30 bonus': '⭐ MOST POPULAR • 30% bonus',
   'Sonraki bölümde': 'Next level', '📡 Element Radarı': '📡 Element Radar', 'Hedef elementler daha sık düşer': 'Target elements fall more often', 'Kuyruklu Yıldız': 'Comet', '☄ Kuyruklu Yıldız': '☄ Comet',
-  '🎼 Olay Ufku Müziği': '🎼 Event Horizon Music', '🌌 Kozmik Geçiş aktif! +100 altın': '🌌 Cosmic Pass active! +100 gold', 'altın': 'gold', '(ilk alım x2!)': '(first purchase x2!)',
+  '🎼 Pin’s Song': '🎼 Pin’s Song', '🌌 Kozmik Geçiş aktif! +100 altın': '🌌 Cosmic Pass active! +100 gold', 'altın': 'gold', '(ilk alım x2!)': '(first purchase x2!)',
   'Bugünlük reklam hakkın bitti': "You're out of ads for today", 'Bugünün ödülünü aldın': "You've claimed today's reward", 'Tüm elementleri keşfettin! 🎉': "You've discovered every element! 🎉",
   'Özel teklifler': 'Special offers', '🪙 Altın Paketleri': '🪙 Gold Packs', '• İLK ALIM x2!': '• FIRST PURCHASE x2!', '🌌 Kozmik Geçiş': '🌌 Cosmic Pass', 'Reklamsız • günlük ve reklam ödülü x2 • +100 altın': 'Ad-free • daily and ad rewards x2 • +100 gold',
   '🆓 Altın Kazan': '🆓 Earn Gold', '7 günlük seri: 20 → 150 altın': '7-day streak: 20 → 150 gold', '✓ Alındı': '✓ Claimed', '🎬 Reklam İzle': '🎬 Watch Ad', 'İZLE': 'WATCH',
@@ -89,7 +89,7 @@ Object.assign(DIL_EN.tam, { 'Koloni nefes alamıyor. Hayatta kalmak için madene
 DIL_EN.kalip.push([/^Koloni madenle yaşar\. Bölüm oyna\. Keşif: (\d+)\/5\.$/, 'The colony lives on the mine. Play a level. Scouting: $1/5.']);
 
 Object.assign(DIL_EN.tam, { 'GÖR': 'SEE', 'DİNLE': 'LISTEN', 'Ana ekran, harita ve bölüm sonunda görünür': 'Shown on home, map and level end', 'Yolculuk': 'Journey', 'Çift element': 'Double elements', 'Bölümdeki 2 hakkın bitince kullanılır': 'Used after your 2 free ones in a level' });
-Object.assign(DIL_EN.tam, { 'Neon Bloklar': 'Neon Blocks', 'Buz Bloklar': 'Ice Blocks', 'Kristal Bloklar': 'Crystal Blocks', 'UFO Roketi': 'UFO Rocket', 'Kuyruklu Yıldız': 'Comet', 'Olay Ufku Müziği': 'Event Horizon Music',
+Object.assign(DIL_EN.tam, { 'Neon Bloklar': 'Neon Blocks', 'Buz Bloklar': 'Ice Blocks', 'Kristal Bloklar': 'Crystal Blocks', 'UFO Roketi': 'UFO Rocket', 'Kuyruklu Yıldız': 'Comet', 'Pin’s Song': 'Pin’s Song',
   'Satın alındı ve kullanımda:': 'Bought and in use:', 'Neon Bloklar. Bölümde görürsün.': 'Neon Blocks. You will see it in a level.', 'Buz Bloklar. Bölümde görürsün.': 'Ice Blocks. You will see it in a level.', 'Kristal Bloklar. Bölümde görürsün.': 'Crystal Blocks. You will see it in a level.',
   
   });

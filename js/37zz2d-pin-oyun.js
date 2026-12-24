@@ -57,7 +57,7 @@
     s('zaman_kapsul', 'Zaman kapsülü süreyi 15 saniye durdurur, sen oynamaya devam edersin. Element dolabında O+Cl ile üretilir, Bölüm 21.', 'The time capsule stops the clock for 15 seconds while you keep playing. Make it at the element locker from O+Cl, level 21.', 'malzeme|sogutucu', 'Zaman kapsülü', 'Time capsule'),
     s('frekans', 'Frekans Tarayıcı Öncü-1’dedir. Çubuğu kaydır, uzaktan gelen sinyali bul; ses kaydı Hatıralar’a eklenir. Zorunlu değil, ödülü yok.', 'The Frequency Scanner is in Pioneer-1. Slide to find a distant signal; the recording goes to Memories. It is optional and gives no reward.', 'roket|telsiz', 'Frekans Tarayıcı', 'Frequency Scanner'),
     s('arac_b', 'UFO ve Kuyruklu Yıldız, roketinin görünüşünü değiştirir. Ana ekranda, Galaksi haritasında ve bölüm sonunda görürsün.', 'UFO and Comet change how your rocket looks. You see it on the home screen, the Galaxy map and at the end of a level.', 'magaza|galaksi_h', 'UFO ve Kuyruklu Yıldız', 'UFO and Comet'),
-    s('muzik_b', 'Olay Ufku derin bir müziktir: pes bas, geniş sesler ve yumuşak piyano. 1000 altın. Mağazada DİNLE’ye basıp önce dene. Alınca menüde ve madende o çalar.', 'Event Horizon is deep music: low bass, wide pads and soft piano. 1000 gold. Press LISTEN in the shop to try it first. Once bought it plays in the menu and the mine.', 'magaza|ayar', 'Olay Ufku müziği', 'Event Horizon music'),
+    s('muzik_b', 'Pin’s Song derin bir müziktir: pes bas, geniş sesler ve yumuşak piyano. 1000 altın. Mağazada DİNLE’ye basıp önce dene. Alınca menüde ve madende o çalar.', 'Pin’s Song is deep music: low bass, wide pads and soft piano. 1000 gold. Press LISTEN in the shop to try it first. Once bought it plays in the menu and the mine.', 'magaza|ayar', 'Pin’s Song', 'Pin’s Song'),
     s('stil_b', () => `Stil, kolonide ${KL.stil}. bölümden sonra açılır: koloni renkleri 400–600, uzaylı gemisi 300, kask 250 altın. Yalnız görünüm değişir.`, () => `Style opens in the colony after level ${KL.stil}: colony colors 400–600, alien ship 300, helmets 250 gold. Looks only.`, 'tema_blok|paso|karakter', 'Stil', 'Style'),
     s('paso', 'Kaşif Pasosu ücretsizdir ve Stil’dedir. Oyuna girdiğin günler sayılır: 3, 7, 12, 18 ve 25 günde ödül alırsın. Her ay yenilenir.', 'The Explorer Pass is free, under Style. Days you play are counted: rewards at 3, 7, 12, 18 and 25 days. It renews monthly.', 'stil_b|seri', 'Kaşif Pasosu', 'Explorer Pass'),
     s('ebeveyn', 'Gerçek para harcaması her zaman onay ister. Stil’deki Ebeveyn kapısından 4 haneli PIN koyabilirsin.', 'Real-money purchases always ask for confirmation. You can set a 4-digit PIN in the Parental gate under Style.', 'ucret|iade', 'Ebeveyn kapısı', 'Parental gate'),
@@ -279,7 +279,7 @@ yedek_kalkan|kalkan & uret & nere/gidiyor/ne
 yedek_kalkan|c+k/c k /ck & ne/yap
 frekans|frekans
 arac_b|ufo/kuyruklu yildiz & roket/aldim/al /gorun/ise/ne /nerede & aldim/roket/gorun/altin/ise yara
-muzik_b|olay ufku & muzik/muzig/beste
+muzik_b|pin s song/pins song/pin song/pinin sarki/pin in sarki/pin sarkisi/olay ufku muzi & muzik/muzig/song/sarki/nedir/nasil
 dalis_nasil|gol/golet/golden & gaz/metan & al/nasil/ne yap/topla/icin
 dalis_nasil|metan & alcam/almak/alicam/alacagim/lazim/topla
 hasat|olmus/oldu/buyumus/hazir & domates/havuc/marul/turp/sebze/bitki/misir & nasil/ne/al

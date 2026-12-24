@@ -249,7 +249,7 @@
     if (idx === 7 && !menu) riser(g, t0 + barLen * 0.5, barLen * 0.5, 0.03);
   }
 
-  /* OLAY UFKU (mağaza, js/13 GOR): kendi bestesi, derin/"deep" elektronik, sol minör, 32 ölçü (~66 sn). Hiçbir parçadan ses ya da ezgi alınmadı.
+  /* PIN'S SONG (eski adı Olay Ufku; kod anahtarı 'ufuk' kayıtlar için aynı kaldı; mağaza, js/13 GOR): kendi bestesi, derin/"deep" elektronik, sol minör, 32 ölçü (~66 sn). Hiçbir parçadan ses ya da ezgi alınmadı.
      Katmanlar: geniş sıcak ped (kapalı süzgeç, yavaş nefes) · alt bas (telefonda da duyulsun diye hafif doygun) · yankılı akor vuruşu · keçe piyano · derin yumuşak davul · uzay havası.
      0-15 NAKARAT (parça bununla açılır: akılda kalan ezgi, 2. turda üst ses eklenir) → 16-23 nefes → 24-31 bas ve davulla yeniden yükseliş. */
   const UF = [ // iki ölçüde bir akor: [bas, ped sesleri, vuruş sesleri]
@@ -403,7 +403,7 @@
   KM.stinger = function (k) {
     if (!KM.ctx || !KM.started || KM.mode === 'menu' || KM.muted) return;
     const g = KM.bus, t = KM.ctx.currentTime + 0.02, sd = KM.stepDur, sc = KM.track === 'cosmos' ? [70, 73, 75, 77, 80, 82, 85] : KM.track === 'ref' ? [74, 76, 78, 81, 83, 86, 88] : KM.track === 'hiper' ? [74, 77, 79, 81, 84, 86, 89] : KM.track === 'pulsar' ? [81, 84, 86, 88, 91, 93, 96] : [76, 79, 83, 86, 88, 91, 95], n = Math.min(7, 2 + k);
-    const uf = KM.pack === 'ufuk' && [74, 77, 79, 82, 84, 86, 89]; // Olay Ufku sol minör, keçe piyano
+    const uf = KM.pack === 'ufuk' && [74, 77, 79, 82, 84, 86, 89]; // Pin's Song: sol minör, keçe piyano
     for (let i = 0; i < n; i++) uf ? piyano(g, t + i * sd, uf[i], sd * 4, .12) : pluck(g, t + i * sd * 0.75, sc[i], sd * 3, 0.1, 6000);
     KM.comboEnergy = 2;
   };
