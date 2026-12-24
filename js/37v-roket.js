@@ -99,8 +99,8 @@
     } });
   };
   window.rkTikla = function (wx, vy) {
-    const p = konum(); if (!p || bil().yapi < 1 || !kilitAcik('iletisim')) return false; const s = (window.__kolSc ? __kolSc(p.y) : 1);
-    if (wx > p.x - 70 && wx < p.x + 74 && vy > p.y - 250 * s && vy < p.y + 14) { if (window.kolEylemGoster) kolEylemGoster(p.x, p.y - 232 * s, [[t('ÖNCÜ-1’e gir', 'Enter ÖNCÜ-1'), rokeGir]]); else rokeGir(); return true; } return false;
+    const p = konum(); if (!p || bil().yapi < 1) return false; const s = (window.__kolSc ? __kolSc(p.y) : 1);
+    if (wx > p.x - 70 && wx < p.x + 74 && vy > p.y - 250 * s && vy < p.y + 14) { if (!kilitAcik('iletisim')) { kilitSoyle('iletisim', 'Öncü-1'); return true; } if (window.kolEylemGoster) kolEylemGoster(p.x, p.y - 232 * s, [[t('ÖNCÜ-1’e gir', 'Enter ÖNCÜ-1'), rokeGir]]); else rokeGir(); return true; } return false;
   };
   function rokeGir() {
     const p = konum(); if (!p) return; if (!window.__kolRoketGir) return;

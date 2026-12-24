@@ -13,6 +13,8 @@
   const ad = k => t(AD[k][0], AD[k][1]);
   if (v3.eskiZ == null) { v3.eskiZ = (v3.zirve || 0) > 0 ? v3.zirve : -1; try { v3Yaz(); } catch (e) { hataKaydi(e, 'eski-z'); } } // js/00: eski oyuncunun açtıkları kapanmaz
   const zirve = () => v3.zirve || 0;
+  /* kilitli şeye dokununca: ne ve kaçıncı bölümde */
+  window.kilitSoyle = (k, isim) => { try { muzikMotoru.titret(12); } catch (e) { hataKaydi(e, 'kilit-tit'); } const s = isim && window.dilCevir ? dilCevir(isim) : ad(k); toastGoster(t(`${s}: Bölüm ${ZORLUK.kilit[k]} bitince açılır`, `${s}: opens after Level ${ZORLUK.kilit[k]}`), 'sky'); };
   const acik = k => kilitAcik(k);
   const siradaki = () => Object.entries(ZORLUK.kilit).filter(([k, n]) => !acik(k) && n > 0 && k !== 'robot').sort((a, b) => a[1] - b[1] || 0)[0] || null;
   const grup = n => Object.entries(ZORLUK.kilit).filter(([, x]) => x === n).map(([k]) => k);
@@ -61,8 +63,10 @@
 
   /* ---- ana ekran ---- */
   function menu() {
-    const el = $('v11Ana'); if (!el) return; const kk = $('kolKart'), oy = (el.querySelector('.btn-pri') || {}).parentElement; if (!oy) return;
-    if (!acik('koloni') && kk) kk.remove(); // zamanı gelmeyen şey görünmez
+    const el = $('v11Ana'); if (!el) return; const kk = $('kolKart'), oy = el.querySelector('.anaOyna'); if (!oy) return;
+    if (!acik('koloni')) { // ilk açılış: koloni baştan ekranda, "1. bölümü bitir" vurgusuyla
+      if (kk) kk.remove(); const n = ZORLUK.kilit.koloni; oy.insertAdjacentHTML('beforebegin', window.kolKartHtml(t('Kolonin seni bekliyor', 'Your colony awaits'), t(`${n}. bölümü bitir, kolonin açılsın.`, `Finish Level ${n} to open it.`), { kilit: true, ilerleme: 0 })); const k2 = $('kolKart'); if (k2) { k2.setAttribute('onclick', ''); k2.onclick = () => kilitSoyle('koloni'); }
+    }
     if (window.sirAna) sirAna();
   }
   menuSonra('kilit-menu', menu);

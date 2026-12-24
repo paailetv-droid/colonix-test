@@ -46,10 +46,10 @@
 .btn-pri.sirIsik,#sirBtn{animation:sirNefes 1.8s ease-in-out infinite}.btn-pri.sirSonuk{background:rgba(255,255,255,.1)!important;color:#fff!important;box-shadow:none!important;border:1.5px solid rgba(255,255,255,.28)}
 #kolBant{min-height:50px!important;padding:5px 6px 5px 12px!important;background:rgba(8,10,28,.82)!important}#kolBant #kolIp{white-space:normal!important;font-size:13.5px;line-height:1.25}
 #sirBtn{flex:none;height:40px;padding:0 14px;border:0;border-radius:12px;background:linear-gradient(180deg,#ffd778,#f2b84b);color:#3a2204;font:800 14px Figtree,system-ui;white-space:nowrap;cursor:pointer}#sirBtn:active{filter:brightness(.85)}
-#kolEkran.kolSade #kolBar{display:none}#kolEkran.kolSade #kolBant{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}#kolEkran.kolSade #kolBant>svg{display:none}
+#kolBar .kolKilit{opacity:.5}#altNav button{position:relative}#altNav .navKilit{color:rgba(214,220,255,.62)}#altNav .navKl{position:absolute;top:8px;left:calc(50% + 8px);width:17px;height:17px;border-radius:50%;background:#1a1250;color:#ffe3a3;display:flex;align-items:center;justify-content:center}.anaKilit{opacity:.62}.anaKl{display:flex;align-items:center;gap:5px;margin-top:6px;font:800 14px Figtree,system-ui;color:#ffe3a3}.anaKilit .anaKl{white-space:nowrap}#kolEkran.kolSade #kolBant>svg{display:none}
 #v11Ana.anaDolu .cxTile,#v11Ana.anaDolu .anaLogo .sub{display:none}#v11Ana.anaDolu .anaGez{width:84px;height:84px}#v11Ana.anaDolu .kk-hero{min-height:92px;margin:0!important}#v11Ana.anaDolu .anaOyna{position:sticky;bottom:6px;z-index:5}
 #v11Ana .anaOyna .btn-sec{background:rgba(255,255,255,.1)!important;color:#ffe3a3!important;box-shadow:none!important;border:1.5px solid rgba(255,214,120,.45)!important}
 #v11Ana .anaOyna .btn-sec svg,#v11Ana .anaOyna .btn-sec svg *{color:#ffe3a3!important;stroke:#ffe3a3!important}
-#altNav.navBos{visibility:hidden}@media (prefers-reduced-motion:reduce){.btn-pri.sirIsik,#sirBtn{animation:none}}`;
+@media (prefers-reduced-motion:reduce){.btn-pri.sirIsik,#sirBtn{animation:none}}`;
   document.head.appendChild(st);
 })();
