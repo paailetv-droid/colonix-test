@@ -230,7 +230,8 @@
       else if (window.hkBekle && hkBekle()) { m = t('Yeni mesaj var: Öncü-1’e gir.', 'New message: board Pioneer-1.'); key = 'telsiz'; }
     }
     try { const r0 = R(); pilGuncelle(); v3Yaz(); if (!m && kol && !oyunda && !r0.sarj && r0.pil < 20) { m = t('Pin’in pili düşük: dokun, Şarj et.', 'Pin battery low: tap, Charge.'); key = 'pil'; } } catch (x) { }
-    if (!m && e) {
+    if (!m && e) { // kolonide açlık/yorgunluk alarmı js/25b'de
+      if (kol && !oyunda && ((e.enerji || 0) < 20 || (e.tokluk || 0) < 20)) return;
       if ((e.enerji || 0) < 20) { m = t('Enerji düşük: uyu ya da içecek iç.', 'Low energy: sleep or drink the energy drink.'); key = 'enerji'; }
       else if ((e.tokluk || 0) < 20) { m = t('Karnın aç: bir şey ye.', 'You are hungry: eat something.'); key = 'tokluk'; }
       else if (e.gaz && (e.gaz.depo || 0) <= 10 && kol) { m = t('Evin gazı bitiyor: ocak ve lamba duracak.', 'House gas is low: stove and lamp will stop.'); key = 'gaz'; }

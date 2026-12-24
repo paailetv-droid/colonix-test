@@ -156,7 +156,7 @@ Object.assign(DIL_EN.tam,{'Çiğ kombinasyon':'Raw combos','Salata pişmez: heme
 DIL_EN.kalip.push([/^Bölüm (\d+)\/(\d+)$/, "Level $1/$2"]);
 Object.assign(DIL_EN.tam,{'Önce su deposunu kur':'Build the water tank first','Önce koloniye su deposu kur.':'Build a water tank in the colony first.'});
 DIL_EN.kalip.push([/^Dolapta (.+) eksik: madende topla$/, 'Locker lacks $1: collect in the mine']);
-Object.assign(DIL_EN.tam,{'🏗️ Yükseltme':'🏗️ Upgrade'});
+DIL_EN.kalip.push([/^Sv (\d+): Bölüm (\d+) bitince açılır$/, 'Lv $1: opens after level $2'], [/^Bölüm (\d+) bitince açılır$/, 'Opens after level $1']);
 Object.assign(DIL_EN.tam,{'Uyuyorsun: oyun kapalı':'Sleeping: game locked','Uyuyorsun: uyan ya da bekle':'Sleeping: wake up or wait','Uyurken oyun oynanmaz.':'No playing while asleep.'});
 Object.assign(DIL_EN.tam,{
 'Koloniye isim ver: tabela dik.':'Name your colony: put up a sign.','Yeni gezegen! Koloni güçlendi.':'New planet! Colony stronger.','Sera bozuldu: −8 sn':'Greenhouse broke: −8 s','Taş bölümü! Taşlı satırı tamamla.':'Stone level! Complete rows with stones.','Hedef element fırlatılamaz.':'Target elements cannot be launched.','Herkes aynı parçaları alır. En yüksek puanı yap.':'Everyone gets the same pieces. Score the highest.','İkinci şans! Kaldığın yerden devam.':'Second chance! Continue where you left off.','Kesişim bonusu: ortak hücre ×2':'Intersection bonus: shared cell ×2',
@@ -174,7 +174,7 @@ Object.assign(DIL_EN.tam,{'Sor':'Ask'});
 Object.assign(DIL_EN.tam,{'Bir yapı hasarlı: Onar.':'A structure is damaged: Repair.','Enerji düşük: uyu ya da içecek iç.':'Low energy: sleep or drink the energy drink.','Karnın aç: bir şey ye.':'You are hungry: eat something.'});
 DIL_EN.kalip.push([/^(.+) için (.+) topla$/, 'Collect $2 for $1']);
 Object.assign(DIL_EN.tam,{'Pin şarj ünitesi':'Pin charging dock','Pin’in pili düşük: dokun, Şarj et.':'Pin battery low: tap, Charge.','Pin şarj oldu.':'Pin is charged.','Şarj bitti.':'Charging stopped.','Pin şarj oluyor.':'Pin is charging.'});
-Object.assign(DIL_EN.tam,{'Zemine dokun: yürü.':'Tap the ground to walk.','Koloni zayıf: madene in.':'Colony is weak: go mining.','Koloni element bekliyor.':'The colony waits for elements.','Arsalar dolu: yükselt.':'Plots full: upgrade.','Yapı kurabilirsin.':'You can build.','Madene in: koloni büyür.':'Go mining: the colony grows.'});
+Object.assign(DIL_EN.tam,{'Zemine dokun: yürü.':'Tap the ground to walk.','Koloni zayıf: madene in.':'Colony is weak: go mining.','Koloni element bekliyor.':'The colony waits for elements.','Yükseltme hazır.':'Upgrade ready.','Yapı kurabilirsin.':'You can build.','Madene in: koloni büyür.':'Go mining: the colony grows.'});
 DIL_EN.kalip.push([/^(\d+) yapı hasarlı: Onar\.$/, '$1 damaged: Repair.'],[/^Sıradaki: (.+) \(Bölüm (\d+)\)\.$/, 'Next: $1 (Level $2).']);
 Object.assign(DIL_EN.tam,{'Pin seni takip ediyor.':'Pin follows you.','Pin burada bekliyor.':'Pin waits here.','Peşindeyim.':'Right behind you.','Buradayım. Sor.':'I am here. Ask.','Önce şarjı bitir.':'Stop charging first.','Sinyal geldi: İletişim Paneli’ne bak.':'A signal answered: check the Comms Panel.'});
 Object.assign(DIL_EN.tam,{'Günde 1 kez, enerjiyi anında doldurur.':'Once a day, refills energy instantly.'});

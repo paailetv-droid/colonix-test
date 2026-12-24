@@ -201,7 +201,7 @@
   /* 50–60. bölümler: hedef elementler yakıt elementleri (H, N, O); yeni sebze açılan bölüm (53, 57) hariç */
   const _bes = bolumElSec;
   bolumElSec = function (b) {
-    const e = _bes(b); if (b < 50 || b > 60 || e._hk || e._yeni) return e; e._hk = 1;
+    const e = _bes(b); if (b < 50 || b > 60 || e._hk || e._yeni || e._yuk) return e; e._hk = 1;
     const P = [['H', 'N'], ['N', 'O'], ['H', 'O']], c = P[(b - 50) % 3], kalan = TUM_EL.filter(x => !c.includes(x)), n = e.havuz.length, yab = Math.min(5, Math.max(3, Math.round(n * .25)));
     e._tohum = 'yakit'; e.cift = c.slice(); const hv = []; for (let i = 0; i < n - yab; i++) hv.push(c[i % 2]); for (let i = 0; i < yab; i++) hv.push(kalan[(i * 7 + b) % kalan.length]); e.havuz = hv; return e;
   };

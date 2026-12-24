@@ -260,3 +260,8 @@ body{font-weight:600}
 
 /* Maden tahtası: ekranın izin verdiği en büyük boy (js/06 tuvaliBoyutlandir) */
 #ekranGame{margin-bottom:-6px!important}#ekranGame footer{padding-top:4px}#tahtaAlani{margin:0 -8px!important;width:auto!important;min-width:0;padding-bottom:0!important;align-items:center!important}
+/* yapı yükseltme penceresi: gereken elementler */
+.yukEl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font:800 16px Figtree,system-ui}.yukEl span{display:flex;align-items:center;gap:6px;color:#fca5a5}.yukEl span[data-tam="1"]{color:#86efac}.yukEl i{display:block;width:30px;height:30px;border-radius:8px}.yukEl em{margin-left:auto;font:700 13px Figtree,system-ui;color:#c9c6ff}
+/* açlık / yorgunluk alarmı (js/25b) */
+#acAlarm{position:fixed;inset:0;z-index:9500;pointer-events:none;box-shadow:inset 0 0 46px 8px rgba(239,68,68,.65);animation:acNabiz 1.3s ease-in-out infinite}@keyframes acNabiz{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#acAlarm{animation:none;opacity:.6}}

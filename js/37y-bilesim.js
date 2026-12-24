@@ -92,26 +92,27 @@
       if (var_ || e._ak) return e; e._ak = 1;
       try {
         if (window.__duel || b < 4) return e;
+        const koy = (eski, yeni) => { const dis = TUM_EL.filter(x => !yeni.includes(x) && !eski.includes(x)); let di = 0; e.havuz = e.havuz.map(x => x === eski[0] ? '\u0001' : x === eski[1] ? '\u0002' : x).map(x => x === '\u0001' ? yeni[0] : x === '\u0002' ? yeni[1] : (yeni.includes(x) ? dis[di++ % dis.length] : x)); e.cift = yeni.slice(); };
+        /* yükseltme takvimi (ZORLUK.yukselt): yazılı bölümde çift kesin gelir; kaçırılan/harcanan çift sonraki bölümlerde tamamlanır (art arda aynı çift gelmez) */
+        const yp = window.kolonYukPlan ? kolonYukPlan(b) : null, onc = (bolumEl[b - 1] || {}).cift || [], sebzeB = Object.values(TARIF).some(T => T.tohum && kilit(T) === b);
+        if (yp && (yp.plan || (!sebzeB && !yp.el.every(x => onc.includes(x)) && (b < 50 || b % 3 === 1)))) { koy(e.cift, yp.el); e._tohum = 'yapi'; e._yuk = yp; return e; }
         const d = E().dolap, adaylar = [], rec = E().rec || {};
         /* yeni sebze: açıldığı bölümde kendi elementleri çıkar; hiç üretilmemiş ve elementi eksik sebze de öncelikli */
         const ys = Object.entries(TARIF).filter(([k, T]) => T.tohum && b >= kilit(T) && (b === kilit(T) || (!rec[T.tohum] && k.split('+').some(s => !(d[s] > 0))))).sort((a, c) => kilit(c[1]) - kilit(a[1]))[0];
         if (ys) { adaylar.push({ el: ys[0].split('+'), T: ys[1], az: -1 }); e._yeni = b === kilit(ys[1]) ? 1 : 0; } else if (b % 4 === 0) return e;
         Object.entries(TARIF).forEach(([k, T]) => { const el = k.split('+'); if (el.length === 2 && (T.tohum || k === 'Cl+Na') && b >= kilit(T)) adaylar.push({ el, T, az: Math.min(d[el[0]] || 0, d[el[1]] || 0) }); });
         const az2 = el => Math.min(...el.map(x => d[x] || 0));
-        try { (window.kolonElIhtiyac ? kolonElIhtiyac() : []).forEach(el => adaylar.push({ el, T: { tohum: 'yapi' }, az: az2(el) })); } catch (x) { hataKaydi(x, 'ak-yapi'); }   // yükseltme için gereken çift
         Object.entries(TARIF).forEach(([k, T]) => { const el = k.split('+'); if (b < kilit(T)) return; if (k === 'H+O') adaylar.push({ el, T: { tohum: 'su' }, az: az2(el) }); else if (el.length === 3) { const iki = el.slice().sort((x, y) => (d[x] || 0) - (d[y] || 0)).slice(0, 2); adaylar.push({ el: iki, T: { tohum: k === 'C+H+O' ? 'seker' : 'yag' }, az: az2(iki) }); } });  // su, şeker, yağ
         if (!adaylar.length) return e;
         const en = Math.min(...adaylar.map(a => a.az)), enler = adaylar.filter(a => a.az === en), sec = enler[b % enler.length];
         const eski = e.cift, yeni = sec.el; if (yeni.every(x => eski.includes(x))) return e;
-        const dis = TUM_EL.filter(x => !yeni.includes(x) && !eski.includes(x));
-        let di = 0; e.havuz = e.havuz.map(x => x === eski[0] ? '\u0001' : x === eski[1] ? '\u0002' : x).map(x => x === '\u0001' ? yeni[0] : x === '\u0002' ? yeni[1] : (yeni.includes(x) ? dis[di++ % dis.length] : x));
-        e.cift = yeni.slice(); e._tohum = sec.T.tohum || 'tuz';
+        koy(eski, yeni); e._tohum = sec.T.tohum || 'tuz';
       } catch (x) { hataKaydi(x, 'akilli-hedef'); }
       return e;
     };
     baslatKanca('akilli-hedef-ipucu', _ob => function () {
       const r = _ob.apply(this, arguments);
-      try { const s = bolumElSec(oyunDurumu.bolumNo); if (s._tohum && !window.__duel) setTimeout(() => { try { const c = s.cift.join('+'); const EK = { yakit: ['🚀 Roket yakıtı', '🚀 rocket fuel'], tuz: ['🧂 Tuz', '🧂 salt'], yapi: ['🏗️ Yükseltme', '🏗️ upgrade'], su: ['💧 Su', '💧 water'], seker: ['🍬 Şeker', '🍬 sugar'], yag: ['🫒 Yağ', '🫒 oil'] }[s._tohum]; const ms = (EK ? t(EK[0] + ' için ' + c + ' topla', 'Collect ' + c + ' for ' + EK[1]) : s._yeni ? t('🌱 Yeni sebze: ' + tohumAd(s._tohum) + '. ' + c + ' topla', '🌱 New vegetable: ' + tohumAd(s._tohum) + '. Collect ' + c) : t('🌱 ' + tohumAd(s._tohum) + ' için ' + c + ' topla', '🌱 Collect ' + c + ' for ' + tohumAd(s._tohum))).replace(/^[^\wÇĞİÖŞÜçğıöşü]+/, ''); window.pinBildir ? pinBildir(ms, 'hedef-' + c, 90000) : toastGoster(ms, 'emerald'); } catch (x) { } }, 1200); } catch (x) { }
+      try { const s = bolumElSec(oyunDurumu.bolumNo); if (s._tohum && !window.__duel) setTimeout(() => { try { const c = s.cift.join('+'); const EK = { yakit: ['🚀 Roket yakıtı', '🚀 rocket fuel'], tuz: ['🧂 Tuz', '🧂 salt'], yapi: s._yuk ? [s._yuk.ad + ' yükseltmesi', 'the ' + String((window.DIL_EN && DIL_EN.tam[s._yuk.ad]) || s._yuk.ad).toLowerCase() + ' upgrade'] : ['Yükseltme', 'upgrade'], su: ['💧 Su', '💧 water'], seker: ['🍬 Şeker', '🍬 sugar'], yag: ['🫒 Yağ', '🫒 oil'] }[s._tohum]; const ms = (EK ? t(EK[0] + ' için ' + c + ' topla', 'Collect ' + c + ' for ' + EK[1]) : s._yeni ? t('🌱 Yeni sebze: ' + tohumAd(s._tohum) + '. ' + c + ' topla', '🌱 New vegetable: ' + tohumAd(s._tohum) + '. Collect ' + c) : t('🌱 ' + tohumAd(s._tohum) + ' için ' + c + ' topla', '🌱 Collect ' + c + ' for ' + tohumAd(s._tohum))).replace(/^[^\wÇĞİÖŞÜçğıöşü]+/, ''); window.pinBildir ? pinBildir(ms, 'hedef-' + c, 90000) : toastGoster(ms, 'emerald'); } catch (x) { } }, 1200); } catch (x) { }
       return r;
     });
   })();
