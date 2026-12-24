@@ -752,7 +752,8 @@
     insaatGucu(Object.values(gelen).reduce((a, c) => a + c, 0));
     d.koloniAltin = alt; // kazanç kartında ve üstteki toplamda gösterilir (js/37r)
     const giris = !!(v3.hk && v3.hk.giris), kart = sonucKarti(d, giris);
-    b.innerHTML = `<div class="sk-bas"${kart.yapi ? ` data-yapi="${kart.yapi}"` : ''}>${kart.bas}</div><div class="sk-satir"><div class="sk-ic">${kart.ic}</div><button type="button" class="sk-dg" onclick="${kart.is}">${kart.dg}</button></div>`;
+    b.innerHTML = `<div class="sk-bas"${kart.yapi ? ` data-yapi="${kart.yapi}"` : ''}${kart.meteor ? ' data-meteor="1"' : ''}>${kart.bas}</div><div class="sk-satir"><div class="sk-ic">${kart.ic}</div><button type="button" class="sk-dg" onclick="${kart.is}">${kart.dg}</button></div>`;
+    { const q = G('yasamSonraki'), en = window.dilAl && dilAl() === 'en'; b.classList.toggle('skMeteor', !!kart.meteor); if (q) { if (kart.meteor) q.textContent = en ? 'Continue without a shield' : 'Kalkansız devam et'; q.classList.toggle('kalkansiz', !!kart.meteor); } }
     { const cp = G('yasamIlerlemeCubuk'), ku = cp && cp.closest('.sicak-cam'); if (ku) ku.style.visibility = 'hidden'; } // canlılık kutusu kartın altında kalmasın
     b.style.display = 'block';
   });
@@ -761,6 +762,11 @@
   const YUK_BAS = { ev: ['Evi yükselt', 'Upgrade your house'], bahce: ['Türbini yükselt', 'Upgrade the turbine'], panel: ['Güneş panelini yükselt', 'Upgrade the solar panel'], sera: ['Serayı yükselt', 'Upgrade the greenhouse'], kule: ['Su deposunu yükselt', 'Upgrade the water tank'] };
   function sonucKarti(d, giris) {
     const en = window.dilAl && dilAl() === 'en', t = (a, b) => en ? b : a, g = GZ(S().cur).plots, zr = Math.max(v3.zirve || 0, d.bolumNo || 1), git = [t('Koloniye git', 'Go to colony'), 'kolonAc()'];
+    /* meteordan önce kalkan: ilk kalkan üretilene kadar, elementleri hazırsa kart budur */
+    if (zr >= ZORLUK.kademe.meteor - 1 && window.kalkanBilir && !kalkanBilir()) {
+      const el = ZORLUK.malzeme.kalkan.el, dl = elDolap(), kat = d.ciftEl ? 2 : 1;
+      if (el.every(s => (dl[s] || 0) + kat * ((d.ilerleme || {})[s] || 0) >= 1)) return { meteor: 1, bas: zr === ZORLUK.kademe.meteor - 1 ? t('Sonraki bölümde meteor var', 'Meteor in the next level') : t('Meteor yaklaşıyor', 'A meteor is coming'), ic: `<div class="skF">${el.map(s => `<i class="skEl" style="${blokStil(s)}"></i>`).join('<em>+</em>')}</div><b>${t('Kalkan üret, durdur.', 'Make a shield, stop it.')}</b>`, dg: t('Kalkan üret', 'Make a shield'), is: giris ? `bilDolabaGit('${el.slice().sort().join('+')}')` : git[1] };
+    }
     const y = slotMu() && giris ? SIRA.find(q => zr >= (ZORLUK.kilit['yapi_' + q] || 0) && !g.some(p => p && p.t === q)) : null;
     if (y) {
       v3.yb = v3.yb || {}; const uc = ucretKur(y, sayi(y)), ek = uc - oyunDurumu.altin, ilk = !v3.yb[y];

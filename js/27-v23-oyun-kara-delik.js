@@ -241,7 +241,9 @@
     return a * (window.__kolayK ? window.__kolayK() : 1) * (0.85 + Math.random() * 0.3);
   }
   function ilkBekleme(b) { const M = ZORLUK.meteor; return M.ilkBekle[b] || aralik(b) * 0.85; }
-  const meteorAcik = () => kademeAcik('meteor', oyunDurumu.bolumNo);
+  /* Önce çözüm, sonra tehlike: hiç kalkan üretmemiş oyuncuya meteor gelmez (bölüm sonu kartı: js/25 sonucKarti) */
+  const kalkanBilir = window.kalkanBilir = () => { if (window.__kademeHepsi || (v3.ek && v3.ek.kalkan > 0) || (v3.mek && v3.mek.meteor)) return true; try { return !!(__evIc.E().yap || {})['C+K']; } catch (e) { return false; } };
+  const meteorAcik = () => kademeAcik('meteor', oyunDurumu.bolumNo) && kalkanBilir();
   const kalanHak = d => { const M = ZORLUK.meteor; return (d.bolumNo || 1) <= M.tekBolum ? 1 : 99; };
 
   function bannerGuncelle() {
