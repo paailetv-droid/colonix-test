@@ -41,7 +41,7 @@
       ${b < bas ? `<g><circle cx="${x}" cy="${y}" r="15" fill="#0b0b30" fill-opacity=".78" stroke="#a9b0d6" stroke-width="1.5"/><rect x="${x - 6}" y="${y - 1}" width="12" height="9" rx="2" fill="#e5e7eb"/><path d="M ${x - 3.5} ${y - 1} v-3 a3.5 3.5 0 0 1 7 0 v3" fill="none" stroke="#e5e7eb" stroke-width="2"/></g>` : ''}
       <text x="${x}" y="${y + r + 24}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Figtree,sans-serif">${gezAd(p)}</text>
       <text x="${x}" y="${y + r + 39}" text-anchor="middle" fill="#a9b0d6" font-size="11" font-family="Figtree,sans-serif">Bölüm ${bas}-${son} • ${biten}/${KB}</text>
-      ${cur ? `<g><rect x="${x - 30}" y="${y - r - 26}" width="60" height="18" rx="9" fill="#FFC93C"/><text x="${x}" y="${y - r - 13}" text-anchor="middle" fill="#2a1a00" font-size="11" font-weight="800" font-family="Figtree,sans-serif">Buradasın</text></g>` : ''}
+      ${cur ? `<g><rect x="${x - 30}" y="${y - r - 26}" width="60" height="18" rx="9" fill="#FFC93C"/><text x="${x}" y="${y - r - 13}" text-anchor="middle" fill="#2a1a00" font-size="11" font-weight="800" font-family="Figtree,sans-serif">Buradasın</text></g><g transform="translate(${x + r * .55} ${y - r - 6}) scale(.62)" data-arac="1">${window.aracSvg ? aracSvg(null, 40, 1) : ''}</g>` : ''}
     </g>`;
   }
   function haritaHtml() {

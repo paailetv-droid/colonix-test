@@ -57,7 +57,7 @@
   const kutuSayi = () => { let lv = 0; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'sera' && p.born) lv = Math.max(lv, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'kutusayi'); } return Math.min(6, 1 + seraN() * 3 + (lv >= 3 ? 1 : 0) + (lv >= 5 ? 1 : 0)); };
   const topla = o => Object.values(o).reduce((a, b) => a + b, 0);
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
-  function zamanDus() { const e = E(), dk = (Date.now() - (e.t || Date.now())) / 6e4; e.t = Date.now(); e.enerji = cl(e.enerji - Math.min(25, dk / 18), 0, 100); e.tokluk = cl(e.tokluk - Math.min(25, dk / 14), 0, 100); }
+  function zamanDus() { const e = E(), dk = (Date.now() - (e.t || Date.now())) / 6e4; e.t = Date.now(); e.enerji = cl(e.enerji - Math.min(C.zindelik.dusEng, dk / C.zindelik.enDk), 0, 100); e.tokluk = cl(e.tokluk - Math.min(C.zindelik.dusEng, dk / C.zindelik.tokDk), 0, 100); }
   window.__evIc = { buyutUcret, acik, bolumNo, gaz, TOHUM, SIRA, E, kutuSayi, evLv, seraN, topla, cl, C, senk, ilerlet, kalan, sureTxt, hasatAltin, av: () => A && A.av };
   window.__evDurum = () => ({ ev: E(), lv: evLv(), kutu: kutuSayi() });
 
@@ -65,10 +65,10 @@
   yasamKanca('ev-dolap', _y => function () {
     const once = oyunDurumu.aktifEkran === 'life', d = oyunDurumu; _y.apply(this, arguments); if (once || window.__duel) return;
     try { const e = E(); zamanDus(); Object.entries(d.ilerleme || {}).forEach(([s, n]) => { if (n > 0 && ELEMENTLER[s]) e.dolap[s] = (e.dolap[s] || 0) + n; });
-      const kaz = Math.min(10, Math.round(d.enerjiKaz || 0)); e.tokluk = cl(e.tokluk - 6, 0, 100); e.enerji = cl(e.enerji - 8 + kaz, 0, 100); if (kaz > 0) setTimeout(() => { try { toastGoster(`Enerji: −8 +${kaz} (madenden) = ${kaz - 8 >= 0 ? '+' : ''}${kaz - 8}`, kaz >= 8 ? 'emerald' : 'sky'); } catch (x) { hataKaydi(x, 'enerji-toast'); } }, 1100); saatEkle(45); senk(); e.kutu.forEach(k => { if (k) ilerlet(k, Math.max(2, k.gerek * C.bolumKesinti)); }); v3Yaz(); } catch (er) { hataKaydi(er, 'ev-dolap'); }
+      const Z = C.zindelik, kaz = Math.min(Z.madenEn, Math.round(d.enerjiKaz || 0)), net = kaz - Z.bolumEn; e.tokluk = cl(e.tokluk - Z.bolumTok, 0, 100); e.enerji = cl(e.enerji + net, 0, 100); if (kaz > 0) setTimeout(() => { try { toastGoster(`Enerji: −${Z.bolumEn} +${kaz} (madenden) = ${net >= 0 ? '+' : ''}${net}`, net >= 0 ? 'emerald' : 'sky'); } catch (x) { hataKaydi(x, 'enerji-toast'); } }, 1100); saatEkle(45); senk(); e.kutu.forEach(k => { if (k) ilerlet(k, Math.max(2, k.gerek * C.bolumKesinti)); }); v3Yaz(); } catch (er) { hataKaydi(er, 'ev-dolap'); }
   });
-  /* Enerji madenden de gelir: temizlenen her satır/sütun +1, kombo ≥3'te +1 daha (bölümde en çok +10; bölüm bedeli −8). Uyku koloniden. */
-  satirOnce('enerji-hucre', function (ctx) { const d = oyunDurumu, n = ctx.satirlar.length + ctx.sutunlar.length; if (!n || window.__duel || window.__ogr) return; d.enerjiKaz = Math.min(10, (d.enerjiKaz || 0) + n + ((d.kombo || 0) >= 3 ? 1 : 0)); });
+  /* Enerji madenden de gelir: temizlenen her satır/sütun +1, kombo ≥3'te +1 daha (sayılar ZORLUK.ciftlik.zindelik). Uyku koloniden. */
+  satirOnce('enerji-hucre', function (ctx) { const d = oyunDurumu, n = ctx.satirlar.length + ctx.sutunlar.length; if (!n || window.__duel || window.__ogr) return; d.enerjiKaz = Math.min(C.zindelik.madenEn, (d.enerjiKaz || 0) + n + ((d.kombo || 0) >= 3 ? 1 : 0)); });
   const ZD = v => v >= 40 ? 8 : v < 20 ? -8 : 0;   // dinçlik: ≥40 +8 sn, <20 −8 sn (koloni, madene karşılıklı muhtaç)
   window.__zindelikSn = () => { const e = E(); return ZD(e.tokluk) + ZD(e.enerji); };
   baslatKanca('ev-zindelik', _ob => function () {
@@ -535,7 +535,7 @@
     const e = E(); if (!A || A.uyku || uykuAktif()) return; if (e.enerji >= C.uykuEsik) return toastGoster('Enerji yeterli. Önce bölüm oyna.', 'amber');
     saat = cl(+saat || 0, 1, 12); G('evModal').style.display = 'none'; A.modal = 0; senk(); const kon = 1 + evOzellik(evLv()).uyku + .05 * turbLv(), kal = uykuKalite(e, e.saat), gel = Math.round(Math.min(100 - e.enerji, saat * 12.5 * kon * kal.q));
     try { muzikMotoru.titret(15); } catch (x) { hataKaydi(x, 'ev-tit'); }
-    e.uy2 = { bit: Date.now() + Math.ceil(saat * C.uykuDkSaat) * 60000, saat, gel, tk: saat * 2 }; e.pijama = 1; v3Yaz(); try { toastGoster('Pijamanı giydin.', 'sky'); } catch (x2) { hataKaydi(x2); }
+    e.uy2 = { bit: Date.now() + Math.ceil(saat * C.uykuDkSaat) * 60000, saat, gel, tk: saat * C.zindelik.uykuTok }; e.pijama = 1; v3Yaz(); try { toastGoster('Pijamanı giydin.', 'sky'); } catch (x2) { hataKaydi(x2); }
     sheet('<div class="evK" style="text-align:center;color:#b9b4f5">Zzz…</div>');
     A.uyku = { p: 0, h: Math.min(saat, 3), s0: e.saat, bitti: () => { A.yatakta = false; A.av.x = 158; A.av.y = 374; A.av.dir = 1; A.yol = null; konumKaydet(); uykuSheet(); } };
   };

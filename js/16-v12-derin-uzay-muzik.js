@@ -249,19 +249,30 @@
     if (idx === 7 && !menu) riser(g, t0 + barLen * 0.5, barLen * 0.5, 0.03);
   }
 
+  /* OLAY UFKU (mağaza, js/13 GOR): kendi bestesi. Mi Frig, 8 ölçü, ağır; alttan kabaran uğultu, seyrek çan ezgisi, kalp atışı gibi çift vuruş. */
+  const UF = [[28, [52, 59, 64], [76, 0, 0, 77, 0, 76, 0, 71]], [29, [53, 60, 65], [72, 0, 0, 0, 77, 0, 76, 0]], [28, [52, 59, 67], [71, 0, 74, 0, 0, 76, 0, 0]], [26, [50, 57, 65], [69, 0, 0, 74, 0, 72, 0, 0]],
+    [28, [52, 59, 64], [83, 0, 0, 84, 0, 83, 0, 79]], [24, [48, 55, 64], [79, 0, 0, 0, 76, 0, 0, 72]], [29, [53, 57, 64], [77, 0, 76, 0, 72, 0, 69, 0]], [28, [52, 59, 65], [71, 0, 0, 0, 0, 0, 0, 0]]];
+  function scheduleUfuk(g, bar, t0, sd, mode, danger) {
+    const i = bar % 8, [kok, akor, ezgi] = UF[i], menu = mode === 'menu', L = sd * 16;
+    organ(g, t0, kok + 12, L, menu ? 0.1 : 0.12, 1.1); organ(g, t0 + L * 0.5, kok + 19, L * 0.5, 0.035, 1);
+    akor.forEach((n, k) => organ(g, t0 + k * sd * 1.5, n, L - k * sd * 1.5, menu ? 0.034 : 0.04, 1));
+    ezgi.forEach((n, k) => { if (n) organ(g, t0 + k * sd * 2, n, sd * 3.6, menu ? 0.03 : 0.036, 0.012, true); });
+    if (!menu) for (let b = 0; b < 2; b++) { kick(g, t0 + b * sd * 8, 0.42); kick(g, t0 + b * sd * 8 + sd * 1.5, 0.24); hat(g, t0 + b * sd * 8 + sd * 4, 0.03, false); }
+    if (danger && !menu) for (let b = 0; b < 8; b++) organ(g, t0 + b * sd * 2, kok + 12, sd * 1.2, 0.05, 0.01, true);
+  }
   KM.yaBar = scheduleBar8;
   KM.track = 'yildiz';
   KM.setTrack = t => { KM.track = t === 'cosmos' ? 'cosmos' : 'yildiz'; /* yalnız iki parça kaldı: Yıldızlar Arası (varsayılan) ve Cosmos */ KM.bar = 0; try { localStorage.setItem('cosmos_track', KM.track); } catch (e) { hataKaydi(e); } };
   try { const sv = localStorage.getItem('cosmos_track'); if (sv === 'cosmos') KM.track = 'cosmos'; /* eski kayıtlı diğer parçalar → Yıldızlar Arası */ } catch (e) { hataKaydi(e); }
 
   /* ---- Zamanlayıcı ---- */
-  function bpmNow() { if (KM.track === 'yildiz') return (KM.mode === 'menu' ? 66 : 88) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); return 112.35; }
+  function bpmNow() { if (KM.pack === 'ufuk') return (KM.mode === 'menu' ? 58 : 76) * (KM.danger && KM.mode !== 'menu' ? 1.12 : 1); if (KM.track === 'yildiz') return (KM.mode === 'menu' ? 66 : 88) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); return 112.35; }
   function pump() {
     const ctx = KM.ctx; if (!ctx || !KM.started) return;
     while (KM.nextBarTime < ctx.currentTime + 0.45) {
       const sd = 60 / bpmNow() / stepsPerBeat;
       KM.stepDur = sd;
-      try { (KM.track === 'yildiz' ? scheduleBar8 : scheduleBar6)(KM.bus, KM.bar, KM.nextBarTime, sd, KM.mode, KM.danger, KM.pack); } catch (e) { /* tek ölçü hatası müziği durdurmasın */ }
+      try { (KM.pack === 'ufuk' ? scheduleUfuk : KM.track === 'yildiz' ? scheduleBar8 : scheduleBar6)(KM.bus, KM.bar, KM.nextBarTime, sd, KM.mode, KM.danger, KM.pack); } catch (e) { /* tek ölçü hatası müziği durdurmasın */ }
       KM.nextBarTime += sd * 16; KM.bar++;
       if (KM.comboEnergy > 0) KM.comboEnergy = Math.max(0, KM.comboEnergy - 1);
     }
@@ -307,7 +318,7 @@
   KM.setPaused = p => { if (KM.paused !== p) { KM.paused = !!p; applyLevels(); } };
   KM.setMuted = m => { if (KM.muted !== !!m) { KM.muted = !!m; applyLevels(); } };
   KM.setVolume = v => { KM.vol = Math.max(0, Math.min(1, v)); applyLevels(); };
-  KM.setPack = p => { KM.pack = p || ''; };
+  KM.setPack = p => { p = p || ''; if (p !== KM.pack) KM.bar = 0; KM.pack = p; };
   KM.hidden = h => { KM.hiddenOff = !!h; applyLevels(true); };
   // Kombo vuruşu: la minör pentatonik yükselen arpej, kombo büyüdükçe daha uzun
   KM.stinger = function (k) {
@@ -317,5 +328,5 @@
     KM.comboEnergy = 2;
   };
   window.KM = KM;
-  KM._internals = { buildGraph, scheduleBar6, scheduleBar8 };
+  KM._internals = { buildGraph, scheduleBar6, scheduleBar8, scheduleUfuk };
 })();

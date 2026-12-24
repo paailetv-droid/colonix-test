@@ -135,6 +135,7 @@
   const metin = a => { const f = i => typeof a[i] === 'function' ? a[i]() : a[i]; return EN() ? f(1) : f(0); };
   /* sebze tarifi: "domates nasıl yapılır" */
   function sebzeCevap(q) {
+    if (/(olmus|oldu|buyudu|buyumus|topla|hasat|alicam|cabuk|hizli)/.test(q)) return null; // tarif değil, hasat/büyüme sorusu
     try { const L = Object.values(__evIc.TOHUM), x = L.find(v => { const n = norm(v.sebze); return q.split(' ').some(w => w.startsWith(n.slice(0, Math.max(4, n.length - 1)))); }); if (!x || !/(nasil|tarif|recete|ne zaman|hangi element|neyle|formul|acil|uret|tohum)/.test(q)) return null;
       const acik = Z() >= x.bolum || x.bolum <= 1, en = (window.DIL_EN && DIL_EN.tam[x.sebze]) || x.sebze;
       return T(`${x.sebze}: ${x.mal.join(' + ')} ile tohum yap, ek, hasat et. ${acik ? 'Şu an açık.' : `Bölüm ${x.bolum} bitince açılır.`} ${x.cig ? 'Çiğ yenir.' : 'Pişirerek yenir.'}`, `${en}: make seeds from ${x.mal.join(' + ')}, plant and harvest. ${acik ? 'Unlocked.' : `Unlocks after level ${x.bolum}.`} ${x.cig ? 'Eaten raw.' : 'Needs cooking.'}`); } catch (e) { return null; }
@@ -187,8 +188,18 @@
   /* Kural + yapay zekâ: canlı bilgi (altın, harita, hesap, şimdi) kuralda kalır; konu seçimini mini yapay zekâ yapar (js/37zz2c) */
   const CANLI = new Set(['zor_an', 'hesap', 'harita', 'durum', 'element', 'kilit']);
   function cevapla(raw) {
-    const eski = son, r = cevap0(raw), k = son; r.id = k; let L = null; try { L = window.pinAi && pinAi.hazir() ? pinAi.bul(raw) : null; } catch (e) { L = null; }
-    if (!L || r.canli) return r;
+    const eski = son, r = cevap0(raw), k = son; r.id = k; let L = null;
+    /* oyun bilgisi (js/37zz2d): iki anahtarlı kural yapay zekâdan önce gelir; canlı bilgi (altın, konum, hesap, kilit) yerinde kalır */
+    const O = window.__pinOyun, qn = norm(raw), ay = O && O.bul(qn),
+      kendi = /(altinim kac|kac altinim|bakiye|toklugum kac|enerjim kac|pilin|seviyesi kac|kacinci|hangi bolumdeyim|durum|bolum \d|\d+ (inci|uncu|nci|ncu)? ?bolum)/, // oyuncunun kendi sayısı
+      ok = r.go || (r.canli && k !== 'durum') || ['zor_an', 'kilit', 'harita'].includes(k) || (k === 'simdi' && !['siradaki', 'dusus', 'tokluk', 'enerji', 'gaz_bitme'].includes(ay) && !/^(Emin olam|I am not sure)/.test(r.m)) || (k === 'durum' && kendi.test(qn)) || (k === 'hesap' && ay !== 'gelisim' && ay !== 'suregucu') ? null : ay;
+    if (ok) return Object.assign(konuCevap(ok, { m: '', c: [] }), { id: ok }); try { L = window.pinAi && pinAi.hazir() ? pinAi.bul(raw) : null; } catch (e) { L = null; }
+    if (!L || r.canli) return k === 'bilmiyorum' || /^(Emin olam|I am not sure)/.test(r.m) ? oyunCare(qn, r) : r;
+    const z = cevapAi(r, L, k, raw); return z.id === 'bilmiyorum' ? oyunCare(qn, z) : z;
+  }
+  /* oyun kelimesi geçen soru cevapsız kalmaz */
+  function oyunCare(q, r) { const O = window.__pinOyun, id = O && O.sonCare(q); return id ? Object.assign(konuCevap(id, { m: '', c: [] }), { id }) : r; }
+  function cevapAi(r, L, k, raw) {
     const [a, p] = L[0]; if (CANLI.has(k) && !((k === 'durum' || (k === 'harita' && !r.go && !/nere?de/.test(norm(raw)))) && p > .75 && a !== 'bilmiyorum')) return r; // kural canlı bilgi verir; yapay zekâ çok eminse o geçer
     const kp = (L.find(x => x[0] === k) || [0, 0])[1], emin = /^(Emin olam|I am not sure)/.test(r.m); r.ai = L;
     if (a === k && !emin && (a !== 'bilmiyorum' || p < AIE.red)) return r;
@@ -230,7 +241,7 @@
       if (/(kacinci seviye|seviyesi kac|kac seviye|seviyem)/.test(q)) { const K = window.__kolIc, L = K.GZ(K.S().cur).plots.filter(x => x && x.born).map(x => { const a = AD['yapi_' + x.t]; return (a ? T(a[0], a[1]) : x.t) + ' ' + K.lvOf(x); }); m = L.length ? T('Seviyeler: ', 'Levels: ') + L.join(', ') + '.' : T('Henüz yapı yok.', 'No structures yet.'); }
     } catch (e) { m = null; } if (m) { son = 'durum'; out.canli = 1; out.m = m; out.c = ['simdi', 'yukselt']; return out; } }
     // 2) durum
-    if (/(kac altin|altinim kac|ne kadar altin|durumum|durum ne|enerjim kac|toklugum kac|kac enerji|hangi bolum|kacinci bolum)/.test(q)) { son = 'durum'; out.m = durum(); out.c = ['simdi', 'altin']; return out; }
+    if (/(kac altin|altinim kac|ne kadar altin|durumum|durum ne|enerjim kac|toklugum kac|kac enerji|hangi bolum(?!de )|hangi bolumdeyim|kacinci bolum(?!de ))/.test(q)) { son = 'durum'; out.m = durum(); out.c = ['simdi', 'altin']; return out; }
     // 3) kilit / ne zaman açılır
     if (/(ne zaman acil|acilir mi|neden kilit|kilitli|acik degil|acilmiyor|acilmadi|kilit|kacinci bolumde|hangi bolumde|ne zaman gelecek)/.test(q)) { son = 'kilit'; out.m = kilitCevap(q); out.c = ['yapilar', 'simdi']; return out; }
     // 4) belirli element

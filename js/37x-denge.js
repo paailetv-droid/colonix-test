@@ -19,11 +19,11 @@
   const kap = () => { let n = 0; try { n = evOzellik(__evIc.evLv()).dolap; } catch (e) { } return KAP0 + n + DG().kap; }; // ev seviyesi dolabı büyütür (js/37t2)
   satirOnce('denge-say', function (ctx) { const n = ctx.satirlar.length + ctx.sutunlar.length; if (n) { DG().satir += n; } });
 
-  /* Dolap kapasitesi: taşan fazlalık altına çevrilir (kayıp yok). */
+  /* Dolap kapasitesi: taşan fazlalık sessizce altına çevrilir. Kullanıcı kararı: dolap doldu uyarısı HİÇBİR yerde çıkmaz. */
   yasamKanca('denge-kap', _y => function () {
     _y.apply(this, arguments);
     try { const e = ev(); if (!e || !e.dolap) return; let fazla = 0; Object.keys(e.dolap).forEach(s => { const n = e.dolap[s] || 0; if (n > kap()) { fazla += n - kap(); e.dolap[s] = kap(); } });
-      if (fazla > 0) { const a = Math.max(1, Math.floor(fazla / ZORLUK.ekonomi.tasmaBol)); oyunDurumu.altin += a; setTimeout(() => { try { toastGoster(t(`Dolap dolu: fazla element ${a} altına döndü.`, `Locker full: surplus became ${a} gold.`), 'sky'); } catch (x) { } }, 1500); v3Yaz(); }
+      if (fazla > 0) { const a = Math.max(1, Math.floor(fazla / ZORLUK.ekonomi.tasmaBol)); oyunDurumu.altin += a; v3Yaz(); }
     } catch (e) { hataKaydi(e, 'denge-kap'); }
   });
   /* Dönem atlama: tek kısa mesaj. */
@@ -36,8 +36,6 @@
       if (window.hkBekle && hkBekle()) return { taraf: 'koloni', metin: t('📡 Yeni mesaj: Öncü-1’e gir.', '📡 New message: board Pioneer-1.') };
       const g = window.gazDurum ? gazDurum() : { pct: 100, seviye: 'normal' };
       if (g.seviye !== 'normal') return { taraf: 'koloni', metin: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`) };
-      const tamS = Object.keys(e.dolap || {}).filter(k => ['H','C','O','N','P','K','Na','Cl'].includes(k)).find(k => (e.dolap[k] || 0) >= kap()), tam = !!tamS;
-      if (tam) { const EA = { H: ['Hidrojen', 'Hydrogen'], C: ['Karbon', 'Carbon'], O: ['Oksijen', 'Oxygen'], N: ['Azot', 'Nitrogen'], P: ['Fosfor', 'Phosphorus'], K: ['Potasyum', 'Potassium'], Na: ['Sodyum', 'Sodium'], Cl: ['Klor', 'Chlorine'] }[tamS] || [tamS, tamS]; return { taraf: 'koloni', metin: t(`${EA[0]} dolabı dolu (${kap()}): evde kullan.`, `${EA[1]} locker full (${kap()}): use it at home.`) }; }
       if ((e.enerji || 0) < 25 && !(e.icecek === gunNo())) return { taraf: 'koloni', metin: t('Enerji düşük: dolapta içecek hazırla.', 'Low energy: brew a drink in the lab.') };
       if (verim() < 1) return { taraf: 'tetris', metin: t(`Maden bekliyor: bugün ${DG().satir}/${HEDEF} satır.`, `Elements needed: ${DG().satir}/${HEDEF} lines today.`) };
       return { taraf: null, metin: '' };
@@ -90,7 +88,6 @@
     if ((e.enerji || 0) <= 0) return { m: t('Enerji bitti. Maden açık; içecek hazırla.', 'Out of energy. The mine stays open; brew a drink.'), r: '#f87171', ad: 'acilReaktor' };
     if (window.hkBekle && hkBekle()) return { m: t('📡 Yeni mesaj: Öncü-1’e gir.', '📡 New message: board Pioneer-1.'), r: '#5eead4' };
     if (g.seviye !== 'normal') return { m: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`), r: '#2dd4bf' };
-    if (Object.values(e.dolap || {}).some(n => n >= kap())) return { m: t('Dolap dolu: elementleri kullan.', 'Locker full: use elements.'), r: '#2dd4bf' };
     if ((v3.rk || {}).tarGun !== gn) return { m: t('Öncü-1: yörüngeyi tara.', 'Pioneer-1: scan the orbit.'), r: '#2dd4bf' };
     if ((v3.su || {}).sandik !== gn) return { m: t('Derin sandığı aç.', 'Open the deep chest.'), r: '#2dd4bf' };
     return { m: t('Yan hedef tamam.', 'Side goal done.'), r: '#86efac', ok: 1 };

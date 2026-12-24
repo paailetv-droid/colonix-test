@@ -124,6 +124,8 @@
     try { KM.stinger(4); } catch (x) { hataKaydi(x); }
   }
 
+  window.v11Kutla = e => { const v = V(); if (v.seen && !v.seen.includes(e)) { v.seen.push(e); v11Ev('elem', 1); v11Xp(25); kay(); } if ($id('kutlama11')) $id('kutlama11').remove(); kutla(e); $id('kutlama11') && $id('kutlama11').classList.add('orta'); }; // keşif kutusu: açılan element hemen gösterilir
+
   /* ---------- Başlangıç paketi / Reklamsız / ödeme taslağı ---------- */
   const URUN = { starter: ['Başlangıç paketi', '₺79,99', '1.500 altın • 3 Kalkan • 3 Kara delik • Neon blok teması'], noads: ['Reklamsız paket', '₺149,99', 'Ödülleri reklam izlemeden al.'] };
   window.__URUN = URUN; // yerel fiyatlar için (js/31b)
