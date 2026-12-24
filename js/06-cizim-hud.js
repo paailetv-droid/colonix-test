@@ -96,18 +96,12 @@
         }
       }
 
-      tahtaCtx.strokeStyle = window.__temaCizgi || 'rgba(253, 230, 138, 0.11)';
+      tahtaCtx.strokeStyle = window.__temaCizgi || 'rgba(9, 5, 34, 0.6)'; // sade zemin: yalnız dikey şerit
       tahtaCtx.lineWidth = 1;
       for (let c = 1; c < SUTUN; c++) {
         tahtaCtx.beginPath();
         tahtaCtx.moveTo(c * cw, 0);
         tahtaCtx.lineTo(c * cw, h);
-        tahtaCtx.stroke();
-      }
-      for (let r = 1; r < SATIR; r++) {
-        tahtaCtx.beginPath();
-        tahtaCtx.moveTo(0, r * ch);
-        tahtaCtx.lineTo(w, r * ch);
         tahtaCtx.stroke();
       }
 
@@ -167,6 +161,7 @@
 
       for (let i = oyunDurumu.parcaciklar.length - 1; i >= 0; i--) {
         const pt = oyunDurumu.parcaciklar[i];
+        if (pt.kir) { if (!kirikCiz(pt, dt)) oyunDurumu.parcaciklar.splice(i, 1); continue; }
         pt.x += pt.vx * dt;
         pt.y += pt.vy * dt;
         pt.omur -= dt;
@@ -183,6 +178,39 @@
         tahtaCtx.restore();
       }
     }
+
+    /* ---- PATLAMA HİSSİ: dolan hattaki her blok kendi renginde 4 parçaya kırılır (ortadan kenara dalga), hatta kısa beyaz ışık geçer ---- */
+    function kirikCiz(p, dt) {
+      const x = tahtaCtx; if (p.gec > 0) { p.gec -= dt; if (p.kir === 1) { x.fillStyle = p.renk[0]; x.fillRect(p.x - p.b / 2, p.y - p.b / 2, p.b, p.b); } return true; }
+      p.omur -= dt; if (p.omur <= 0) return false; const o = p.omur / p.maksOmur;
+      x.save();
+      if (p.kir === 2) { x.globalAlpha = o * .85; x.fillStyle = '#fff'; const k = p.yatay ? p.h * o : p.w * o; p.yatay ? x.fillRect(p.x, p.y + (p.h - k) / 2, p.w, k) : x.fillRect(p.x + (p.w - k) / 2, p.y, k, p.h); x.restore(); return true; }
+      p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt; const b = p.b * (.45 + .55 * o), e = b * .2;
+      x.globalAlpha = Math.min(1, o * 1.8); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.renk[0]; x.fillRect(-b / 2, -b / 2, b, b); x.fillStyle = p.renk[1]; x.fillRect(-b / 2, -b / 2, b, e); x.fillStyle = p.renk[2]; x.fillRect(-b / 2, b / 2 - e, b, e);
+      x.restore(); return true;
+    }
+    satirOnce('kirilma', function (ctx) {
+      const hat = ctx.satirlar.length + ctx.sutunlar.length; if (!hat) return;
+      const d = oyunDurumu, cw = tahtaKanvas.width / SUTUN, ch = tahtaKanvas.height / SATIR, az = document.body.classList.contains('eri-hareket') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), gor = new Set();
+      const isik = (x, y, w, h, yatay) => d.parcaciklar.push({ kir: 2, x, y, w, h, yatay, gec: 0, omur: .2, maksOmur: .2 });
+      const kir = (r, c, uz) => {
+        const el = d.izgara[r][c], id = r * 100 + c; if (!el || gor.has(id)) return; gor.add(id); if (az || gor.size > 60) return; // en çok 60 blok × 4 parça
+        const renk = el === TAS ? ['#5b6472', '#9aa3b2', '#2f3643'] : window.blokRenk ? blokRenk(el) : ['#fff', '#fff', '#ccc'], X = (c + .5) * cw, Y = (r + .5) * ch, q = cw / 4, gec = uz * .016;
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => { const om = .5 + Math.random() * .3; d.parcaciklar.push({ kir: 1, renk, x: X + sx * q, y: Y + sy * q, b: cw * .47, vx: (sx * (1.6 + Math.random() * 2.6)) * cw, vy: (sy < 0 ? -(4.5 + Math.random() * 3.5) : -(1.5 + Math.random() * 2.5)) * cw, g: 26 * cw, a: 0, va: (Math.random() - .5) * 14, gec, omur: om, maksOmur: om }); });
+      };
+      ctx.satirlar.forEach(r => { for (let c = 0; c < SUTUN; c++) kir(r, c, Math.abs(c - (SUTUN - 1) / 2)); isik(0, r * ch, tahtaKanvas.width, ch, true); });
+      ctx.sutunlar.forEach(c => { for (let r = 0; r < SATIR; r++) kir(r, c, Math.abs(r - (SATIR - 1) / 2)); isik(c * cw, 0, cw, tahtaKanvas.height, false); });
+      muzikMotoru.efektCal('kir'); muzikMotoru.titret(hat > 1 ? [30, 15, 45] : [22, 12, 28]);
+    });
+    /* Maden mesajları: blokların üstünde değil, sera çubuğunun başlık satırında (sera yoksa tahtanın hemen üstünde) çıkar. */
+    document.head.insertAdjacentHTML('beforeend', '<style>#seraBanner{left:22px!important;right:22px!important}body.mm-ipucuSerit :is(#toastKutusu,#pinBild,#seraBanner),body.mm-toastKutusu:not(.mm-ipucuSerit) :is(#pinBild,#seraBanner),body.mm-pinBild:not(.mm-ipucuSerit):not(.mm-toastKutusu) #seraBanner{visibility:hidden}</style>');
+    window.madenMesajYeri = function (el) { // aynı anda tek mesaj: ipucu > bildirim > Pin > sera uyarısı
+      if (oyunDurumu.aktifEkran !== 'game') return false;
+      const sb = document.querySelector('.sera-bar'), s = sb && sb.getBoundingClientRect(), t = tahtaCerceve.getBoundingClientRect(); if (!t.height) return false;
+      const alt = s && s.height ? s.top - 3 : t.top - 3, sabit = getComputedStyle(el).position === 'fixed', k = sabit ? { bottom: innerHeight } : kasaEl.getBoundingClientRect();
+      const ad = 'mm-' + el.id, sure = { ipucuSerit: 3400, toastKutusu: 2400, pinBild: 4200 }[el.id]; if (sure) { document.body.classList.add(ad); clearTimeout(el._mm); el._mm = setTimeout(() => document.body.classList.remove(ad), sure); }
+      el.style.top = 'auto'; el.style.bottom = Math.max(0, Math.round(k.bottom - alt)) + 'px'; return true;
+    };
 
     /* Yabancı parça hedefle tepkimeye girerse parçanın üstünde rozet: "Oksit +150 puan" */
     function tepkimeRozetiCiz(p, cw, ch, w) {

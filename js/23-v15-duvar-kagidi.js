@@ -55,7 +55,7 @@
   let banner, vin, dolgu, sonF = 0;
   if (ana) {
     if (getComputedStyle(ana).position === 'static') ana.style.position = 'relative';
-    banner = document.createElement('div'); banner.id = 'seraBanner'; ana.appendChild(banner);
+    banner = document.createElement('div'); banner.id = 'seraBanner'; kasaEl.appendChild(banner);
   }
   vin = document.createElement('div'); vin.id = 'seraVinyet'; document.body.appendChild(vin);
   const bar = document.querySelector('.sera-bar'); if (bar) { dolgu = document.createElement('div'); dolgu.id = 'seraDolgu'; bar.insertBefore(dolgu, bar.firstChild); }
@@ -69,7 +69,7 @@
     if (banner) {
       if (d.meteorUyari) banner.style.display = 'none';
       else if (uyari) {
-        banner.style.display = 'block';
+        banner.style.display = 'block'; if (window.madenMesajYeri) madenMesajYeri(banner);
         banner.style.background = kirmizi ? 'linear-gradient(180deg,#FF6B87,#D81E4A)' : s >= 35 ? 'linear-gradient(180deg,#FFC24A,#E08A00)' : 'linear-gradient(180deg,#C6E34A,#7FAF1B)';
         banner.style.borderColor = kirmizi ? '#FFD0DA' : '#fff'; banner.style.animation = kirmizi ? 'seraAtis .4s infinite alternate' : 'none';
         banner.innerHTML = (kirmizi ? (window.__duel ? 'Sera çöküyor!' : 'Tehlike: koloni risk altında!') : 'Denge bozuluyor') + ` • ${f} yabancı hücre`;

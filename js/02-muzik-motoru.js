@@ -207,6 +207,9 @@
         } else if (tur === 'meteor') {
           this.basTonCal(73.42, 0.65, 0.32);
           this.orgNotalariCikar(587.33, 0.24, 0.18, true);
+        } else if (tur === 'kir') { // blok kırılması: kısa çıtırtı + tok vuruş
+          this.basTonCal(130.0, 0.12, 0.26);
+          try { const c = this.ctx, n = Math.floor(c.sampleRate * .16), buf = c.createBuffer(1, n, c.sampleRate), v = buf.getChannelData(0); for (let i = 0; i < n; i++) v[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.4) * (Math.random() < .35 ? 1 : .35); const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .8; g.gain.value = .32; s.buffer = buf; s.connect(f); f.connect(g); g.connect(this.anaKazanc); s.start(); } catch (e) { hataKaydi(e); }
         } else if (tur === 'patlama') { // meteor çarpması: gürültü patlaması + derin vuruş
           this.basTonCal(48.0, 0.9, 0.5); this.basTonCal(90.0, 0.35, 0.3);
           try { const c = this.ctx, n = Math.floor(c.sampleRate * 0.5), buf = c.createBuffer(1, n, c.sampleRate), v = buf.getChannelData(0); for (let i = 0; i < n; i++) v[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.2); const src = c.createBufferSource(), g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; g.gain.value = 0.55; src.buffer = buf; src.connect(f); f.connect(g); g.connect(this.anaKazanc); src.start(); } catch (e) { hataKaydi(e); }

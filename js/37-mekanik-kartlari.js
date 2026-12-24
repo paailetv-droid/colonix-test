@@ -21,7 +21,7 @@
   let kuyruk = [], suanki = null, zaman = 0;
 
   const st = document.createElement('style');
-  st.textContent = '@keyframes ipNabiz{0%,100%{box-shadow:0 0 0 0 #fbbf2400}50%{box-shadow:0 0 14px 4px #fbbf24aa}}.yab-nabiz{animation:ipNabiz .9s infinite;outline:2px solid #fbbf24;outline-offset:2px}#ipucuSerit{position:absolute;left:10px;right:10px;top:8px;z-index:60;pointer-events:none;padding:8px 12px;border-radius:14px;background:rgba(13,18,32,.94);border:2px solid #fbbf24;color:#fff;font:800 14px/1.25 Figtree,system-ui,sans-serif;text-align:center;transition:opacity .25s,transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.45)}@media (prefers-reduced-motion:reduce){.yab-nabiz{animation:none}}';
+  st.textContent = '@keyframes ipNabiz{0%,100%{box-shadow:0 0 0 0 #fbbf2400}50%{box-shadow:0 0 14px 4px #fbbf24aa}}.yab-nabiz{animation:ipNabiz .9s infinite;outline:2px solid #fbbf24;outline-offset:2px}#ipucuSerit{position:absolute;left:10px;right:10px;top:8px;z-index:60;pointer-events:none;padding:5px 12px;border-radius:14px;background:rgba(13,18,32,.94);border:2px solid #fbbf24;color:#fff;font:800 14px/1.25 Figtree,system-ui,sans-serif;text-align:center;transition:opacity .25s,transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.45)}@media (prefers-reduced-motion:reduce){.yab-nabiz{animation:none}}';
   document.head.appendChild(st);
 
   function nabiz(id) { const b = id && document.getElementById(id); if (!b) return; b.classList.add('yab-nabiz'); setTimeout(() => b.classList.remove('yab-nabiz'), 6000); b.addEventListener('click', () => b.classList.remove('yab-nabiz'), { once: true }); }
@@ -29,7 +29,7 @@
     if (suanki || !kuyruk.length) return; const id = kuyruk.shift(), k = IP[id]; suanki = id;
     let e = document.getElementById('ipucuSerit'); if (e) e.remove();
     e = document.createElement('div'); e.id = 'ipucuSerit'; e.setAttribute('data-noemoji', '1'); e.setAttribute('role', 'status'); e.textContent = (window.dilCevir ? window.dilCevir(k.m) : k.m);
-    (typeof tahtaCerceve !== 'undefined' ? tahtaCerceve : document.body).appendChild(e); e.style.opacity = 0; e.style.transform = 'translateY(-6px)'; requestAnimationFrame(() => { e.style.opacity = 1; e.style.transform = 'none'; });
+    kasaEl.appendChild(e); if (window.madenMesajYeri) madenMesajYeri(e); e.style.opacity = 0; e.style.transform = 'translateY(-6px)'; requestAnimationFrame(() => { e.style.opacity = 1; e.style.transform = 'none'; });
     nabiz(k.btn);
     clearTimeout(zaman); zaman = setTimeout(() => { e.style.opacity = 0; setTimeout(() => { e.remove(); suanki = null; sirada(); }, 280); }, 3400);
   }

@@ -12,9 +12,9 @@
   const tasSay = () => { let n = 0; for (const s of oyunDurumu.izgara) for (const h of s) if (h === TAS) n++; return n; };
   window.__tasSay = tasSay;
   window.tasEngelCiz = function (ctx, x, y, b) {
-    const p = Math.max(1, b * 0.06), s = b - p * 2; ctx.save(); ctx.translate(x + p, y + p);
+    const p = .35, s = b - p * 2; ctx.save(); ctx.translate(x + p, y + p);
     const g = ctx.createLinearGradient(0, 0, s, s); g.addColorStop(0, '#6b7280'); g.addColorStop(1, '#374151'); ctx.fillStyle = g;
-    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, 0, s, s, s * 0.18) : ctx.rect(0, 0, s, s); ctx.fill();
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, 0, s, s, s * .05) : ctx.rect(0, 0, s, s); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = Math.max(1, s * 0.05); ctx.stroke();
     ctx.strokeStyle = 'rgba(15,23,42,.65)'; ctx.lineWidth = Math.max(1, s * 0.06); ctx.beginPath(); ctx.moveTo(s * .25, s * .2); ctx.lineTo(s * .45, s * .5); ctx.lineTo(s * .35, s * .8); ctx.moveTo(s * .45, s * .5); ctx.lineTo(s * .75, s * .6); ctx.stroke();
     ctx.restore();

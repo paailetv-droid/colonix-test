@@ -105,6 +105,7 @@
         if (yazi && kutu) {
           yazi.textContent = mesaj;
           yazi.className = `inline-block px-3 py-1 rounded-full text-xs font-black bg-[#0c081d]/95 border shadow-lg ${tonSiniflari[ton] || tonSiniflari.amber}`;
+          kutu.style.top = 'auto'; kutu.style.bottom = '112px'; if (window.madenMesajYeri) madenMesajYeri(kutu); // madende blokların üstünü kapatmaz (js/06)
           kutu.style.opacity = '1';
           clearTimeout(kutu._zamanlayici);
           kutu._zamanlayici = setTimeout(() => {

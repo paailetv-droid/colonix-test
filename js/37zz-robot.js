@@ -200,7 +200,7 @@
     let son = -1;
     setInterval(() => { try {
       const kol = G('kolEkran') && G('kolEkran').style.display !== 'none', ev = gor('evIc'), kendi = gor('hudAltin') || gor('mAltin') || (kol && !ev) || ev;
-      const goster = !kendi && !gor('ekranIntro'); // tanıtımda gösterilmez c.style.display = goster ? 'flex' : 'none';
+      const goster = !kendi && !gor('ekranIntro'); /* tanıtımda gösterilmez */ c.style.display = goster ? 'flex' : 'none';
       if (goster && oyunDurumu.altin !== son) { son = oyunDurumu.altin; c.querySelector('b').textContent = oyunDurumu.altin | 0; }
     } catch (e) { } }, 400);
   })();
@@ -213,7 +213,7 @@
   function bGoster(m) {
     let c = G('pinBild'); if (!c) { c = document.createElement('div'); c.id = 'pinBild'; c.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);transform:translate(-50%,10px);z-index:99950;width:max-content;max-width:92vw;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:14px;background:rgba(8,14,30,.94);border:1px solid #5eead4;box-shadow:0 6px 20px rgba(0,0,0,.45);color:#e2fff9;font:700 13px Figtree,system-ui;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none'; c.innerHTML = '<canvas width="40" height="40" style="width:26px;height:26px;flex:none"></canvas><span></span>'; document.body.appendChild(c); }
     try { const x = c.querySelector('canvas').getContext('2d'); x.clearRect(0, 0, 40, 40); pinCiz(x, 20, 37, .9, performance.now(), { ac: 1 }); } catch (e) { }
-    c.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + ' + (oyunDurumu && oyunDurumu.aktifEkran === 'game' ? 100 : 210) + 'px)'; c.style.background = 'rgba(8,14,30,.88)'; c.querySelector('span').textContent = m; c.style.opacity = 1; c.style.transform = 'translate(-50%,0)'; clearTimeout(bSure); bSure = setTimeout(() => { c.style.opacity = 0; c.style.transform = 'translate(-50%,10px)'; setTimeout(bSira, 400); }, Math.max(4200, 2400 + m.length * 75));
+    c.style.top = ''; c.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + 210px)'; { const m = oyunDurumu && oyunDurumu.aktifEkran === 'game', k = c.querySelector('canvas'); c.style.padding = m ? '1px 12px 1px 6px' : '6px 12px 6px 8px'; k.style.width = k.style.height = m ? '20px' : '26px'; } if (window.madenMesajYeri) madenMesajYeri(c); c.style.background = 'rgba(8,14,30,.88)'; c.querySelector('span').textContent = m; c.style.opacity = 1; c.style.transform = 'translate(-50%,0)'; clearTimeout(bSure); bSure = setTimeout(() => { c.style.opacity = 0; c.style.transform = 'translate(-50%,10px)'; setTimeout(bSira, 400); }, Math.max(4200, 2400 + m.length * 75));
   }
   function bSira() { if (!bq.length || (G('pinBild') && G('pinBild').style.opacity === '1')) return; const m = bq.shift(); bGoster(m); }
   window.pinBildir = function (m, key, bekle) { // key: aynı hatırlatma 'bekle' ms içinde tekrarlanmaz

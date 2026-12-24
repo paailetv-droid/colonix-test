@@ -39,8 +39,8 @@ html.buyuk-yazi .pill{font-size:16px}html.buyuk-yazi .kartYan button{font-size:1
       if (onbellek.size > 200) onbellek.clear();
       const w = Math.ceil(boyut) + 2; sp = document.createElement('canvas'); sp.width = sp.height = Math.ceil(w * sc); sp.__w = w;
       const c = sp.getContext('2d'); c.scale(sc, sc); _onceki(c, 0, 0, boyut, el, 1);
-      const pay = 1.6, bs = boyut - pay * 2, def = ELEMENTLER[el];
-      c.save(); c.beginPath(); c.roundRect(pay, pay, bs, bs, 7); c.clip(); c.translate(pay, pay);
+      const pay = .35, bs = boyut - pay * 2, def = ELEMENTLER[el];
+      c.save(); c.beginPath(); c.roundRect(pay, pay, bs, bs, 2); c.clip(); c.translate(pay, pay);
       c.fillStyle = c.strokeStyle = 'rgba(255,255,255,.34)'; DESEN[el](c, bs);
       c.restore();
       // harf desenin üstünde okunur kalsın: koyu halka + yeniden çiz
