@@ -34,7 +34,7 @@
   let dnl = 0;
   window.ufukDinle = b => {
     if (KM.muted || !KM.vol) return toastGoster(t('Müzik kapalı. Ayarlar’dan aç.', 'Music is off. Turn it on in Settings.'), 'amber');
-    const dur = () => { clearTimeout(dnl); dnl = 0; KM.setPack(v3.kuf.muzik === 'ufuk' ? 'ufuk' : ''); const e = G('ufukDn'); if (e) e.textContent = t('DİNLE', 'LISTEN'); };
-    if (dnl) return dur(); KM.start(); KM.setPack('ufuk'); KM.bar = 7; /* dorukla başlasın */ if (b) b.textContent = t('DURDUR', 'STOP'); toastGoster(t('Çalıyor: Olay Ufku', 'Playing: Event Horizon'), 'sky'); dnl = setTimeout(dur, 20000);
+    const dur = () => { clearTimeout(dnl); dnl = 0; KM.onizle = 0; KM.setPack(v3.kuf.muzik === 'ufuk' ? 'ufuk' : ''); const e = G('ufukDn'); if (e) e.textContent = t('DİNLE', 'LISTEN'); };
+    if (dnl) return dur(); KM.start(); KM.setPack('ufuk'); KM.bar = 0; KM.onizle = 1; /* madendeki tam hali, nakarattan başlar */ if (b) b.textContent = t('DURDUR', 'STOP'); toastGoster(t('Çalıyor: Olay Ufku', 'Playing: Event Horizon'), 'sky'); dnl = setTimeout(dur, 20000);
   };
 })();
