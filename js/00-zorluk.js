@@ -44,7 +44,7 @@ const ZORLUK_VARSAYILAN = {
     komboAltin: 1, komboTavan: 2,                // kombo ≥3: +1…+3 altın
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
     hedefAltin: 1, seri: [10, 15, 20, 25, 30, 40, 75],
-    devamAltin: [100, 200, 300], devamCeza: 0.2, devamTaban: 0.4, // altınla devam: 1.=100, 2.=200, 3.=300 (en çok 3); her devam (altın ya da reklam) bölüm ödülünü %20 düşürür, en az %40 kalır
+    devamAltin: [100, 200, 300], // altınla devam: 1.=100, 2.=200, sonra hep 300 (sınırsız); devam etmek bölüm ödülünü düşürmez
   },
   sonBolum: 60, // ilk sürüm: 1 galaksi (6 gezegen × 10 bölüm). Oyuncu gelirse artırılır (harita NG'si de).
   kilit: { koloni: 1, yapi_ev: 1, yapi_bahce: 3, robot: 1, iletisim: 5, gunluk: 8, yapi_panel: 10, dus: 10, yapi_kule: 14, yapi_sera: 16, sir: 20, kolonim: 30, stil: 36, uzayli: 30, arsiv: 44, etkinlik: 52, teleskop: 1 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır

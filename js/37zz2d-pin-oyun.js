@@ -271,7 +271,8 @@ rahat|blok/parca & cok hizli/hizli dus
 geri|buradan/burdan/oradan & cik/ciki
 kombo|kombo & ${NS}/kazan/yap
 puan|puan/puanim & hesap/art/nasil/kazan
-devam|devam & kac/altin/kere/kez/etmek
+devam|devam & kac/altin/kere/kez/etmek/azal/dus/ceza
+devam|odul/altin/altinim & azalir/duser/dusuyor/eksilir & devam/reklam/yan
 devam|sure/tahta/yaninca/kaybedince & bitince/dolunca/yaninca/kaybedince & ne/oluyor/nasil/kac
 sure|sure & kac saniye/neden az/az /yetm/kac
 zor|zorlan/gecemi/gecemed/cok zor/cok hizli/yetisemi & bolum/bu /cok/blok

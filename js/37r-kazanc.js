@@ -46,7 +46,7 @@
   function satirlar(s) {
     const d = D(), k = s.kalem || {}, iki = d.iki, f = iki ? 2 : 1, L = [];
     L.push([T('Bölüm tamamlama'), k.tamam]); L.push([T('Kalan süre bonusu'), k.sureB]); L.push([T('Sıralama bonusu') + ' ×' + (s.carpan || 1), k.sirab]);
-    if (k.devamK) L.push([T('Devam kullandın') + ' ×' + (Math.round(k.devamK * 100) / 100), '−' + k.devamKayip]); if (k.gunB) L.push([T('Günün ilk galibiyeti') + ' (' + T('günde bir') + ')', k.gunB]); L.push([T('Oyun içi: hedef, kombo, taş'), k.oyunIci]);
+    if (k.gunB) L.push([T('Günün ilk galibiyeti') + ' (' + T('günde bir') + ')', k.gunB]); L.push([T('Oyun içi: hedef, kombo, taş'), k.oyunIci]);
     const kol = d.koloniAltin || 0, boss = d.bossAltin || 0; if (kol) L.push([T('Türbin ve sera'), kol]); if (boss) L.push([T('BOSS bölümü'), boss]);
     return { L, top: (s.altin || 0) + (k.oyunIci || 0) + kol + boss, iki };
   }
