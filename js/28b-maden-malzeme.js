@@ -31,7 +31,7 @@
   baslatKanca('malzeme-bolum', _b => function () {
     levhaKapat(); eritBitir(); d().sogukSn = 0; d().zamanSn = 0; const r = _b.apply(this, arguments), b = d().bolumNo;
     if (!window.__duel && !window.__kademeHepsi) {
-      const k = TUR.find(k => kademeAcik(BILGI[k].kd, b) && !(v3.mlzG && v3.mlzG[k]) && !stok(k)); let n = 0;
+      const k = TUR.find(k => kademeAcik(BILGI[k].kd, b) && !(v3.mlzG && v3.mlzG[k])); let n = 0;
       if (k) { const iv = setInterval(() => { if (d().bolumNo !== b || d().aktifEkran !== 'game' || ++n > 60) return clearInterval(iv); if (oyunda() && !(window.__ogr && window.__ogr.on)) { clearInterval(iv); mlzLevha(k); } }, 700); }
     }
     return r;

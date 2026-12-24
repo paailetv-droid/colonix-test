@@ -128,8 +128,7 @@
   const NAV = [['gezegen', 'planet', 'Galaksi'], ['gorev', 'quest', 'Görevler'], ['ana', 'home', 'Ana sayfa'], ['element', 'flask', 'Elementler'], ['magaza', 'bag', 'Mağaza']];
   window.navCiz = function (aktif) {
     const nav = document.getElementById('altNav'); if (!nav) return;
-    const KL = { gezegen: 'galaksi', gorev: 'gorev', element: 'element', magaza: 'magaza' }; // beş sekme de baştan görünür; sırası gelmeyen kilitli
-    nav.innerHTML = NAV.map(([k, i, y]) => { const kl = KL[k] && !kilitAcik(KL[k]); return `<button id="nav_${k}" class="${k === aktif ? 'on' : ''}${kl ? ' navKilit' : ''}" onclick="${kl ? `kilitSoyle('${KL[k]}')` : `navGit('${k}')`}">${ik(i, 24)}${kl ? `<em class="navKl">${ik('lock', 12)}</em>` : ''}<span>${y}</span>${!kl && k === 'gorev' && window.v11Rozet && v11Rozet() ? '<i class="dot"></i>' : ''}</button>`; }).join('');
+    nav.innerHTML = NAV.map(([k, i, y]) => `<button id="nav_${k}" class="${k === aktif ? 'on' : ''}" onclick="navGit('${k}')">${ik(i, 24)}<span>${y}</span>${k === 'gorev' && window.v11Rozet && v11Rozet() ? '<i class="dot"></i>' : ''}</button>`).join('');
   };
   navCiz('ana');
 

@@ -8,17 +8,17 @@
   const gunNo = () => Math.floor(Date.now() / 864e5), bolum = () => IC().bolumNo();
   const tohumAd = id => { const s = IC().TOHUM[id].sebze; return EN() && window.DIL_EN ? (DIL_EN.tam[s] || s) : s; };
   /* maden malzemesi tarifi (js/28b): ZORLUK.malzeme */
-  const mlz = k => ({ mlz: k, ad: MLZ.BILGI[k].ad, yer: MLZ.BILGI[k].is, b: ZORLUK.malzeme[k].b + 1, /* elementleri toplanan bölüm bitince açılır */ sende: () => `${Math.min(MLZ.ust, MLZ.stok(k))}/${MLZ.ust}`, f: () => { if (MLZ.stok(k) >= MLZ.ust) return 'mlz'; v3.ek[k] = MLZ.stok(k) + 1; } });
+  const mlz = k => ({ mlz: k, ad: MLZ.BILGI[k].ad, yer: MLZ.BILGI[k].is, b: ZORLUK.malzeme[k].b, sende: () => `${Math.min(MLZ.ust, MLZ.stok(k))}/${MLZ.ust}`, f: () => { if (MLZ.stok(k) >= MLZ.ust) return 'mlz'; v3.ek[k] = MLZ.stok(k) + 1; } });
   const TARIF = {
     'C+O': { tohum: 'filiz', yer: ['Deneme kutusu', 'Seed box'] }, 'H+N': { tohum: 'golet', yer: ['Deneme kutusu', 'Seed box'] }, 'K+N': { tohum: 'isik', yer: ['Deneme kutusu', 'Seed box'] },
     'C+N': { tohum: 'misir', yer: ['Deneme kutusu', 'Seed box'] }, 'O+P': { tohum: 'patates', yer: ['Deneme kutusu', 'Seed box'] }, 'H+P': { tohum: 'kabak', yer: ['Deneme kutusu', 'Seed box'] },
     'C+P': { tohum: 'turp', yer: ['Deneme kutusu', 'Seed box'] }, 'H+K': { tohum: 'salatalik', yer: ['Deneme kutusu', 'Seed box'] }, 'N+P': { tohum: 'fasulye', yer: ['Deneme kutusu', 'Seed box'] }, 'N+O': { tohum: 'ispanak', yer: ['Deneme kutusu', 'Seed box'] },
     'N+Na': { tohum: 'patlican', yer: ['Deneme kutusu', 'Seed box'] }, 'K+Na': { tohum: 'sogan', yer: ['Deneme kutusu', 'Seed box'] }, 'Cl+K': { tohum: 'acibiber', yer: ['Deneme kutusu', 'Seed box'] }, 'Cl+H': { tohum: 'brokoli', yer: ['Deneme kutusu', 'Seed box'] },
     'K+O': { tohum: 'pancar', yer: ['Deneme kutusu', 'Seed box'] }, 'C+Na': { tohum: 'bezelye', yer: ['Deneme kutusu', 'Seed box'] },
-    'H+O': { ad: ['Su Deposu', 'Water Tank'], yer: ['Duş • Sera', 'Shower • Greenhouse'], b: 22, f: () => { const e = E(), cap = window.evSuCap ? evSuCap() : 100; if ((e.su | 0) >= cap) return 'dolu'; e.su = Math.min(cap, (e.su | 0) + 20); } },
-    'C+H': { ad: ['Ev gazı +%5', 'House gas +5%'], yer: ['Ocak • Lamba', 'Stove • Lamp'], b: 4, f: () => { const g = IC().gaz(); if (g.depo >= 99) return 'dolu'; g.depo = Math.min(100, g.depo + 5); } },
+    'H+O': { ad: ['Su Deposu', 'Water Tank'], yer: ['Duş • Sera', 'Shower • Greenhouse'], b: 11, f: () => { const e = E(), cap = window.evSuCap ? evSuCap() : 100; if ((e.su | 0) >= cap) return 'dolu'; e.su = Math.min(cap, (e.su | 0) + 20); } },
+    'C+H': { ad: ['Ev gazı +%5', 'House gas +5%'], yer: ['Ocak • Lamba', 'Stove • Lamp'], f: () => { const g = IC().gaz(); if (g.depo >= 99) return 'dolu'; g.depo = Math.min(100, g.depo + 5); } },
     'C+K': mlz('kalkan'), 'Cl+P': mlz('kara'), 'H+Na': mlz('soguk'), 'C+Cl': mlz('erit'), 'Cl+O': mlz('zaman'),
-    'K+P': { ad: ['Enerji içeceği', 'Energy drink'], yer: ['Minibar', 'Minibar'], mal: 1, b: 6, sende: () => E().icS | 0, f: () => { const e = E(); if (e.icecek === gunNo()) return 'bugun'; e.icS = (e.icS | 0) + 1; e.icecek = gunNo(); } },
+    'K+P': { ad: ['Enerji içeceği', 'Energy drink'], yer: ['Minibar', 'Minibar'], mal: 1, sende: () => E().icS | 0, f: () => { const e = E(); if (e.icecek === gunNo()) return 'bugun'; e.icS = (e.icS | 0) + 1; e.icecek = gunNo(); } },
     'Cl+Na': { ad: ['Tuz', 'Salt'], yer: ['Mutfak', 'Kitchen'], b: 14, f: () => { const e = E(); e.tuz = (e.tuz || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
     'C+H+P': { ad: ['Yağ', 'Oil'], yer: ['Mutfak', 'Kitchen'], b: 20, f: () => { const e = E(); e.yag = (e.yag || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
     'H+N+O': { ad: ['Roket yakıtı', 'Rocket fuel'], yer: ['Öncü-1', 'Pioneer-1'], b: 50, f: () => window.hkYakitEkle ? hkYakitEkle(10) : 'dolu' },
@@ -30,28 +30,29 @@
   const ad = T => T.tohum ? tohumAd(T.tohum) : T.ad[EN() ? 1 : 0], L = () => EN() ? 1 : 0;
   const anahtar = l => l.slice().sort().join('+'), yuva = () => bolum() >= 20 ? 3 : 2;
   const tupler = () => ['H', 'C', 'O', 'N', 'P', 'K'].concat(bolum() >= 10 ? ['Na', 'Cl'] : []);
-  const kilit = T => T.tohum ? IC().TOHUM[T.tohum].bolum : (T.b || 1), kapali = (T, k) => !window.__kademeHepsi && bolum() < kilit(T) && !(E().yap || {})[k]; // bir kez üretilmiş tarif kapanmaz
+  const kilit = T => T.tohum ? IC().TOHUM[T.tohum].bolum : (T.b || 1);
   const sheet = h => { const el = document.getElementById('evSheet'); if (el) el.innerHTML = h; };
   let son = '', sira = null, capa = null; // sira: açık paneldeki satır düzeni (üretince değişmez); capa: üretilen satır, ekranda olduğu yerde kalır
   window.bilEtiket = c => `<div style="font:700 11px Figtree,system-ui;color:#fde68a;margin:2px 0 8px">${t('İhtiyaç', 'Needs')}: ${c}</div>`;
   window.bilSec = s => { const i = SEL.indexOf(s); if (i >= 0) SEL.splice(i, 1); else if ((E().dolap[s] || 0) >= 1) { while (SEL.length >= yuva()) SEL.shift(); SEL.push(s); } son = ''; try { muzikMotoru.efektCal('kaydir'); } catch (x) { } bilesimPanel(); };
-  /* Reçete kartı: satıra dokun → elementler tüplerden yuvaya gelir. Hazır olanlar üstte, sonra eksikler, kilitli tarif görünmez. */
+  /* Reçete kartı: satıra dokun → elementler tüplerden yuvaya gelir. Hazır olanlar üstte, sonra eksikler, en altta sıradaki 2 kilitli. */
   window.bilTarif = k => { SEL.splice(0, SEL.length, ...k.split('+')); son = ''; try { muzikMotoru.efektCal('kaydir'); } catch (x) { hataKaydi(x, 'bil-tarif'); } bilesimPanel(); };
   const elKare = (s, var_) => `<i class="rcEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'}" data-yok="${var_ ? 0 : 1}"></i>`;
   function receteKart() {
-    const e = E(), hepsi = Object.entries(TARIF).map(([k, T]) => ({ k, T, el: T.tohum ? IC().TOHUM[T.tohum].mal : k.split('+'), ac: !kapali(T, k) })).filter(r => !seraOz(r.T)), tam = r => r.el.every(s => (e.dolap[s] || 0) >= (r.T.mal || ADET)), secK = anahtar(SEL); // sera sebzeleri tezgâhta (js/37u labPanel)
+    const e = E(), acikMi = T => window.__kademeHepsi || bolum() >= kilit(T), hepsi = Object.entries(TARIF).map(([k, T]) => ({ k, T, el: T.tohum ? IC().TOHUM[T.tohum].mal : k.split('+'), ac: acikMi(T) })).filter(r => !seraOz(r.T)), tam = r => r.el.every(s => (e.dolap[s] || 0) >= (r.T.mal || ADET)), secK = anahtar(SEL); // sera sebzeleri tezgâhta (js/37u labPanel)
     const ac = hepsi.filter(r => r.ac).sort((a, b) => tam(b) - tam(a)); if (sira) { const y = r => { const i = sira.indexOf(r.k); return i < 0 ? 99 : i; }; ac.sort((a, b) => y(a) - y(b)); } sira = ac.map(r => r.k);
+    const kl = hepsi.filter(r => !r.ac).sort((a, b) => kilit(a.T) - kilit(b.T)).slice(0, 2);
     const alt = r => r.T.tohum ? IC().sureTxt(IC().TOHUM[r.T.tohum].dk) : r.T.yer[L()];
     const eksk = r => r.el.filter(s => (e.dolap[s] || 0) < (r.T.mal || ADET));
-    return `<div class="rcTut"><div class="rcKart"><b class="rcBas">${t('Ne üretelim?', 'What shall we make?')}</b>${ac.map(r => { const hz = tam(r); return `<div class="rcSat" data-hazir="${hz ? 1 : 0}" data-sec="${r.k === secK ? 1 : 0}" data-k="${r.k}"><span class="rcEs">${r.el.map(s => elKare(s, (e.dolap[s] || 0) >= (r.T.mal || ADET))).join('')}</span><span class="rcAd">${r.T.tohum ? t(`${ad(r.T)} tohumu`, `${ad(r.T)} seed`) : ad(r.T)}<small>${hz ? alt(r) + (r.T.sende ? ` • ${t('Sende', 'You have')} ${r.T.sende()}` : '') : t('Eksik: ', 'Missing: ') + eksk(r).join(', ')}</small></span>${hz ? `<button type="button" class="evB" onclick="bilUret('${r.k}')">${t('Üret', 'Make')}</button>` : ''}</div>`; }).join('')}</div><svg class="rcEl2" viewBox="0 0 60 44" aria-hidden="true"><path d="M20 44V27c0-6 5-9 11-9h6c6 0 9 4 9 9v17z" fill="#5b9bd1"/><rect x="17" y="33" width="32" height="6" rx="3" fill="#e2ecf6"/><rect x="18" y="2" width="8.500" height="22" rx="4.200" fill="#3b4454"/><rect x="28" y="0" width="8.500" height="23" rx="4.200" fill="#475163"/><rect x="38" y="3" width="8.500" height="21" rx="4.200" fill="#3b4454"/><rect x="17" y="16" width="31" height="15" rx="7" fill="#343c4a"/></svg></div>`;
+    return `<div class="rcTut"><div class="rcKart"><b class="rcBas">${t('Ne üretelim?', 'What shall we make?')}</b>${ac.map(r => { const hz = tam(r); return `<div class="rcSat" data-hazir="${hz ? 1 : 0}" data-sec="${r.k === secK ? 1 : 0}" data-k="${r.k}"><span class="rcEs">${r.el.map(s => elKare(s, (e.dolap[s] || 0) >= (r.T.mal || ADET))).join('')}</span><span class="rcAd">${r.T.tohum ? t(`${ad(r.T)} tohumu`, `${ad(r.T)} seed`) : ad(r.T)}<small>${hz ? alt(r) + (r.T.sende ? ` • ${t('Sende', 'You have')} ${r.T.sende()}` : '') : t('Eksik: ', 'Missing: ') + eksk(r).join(', ')}</small></span>${hz ? `<button type="button" class="evB" onclick="bilUret('${r.k}')">${t('Üret', 'Make')}</button>` : ''}</div>`; }).join('')}${kl.map(r => `<div class="rcSat rcKl"><span class="rcAd">${ad(r.T)}<small>${t('Bölüm', 'Level')} ${kilit(r.T)}</small></span></div>`).join('')}</div><svg class="rcEl2" viewBox="0 0 60 44" aria-hidden="true"><path d="M20 44V27c0-6 5-9 11-9h6c6 0 9 4 9 9v17z" fill="#5b9bd1"/><rect x="17" y="33" width="32" height="6" rx="3" fill="#e2ecf6"/><rect x="18" y="2" width="8.500" height="22" rx="4.200" fill="#3b4454"/><rect x="28" y="0" width="8.500" height="23" rx="4.200" fill="#475163"/><rect x="38" y="3" width="8.500" height="21" rx="4.200" fill="#3b4454"/><rect x="17" y="16" width="31" height="15" rx="7" fill="#343c4a"/></svg></div>`;
   }
   window.bilUret = k => { SEL.splice(0, SEL.length, ...k.split('+')); capa = k; try { bilKaristir(); } finally { capa = null; } }; // reçete satırındaki tek düğme
   window.bilKaristir = () => {
     if (SEL.length < 2) return; const ev = E(), l = SEL.slice(), T = TARIF[anahtar(l)]; if (!T) return;
-    if (kapali(T, anahtar(l))) return toastGoster(t(`Bölüm ${kilit(T)}'de açılır.`, `Unlocks at level ${kilit(T)}.`), 'sky');
+    if (!window.__kademeHepsi && bolum() < kilit(T)) return toastGoster(t(`Bölüm ${kilit(T)}'de açılır.`, `Unlocks at level ${kilit(T)}.`), 'sky');
     const m = T.mal || ADET, ek = l.filter(s => (ev.dolap[s] || 0) < m); if (ek.length) { try { muzikMotoru.titret(30); } catch (x) { } return toastGoster(t(`Madende ${ek.map(s => '+' + (m - (ev.dolap[s] || 0)) + ' ' + s).join(' • ')}`, `In the mine: ${ek.map(s => '+' + (m - (ev.dolap[s] || 0)) + ' ' + s).join(' • ')}`), 'amber'); }
     if (T.f) { const r = T.f(); if (r === 'dolu') return toastGoster(t('Zaten dolu.', 'Already full.'), 'sky'); if (r === 'mlz') return toastGoster(t(`En çok ${MLZ.ust} tane. Önce madende kullan.`, `Up to ${MLZ.ust}. Use them in the mine first.`), 'sky'); if (r === 'bugun') return toastGoster(t('Bugün ürettin. Yarın yine.', 'Already made one today.'), 'sky'); }
-    if (T.tohum) { const n = window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2; ev.tohum[T.tohum] = (ev.tohum[T.tohum] || 0) + n; ev.rec[T.tohum] = 1; if (window.evTurYap) evTurYap('uret'); }
+    if (T.tohum) { const n = window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2; ev.tohum[T.tohum] = (ev.tohum[T.tohum] || 0) + n; ev.rec[T.tohum] = 1; }
     l.forEach(s => { ev.dolap[s] -= m; }); (ev.yap = ev.yap || {})[anahtar(l)] = 1; try { IC().saatEkle(15); } catch (x) { } v3Yaz(); SEL.length = 0;
     const nm = T.tohum ? t(`${ad(T)} tohumu`, `${ad(T)} seed`) : ad(T);
     son = (() => { const k = anahtar(l), Q = { 'Cl+Na': 1, 'C+H+P': 1, 'C+H+O': 1, 'C+H': 1 }, d = T.tohum ? null : Q[k] ? ["git('mutfak')", t('Ocağa git', 'Go to the stove')] : T.mlz ? null : k === 'K+P' ? ["git('minibar')", t('Minibara git', 'Go to the minibar')] : k === 'H+O' && seraVar() ? ['evSeraya()', t('Seraya git', 'Go to greenhouse')] : null; return d ? `<button class="evB" style="width:100%;margin-top:8px" onclick="${d[0]}">${d[1]}</button>` : ''; })();
@@ -59,7 +60,7 @@
     bilesimPanel();
   };
   window.bilesimPanel = () => {
-    const e = E(), n = yuva(), k = anahtar(SEL), T = SEL.length >= 2 ? TARIF[k] : null, kl = T && kapali(T, k);
+    const e = E(), n = yuva(), k = anahtar(SEL), T = SEL.length >= 2 ? TARIF[k] : null, kl = T && !window.__kademeHepsi && bolum() < kilit(T);
     const mm = T ? (T.mal || ADET) : 0, eks = T && !kl ? SEL.filter(q => (e.dolap[q] || 0) < mm).map(q => '+' + (mm - (e.dolap[q] || 0)) + ' ' + q) : [], eksYazi = eks.length ? t('Eksik: ', 'Missing: ') + eks.join(' • ') + t(' (madenden)', ' (from the mine)') : '';
     const onizle = eksYazi ? `${SEL.join('+')} → ${ad(T)} • ${yerOf(T)}` : SEL.length < 2 ? t('Reçeteden seç.', 'Pick a recipe.') : kl ? `${SEL.join('+')} → ${ad(T)} • ${t('Bölüm', 'Level')} ${kilit(T)}` : T ? `${SEL.join('+')} → ${ad(T)} • ${yerOf(T)}` : `${SEL.join('+')} → ${t('tepkime yok', 'no reaction')}`;
     const sh = document.getElementById('evSheet'), st = sh && sh.querySelector('.rcKart') ? sh.scrollTop : 0, satirY = () => { const o = capa && sh && sh.querySelector(`.rcSat[data-k="${capa}"]`); return o ? o.getBoundingClientRect().top : null; }, y0 = satirY();
@@ -99,7 +100,6 @@
         const koy = (eski, yeni) => { const dis = TUM_EL.filter(x => !yeni.includes(x) && !eski.includes(x)); let di = 0; e.havuz = e.havuz.map(x => x === eski[0] ? '\u0001' : x === eski[1] ? '\u0002' : x).map(x => x === '\u0001' ? yeni[0] : x === '\u0002' ? yeni[1] : (yeni.includes(x) ? dis[di++ % dis.length] : x)); e.cift = yeni.slice(); };
         /* maden malzemesinin açıldığı bölüm: iki elementi kesin hedef (ZORLUK.malzeme) */
         const mk = MLZ.TUR.find(k => ZORLUK.malzeme[k].b === b); if (mk) { koy(e.cift, ZORLUK.malzeme[mk].el); e._tohum = 'mlz'; e._mlz = mk; return e; }
-        const ilk = ZORLUK.ilkHedef[b]; if (ilk) { koy(e.cift, ilk); if (b === 3) e._tohum = 'golet'; return e; } // ilk bölümlerin elementi de evde hemen işe yarar
         if (b < 4) return e;
         /* yükseltme takvimi (ZORLUK.yukselt): yazılı bölümde çift kesin gelir; kaçırılan/harcanan çift sonraki bölümlerde tamamlanır (art arda aynı çift gelmez) */
         const yp = window.kolonYukPlan ? kolonYukPlan(b) : null, onc = (bolumEl[b - 1] || {}).cift || [], sebzeB = Object.values(TARIF).some(T => T.tohum && kilit(T) === b);
@@ -118,7 +118,6 @@
       } catch (x) { hataKaydi(x, 'akilli-hedef'); }
       return e;
     };
-    Object.keys(bolumEl).forEach(k => delete bolumEl[k]); // açılışta kural yüklenmeden seçilen çift kalmasın
     baslatKanca('akilli-hedef-ipucu', _ob => function () {
       const r = _ob.apply(this, arguments);
       try { const s = bolumElSec(oyunDurumu.bolumNo); if (s._tohum && !window.__duel) setTimeout(() => { try { const c = s.cift.join('+'); const EK = { yakit: ['🚀 Roket yakıtı', '🚀 rocket fuel'], tuz: ['🧂 Tuz', '🧂 salt'], mlz: s._mlz ? [MLZ.BILGI[s._mlz].ad[0], MLZ.BILGI[s._mlz].ad[1].toLowerCase()] : null, yapi: s._yuk ? [s._yuk.ad + ' yükseltmesi', 'the ' + String((window.DIL_EN && DIL_EN.tam[s._yuk.ad]) || s._yuk.ad).toLowerCase() + ' upgrade'] : ['Yükseltme', 'upgrade'], su: ['💧 Su', '💧 water'], seker: ['🍬 Şeker', '🍬 sugar'], yag: ['🫒 Yağ', '🫒 oil'] }[s._tohum]; const ms = (EK ? t(EK[0] + ' için ' + c + ' topla', 'Collect ' + c + ' for ' + EK[1]) : s._yeni ? t('🌱 Yeni sebze: ' + tohumAd(s._tohum) + '. ' + c + ' topla', '🌱 New vegetable: ' + tohumAd(s._tohum) + '. Collect ' + c) : t('🌱 ' + tohumAd(s._tohum) + ' için ' + c + ' topla', '🌱 Collect ' + c + ' for ' + tohumAd(s._tohum))).replace(/^[^\wÇĞİÖŞÜçğıöşü]+/, ''); window.pinBildir ? pinBildir(ms, 'hedef-' + c, 90000) : toastGoster(ms, 'emerald'); } catch (x) { } }, 1200); } catch (x) { }

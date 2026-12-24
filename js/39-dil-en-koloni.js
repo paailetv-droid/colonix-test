@@ -38,22 +38,22 @@ Object.assign(DIL_EN.tam, {
   'Yakıt yok: bir bölüm bitir (+1 yakıt)': 'No fuel: finish a level (+1 fuel)', 'Eşya:': 'Item:', 'Dün gece vadiye bir göktaşı düştü. İçi metal ve kristal dolu.': 'A meteorite fell into the valley last night. It is full of metal and crystal.',
   'Gezgin tüccar': 'Wandering merchant', 
   'Vael güveni tam: +150 altın': 'Full trust from Vael: +150 gold', 'Keşif ekibi döndü: koloniden teslim al': 'Expedition team returned: collect from the colony',
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+  'Yapı tamam. Düzen kuruluyor.': 'Structure done. Order is being set.', 'Bir yapı daha. Koloni sağlam duruyor.': 'One more structure. The colony stands strong.', 'Güçlendirme tamam. Kayıpsız ilerliyoruz.': 'Upgrade done. We advance without losses.',
+  'Daha sağlam. Daha uzun dayanır.': 'Sturdier. It will last longer.', 'Onarıldı. Dikkat dağılmasın.': 'Repaired. Stay focused.', 'Rapor ver: sistem sağlam mı?': 'Report: is the system sound?', 'Koloni hazır. Emrinizdeyim.': 'Colony ready. At your command.',
+  'Ne kurduk bakalım! Hâlâ inanamıyorum.': "Look what we built! I still can't believe it.", 'Burası haritada yoktu. Artık var.': 'This was not on the map. Now it is.', 'Her yapı, bilinmeyene atılmış bir adım.': 'Every structure is a step into the unknown.',
+  'Bu yapının daha çok sırrı varmış.': 'This structure has more secrets.', 'Seviye atladı. Ben de heyecanlandım.': 'Leveled up. I got excited too.', 'Bir çizik, bir hikâye.': 'A scratch, a story.', 'Düzelttim. Sanki hiç olmamış.': 'Fixed it. As if it never happened.',
+  'Bugün ufukta yeni bir şey var mı?': 'Anything new on the horizon today?', 'Haydi, bir keşif zamanı.': "Come on, it's exploration time.", 'Toprak buna hazırdı. Hissettim.': 'The soil was ready for this. I felt it.', 'Bir yapı da rüzgâra gölge olsun.': 'One more structure to shade the wind.',
+  'Yeşil, en sabırlı mimardır.': 'Green is the most patient architect.', 'Köklenmeye başladı.': 'It has begun to take root.', 'Büyüyor. Yavaş ama emin.': 'Growing. Slow but sure.', 'Yaralar toprakta da iyileşir.': 'Wounds heal in the soil too.',
+  'Tohum gibi: kırılır, yeniden filizlenir.': 'Like a seed: it breaks, then sprouts again.', 'Hava bugün nemli. İyi işaret.': "The air is humid today. A good sign.", 'Bahçe seni bekliyordu.': 'The garden was waiting for you.', 'Yük hesabı doğru çıktı.': 'The load calculation came out right.',
+  'Çalışıyor. Sebebini sonra düşünürüz.': "It works. We'll think about why later.", 'Gerilim payı arttı. Güzel.': 'Stress margin increased. Nice.', 'Sıkı bir yama. Dayanır.': 'A tight patch. It will hold.', 'Kusur giderildi, kayıt tutuldu.': 'Defect fixed, logged.',
+  'Ölçümlere baktım, hepsi nominal.': 'Checked the readings — all nominal.', 'Plan hazır, malzeme yeterse.': 'Plan is ready, if the materials suffice.', 'İniş pisti hazır sayılır.': 'The landing strip is as good as ready.', 'Yer sağlam. Havadan da güzel görünüyor.': 'Ground is solid. Looks good from the air too.',
+  'Bir yapı daha, rotamız netleşiyor.': 'One more structure, our course is getting clear.', 'Güçlendirildi. Fırtınaya hazır.': 'Reinforced. Ready for the storm.', 'Arıza giderildi. Uçuşa elverişli.': 'Fault cleared. Flight-ready.', 'Onarım bitti. Ufuk açık.': 'Repair done. The horizon is clear.',
+  'Hava sakin. Kalkışa hazırım.': 'Air is calm. Ready for takeoff.', 'Gökyüzünde bir şey var gibi.': 'There seems to be something in the sky.', 'Bir yapı eklendi. Kalp ritmim değişti. Kalbim yok.': "A structure was added. My heart rhythm changed. I have no heart.",
+  'SEVİYE ARTTI. KOZ ALKIŞLIYOR.': 'LEVEL UP. KOZ APPLAUDS.', 'Onarım bitti. KOZ gurur duyuyor.': 'Repair done. KOZ is proud.', 'Hasar silindi. Hafıza kaydı: üzüldüm.': 'Damage erased. Memory log: I was sad.', 'KOZ hazır. Gökyüzünü tarıyor.': 'KOZ ready. Scanning the sky.',
+  'Merhaba. Bugün de buradayız. Bip.': "Hello. We're here again today. Beep.", 
   'Boş not olmaz': 'The note cannot be empty', 'Boş satır olmaz': 'A line cannot be empty', 'Not bırakıldı. Yarın seni bekleyecek.': 'Note left. It will wait for you tomorrow.', 'Vael mekiğe dönüyor.': 'Vael returns to the shuttle.', 'Kapı kapanıyor.': 'The door is closing.',
   'Mekik sessizce yükseliyor.': 'The shuttle rises silently.', 'Gökyüzünde yalnızca bir ışık kaldı.': 'Only one light remains in the sky.', 'Gökyüzünde bir ışık belirdi.': 'A light appeared in the sky.', 'Sessiz bir mekik alçalıyor.': 'A silent shuttle descends.', 'Kapı açılıyor…': 'The door is opening…',
-  
+  'İyi geldi.': 'That felt good.', 'Bir şey bırakmak, taşımaktan hafif.': 'Leaving something behind is lighter than carrying it.', 'Bu akşam böyle kalsın.': 'Let this evening stay as it is.',
   'Metal parça': 'Metal scrap', 'Sıradan bir metal parça.': 'An ordinary piece of metal.', 'Elimde dönüp duruyor. Ağırlığı hoşuma gidiyor.': 'It keeps turning in my hand. I like its weight.', 'Her gün bakıyorum. Bir yere ait olduğunu hissediyorum.': 'I look at it every day. I feel it belongs somewhere.',
   'Burada yalnız kalmamayı hatırlatan tek şey.': 'The only thing here that reminds me I am not alone.', 'Pürüzsüz taş': 'Smooth stone', 'Düz, soğuk bir taş.': 'A flat, cold stone.', 'Cebimde ısındı. Artık soğuk değil.': 'It warmed in my pocket. No longer cold.',
   'Elim kendiliğinden ona gidiyor.': 'My hand goes to it on its own.', 'Bu taş beni dinliyor gibi. Saçma, biliyorum. Ama dinliyor.': "This stone seems to listen to me. Silly, I know. But it listens.",
@@ -71,7 +71,7 @@ Object.assign(DIL_EN.tam, {
   'Gün ışığı yalnızca burada böyle kırılıyor.': 'Daylight bends like this only here.', 'Ufukta bir ışık yanıp söndü. Sanki biri el salladı.': 'A light blinked on the horizon. As if someone waved.', 'Uzak bir ışık üç kez titredi ve söndü.': 'A distant light flickered three times and went out.',
   'Gökte bir şey göz kırptı.': 'Something in the sky winked.', 'Rüzgâr bir şey fısıldadı. Kelimeleri tutamadım.': "The wind whispered something. I couldn't catch the words.", 'Havada bir cümlenin yarısı kaldı: “…dönmeyi unutma.”': 'Half a sentence hung in the air: “…don’t forget to come back.”',
   'Biri çok yakında hafifçe güldü. Kimse yok.': 'Someone laughed softly, very close. Nobody is there.', 'Bir şey kıpırdadı…': 'Something stirred…', 'Çantanda': 'In your bag', 'Dışarıda': 'Outside', 'Çantaya al': 'Put in bag', 'Önce bir ev kur': 'Build a house first',
-  'Kapı': 'Door', 'Yüz on sekiz kapı ve bir boş çerçeve. Rüya bu muydu?': 'One hundred eighteen doors and one empty frame. Was that the dream?',
+  'Burası artık bizim.': 'This place is ours now.', 'Adı konuldu. Artık geri dönüş yok.': 'It has a name now. There is no going back.', 'Kapı': 'Door', 'Yüz on sekiz kapı ve bir boş çerçeve. Rüya bu muydu?': 'One hundred eighteen doors and one empty frame. Was that the dream?',
   'Vael demişti: kolonin bir çiçek değil, bir anahtar.': 'Vael had said: your colony is not a flower, it is a key.', 'Her akşam yakılan ışık, birinin geri dönmesi için.': 'The light lit every evening is so that someone can return.', 'Biz kurmadık. Biz bekledik.': 'We did not build. We waited.',
   'Yüz on sekiz dolu hücre. Birinin yeri hâlâ boş.': 'One hundred eighteen full cells. One place is still empty.', 'Yüz on dokuz saniyede bir, aynı nabız.': 'Every one hundred nineteen seconds, the same pulse.', 'Yıldız': 'Star', 'Göz': 'Eye', '• Gezegenler hizalandı': '• Planets aligned',
   'İsteğe bağlı, kısa bir not': 'Optional short note', 'Bu geceyi işledin. Yarın yeni bir gece.': "You marked tonight. Tomorrow is a new night.", 'Yapı sayın yeterli değil.': "You don't have enough structures.", 'Gece olduğunda bir iz bırakabilirsin.': 'When night falls you can leave a mark.',
