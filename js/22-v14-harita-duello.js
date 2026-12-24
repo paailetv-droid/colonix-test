@@ -85,13 +85,13 @@
     const D = window.__duel; if (!D || D.bitti) return;
     D.neden = neden === 'sera' ? 'sera' : 'tahta'; oyunDurumu.aktifEkran = 'duelend'; duelDevamAc(); return false;
   }, 20);
-  /* tahta doldu ya da sera çöktü: 4 kez reklamla, sonra her seferinde 200 altınla kaldığı yerden devam */
+  /* tahta doldu ya da sera çöktü: en çok 4 kez reklamla kaldığı yerden devam, sonra sonuç */
   function duelDevamAc() {
     const D = window.__duel, d = oyunDurumu, Z = ZORLUK.duello, kalan = Z.reklamDevam - (D.reklam || 0);
     try { muzikMotoru.efektCal('karadelik'); muzikMotoru.titret([90, 40, 120]); } catch (e) { hataKaydi(e); }
     const g = Math.floor(D.gecen || 0), sure = Math.floor(g / 60) + ':' + String(g % 60).padStart(2, '0');
-    const dg = kalan > 0 ? `<button id="duelReklam" class="btn-pri" style="width:100%;font-size:18px!important" onclick="duelReklamDevam()">Reklam izle, devam et</button><div class="sub" style="margin:6px 0 12px">${kalan} hakkın var</div>`
-      : `<button id="duelAltin" class="btn-pri" style="width:100%;font-size:18px!important" onclick="duelAltinDevam()">${Z.devamAltin} altınla devam et</button><div class="sub" style="margin:6px 0 12px">Altının: ${d.altin}</div>`;
+    if (kalan <= 0) return duelBitir(); // reklam hakkı bitti: sonuç
+    const dg = `<button id="duelReklam" class="btn-pri" style="width:100%;font-size:18px!important" onclick="duelReklamDevam()">Reklam izle, devam et</button><div class="sub" style="margin:6px 0 12px">${kalan} hakkın var</div>`;
     kutu('duelDevam', `<div class="card" style="width:100%;max-width:340px;margin:0;text-align:center"><div class="h2" style="margin:0 0 4px">${D.neden === 'sera' ? 'Sera çöktü' : 'Tahta doldu'}</div><div class="sub">Süre ${sure}</div><div style="font:700 34px Unbounded,sans-serif;color:var(--sun);margin:6px 0 14px">${d.oyunPuan || 0}</div>${dg}<button class="btn-sec" style="width:100%" onclick="duelBitir()">Bitir</button></div>`);
     $i('duelDevam').onclick = null; // boşluğa dokununca kapanmasın
   }
@@ -105,11 +105,6 @@
   window.duelReklamDevam = function () {
     const D = window.__duel; if (!D || !$i('duelDevam') || (D.reklam || 0) >= ZORLUK.duello.reklamDevam) return;
     reklamGoster('DEVAM ET', () => { if (window.__duel !== D || !$i('duelDevam')) return; D.reklam = (D.reklam || 0) + 1; duelSurdur(); }, 5);
-  };
-  window.duelAltinDevam = function () {
-    const D = window.__duel, d = oyunDurumu, b = ZORLUK.duello.devamAltin; if (!D || !$i('duelDevam')) return;
-    if (d.altin < b) return toastGoster(`${b - d.altin} altın eksik`, 'rose');
-    d.altin -= b; ayarlariYaz(muzikMotoru.ayarlar); duelSurdur();
   };
   window.duelBitir = function () {
     const D = window.__duel, k = $i('duelDevam'); if (k) k.remove(); if (!D || D.bitti) return;
@@ -160,14 +155,17 @@
   function duelCip() {
     const D = window.__duel, h = document.getElementById('hudStats'); if (!h) return;
     let c = document.getElementById('duelChip');
-    if (!D) { if (c) c.remove(); return; }
+    h.classList.toggle('duelde', !!D); // altın gizli, puan büyük (css/tayf.css)
+    if (!D) { const r = document.getElementById('duelRek'); if (c) c.remove(); if (r) r.remove(); return; }
     const k = 'KT-' + D.seed; if (!c) { c = document.createElement('button'); c.id = 'duelChip'; c.type = 'button'; c.className = 'chip'; c.style.cssText = 'margin-left:auto;border-color:var(--sun);color:var(--sun);font:800 12px Figtree,sans-serif;cursor:pointer'; c.setAttribute('data-noemoji', '1'); h.appendChild(c); }
+    let r = document.getElementById('duelRek'); if (!r) { r = document.createElement('div'); r.id = 'duelRek'; r.className = 'chip'; h.insertBefore(r, c); }
+    r.textContent = D.rakip != null ? `Rakip ${D.rakip}` : `Rekor ${((v3.v11 || {}).duelRek || {}).puan || 0}`;
     c.textContent = 'Kodu paylaş'; c.onclick = () => duelKodPaylas(k);
   }
   window.duelCip = duelCip;
   baslatKanca('duello-kod-cipi', ic => function () { const r = ic.apply(this, arguments); setTimeout(duelCip, 50); return r; });
   window.duelAc = function () {
-    kutu('duelKutu', `<div class="card" style="width:100%;max-width:340px;margin:0"><div class="h2" style="margin:0 0 4px;text-align:center">Arkadaş düellosu</div><div class="sub" style="text-align:center;margin-bottom:12px">Tahta dolarsa ya da sera çökerse oyun biter. En çok puan yapan kazanır.</div><button class="btn-pri" style="width:100%" onclick="duelYeni()">Yeni düello başlat</button><div class="sub" style="margin:14px 0 6px;text-align:center">Ya da arkadaşının kodunu yapıştır</div><input id="duelGirdi" placeholder="KT-AB12CD" autocomplete="off" style="width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--star);padding:0 12px;font:700 16px Figtree;box-sizing:border-box;text-transform:uppercase"><button class="btn-sec" style="width:100%;margin-top:8px" onclick="duelKodGir()">Koda katıl</button><button class="btn-sec" style="width:100%;margin-top:8px;opacity:.8" onclick="document.getElementById('duelKutu').remove()">Kapat</button></div>`);
+    kutu('duelKutu', `<div class="card" style="width:100%;max-width:340px;margin:0"><div class="h2" style="margin:0 0 4px;text-align:center">Arkadaş düellosu</div><div class="sub" style="text-align:center;margin-bottom:12px">Tahta dolarsa ya da sera çökerse oyun biter. En çok puan yapan kazanır.</div><div class="duelPu"><span>Satır</span><b>${ZORLUK.duello.puan.satir}</b><span>Hedef element</span><b>+${ZORLUK.duello.puan.element}</b><span>Kombo</span><b>+${ZORLUK.duello.puan.kombo}</b></div><button class="btn-pri" style="width:100%" onclick="duelYeni()">Yeni düello başlat</button><div class="sub" style="margin:14px 0 6px;text-align:center">Ya da arkadaşının kodunu yapıştır</div><input id="duelGirdi" placeholder="KT-AB12CD" autocomplete="off" style="width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--star);padding:0 12px;font:700 16px Figtree;box-sizing:border-box;text-transform:uppercase"><button class="btn-sec" style="width:100%;margin-top:8px" onclick="duelKodGir()">Koda katıl</button><button class="btn-sec" style="width:100%;margin-top:8px;opacity:.8" onclick="document.getElementById('duelKutu').remove()">Kapat</button></div>`);
   };
   // düello bittiyse ana ekrana dönerken durumu temizle
   ekranKanca('duello-bitis', _sh => function (h) { if (h === 'splash' && window.__duel) window.__duel = null; /* düello bitti ya da yarıda bırakıldı: normal oyuna dön */ return _sh.apply(this, arguments); });

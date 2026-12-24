@@ -19,7 +19,8 @@
         } else if (oyunDurumu.aktifEkran === 'life') {
           yasamSahnesiCiz(dt);
         } else if (oyunDurumu.aktifEkran === 'game' && !oyunDurumu.duraklatildi) {
-          oyunDurumu.kalanSure -= dt * (oyunDurumu.bdAim ? 0.12 : 1);
+          oyunDurumu.kalanSure -= oyunDurumu.zamanSn > 0 ? 0 : dt * (oyunDurumu.bdAim ? 0.12 : 1); // Zaman kapsülü: süre durur (js/28b)
+          mlzTik(dt * (oyunDurumu.bdAim ? 0.12 : 1));
           const s = Math.max(0, Math.ceil(oyunDurumu.kalanSure));
           const dk = String(Math.floor(s / 60)).padStart(2, '0');
           const snKalan = String(s % 60).padStart(2, '0');

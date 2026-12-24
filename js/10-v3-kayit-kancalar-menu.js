@@ -42,7 +42,7 @@ try {
   }
 } catch (e) { hataKaydi(e); }
 v3 = v3Gecis(v3);
-['kalkan','kara','sure','radar','boost'].forEach(k => v3.ek[k] = v3.ek[k] || 0); v3.kuf = Object.assign({ tema: '', roket: '🚀', muzik: '' }, v3.kuf);
+['kalkan','kara','soguk','erit','zaman','sure','radar','boost'].forEach(k => v3.ek[k] = v3.ek[k] || 0); v3.kuf = Object.assign({ tema: '', roket: '🚀', muzik: '' }, v3.kuf);
 function v3Yaz() { try { localStorage.setItem(V3, JSON.stringify(v3)); } catch (e) { hataKaydi(e); } }
 
 /* 1) Her bölümde rastgele elementler (1: H-O, 2: Li-B, 3: N-C, sonra tüm cetvelden rastgele) */
@@ -73,7 +73,7 @@ baslatKanca('ek-esyalar-ve-kesif', _basla => function () {
   const d = oyunDurumu;
   d.tutulan = null; d.tutKilit = false; tutGuncelle();
   if (!window.__duel) { d.kalanSure += v3.ek.sure; v3.ek.sure = 0; } // düelloda süre sınırı yok: +30 sn harcanmaz.
-  // Kalkan/Kara Delik envanteri artık bölüm başında eklenmez (sabit başlangıç); düğmede yedek olarak sayılır, ücretsiz hak bitince harcanır (js/04 gucHak/gucHarca)
+  // Maden malzemeleri (v3.ek.kalkan, kara, soguk, erit, zaman) yalnız element dolabında üretilir: js/28b
   aktifGezegenVeHedefleriAl().gezegen.hedefCifti.forEach(e => { if (!window.__duel && !v3.kesif.includes(e)) v3.kesif.push(e); });
   v3Yaz(); hudYenile();
 });
@@ -166,7 +166,7 @@ function navCekirdek(k) {
   if (k === 'element') {
     h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">🧊 Element Koleksiyonu ${v3.kesif.length}/${TUM_EL.length}</h2><p style="text-align:center;font-size:11px;color:#fde68a">Oynadıkça yeni elementler keşfedilir.</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px">${TUM_EL.map(s => { const a = v3.kesif.includes(s), e = ELEMENTLER[s]; return `<div title="${e.ad}" style="aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 14px Figtree;background:${a ? `linear-gradient(180deg,${e.ust},${e.orta})` : '#1f1b3a'};color:${a ? '#fff' : '#4b4675'}">${s}<small style="font-size:7px">${a ? e.ad.slice(0, 7) : '?'}</small></div>`; }).join('')}</div>`;
   } else {
-    const it = [['🛡 Kalkan +1', 80, 'kalkan', 1], ['🕳 Kara Delik +1', 120, 'kara', 1], ['⏱ +30 sn', 60, 'sure', 30]];
+    const it = [['⏱ +30 sn', 60, 'sure', 30]];
     h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">🛒 Mağaza</h2><p style="text-align:center;color:#fcd34d;font-weight:800">✦ ${oyunDurumu.altin} Altın</p>` + it.map(([a, f, key, m]) => kart(`<div style="display:flex;justify-content:space-between;align-items:center;font-weight:800">${a}<button class="lingo-btn lingo-altin" style="padding:6px 14px;border-radius:12px;font-weight:900" onclick="satinAl('${key}',${f},${m})">✦ ${f}</button></div><small>Sonraki bölümde geçerli</small>`)).join('') + kart('<b>Pro İpuçları</b><br><small>• Hold (⇄ TUT / C): uygun olmayan parçayı sakla.<br>• Karanlık madde izi: parçanın nereye düşeceğini gösterir.<br>• Düz yüzey bırak, boşluk kalmasın.<br>• Sonraki parçaya bakıp 2 hamle önceden planla.<br>• Hedef elementleri aynı satır/sütunda topla.<br>• Zaman azalırken hızlı bırak (Space).</small>');
   }
   p.innerHTML = h; p.classList.remove('katman-kapali'); p.classList.add('katman-acik');

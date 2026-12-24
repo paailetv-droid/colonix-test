@@ -109,13 +109,15 @@
   const hp = $('hudAltin'); if (hp) hp.parentElement.insertAdjacentHTML('beforebegin', '<div class="sicak-cam rounded-xl px-2 py-1 flex items-center gap-1"><span class="text-xs">⭐</span><span id="hudPuan" class="text-xs font-black text-sky-200 tabular-nums">0</span></div>');
   const hudP = () => { const e = $('hudPuan'); if (e) e.textContent = D().oyunPuan || 0; };
   function komboGoster(k, p, sn) { try { KM.stinger(k); } catch (e) { hataKaydi(e); } if (window.__komboJuice) window.__komboJuice(k);
-    const el = $('komboEl'); el.innerHTML = `<div class="font-display" style="font-size:${Math.min(54, 30 + k * 4)}px;font-weight:700;color:#F2B84B;text-shadow:0 2px 0 #0D1220">KOMBO x${k}!</div><div style="font-weight:900;color:#a5f3fc;font-size:16px">+${p} puan${sn ? ' • +' + sn + ' sn' : ''} • +${Math.min(10, k) * 2} ✦</div>`;
+    const el = $('komboEl'); el.innerHTML = `<div class="font-display" style="font-size:${Math.min(54, 30 + k * 4)}px;font-weight:700;color:#F2B84B;text-shadow:0 2px 0 #0D1220">KOMBO x${k}!</div><div style="font-weight:900;color:#a5f3fc;font-size:16px">+${p} puan${sn ? ' • +' + sn + ' sn' : ''}${window.__duel ? '' : ` • +${Math.min(10, k) * 2} ✦`}</div>`;
     el.style.animation = 'none'; void el.offsetWidth; el.style.animation = 'kmb 1.1s ease-out forwards';
   }
   satirOnce('kombo', function (ctx) {
     const d = D(), n = ctx.satirlar.length + ctx.sutunlar.length;
     if (!n) { d.kombo = 0; return; }
-    d.kombo = (d.kombo || 0) + 1; const k = d.kombo, p = n * 100 + (k > 1 ? (k - 1) * 75 * n : 0), sn = k >= 3 ? Math.min(15, 3 * (k - 2)) : 0;
+    d.kombo = (d.kombo || 0) + 1; const k = d.kombo, DP = window.__duel && ZORLUK.duello.puan; let he = 0;
+    if (DP) { const hs = window.__duel.hedef; for (let r = 0; r < SATIR; r++) for (let c = 0; c < SUTUN; c++) if ((ctx.satirlar.includes(r) || ctx.sutunlar.includes(c)) && hs.includes(d.izgara[r][c])) he++; } // düello puanı: satır + hedef element + kombo (js/00 ZORLUK.duello.puan)
+    const p = DP ? n * DP.satir + he * DP.element + (k - 1) * DP.kombo * n : n * 100 + (k > 1 ? (k - 1) * 75 * n : 0), sn = !DP && k >= 3 ? Math.min(15, 3 * (k - 2)) : 0;
     d.oyunPuan = (d.oyunPuan || 0) + p; d.maxKombo = Math.max(d.maxKombo || 0, k); ST.satir += n; if (k > ST.rekKombo) ST.rekKombo = k;
     if (k >= 2) { if (k >= 3) oyunAltin(Math.min(ZORLUK.ekonomi.komboTavan, ZORLUK.ekonomi.komboAltin * (k - 2))); d.kalanSure += sn; komboGoster(k, p, sn); } else toastGoster('+' + p + ' puan', 'sky');
     hudP(); stY();

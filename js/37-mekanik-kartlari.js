@@ -1,6 +1,6 @@
 /* ColoniX — Kademeli mekanik tanıtımı (kısa ipuçları) + arayüz kademesi + yumuşak zorluk.
    Klasik betik: tüm js/*.js dosyaları index.html'deki sırayla TEK ortak kapsamda çalışır (modül değil).
-   TAKVİM (js/00-zorluk.js ZORLUK.kademe): meteor+kalkan 3 • yabancı element+sera+koloni 5 • kara delik 7 • rüzgâr 15 • sis 20 • taş 25.
+   TAKVİM (js/00-zorluk.js ZORLUK.kademe): meteor+kalkan 3 • yabancı element+sera+koloni 5 • kara delik 11 • rüzgâr 15 • sis 20 • taş 25.
    İPUÇLARI: oyunu DURDURMAZ; en çok 8 kelime; bir kez gösterilir (v3.mek), ilgili düğme nabız atar. Düello ve öğreticide yok.
    ARAYÜZ: düğmeler/sera çubuğu kendi bölümünde belirir (öncesinde gizli).
    YUMUŞAK ZORLUK: 2+ üst üste kayıpta düşme yavaşlar (+%4/kayıp, ≤%16) ve meteor aralığı uzar (+%7,5/kayıp, ≤%30); kazanınca yavaş yavaş geri döner.
@@ -40,7 +40,7 @@
     if (window.buyukUyari && ['yabanci', 'sera', 'ruzgar', 'sis', 'tas', 'karaDelik'].includes(id)) { nabiz(IP[id].btn); return window.buyukUyari(id); }
     kuyruk.push(id); sirada(); return true;
   }
-  window.ipucuGoster = id => { if (id === 'meteor') { if ((!(v3.uyd && v3.uyd.meteor >= 1) && !(gucHak('kalkan') > 0 && !oyunDurumu.kalkanAktif)) || !aktifMi() || !kademeAcik('meteor', oyunDurumu.bolumNo)) return; if (window.buyukUyari) { v3.mek = v3.mek || {}; v3.mek.meteor = 1; return window.buyukUyari('meteor'); } } return goster(id); };
+  window.ipucuGoster = id => { if (id === 'meteor') { if (!(gucHak('kalkan') > 0 && !oyunDurumu.kalkanAktif) || !aktifMi() || !kademeAcik('meteor', oyunDurumu.bolumNo)) return; if (window.buyukUyari) { v3.mek = v3.mek || {}; v3.mek.meteor = 1; return window.buyukUyari('meteor'); } } return goster(id); };
   window.mekanikKartlariniSifirla = () => { v3.mek = {}; try { v3Yaz(); } catch (e) { hataKaydi(e); } };
   window.__ipucu = { goster, bekleyen: () => kuyruk.slice(), suanki: () => suanki, sifirla: () => { kuyruk = []; suanki = null; clearTimeout(zaman); const e = document.getElementById('ipucuSerit'); if (e) e.remove(); } };
 
@@ -76,7 +76,7 @@
   let _gizSon = null;
   function arayuz() {
     const b = oyunDurumu.bolumNo || 1, A = ad => kademeAcik(ad, b), $ = id => document.getElementById(id);
-    gizle($('btnKalkan'), !A('kalkan')); gizle($('btnKaraDelik'), !A('karaDelik')); gizle($('btnFirlat'), !A('yabanci'));
+    gizle($('btnKalkan'), !A('kalkan')); gizle($('btnKaraDelik'), !A('karaDelik')); gizle($('btnFirlat'), !A('yabanci')); [['btnSoguk', 'soguk'], ['btnErit', 'erit'], ['btnZaman', 'zaman']].forEach(([i, k]) => gizle($(i), !A(k) || !!window.__duel));
     const bk = $('btnKalkan'); if (bk && bk.parentElement) gizle(bk.parentElement, !A('kalkan') && !A('karaDelik') && !A('yabanci'));
     const sm = $('hudSeraMetin'); if (sm && sm.parentElement && sm.parentElement.parentElement) gizle(sm.parentElement.parentElement, !A('sera'));
     const imza = [A('kalkan'), A('karaDelik'), A('yabanci'), A('sera')].join(); if (_gizSon !== null && imza !== _gizSon) [0, 150, 500].forEach(ms => setTimeout(() => window.dispatchEvent(new Event('resize')), ms)); _gizSon = imza;

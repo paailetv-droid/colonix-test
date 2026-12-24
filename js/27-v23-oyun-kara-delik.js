@@ -37,7 +37,7 @@
   function boyut() {
     const k = G('tahtaKanvas'); if (!k) return;
     if (ov.width !== k.width || ov.height !== k.height) { ov.width = k.width; ov.height = k.height; }
-    ov.style.width = k.width + 'px'; ov.style.height = k.height + 'px';
+    ov.style.width = k.clientWidth + 'px'; ov.style.height = k.clientHeight + 'px';
   }
 
   function konum(e) {
@@ -56,8 +56,8 @@
     const d = oyunDurumu;
     muzikMotoru.kilidiAcVeCal();
     if (d.aktifEkran !== 'game' || d.duraklatildi) return;
-    if (st) return;
-    if (gucHak('karadelik') <= 0) { hakYenileAc('karadelik'); return; }
+    if (st || d.bdAim) return;
+    if (gucHak('karadelik') <= 0) { gucYok('karadelik'); return; }
     kur(); if (!ov) return; boyut();
     st = { c0: Math.floor((SUTUN - BS) / 2), r0: Math.floor((SATIR - BS) / 2), fx: 0, fy: 0, dokundu: false, surukle: false, t0: performance.now(), anim: null };
     d.bdAim = true;
@@ -231,7 +231,7 @@
     if (ov) return; const cer = G('tahtaCerceve'); if (!cer) return;
     ov = document.createElement('canvas'); ov.id = 'mtCv'; ov.style.cssText = 'position:absolute;left:0;top:0;z-index:12;pointer-events:none'; cer.appendChild(ov); cx = ov.getContext('2d');
   }
-  function boyut() { const k = G('tahtaKanvas'); if (ov.width !== k.width || ov.height !== k.height) { ov.width = k.width; ov.height = k.height; } ov.style.width = k.width + 'px'; ov.style.height = k.height + 'px'; }
+  function boyut() { const k = G('tahtaKanvas'); if (ov.width !== k.width || ov.height !== k.height) { ov.width = k.width; ov.height = k.height; } ov.style.width = k.clientWidth + 'px'; ov.style.height = k.clientHeight + 'px'; }
 
   // Kademeli meteor: aralık = max(taban, bas - azalis·(b-ilk)) sn (×bossK 10. bölümde, ×yabanciK yabancı yeni geldiyse b<9, ×kolayK kayıp serisinde), ±15% rastgele
   function aralik(b) {

@@ -2,7 +2,7 @@
    (3) menülerde alınan her ödül için ekranın üstünde bildirim çubuğu. Altın değişimi izlenir; oyun mantığına dokunmaz. */
 (function () {
   const G = id => document.getElementById(id), T = s => (window.dilCevir ? window.dilCevir(s) : s), D = () => oyunDurumu;
-  const ADLAR = { kalkan: ['🛡', 'Kalkan'], kara: ['🕳', 'Kara delik'], sure: ['⏱', 'Süre'], radar: ['📡', 'Radar'], boost: ['⚡', 'Çift element'] };
+  const ADLAR = { sure: ['⏱', 'Süre'], radar: ['📡', 'Radar'], boost: ['⚡', 'Çift element'] };
   let sonAltin = null, sonEk = null, kuyruk = null, bTimer = 0;
   const ekKopya = () => { const o = {}; Object.keys(ADLAR).forEach(k => o[k] = (v3.ek && v3.ek[k]) || 0); return o; };
 

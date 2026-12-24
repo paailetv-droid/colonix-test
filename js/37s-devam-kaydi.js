@@ -10,7 +10,7 @@
   window.devamKaydiYaz = function () {
     try {
       const d = oyunDurumu; if (window.__duel || d.aktifEkran !== 'game' || !d.izgara || !d.aktifParca) return;
-      localStorage.setItem(ANAHTAR, JSON.stringify({ t: Date.now(), bolumNo: d.bolumNo, izgara: d.izgara, ilerleme: d.ilerleme, sera: d.sera, farkli: d.farkliPatlamaSayisi, kalanSure: d.kalanSure, kalkanHak: d.kalkanHak, karaDelikHak: d.karaDelikHak, aktifParca: d.aktifParca, sonrakiParca: d.sonrakiParca, torba: d.torba, kazAltin: d.kazAltin || 0, oyunPuan: d.oyunPuan || 0 }));
+      localStorage.setItem(ANAHTAR, JSON.stringify({ t: Date.now(), bolumNo: d.bolumNo, izgara: d.izgara, ilerleme: d.ilerleme, sera: d.sera, farkli: d.farkliPatlamaSayisi, kalanSure: d.kalanSure, aktifParca: d.aktifParca, sonrakiParca: d.sonrakiParca, torba: d.torba, kazAltin: d.kazAltin || 0, oyunPuan: d.oyunPuan || 0 }));
     } catch (e) { if (window.hataKaydi) hataKaydi(e); }
   };
   window.devamKaydiVar = () => { const k = oku(); return !!k && Date.now() - k.t < 7 * 864e5; };
@@ -20,7 +20,7 @@
 
   function uygula(k) {
     const d = oyunDurumu;
-    d.izgara = k.izgara; d.ilerleme = k.ilerleme; d.sera = k.sera || 0; d.farkliPatlamaSayisi = k.farkli || 0; d.kalanSure = k.kalanSure; d.kalkanHak = k.kalkanHak; d.karaDelikHak = k.karaDelikHak;
+    d.izgara = k.izgara; d.ilerleme = k.ilerleme; d.sera = k.sera || 0; d.farkliPatlamaSayisi = k.farkli || 0; d.kalanSure = k.kalanSure; d.kalkanHak = 0; d.karaDelikHak = 0;
     d.aktifParca = k.aktifParca; d.sonrakiParca = k.sonrakiParca; d.torba = k.torba || []; d.kazAltin = k.kazAltin || 0; d.oyunPuan = k.oyunPuan || 0;
     try { hudYenile(); } catch (e) { }
     if (window.oyunuDurdur) oyunuDurdur(); else d.duraklatildi = true; // hazır olunca "DEVAM" ile sürer

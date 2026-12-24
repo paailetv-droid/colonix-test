@@ -360,17 +360,6 @@
         }
 
         { const sb = document.querySelector('.sera-bar'); if (sb) sb.classList.toggle('sera-kritik', oyunDurumu.sera >= 70); }
-        const kalkanYazi = document.getElementById('txtKalkan');
-        if (window.__duel) {
-          kalkanYazi.textContent = oyunDurumu.kalkanAktif ? 'Kalkan açık' : 'Kalkan';
-        } else if (oyunDurumu.kalkanAktif) {
-          kalkanYazi.textContent = 'Kalkan KURULU';
-        } else {
-          kalkanYazi.textContent = gucHak('kalkan') > 0 ? `Kalkan (${gucHak('kalkan')})` : 'Kalkan (+Reklam)';
-        }
-
-        const kdYazi = document.getElementById('txtKaraDelik');
-        kdYazi.textContent = gucHak('karadelik') > 0 ? `Kara Delik (${gucHak('karadelik')})` : 'Kara Delik (+Reklam)';
 
         siradakiParcaCiz();
         ayarDugmeleriniGuncelle();

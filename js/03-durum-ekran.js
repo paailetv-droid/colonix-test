@@ -25,7 +25,6 @@
       dusmeBirikimi: 0,
       sonKare: 0,
       duraklatildi: false,
-      yenilemeTuru: null,
       orbitGecen: 0,
       karaDelikGecen: 0,
       karaDelikSure: 6.5,

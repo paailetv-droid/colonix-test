@@ -16,8 +16,8 @@
     ['Si', 'O', 'Kum (silika)', 'puan', 250, '+250 puan'],
     ['Cu', 'Zn', 'Pirinç', 'puan', 250, '+250 puan'],
     ['Cu', 'Sn', 'Bronz', 'puan', 300, '+300 puan'],
-    ['Fe', 'C', 'Çelik', 'kalkan', 1, '+1 kalkan'],
-    ['Mg', 'O', 'Magnezya', 'kara', 1, '+1 kara delik'],
+    ['Fe', 'C', 'Çelik', 'sn', 6, '+6 saniye'],
+    ['Mg', 'O', 'Magnezya', 'puan', 300, '+300 puan'],
     ['Au', 'Ag', 'Elektrum', 'altin', 40, '+40 altın']
   ];
   window.__TEP = TEP;
@@ -47,7 +47,7 @@
      Oyuncu "fırlat mı, tut mu" kararını bu rozetle bilerek verir. */
   function tepkimeEtiketi(r) {
     const [, , , tur, m] = r;
-    return tur === 'sn' ? '+' + m + ' sn' : tur === 'puan' ? '+' + m + ' puan' : tur === 'kalkan' ? '+kalkan' : tur === 'kara' ? '+kara delik' : tur === 'altin' ? '+' + m + ' altın' : m + ' taş yıkar';
+    return tur === 'sn' ? '+' + m + ' sn' : tur === 'puan' ? '+' + m + ' puan' : tur === 'altin' ? '+' + m + ' altın' : m + ' taş yıkar';
   }
   window.__tepkimeIpucu = function (el, hedefler) {
     if (!el || !hedefler || hedefler.includes(el)) return null;
@@ -75,8 +75,6 @@
     const d = oyunDurumu, [, , , tur, m] = t;
     if (tur === 'sn') d.kalanSure += m;
     else if (tur === 'puan') { d.oyunPuan = (d.oyunPuan || 0) + m; const e = document.getElementById('hudPuan'); if (e) e.textContent = d.oyunPuan; }
-    else if (tur === 'kalkan') d.kalkanHak += m;
-    else if (tur === 'kara') d.karaDelikHak += m;
     else if (tur === 'altin') oyunAltin(m);
     else if (tur === 'temizle') {
       const hs = new Set(Object.keys(aktifGezegenVeHedefleriAl().hedefler)), aday = [];

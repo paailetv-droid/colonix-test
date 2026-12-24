@@ -778,6 +778,12 @@
         return { yapi: h.t, bas: YUK_BAS[h.t][en ? 1 : 0], ic: `<div class="skF">${YK[h.t].el.map(s => `<i class="skEl" style="${blokStil(s)}"></i>`).join('<em>+</em>')}</div><b>${YK[h.t].el.join(' + ')} ${t('tamam', 'ready')}</b>`, dg: t('Yükselt', 'Upgrade'), is: `yapiYukGit(${h.i})` };
       }
     }
+    /* maden malzemesi: stokta hiç yok ve elementi tamam (her tür en çok 2 kez) */
+    if (giris && window.MLZ) {
+      const dl = elDolap(), kat = d.ciftEl ? 2 : 1; v3.mk = v3.mk || {};
+      const m = MLZ.TUR.find(k => zr >= ZORLUK.malzeme[k].b && !MLZ.stok(k) && (v3.mk[k] || 0) < 2 && ZORLUK.malzeme[k].el.every(s => (dl[s] || 0) + kat * ((d.ilerleme || {})[s] || 0) >= 1));
+      if (m) { const el = ZORLUK.malzeme[m].el; v3.mk[m] = (v3.mk[m] || 0) + 1; v3Yaz(); return { bas: `${MLZ.ad(m)}: ${MLZ.is(m)}`, ic: `<div class="skF">${el.map(s => `<i class="skEl" style="${blokStil(s)}"></i>`).join('<em>+</em>')}</div><b>${t('Element dolabında üret', 'Make it at the element locker')}</b>`, dg: t('Üret', 'Make it'), is: `bilDolabaGit('${el.slice().sort().join('+')}')` }; }
+    }
     const r = window.bilSonuc ? bilSonuc(d) : null;
     if (!r) return { bas: t('Kolonin seni bekliyor', 'Your colony awaits'), ic: '', dg: git[0], is: git[1] };
     return { bas: r.bas, ic: r.ic, dg: giris ? t('Dolabı aç', 'Open the locker') : git[0], is: giris ? `bilDolabaGit('${r.k || ''}')` : git[1] };

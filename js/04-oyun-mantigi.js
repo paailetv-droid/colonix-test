@@ -17,9 +17,9 @@
         kasaEl.classList.remove('kirmizi-alarm-ekran');
 
         oyunDurumu.kalanSure = gezegen.sure;
-        oyunDurumu.kalkanHak = ZORLUK.baslangic.kalkan; // her bölüme sabit başlangıç hakkı (js/00-zorluk.js); üstüne yedekler (gucHak); bitince altın / reklam
+        oyunDurumu.kalkanHak = 0; // madende bedava hak yok: element dolabında üretilir (js/28b). Düello kendi hakkını verir (js/22)
         oyunDurumu.kalkanAktif = false;
-        oyunDurumu.karaDelikHak = ZORLUK.baslangic.kara;
+        oyunDurumu.karaDelikHak = 0;
         oyunDurumu.meteorUyari = null;
         oyunDurumu.parcaciklar = [];
         oyunDurumu.firlatIzleri = [];
@@ -426,8 +426,9 @@
       hudYenile();
     }
 
-    /* Kalkan / Kara Delik sayısı = bölümün ücretsiz hakkı + yedekler (v3.ek: element dolabında üretilen, sandık, mağaza).
-       Önce ücretsiz hak, sonra yedek harcanır; ikisi de bitince reklam/altın penceresi açılır. Düelloda yedek kullanılmaz. */
+    /* Kalkan / Kara Delik sayısı = element dolabında üretilen stok (v3.ek). Stok yoksa bilgi levhası açılır (js/28b).
+       Düelloda stok kullanılmaz: kendi hakkı (d.kalkanHak / d.karaDelikHak) vardır, bitince reklam penceresi. */
+    const gucYok = tur => window.__duel ? hakYenileAc(tur) : mlzLevha(tur === 'karadelik' ? 'kara' : tur);
     const EK_AD = { kalkan: ['kalkanHak', 'kalkan'], karadelik: ['karaDelikHak', 'kara'] };
     function gucHak(tur) { const [h, e] = EK_AD[tur]; return Math.max(0, oyunDurumu[h] || 0) + (window.__duel ? 0 : (v3.ek && v3.ek[e]) || 0); }
     function gucHarca(tur) { const [h, e] = EK_AD[tur]; if (oyunDurumu[h] > 0) oyunDurumu[h]--; else if (!window.__duel && v3.ek[e] > 0) { v3.ek[e]--; v3Yaz(); } }
@@ -440,7 +441,7 @@
         return;
       }
       if (gucHak('kalkan') <= 0) {
-        hakYenileAc('kalkan');
+        gucYok('kalkan');
         return;
       }
       gucHarca('kalkan');
@@ -454,7 +455,7 @@
       muzikMotoru.kilidiAcVeCal();
       if (oyunDurumu.aktifEkran !== 'game' || oyunDurumu.duraklatildi) return;
       if (gucHak('karadelik') <= 0) {
-        hakYenileAc('karadelik');
+        gucYok('karadelik');
         return;
       }
       gucHarca('karadelik');
@@ -467,20 +468,9 @@
       hudYenile();
     }
 
-    function hakYenileAc(tur) {
-      oyunDurumu.yenilemeTuru = tur; { const hb = document.getElementById('hakBedel'); if (hb) hb.textContent = ZORLUK.ekonomi.hak[tur] || 40; }
+    /* yalnız düello: 3 ücretsiz kara delik bitince reklamla +1 (altın yok) */
+    function hakYenileAc() {
       oyunDurumu.duraklatildi = true;
-      const baslikHarita = {
-        kalkan: ['🛡️', 'Kalkan Hakkı Bitti'],
-        karadelik: ['🕳️', 'Kara Delik Hakkı Bitti']
-      };
-      const bilgi = baslikHarita[tur] || baslikHarita.kalkan;
-      document.getElementById('yenileSimge').textContent = bilgi[0];
-      document.getElementById('yenileBaslik').textContent = bilgi[1];
-
-      const rekKutusu = document.getElementById('reklamSayacKutusu');
-      rekKutusu.classList.remove('katman-acik');
-      rekKutusu.classList.add('katman-kapali');
 
       const pencere = document.getElementById('hakYenilePencere');
       pencere.classList.remove('katman-kapali');
@@ -495,39 +485,7 @@
     }
 
     function odulluReklamAc() {
-      const rekKutusu = document.getElementById('reklamSayacKutusu');
-      const cubuk = document.getElementById('reklamCubugu');
-      rekKutusu.classList.remove('katman-kapali');
-      rekKutusu.classList.add('katman-acik');
-
-      let yuzde = 0;
-      const iv = setInterval(() => {
-        yuzde += 10;
-        cubuk.style.width = `${yuzde}%`;
-        if (yuzde >= 100) {
-          clearInterval(iv);
-          if (oyunDurumu.yenilemeTuru === 'kalkan') oyunDurumu.kalkanHak += 1;
-          else if (oyunDurumu.yenilemeTuru === 'karadelik') oyunDurumu.karaDelikHak += 1;
-          hakYenileKapat();
-          hudYenile();
-          toastGoster('+1 Yeni Hak Eklendi!', 'emerald');
-        }
-      }, 220);
-    }
-
-    function altinlaHakAl() {
-      const bedel = ZORLUK.ekonomi.hak[oyunDurumu.yenilemeTuru] || 40;
-      if (oyunDurumu.altin < bedel) {
-        toastGoster(`${bedel - oyunDurumu.altin} altın eksik`, 'rose');
-        return;
-      }
-      oyunDurumu.altin -= bedel;
-      if (oyunDurumu.yenilemeTuru === 'kalkan') oyunDurumu.kalkanHak += 1;
-      else if (oyunDurumu.yenilemeTuru === 'karadelik') oyunDurumu.karaDelikHak += 1;
-      ayarlariYaz(muzikMotoru.ayarlar);
-      hakYenileKapat();
-      hudYenile();
-      toastGoster('+1 Yeni Hak Alındı!', 'amber');
+      reklamGoster('KARA DELİK', () => { oyunDurumu.karaDelikHak += 1; hakYenileKapat(); hudYenile(); toastGoster('+1 Kara delik', 'emerald'); }, 5);
     }
 
     /* ---- Oyun sonu (kara delik) hattı ----

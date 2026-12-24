@@ -199,7 +199,7 @@
     const c = document.createElement('div'); c.id = 'altinCip'; c.setAttribute('aria-label', 'Altın'); c.style.cssText = 'position:fixed;top:6px;right:8px;z-index:99930;display:none;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:13px;background:rgba(10,10,40,.9);border:1.5px solid rgba(251,191,36,.7);color:#fde68a;font:800 13px Figtree,system-ui;pointer-events:none'; c.innerHTML = '<span style="color:#fbbf24">◎</span><b></b>'; document.body.appendChild(c);
     let son = -1;
     setInterval(() => { try {
-      const kol = G('kolEkran') && G('kolEkran').style.display !== 'none', ev = gor('evIc'), kendi = gor('hudAltin') || gor('mAltin') || (kol && !ev) || ev;
+      const kol = G('kolEkran') && G('kolEkran').style.display !== 'none', ev = gor('evIc'), kendi = window.__duel /* düelloda altın yok */ || gor('hudAltin') || gor('mAltin') || (kol && !ev) || ev;
       const goster = !kendi && !gor('ekranIntro'); /* tanıtımda gösterilmez */ c.style.display = goster ? 'flex' : 'none';
       if (goster && oyunDurumu.altin !== son) { son = oyunDurumu.altin; c.querySelector('b').textContent = oyunDurumu.altin | 0; }
     } catch (e) { } }, 400);

@@ -20,9 +20,7 @@ window.DIL_EN = {
     'Oyuna Geç': 'Go to Game', 'Devam Et →': 'Continue →', 'Geç →': 'Skip →', 'Görev Kuralları': 'Mission Rules',
     'Oynamadan önce kuralları canlı görsel sahnede incele:': 'Check the rules in a live visual scene before playing:', 'Sonraki ▶': 'Next ▶', 'SONRAKİ ▶': 'NEXT ▶',
     'Bir satır veya sütunda iki hedef varsa hangisi daha fazlaysa o sayı kadar hanesine eklenir.': 'If a row or column has two targets, the one with more tiles gets that many points.',
-    'OYUNA GİR': 'ENTER GAME', 'Sıradaki': 'Next', '⇄ TUT': '⇄ HOLD', 'Sera dengesi': 'Greenhouse balance', 'Güvenli': 'Safe', 'METEOR': 'METEOR',
-    'Kalkan Hakkı Bitti': 'Out of Shield Charges', 'Reklam izleyerek veya altınınla hemen yeni hak kazanabilirsin.': 'Watch an ad or spend gold to get a new charge right away.',
-    'Reklam İzle (Yeni Hak)': 'Watch Ad (New Charge)', 'Altın ile Yenile': 'Gold: refill', 'Vazgeç': 'Cancel', 'Ödüllü Reklam Oynatılıyor...': 'Playing rewarded ad…',
+    'OYUNA GİR': 'ENTER GAME', 'Sıradaki': 'Next', '⇄ TUT': '⇄ HOLD', 'Sera dengesi': 'Greenhouse balance', 'Güvenli': 'Safe', 'METEOR': 'METEOR', 'Altın ile Yenile': 'Gold: refill', 'Vazgeç': 'Cancel', 'Ödüllü Reklam Oynatılıyor...': 'Playing rewarded ad…',
     'Sol': 'Left', 'Döndür': 'Rotate', 'İndir': 'Drop', 'Sağ': 'Right', 'Fırlat': 'Launch', 'Sola': 'Move left', 'Sağa': 'Move right',
     'KARA DELİK VAKUMU AKTİF': 'BLACK HOLE VACUUM ACTIVE', 'Kara Deliğe Çekildin': 'Pulled into the Black Hole', 'Süre doldu ve kara delik gezegenini yörüngeden çekti.': 'Time ran out and the black hole pulled your planet out of orbit.',
     'Altınla Devam Et (100)': 'Continue with Gold (100)', 'Reklam İzle — İkinci Şans': 'Watch Ad — Second Chance', '↻ Yeniden Başla': '↻ Restart',
@@ -61,7 +59,6 @@ window.DIL_EN = {
     [/^Olay Ufku Vakumu: (.+)$/, 'Event Horizon Vacuum: $1'], [/^(.+) Canlandı!$/, '$1 Came Alive!'],
     [/^Canlılık: %$/, 'Vitality: %'],
     [/^Güneş'in altın ışıkları.*$/, "The Sun's golden rays, the blue Earth and the target planet's orbit — we're approaching the habitable zone…"],
-    [/^(\d+)\/(\d+) → (\d+)\/(\d+) Hedef:$/, '$1/$2 → $3/$4 Target:'], [/^Alaşım \+(\d+) puan$/, 'Alloy +$1 points'], [/^(\d+)\. gün serisi: \+(\d+) altın$/, 'Day-$1 streak: +$2 gold'],
-    [/^(\d+) Altın ile Yenile$/, 'Refill for $1 Gold']
+    [/^(\d+)\/(\d+) → (\d+)\/(\d+) Hedef:$/, '$1/$2 → $3/$4 Target:'], [/^Alaşım \+(\d+) puan$/, 'Alloy +$1 points'], [/^(\d+)\. gün serisi: \+(\d+) altın$/, 'Day-$1 streak: +$2 gold']
   ]
 };

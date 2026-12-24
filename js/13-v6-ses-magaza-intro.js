@@ -62,7 +62,7 @@ muzikMotoru.donguyuDurdur(); muzikMotoru.donguyuBaslat();
 
 /* ===== v6: MAĞAZA (altın paketleri, güçlendirici, görünüm, keşif kutusu, kazanma yolları) ===== */
 const PAKET = [['500', 500, '₺59,99', ''], ['1.200', 1200, '₺129,99', '%20 bonus'], ['3.000', 3000, '₺299,99', '⭐ EN POPÜLER • %30 bonus'], ['8.000', 8000, '₺699,99', '%40 bonus']];
-const GUC = [['🛡 Kalkan +1', 40, 'kalkan', 1, 'Bölümdeki 2 hakkın bitince kullanılır'], ['🕳 Kara Delik +1', 60, 'kara', 1, 'Bölümdeki 2 hakkın bitince kullanılır'], ['⏱ +30 sn', 60, 'sure', 30, 'Sonraki bölümde'], ['📡 Element Radarı', 70, 'radar', 1, 'Hedef elementler daha sık düşer'], ['⚡ Çift Element', 150, 'boost', 3, '3 bölüm boyunca 2 kat element']];
+const GUC = [['⏱ +30 sn', 60, 'sure', 30, 'Sonraki bölümde'], ['📡 Element Radarı', 70, 'radar', 1, 'Hedef elementler daha sık düşer'], ['⚡ Çift Element', 150, 'boost', 3, '3 bölüm boyunca 2 kat element']];
 const GOR = [['tema', '🎨 Neon Bloklar', 1200, 'hue-rotate(70deg) saturate(1.5)'], ['tema', '❄ Buz Bloklar', 1200, 'hue-rotate(150deg) brightness(1.1)'], ['tema', '💎 Kristal Bloklar', 2000, 'saturate(1.8) contrast(1.1)'], ['roket', '🛸 UFO Roketi', 600, '🛸'], ['roket', '☄ Kuyruklu Yıldız', 600, '☄️'], ['muzik', '🎼 Olay Ufku Müziği', 1000, 'ufuk']];
 const gecisAktif = () => Date.now() < v3.gecis, kaydet = () => { v3Yaz(); ayarlariYaz(muzikMotoru.ayarlar); menuYenile(); };
 kasaEl.insertAdjacentHTML('beforeend', '<div id="odemeSheet" class="katman-kapali absolute inset-0 z-[57] flex-col justify-end" style="background:#000a"></div><div id="reklamSim" class="katman-kapali absolute inset-0 flex-col items-center justify-center text-center" style="z-index:120;background:#050310"></div>');

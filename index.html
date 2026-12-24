@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ColoniX</title><meta name="theme-color" content="#070614"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="claude:search" content="ColoniX: kimya elementleriyle oynanan uzay temalı mobil blok bulmaca oyunu. Hedef elementleri topla, gezegenlere yaşam getir, yörüngede yüksel.">
-  <link rel="stylesheet" href="css/fontlar.css?v=202612241148"><link rel="stylesheet" href="css/tailwind.css?v=202612241148">
-  <link rel="stylesheet" href="css/oyun.css?v=202612241148">
-<link rel="stylesheet" href="css/tayf.css?v=202612241148">
+  <link rel="stylesheet" href="css/fontlar.css?v=202612241221"><link rel="stylesheet" href="css/tailwind.css?v=202612241221">
+  <link rel="stylesheet" href="css/oyun.css?v=202612241221">
+<link rel="stylesheet" href="css/tayf.css?v=202612241221">
 </head>
 <body>
 
@@ -167,44 +167,37 @@
             <span id="toastMetni" class="inline-block px-3 py-1 rounded-full text-xs font-black bg-[#0c081d]/95 border border-amber-400/70 text-amber-100 shadow-lg"></span>
           </div>
 
-          <!-- Kalkan / Kara Delik Hak Yenileme Modalı -->
+          <!-- Düello: kara delik hakkı bitince -->
           <div id="hakYenilePencere" class="katman-kapali absolute inset-0 bg-[#080514]/92 backdrop-blur-md flex-col items-center justify-center p-4 text-center z-30">
-            <div id="yenileSimge" class="text-3xl mb-1">🛡️</div>
-            <h3 id="yenileBaslik" class="text-base font-black text-white mb-1">Kalkan Hakkı Bitti</h3>
+            <div id="yenileSimge" class="text-3xl mb-1">🕳️</div>
+            <h3 id="yenileBaslik" class="text-base font-black text-white mb-1">Kara Delik Hakkı Bitti</h3>
             <p class="text-xs font-semibold text-amber-100/85 mb-3 max-w-[220px]">
-              Reklam izleyerek veya altınınla hemen yeni hak kazanabilirsin.
+              Reklam izle, bir tane daha al.
             </p>
 
             <div class="flex flex-col gap-2 w-full max-w-[210px]">
               <button type="button" onclick="odulluReklamAc()"
                 class="lingo-btn lingo-yesil py-2.5 px-3 rounded-2xl text-xs font-black">
-                🎬 Reklam İzle (Yeni Hak)
-              </button>
-              <button type="button" onclick="altinlaHakAl()"
-                class="lingo-btn lingo-altin py-2.5 px-3 rounded-2xl text-xs font-black">
-                ✦ <span id="hakBedel">40</span> Altın ile Yenile
+                🎬 Reklam izle
               </button>
               <button type="button" onclick="hakYenileKapat()" class="mt-1 text-xs font-bold text-slate-300 underline">
                 Vazgeç
               </button>
             </div>
 
-            <div id="reklamSayacKutusu" class="katman-kapali mt-3 w-full max-w-[210px] p-2.5 rounded-2xl bg-slate-900 border border-amber-400/45 flex-col">
-              <div class="text-xs font-bold text-amber-300 mb-1">Ödüllü Reklam Oynatılıyor...</div>
-              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                <div id="reklamCubugu" class="h-full bg-amber-400 transition-all duration-100" style="width: 0%"></div>
-              </div>
-            </div>
           </div>
         </div>
       </main>
 
       <!-- Alt Lingo Büyük Butonlu Kontrol Çubuğu -->
       <footer class="relative z-20 flex flex-col shrink-0" style="gap:8px">
-        <div style="display:flex;gap:8px">
-          <button id="btnKalkan" type="button" onclick="kalkanEtkinlestir()" class="pw"><span data-ik="shield" data-s="20"></span><span id="txtKalkan">Kalkan (1)</span></button>
-          <button id="btnKaraDelik" type="button" onclick="karaDelikSatirSil()" class="pw"><span data-ik="hole" data-s="20"></span><span id="txtKaraDelik">Kara delik (1)</span></button>
-          <button id="btnFirlat" type="button" onclick="parcayiUzayaFirlat()" aria-label="Fırlat" class="pw" style="border-color:var(--sun);color:var(--sun)"><span data-ik="rocket" data-s="20"></span><span>Fırlat</span></button>
+        <div class="pwSira">
+          <button id="btnKalkan" type="button" onclick="kalkanEtkinlestir()" class="pw pwM"><span data-ik="shield" data-s="18"></span><span>Kalkan</span><b class="pwN">0</b></button>
+          <button id="btnKaraDelik" type="button" onclick="karaDelikSatirSil()" class="pw pwM"><span data-ik="hole" data-s="18"></span><span>Kara delik</span><b class="pwN">0</b></button>
+          <button id="btnSoguk" type="button" onclick="mlzKullan('soguk')" class="pw pwM"><span data-ik="snow" data-s="18"></span><span>Soğutucu</span><b class="pwN">0</b></button>
+          <button id="btnErit" type="button" onclick="mlzKullan('erit')" class="pw pwM"><span data-ik="flame" data-s="18"></span><span>Eritici</span><b class="pwN">0</b></button>
+          <button id="btnZaman" type="button" onclick="mlzKullan('zaman')" class="pw pwM"><span data-ik="clock" data-s="18"></span><span>Zaman</span><b class="pwN">0</b></button>
+          <button id="btnFirlat" type="button" onclick="parcayiUzayaFirlat()" aria-label="Fırlat" class="pw pwM" style="border-color:var(--sun);color:var(--sun)"><span data-ik="rocket" data-s="18"></span><span>Fırlat</span></button>
         </div>
       </footer>
     </div>
@@ -328,89 +321,90 @@
     </div>
   </div>
 
-  <script src="js/00-zorluk.js?v=202612241148"></script>
-  <script src="js/00c-varlik.js?v=202612241148"></script>
-  <script src="js/01-temel.js?v=202612241148"></script>
-  <script src="js/02-muzik-motoru.js?v=202612241148"></script>
-  <script src="js/03-durum-ekran.js?v=202612241148"></script>
-  <script src="js/04-oyun-mantigi.js?v=202612241148"></script>
-  <script src="js/05-sahneler.js?v=202612241148"></script>
-  <script src="js/06-cizim-hud.js?v=202612241148"></script>
-  <script src="js/07-dongu-girdi.js?v=202612241148"></script>
-  <script src="js/10-v3-kayit-kancalar-menu.js?v=202612241148"></script>
-  <script src="js/11-v4-gorsel-kurallar.js?v=202612241148"></script>
-  <script src="js/12-v5-muzik-menu.js?v=202612241148"></script>
-  <script src="js/13-v6-ses-magaza-intro.js?v=202612241148"></script>
-  <script src="js/14-v7-v8-muzik-sahneler.js?v=202612241148"></script>
-  <script src="js/15-v9-v10-ad-siralama-egitim.js?v=202612241148"></script>
-  <script src="js/16-v12-derin-uzay-muzik.js?v=202612241148"></script>
-  <script src="js/17-v11-tayf-arayuz.js?v=202612241148"></script>
-  <script src="js/18-v11-ana-sayfa-gelir.js?v=202612241148"></script>
-  <script src="js/19-v12-bolum-sistemi.js?v=202612241148"></script>
-  <script src="js/20-v12-uzay-sekansi.js?v=202612241148"></script>
-  <script src="js/21-v13-tepkimeler.js?v=202612241148"></script>
-  <script src="js/22-v14-harita-duello.js?v=202612241148"></script>
-  <script src="js/23-v15-duvar-kagidi.js?v=202612241148"></script>
-  <script src="js/23b-tema-tahta.js?v=202612241148"></script>
-  <script src="js/24-v29-koloni-ses.js?v=202612241148"></script>
-  <script src="js/25-v21-koloni-dunyasi.js?v=202612241148"></script>
-  <script src="js/25b-ic-yurume.js?v=202612241148"></script>
-  <script src="js/26-v22-galaksi-haritasi.js?v=202612241148"></script>
-  <script src="js/27-v23-oyun-kara-delik.js?v=202612241148"></script>
-  <script src="js/28-faz2-guc-ipucu.js?v=202612241148"></script>
-  <script src="js/29-faz3-ux.js?v=202612241148"></script>
-  <script src="js/30-faz3-ogretici.js?v=202612241148"></script>
-  <script src="js/31-faz4-yayin-odeme.js?v=202612241148"></script>
-  <script src="js/31b-entegrasyon.js?v=202612241148"></script>
-  <script src="js/32-faz4-analitik.js?v=202612241148"></script>
-  <script src="js/33-faz25-ozel-bolum.js?v=202612241148"></script>
-  <script src="js/34-faz5-pil-juice.js?v=202612241148"></script>
-  <script src="js/35-faz2-tas-engel.js?v=202612241148"></script>
-  <script src="js/36-zorluk-paneli.js?v=202612241148"></script>
-  <script src="js/37-mekanik-kartlari.js?v=202612241148"></script>
-  <script src="js/37b-teleskop.js?v=202612241148"></script>
-  <script src="js/37c-arsiv.js?v=202612241148"></script>
-  <script src="js/37d-profil.js?v=202612241148"></script>
-  <script src="js/37e-telsiz.js?v=202612241148"></script>
-  <script src="js/37f-ziyaret.js?v=202612241148"></script>
-  <script src="js/37g-gunluk.js?v=202612241148"></script>
-  <script src="js/37h-kolonim.js?v=202612241148"></script>
-  <script src="js/37i-ilk-adimlar.js?v=202612241148"></script>
-  <script src="js/37j-stil.js?v=202612241148"></script>
-  <script src="js/37k-erisim-kalite.js?v=202612241148"></script>
-  <script src="js/37l-etkinlik.js?v=202612241148"></script>
-  <script src="js/37m-kilitler.js?v=202612241148"></script>
-  <script src="js/37n-uyari.js?v=202612241148"></script>
-  <script src="js/37p-test-atla.js?v=202612241148"></script>
-  <script src="js/37q-acilis-sesi.js?v=202612241148"></script>
-  <script src="js/37r-kazanc.js?v=202612241148"></script>
-  <script src="js/37s-devam-kaydi.js?v=202612241148"></script>
-  <script src="js/37t-geri.js?v=202612241148"></script>
-  <script src="js/37t2-ev-tema.js?v=202612241148"></script>
-  <script src="js/37u-ev-ici.js?v=202612241148"></script>
-  <script src="js/37v-roket.js?v=202612241148"></script>
-  <script src="js/37w-sualti.js?v=202612241148"></script>
-  <script src="js/37x-denge.js?v=202612241148"></script>
-  <script src="js/37y-bilesim.js?v=202612241148"></script>
-  <script src="js/37z-gezegen-gecis.js?v=202612241148"></script>
-  <script src="js/37v-sera.js?v=202612241148"></script>
-  <script src="js/37t-hatira.js?v=202612241148"></script>
-  <script src="js/37zy-hikaye.js?v=202612241148"></script>
-  <script src="js/37zz-robot.js?v=202612241148"></script>
-  <script src="js/37zz2-pin-sor.js?v=202612241148"></script>
-  <script src="js/37zz2b-pin-bilgi.js?v=202612241148"></script>
-  <script src="js/37zz2d-pin-oyun.js?v=202612241148"></script>
-  <script src="js/37zz2c-pin-ai.js?v=202612241148"></script>
-  <script src="js/37zz3-uzayli.js?v=202612241148"></script>
-  <script src="js/37zz4-gorunum.js?v=202612241148"></script>
-  <script src="js/38-erisilebilirlik.js?v=202612241148"></script>
-  <script src="js/39-dil-en.js?v=202612241148"></script>
-  <script src="js/39-dil-en-oyun.js?v=202612241148"></script>
-  <script src="js/39-dil-en-bilgi.js?v=202612241148"></script>
-  <script src="js/39-dil-en-koloni.js?v=202612241148"></script>
-  <script src="js/39-dil-en-ev.js?v=202612241148"></script>
-  <script src="js/39-dil-en-kazanc.js?v=202612241148"></script>
-  <script src="js/40-dil.js?v=202612241148"></script>
+  <script src="js/00-zorluk.js?v=202612241221"></script>
+  <script src="js/00c-varlik.js?v=202612241221"></script>
+  <script src="js/01-temel.js?v=202612241221"></script>
+  <script src="js/02-muzik-motoru.js?v=202612241221"></script>
+  <script src="js/03-durum-ekran.js?v=202612241221"></script>
+  <script src="js/04-oyun-mantigi.js?v=202612241221"></script>
+  <script src="js/05-sahneler.js?v=202612241221"></script>
+  <script src="js/06-cizim-hud.js?v=202612241221"></script>
+  <script src="js/07-dongu-girdi.js?v=202612241221"></script>
+  <script src="js/10-v3-kayit-kancalar-menu.js?v=202612241221"></script>
+  <script src="js/11-v4-gorsel-kurallar.js?v=202612241221"></script>
+  <script src="js/12-v5-muzik-menu.js?v=202612241221"></script>
+  <script src="js/13-v6-ses-magaza-intro.js?v=202612241221"></script>
+  <script src="js/14-v7-v8-muzik-sahneler.js?v=202612241221"></script>
+  <script src="js/15-v9-v10-ad-siralama-egitim.js?v=202612241221"></script>
+  <script src="js/16-v12-derin-uzay-muzik.js?v=202612241221"></script>
+  <script src="js/17-v11-tayf-arayuz.js?v=202612241221"></script>
+  <script src="js/18-v11-ana-sayfa-gelir.js?v=202612241221"></script>
+  <script src="js/19-v12-bolum-sistemi.js?v=202612241221"></script>
+  <script src="js/20-v12-uzay-sekansi.js?v=202612241221"></script>
+  <script src="js/21-v13-tepkimeler.js?v=202612241221"></script>
+  <script src="js/22-v14-harita-duello.js?v=202612241221"></script>
+  <script src="js/23-v15-duvar-kagidi.js?v=202612241221"></script>
+  <script src="js/23b-tema-tahta.js?v=202612241221"></script>
+  <script src="js/24-v29-koloni-ses.js?v=202612241221"></script>
+  <script src="js/25-v21-koloni-dunyasi.js?v=202612241221"></script>
+  <script src="js/25b-ic-yurume.js?v=202612241221"></script>
+  <script src="js/26-v22-galaksi-haritasi.js?v=202612241221"></script>
+  <script src="js/27-v23-oyun-kara-delik.js?v=202612241221"></script>
+  <script src="js/28-faz2-guc-ipucu.js?v=202612241221"></script>
+  <script src="js/28b-maden-malzeme.js?v=202612241221"></script>
+  <script src="js/29-faz3-ux.js?v=202612241221"></script>
+  <script src="js/30-faz3-ogretici.js?v=202612241221"></script>
+  <script src="js/31-faz4-yayin-odeme.js?v=202612241221"></script>
+  <script src="js/31b-entegrasyon.js?v=202612241221"></script>
+  <script src="js/32-faz4-analitik.js?v=202612241221"></script>
+  <script src="js/33-faz25-ozel-bolum.js?v=202612241221"></script>
+  <script src="js/34-faz5-pil-juice.js?v=202612241221"></script>
+  <script src="js/35-faz2-tas-engel.js?v=202612241221"></script>
+  <script src="js/36-zorluk-paneli.js?v=202612241221"></script>
+  <script src="js/37-mekanik-kartlari.js?v=202612241221"></script>
+  <script src="js/37b-teleskop.js?v=202612241221"></script>
+  <script src="js/37c-arsiv.js?v=202612241221"></script>
+  <script src="js/37d-profil.js?v=202612241221"></script>
+  <script src="js/37e-telsiz.js?v=202612241221"></script>
+  <script src="js/37f-ziyaret.js?v=202612241221"></script>
+  <script src="js/37g-gunluk.js?v=202612241221"></script>
+  <script src="js/37h-kolonim.js?v=202612241221"></script>
+  <script src="js/37i-ilk-adimlar.js?v=202612241221"></script>
+  <script src="js/37j-stil.js?v=202612241221"></script>
+  <script src="js/37k-erisim-kalite.js?v=202612241221"></script>
+  <script src="js/37l-etkinlik.js?v=202612241221"></script>
+  <script src="js/37m-kilitler.js?v=202612241221"></script>
+  <script src="js/37n-uyari.js?v=202612241221"></script>
+  <script src="js/37p-test-atla.js?v=202612241221"></script>
+  <script src="js/37q-acilis-sesi.js?v=202612241221"></script>
+  <script src="js/37r-kazanc.js?v=202612241221"></script>
+  <script src="js/37s-devam-kaydi.js?v=202612241221"></script>
+  <script src="js/37t-geri.js?v=202612241221"></script>
+  <script src="js/37t2-ev-tema.js?v=202612241221"></script>
+  <script src="js/37u-ev-ici.js?v=202612241221"></script>
+  <script src="js/37v-roket.js?v=202612241221"></script>
+  <script src="js/37w-sualti.js?v=202612241221"></script>
+  <script src="js/37x-denge.js?v=202612241221"></script>
+  <script src="js/37y-bilesim.js?v=202612241221"></script>
+  <script src="js/37z-gezegen-gecis.js?v=202612241221"></script>
+  <script src="js/37v-sera.js?v=202612241221"></script>
+  <script src="js/37t-hatira.js?v=202612241221"></script>
+  <script src="js/37zy-hikaye.js?v=202612241221"></script>
+  <script src="js/37zz-robot.js?v=202612241221"></script>
+  <script src="js/37zz2-pin-sor.js?v=202612241221"></script>
+  <script src="js/37zz2b-pin-bilgi.js?v=202612241221"></script>
+  <script src="js/37zz2d-pin-oyun.js?v=202612241221"></script>
+  <script src="js/37zz2c-pin-ai.js?v=202612241221"></script>
+  <script src="js/37zz3-uzayli.js?v=202612241221"></script>
+  <script src="js/37zz4-gorunum.js?v=202612241221"></script>
+  <script src="js/38-erisilebilirlik.js?v=202612241221"></script>
+  <script src="js/39-dil-en.js?v=202612241221"></script>
+  <script src="js/39-dil-en-oyun.js?v=202612241221"></script>
+  <script src="js/39-dil-en-bilgi.js?v=202612241221"></script>
+  <script src="js/39-dil-en-koloni.js?v=202612241221"></script>
+  <script src="js/39-dil-en-ev.js?v=202612241221"></script>
+  <script src="js/39-dil-en-kazanc.js?v=202612241221"></script>
+  <script src="js/40-dil.js?v=202612241221"></script>
 
 
 </body>

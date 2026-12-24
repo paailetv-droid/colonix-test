@@ -8,7 +8,7 @@
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
   const $ = id => document.getElementById(id);
-  const AD = { robot: ['Robot dostu Pin', 'Robot friend Pin'], dus: ['Duşakabin', 'Shower'], koloni: ['Koloni', 'Colony'], yapi_ev: ['Ev', 'House'], yapi_bahce: ['Rüzgâr türbini', 'Wind turbine'], gunluk: ['Günün Meydan Okuması', 'Daily Challenge'], sir: ['Bugünün Sırrı', "Today's Secret"], yapi_panel: ['Güneş paneli', 'Solar panel'], kolonim: ['Bayrak ve fotoğraf', 'Flag and photo'], iletisim: ['İletişim Paneli', 'Comms Panel'], uzayli: ['Uzaylı ziyaretçiler', 'Alien visitors'], stil: ['Stil', 'Style'], arsiv: ['Su altı arşivi', 'Undersea archive'], etkinlik: ['Gökyüzü etkinliği', 'Sky events'], yapi_kule: ['Su deposu', 'Water tank'], yapi_sera: ['Sera', 'Greenhouse'], teleskop: ['Teleskop', 'Telescope'] };
+  const AD = { robot: ['Robot dostu Pin', 'Robot friend Pin'], dus: ['Duşakabin', 'Shower'], koloni: ['Koloni', 'Colony'], yapi_ev: ['Ev', 'House'], yapi_bahce: ['Rüzgâr türbini', 'Wind turbine'], sir: ['Bugünün Sırrı', "Today's Secret"], yapi_panel: ['Güneş paneli', 'Solar panel'], kolonim: ['Bayrak ve fotoğraf', 'Flag and photo'], iletisim: ['İletişim Paneli', 'Comms Panel'], uzayli: ['Uzaylı ziyaretçiler', 'Alien visitors'], stil: ['Stil', 'Style'], arsiv: ['Su altı arşivi', 'Undersea archive'], etkinlik: ['Gökyüzü etkinliği', 'Sky events'], yapi_kule: ['Su deposu', 'Water tank'], yapi_sera: ['Sera', 'Greenhouse'], teleskop: ['Teleskop', 'Telescope'] };
   const ad = k => t(AD[k][0], AD[k][1]);
   const zirve = () => v3.zirve || 0;
   const acik = k => kilitAcik(k);
@@ -54,7 +54,7 @@
       kk.onclick = () => toastGoster(t(`Koloni: Bölüm ${ZORLUK.kilit.koloni} bitince açılır`, `Colony opens after Level ${ZORLUK.kilit.koloni}`), 'amber'); kk.setAttribute('onclick', ''); kk.onclick = () => toastGoster(t(`Koloni: Bölüm ${ZORLUK.kilit.koloni} bitince açılır`, `Colony opens after Level ${ZORLUK.kilit.koloni}`), 'amber');
       const k0 = ZORLUK.kilit.koloni, z0 = Math.min(zirve(), k0); kk.insertAdjacentHTML('afterend', window.kolKartHtml(t('Koloni', 'Colony'), t(`Bölüm ${k0} bitince açılır`, `Opens after Level ${k0}`) + ` • ${z0}/${k0}`, { kilit: true, ilerleme: z0 / k0 })); kk.remove(); const k2 = $('kolKart'); if (k2) k2.onclick = () => toastGoster(t(`Koloni: Bölüm ${k0} bitince açılır`, `Colony opens after Level ${k0}`), 'amber');
     }
-    const s = siradaki(); if (s && (kk || acik('koloni'))) oy.insertAdjacentHTML('beforebegin', `<div id="kilitSatir" class="sub" data-noemoji="1" style="text-align:center;margin:-2px 0 6px">${window.svgIk ? svgIk('lock', 13) : ''} ${t('Sıradaki', 'Next')}: ${grup(s[1]).map(ad).join(', ')} • ${t('Bölüm', 'Level')} ${s[1]}</div>`);
+    const s = siradaki(); if (s && (kk || acik('koloni'))) oy.insertAdjacentHTML('beforebegin', `<div id="kilitSatir" class="sub" data-noemoji="1" style="display:flex;align-items:center;justify-content:center;gap:6px;margin:-2px 0 6px">${window.svgIk ? svgIk('lock', 13) : ''}<span>${t('Sıradaki', 'Next')}: ${grup(s[1]).map(ad).join(', ')} • ${t('Bölüm', 'Level')} ${s[1]}</span></div>`);
   }
   menuSonra('kilit-menu', menu);
   /* Biten bölüm: ana sayfaya ya da oyuna geçerken sıradaki bölüm gelir; bölüm sonundan girilen koloniden çıkınca ana sayfa açılır */
