@@ -92,3 +92,4 @@ DIL_EN.kalip.unshift([/^SIRA ÇARPANI x(.+)$/, 'RANK MULTIPLIER x$1'], [/^Satın
 /* maden malzemeleri + düello puanı */
 Object.assign(DIL_EN.tam, { 'Eritici': 'Melter', 'Soğutucu': 'Coolant', 'Taş eritici': 'Stone melter', 'Zaman': 'Time', 'Zaman kapsülü': 'Time capsule', 'Kara delik': 'Black hole', 'Reklam izle': 'Watch ad', 'Reklam izle, bir tane daha al.': 'Watch an ad to get one more.', '+1 Kara delik': '+1 Black hole', 'KARA DELİK': 'BLACK HOLE', 'Satır': 'Line', 'Hedef element': 'Target element', 'Kombo': 'Combo' });
 DIL_EN.kalip.push([/^Rakip (\d+)$/, 'Rival $1'], [/^Rekor (\d+)$/, 'Record $1']);
+Object.assign(DIL_EN.tam, { 'Dolu': 'Full' });

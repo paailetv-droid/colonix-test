@@ -193,16 +193,20 @@
     G('pmSarj').onclick = () => { k(); R().sarj ? pinSarjBit() : pinSarj(); };
     G('pmTak').onclick = () => { k(); pinTakip(); };
   };
-  /* ---------- Altın her yerde görünür: kendi altın göstergesi olmayan ekranlarda köşede küçük çip ---------- */
+  /* ---------- STANDART: altın her sayfada üst barda, Geri düğmesiyle aynı hizada, kaydırınca da yerinde. ----------
+     Ekranın kendi göstergesi (ana sayfa, maden, koloni, ev, ödül sahnesi) GERÇEKTEN en üstteyse o yeter; arkada/altta kaldıysa sayılmaz. Test: tests/altin_bar.js */
   (function altinCip() {
-    const gor = id => { const e = G(id); if (!e || !e.getClientRects().length) return false; const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && +cs.opacity > .05; };
-    const c = document.createElement('div'); c.id = 'altinCip'; c.setAttribute('aria-label', 'Altın'); c.style.cssText = 'position:fixed;top:6px;right:8px;z-index:99930;display:none;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:13px;background:rgba(10,10,40,.9);border:1.5px solid rgba(251,191,36,.7);color:#fde68a;font:800 13px Figtree,system-ui;pointer-events:none'; c.innerHTML = '<span style="color:#fbbf24">◎</span><b></b>'; document.body.appendChild(c);
-    let son = -1;
-    setInterval(() => { try {
-      const kol = G('kolEkran') && G('kolEkran').style.display !== 'none', ev = gor('evIc'), kendi = window.__duel /* düelloda altın yok */ || gor('hudAltin') || gor('mAltin') || (kol && !ev) || ev;
-      const goster = !kendi && !gor('ekranIntro'); /* tanıtımda gösterilmez */ c.style.display = goster ? 'flex' : 'none';
-      if (goster && oyunDurumu.altin !== son) { son = oyunDurumu.altin; c.querySelector('b').textContent = oyunDurumu.altin | 0; }
-    } catch (e) { } }, 400);
+    const KENDI = ['hudAltin', 'mAltin', 'kolAltin', 'evAl', 'odCuz'];
+    const ustte = id => { const e = G(id); if (!e || !e.getClientRects().length) return false; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!r.width || y < 0 || y > innerHeight || getComputedStyle(e).visibility === 'hidden') return false; const q = document.elementFromPoint(x, y); return !!q && (q === e || q.contains(e) || e.contains(q)); };
+    const c = document.createElement('div'); c.id = 'altinCip'; c.setAttribute('data-noemoji', '1'); c.style.cssText = 'position:fixed;z-index:99930;display:none;align-items:center;gap:6px;height:38px;padding:0 14px 0 11px;border-radius:19px;background:rgba(10,10,40,.92);border:1.5px solid rgba(251,191,36,.75);color:#fde68a;font:800 16px Figtree,system-ui;font-variant-numeric:tabular-nums;pointer-events:none'; c.innerHTML = `${typeof ik === 'function' ? ik('coin', 18) : '◎'}<b></b>`; document.body.appendChild(c);
+    let son = -1; const dolu = () => ['telEkran', 'suEkran'].some(id => { const e = G(id); return e && e.getClientRects().length; }); // üst sağında kendi düğmeleri olan ekranlar: bir satır aşağıda
+    const cz = () => { try {
+      const goster = !window.__duel /* düelloda altın yok */ && !G('hkKalkis') && !(G('ekranIntro') && G('ekranIntro').getClientRects().length && +getComputedStyle(G('ekranIntro')).opacity > .05) && !KENDI.some(ustte);
+      c.style.display = goster ? 'flex' : 'none'; if (!goster) return;
+      const k = G('kozmosKasa'), r = k ? k.getBoundingClientRect() : { top: 0, right: innerWidth }; c.style.top = Math.max(10, r.top + 10) + (dolu() ? 50 : 0) + 'px'; c.style.right = Math.max(10, innerWidth - r.right + 10) + 'px';
+      if (oyunDurumu.altin !== son) { son = oyunDurumu.altin; const y = Math.floor(son || 0).toLocaleString('tr'); c.querySelector('b').textContent = y; c.setAttribute('aria-label', y + ' ' + t('altın', 'gold')); }
+    } catch (e) { hataKaydi(e, 'altin-cip'); } };
+    setInterval(cz, 200); cz();
   })();
   window.pinIsaret = (x, y) => { rb.isaret = { x, y, bit: performance.now() + 9000 }; };
   window.__pinCiz = pinCiz;

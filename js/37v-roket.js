@@ -124,7 +124,7 @@
 #rkIc .rkMc h3{margin:0 0 6px;font:800 16px Figtree;color:#99f6e4;letter-spacing:.03em}#rkIc .rkMc p{margin:4px 0 10px;font-size:13px;color:#a5b4cc;line-height:1.4}
 #rkIc .rkCh{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 10px;border-radius:10px;border:1.5px solid rgba(255,255,255,.18);background:#0c1626;color:#e2e8f0;font:800 13px ui-monospace,Menlo,monospace;cursor:pointer;margin:0 6px 6px 0}#rkIc .rkCh.on{border-color:#5eead4;box-shadow:0 0 10px rgba(94,234,212,.4)}`;
   document.head.appendChild(stl);
-  kasa.insertAdjacentHTML('beforeend', `<div id="rkIc" data-noemoji="1"><div class="rkUst"><button type="button" id="rkCik" aria-label="Dışarı çık">‹ ${t('Dışarı Çık', 'Exit')}</button><div><b>ÖNCÜ-1</b><small>${t('KOKPİT • KONTROL GÜVERTESİ', 'COCKPIT • CONTROL DECK')}</small></div></div><div class="rkSahne" id="rkSahne"><canvas id="rkCan" width="${W * 2}" height="${H * 2}"></canvas></div><div class="rkAl" id="rkAl"></div><div class="rkMd" id="rkMd"></div></div>`);
+  kasa.insertAdjacentHTML('beforeend', `<div id="rkIc" data-noemoji="1"><div class="rkUst"><button type="button" id="rkCik" aria-label="Dışarı çık">‹ ${t('Dışarı Çık', 'Exit')}</button><div><b>ÖNCÜ-1</b><small>${t('KOKPİT', 'COCKPIT')}</small></div></div><div class="rkSahne" id="rkSahne"><canvas id="rkCan" width="${W * 2}" height="${H * 2}"></canvas></div><div class="rkAl" id="rkAl"></div><div class="rkMd" id="rkMd"></div></div>`);
   let A = null;
   const ST = {
     tara: { x: 150, y: 296, w: 92, h: 84, ax: 195, ay: 404, ad: ['Pilot koltuğu', 'Pilot seat'] },

@@ -293,3 +293,8 @@ body{font-weight:600}
 .odSahne.sade *{animation:none!important}.odSahne.sade .odKapak{transform:translateY(-9px) scaleY(.72)}.odSahne.sade .odIsik{opacity:1}
 @media (max-width:385px){.odL{gap:16px 10px}.odL.n3 .odK{--b:80px}}
 @media (max-height:660px){.odSahne{gap:20px}.odOrta{gap:14px}.odSandik{width:130px;height:104px}.odBas{font-size:25px}.kzE{width:40px;height:40px}}
+/* ana sayfa üst barı: dar telefonda ve çok altında bile altın ekrandan taşmaz (tests/altin_bar.js) */
+#v11Ust>*{flex-shrink:0}
+@media (max-width:430px){#v11Ust{gap:6px!important}#v11Ust .chip{padding:0 9px;gap:4px;font-size:13px}}
+@media (max-width:380px){#v11Ust{gap:4px!important}#v11Ust .chip{padding:0 6px;gap:3px;font-size:12.5px}#v11Ust .ibtn{width:40px;min-width:40px;padding:0}}
+@media (max-width:345px){#v11Ust .chip:has(#mEl){display:none}} /* element sayısı Elementler sekmesinde de var */
