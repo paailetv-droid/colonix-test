@@ -27,6 +27,13 @@
     const S = Math.min(100, (sari ? 90 : 72) + (tm ? tm.sa * 100 : 0)), L = (sari ? 49 : H >= 72 && H < 165 ? 40 : H >= 165 && H < 215 ? 48 : 52) + (tm ? tm.l * 100 + (tm.buz ? [-2, 3, 10, -13][atomNo(el) % 4] : 0) : 0); // buz: benzer maviler açıklıkla ayrılır
     return (d, a = 1) => `hsla(${Math.round(H)},${Math.round(S)}%,${Math.round(L + d)}%,${a})`;
   };
+  /* İki elementin blokları göze ne kadar farklı? (CIE Lab uzaklığı, seçili temanın gerçek renkleriyle; 0 = aynı, 45+ = belirgin farklı) */
+  const lab = el => {
+    const [h, s, l] = blokHsl(el)(0).match(/[\d.]+/g).map(Number), a = s / 100 * Math.min(l / 100, 1 - l / 100), f = n => { const k = (n + h / 30) % 12, v = l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return v > .04045 ? Math.pow((v + .055) / 1.055, 2.4) : v / 12.92; };
+    const r = f(0), g = f(8), b = f(4), q = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116, X = q((.4124 * r + .3576 * g + .1805 * b) / .95047), Y = q(.2126 * r + .7152 * g + .0722 * b), Z = q((.0193 * r + .1192 * g + .9505 * b) / 1.08883);
+    return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)];
+  };
+  window.blokFark = (a, b) => { const p = lab(a), q = lab(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
   window.blokRenk = el => { const c = blokHsl(el); return [c(0), c(22), c(-20)]; };
   kristalTasCiz = function (ctx, x, y, boyut, el, alfa = 1) {
     const def = ELEMENTLER[el] || ELEMENTLER.O, c = blokHsl(el), bx = x + .35, by = y + .35, bs = boyut - .7, k = .115;

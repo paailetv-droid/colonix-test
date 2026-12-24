@@ -180,6 +180,7 @@
         <button class="btn-sec" style="width:100%;margin-top:8px" onclick="v11SeriKapat()">Kapat</button>
       </div>
     </div>`;
+    { const k = $id('v11Ana').querySelector('#v11SeriKat'), e = kasaEl.querySelector(':scope > #v11SeriKat'); if (e) e.remove(); if (k) kasaEl.appendChild(k); } // koloni ana sayfayken de üstte görünsün
   }
   menuSonra('v11-ana-sayfa', function () { v11Menu(); navRozet(); });
 

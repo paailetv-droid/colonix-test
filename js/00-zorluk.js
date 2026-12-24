@@ -17,6 +17,7 @@ const ZORLUK_VARSAYILAN = {
   },
   dusme: { ilk2: 680, sonra: 560, dusus: 8, taban: 210, rahatCarpan: 1.3 }, // 12×16 için: 9×14'e göre ×0,875 (14/16) → parçanın dibe inme süresi aynı kalır // ms/satır: max(taban, (b≤2 ? ilk2 : sonra) - dusus·(b-1)); rahat kip ×rahatCarpan
   yabanci: [[4, 0, 0], [6, 8, 1], [9, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-4. bölümde yabancı YOK (kademeli tanıtım)
+  yabanciRenk: { son: 17, fark: 45, yakin: 20, benzer: [[29, 1], [9999, 2]] }, // yabancı rengi (kullanıcı kararı): 1-17. bölümde hedeflerden belirgin farklı (Lab renk farkı ≥ fark); sonra [bölüm üst sınırı, hedefe benzer renkte gelen yabancı türü]
   kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 1, karaDelik: 11, ruzgar: 15, soguk: 16, erit: 19, sis: 20, zaman: 22, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
   ciftlik: { // yetiştirme (ev deneme kutusu + sera): gerçek zamanlı büyüme + bölüm/uyku/sulama hızlandırması. tasarim/ekonomi.md "çiftlik"
     bolumKesinti: 0.08, seraKesinti: 0.04,        // her biten bölüm: tüm bitkilerin süresinin %8'i (+ sera varsa %4) kadar kısalır
@@ -44,7 +45,7 @@ const ZORLUK_VARSAYILAN = {
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
     hedefAltin: 1, seri: [10, 15, 20, 25, 30, 40, 75],
     devamAltin: [100, 200, 300], // altınla devam: 1.=100, 2.=200, sonra hep 300 (sınırsız); devam etmek bölüm ödülünü düşürmez
-    devam: { sureSn: 60, tavanSn: 30, satir: 4, reklam: 2 }, // canlanma (js/03b canlan) KALDIĞI YERDEN: süre bittiyse tahta aynen kalır, +60 sn; tahta dolduysa yalnız en üst 4 sıra açılır, süre kaldığı yerden (en az 30 sn). Bölümü geçirtmez; oyun başına 2 reklam hakkı. Altın ve reklam aynı sonucu verir
+    devam: { sureSn: 60, reklam: 2 }, // canlanma (js/03b canlan) KALDIĞI YERDEN, toparlanma payıyla: tahtanın ÜST YARISI boşalır, süre en az 60 sn olur (daha çoksa aynen kalır). Hedef, puan, sera değişmez, bölümü geçirtmez; oyun başına 2 reklam hakkı. Altın ve reklam aynı sonucu verir
     sureReklam: { sn: 30, hak: 3 },              // süre kutusu: reklamla +30 sn, bölüm başına 3
   },
   /* Yapı yükseltme: YALNIZ element (altın yok). el: iki element; b: Sv2, Sv3, Sv4, Sv5'in bölümü. O bölümde bu iki element mutlaka hedeftir, bölüm bitince yükseltme açılır.

@@ -605,9 +605,9 @@
   setInterval(() => { try { altinGoster(); } catch (e) { hataKaydi(e, 'kol-altin'); } }, 500);
   function yenile() {
     const l = G('kolListe'); if (!l) return; l.innerHTML = listeHtml(); minik();
-    const r = G('kolRes'); if (r) r.innerHTML = resHtml(); const br = G('kolBar'); if (br) br.innerHTML = barHtml(); const m = G('kolIp'); if (m) m.textContent = mesaj();
+    const r = G('kolRes'); if (r) r.innerHTML = resHtml(); const br = G('kolBar'); if (br && window.kolAltSatir) { const h = kolAltSatir(); if (br.dataset.h !== h) { br.dataset.h = h; br.innerHTML = h; } } if (window.kolUstTazele) kolUstTazele(); const m = G('kolIp'); if (m) m.textContent = mesaj();
     const h = G('kolBaslik'); if (h) h.textContent = isim(view); const st = S();
-    const a = G('kolOk1'), b = G('kolOk2'); if (a) a.style.opacity = view > 0 ? 1 : .25; if (b) b.style.opacity = view < st.cur ? 1 : .25;
+    const a = G('kolOk1'), b = G('kolOk2'); if (a) { a.style.display = st.cur ? '' : 'none'; a.style.opacity = view > 0 ? 1 : .25; } if (b) { b.style.display = st.cur ? '' : 'none'; b.style.opacity = view < st.cur ? 1 : .25; }
     const k = G('kolKesif'); if (k) k.textContent = `Gelişim ${toplamLv(view)}/${HEDEF_LV(view)}`;
     altinGoster();
     if (plotModal && G('kolModal') && G('kolModal').style.display !== 'none') plotCiz();
@@ -638,14 +638,15 @@
     const ik = (n, z) => window.svgIk ? svgIk(n, z || 18) : '';
     kasaEl.insertAdjacentHTML('beforeend', `<div id="kolEkran">
       <canvas id="kolCv" width="780" height="600"></canvas>
-      <div id="kolHud"><button class="hb" onclick="kolonKapat()" aria-label="Geri"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Geri</button><button class="hb" aria-label="Ana menü" onclick="kolonKapat();ekranGecis('splash')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></svg></button>
+      <div id="kolHud"><button class="hb" onclick="profilAc()" aria-label="Profil">${svgIk('user', 20)}</button><button class="hb" onclick="ayarlariAc()" aria-label="Ayarlar">${window.ik('settings', 20)}</button>
         <button id="kolOk1" class="hb" style="min-width:36px;padding:0 6px" aria-label="Önceki gezegen" onclick="kolonGez(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bs"><b id="kolBaslik"></b><span id="kolKesif"></span><span id="kolAltin" style="color:#fbbf24;font-weight:800;margin-left:8px"></span></div><button id="kolOk2" class="hb" style="min-width:36px;padding:0 6px" aria-label="Sonraki gezegen" onclick="kolonGez(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-        <button class="hb" onclick="avatarSec(true)" aria-label="Karakter" style="padding:0 6px;display:none"><canvas id="kolAvKucuk" width="44" height="44" style="width:30px;height:30px;display:block"></canvas></button></div>
+        <button class="hb" onclick="avatarSec(true)" aria-label="Karakter" style="padding:0 6px;display:none"><canvas id="kolAvKucuk" width="44" height="44" style="width:30px;height:30px;display:block"></canvas></button><button id="kolSeri" class="hb" onclick="v11SeriAc()" aria-label="Seri"></button></div>
+      <button id="kolPaket" type="button" style="display:none" onclick="v11Odeme('starter')">${window.ik('gift', 16)}<span>Başlangıç paketi</span><span id="kolPakSn" class="tabular-nums"></span></button>
       <div id="kolRes"></div>
       <div id="kolEylem"></div>
       <button id="kolGolBtn" data-g="0" onclick="arsGolTikla()"><span>Dalış yap</span></button>
       <button id="kolTelBtn" data-g="0" onclick="teleskopAc()" aria-label="Teleskoptan bak"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Uzaya bak</span></button>
-      <div id="kolTam" style="display:none;position:absolute;inset:0;z-index:40;background:rgba(6,6,26,.86);align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;padding:16px"><div class="kt-ad h2" style="margin:0"></div><div class="sub">Gelişim hedefi tamam. +150 altın. Yeni gezegen, yeni arsa açar.</div><button class="btn-pri" style="height:50px;padding:0 20px;font-size:16px" onclick="this.parentNode.style.display='none'">Devam</button><button class="btn-sec" style="height:44px;font-size:13px" onclick="this.parentNode.style.display='none';kolonKapat();ekranGecis('splash')">Ana menü</button></div>
+      <div id="kolTam" style="display:none;position:absolute;inset:0;z-index:40;background:rgba(6,6,26,.86);align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;padding:16px"><div class="kt-ad h2" style="margin:0"></div><div class="sub">Gelişim hedefi tamam. +150 altın. Yeni gezegen, yeni arsa açar.</div><button class="btn-pri" style="height:50px;padding:0 20px;font-size:16px" onclick="this.parentNode.style.display='none'">Devam</button></div>
       <div id="kolBant" role="button" onclick="kolCekmeceAc()"><span id="kolIp"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></div>
       <div id="kolBar"></div>
       <div id="kolCek"><div class="ch"><span>Durum ve görevler</span><button class="hb" style="min-width:44px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#e8ecf8;font:700 12px Figtree" onclick="kolCekmeceKapat()">Kapat</button></div><div id="kolListe" style="flex:1;overflow-y:auto;padding:0 10px 14px"></div></div>
@@ -694,10 +695,10 @@
   window.kolonAc = function () {
     kur(); try { muzikMotoru.kilidiAcVeCal(); } catch (e) { hataKaydi(e); }
     const st = S(); if (st.avatar < 0) { avatarSec(false, () => kolonAc()); return; }
-    evVer(); view = st.cur; const e = G('kolEkran'); e.style.display = 'flex'; kolCekmeceKapat(); try { sigdir(); } catch (er) { hataKaydi(er, 'kol-fit'); } yenile(); avKucuk(); sonTs = 0; if (!raf) raf = requestAnimationFrame(dongu);
+    window.__kolGizli = 0; evVer(); view = st.cur; const e = G('kolEkran'); e.style.display = 'flex'; kolCekmeceKapat(); try { sigdir(); } catch (er) { hataKaydi(er, 'kol-fit'); } yenile(); avKucuk(); sonTs = 0; if (!raf) raf = requestAnimationFrame(dongu);
     const b = G('kolBanner'); if (b) b.style.display = 'none';
   };
-  window.kolonKapat = function () { const st = S(); st.ogr = 1; GZ(st.cur).plots.forEach((p, i) => { if (p && !p.born && p.yolda && !p.bitis) insaatBaslat(p, i); }); v3Yaz(); const e = G('kolEkran'); if (e) e.style.display = 'none'; try { menuYenile(); } catch (er) { hataKaydi(er); } };
+  window.kolonKapat = function () { window.__kolGizli = 0; const st = S(); st.ogr = 1; GZ(st.cur).plots.forEach((p, i) => { if (p && !p.born && p.yolda && !p.bitis) insaatBaslat(p, i); }); v3Yaz(); const e = G('kolEkran'); if (e) e.style.display = 'none'; try { menuYenile(); } catch (er) { hataKaydi(er); } };
   window.kolonKur = function (t, pi) {
     const st = S(), gez = GZ(st.cur), y = YAPI[t], c = sayi(t), mal = maliyet(t, c);
     let i = -1, md = 1e9; const sl = slotMu() ? SLOT_T.indexOf(t) : -1; if (sl >= 0) { if (gez.plots[sl]) return toastGoster(`${y.ad}: zaten var. Yükseltmeyi dene.`, 'amber'); pi = sl; }
@@ -1055,11 +1056,8 @@
   function kisayolHtml() { // alt çubukta olmayanlar: sahnedeki nesnelere kısa yol
     return `<div class="sub" style="margin:10px 0 4px">Kısa yollar</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"><button class="btn-sec" style="height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px" onclick="kolCekmeceKapat();teleskopKisayol()">${window.svgIk ? svgIk('star', 18) : ''}Teleskop</button><button class="btn-sec" style="height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px" onclick="kolCekmeceKapat();tabelaAc()">${window.svgIk ? svgIk('sign', 18) : ''}Tabela</button></div>`;
   }
-  function barHtml() { // alt çubuk: Sefer, Hatıralar, Kayıt (Teleskop ve Tabela sahnedeki nesnelerinden açılır)
-    const sef = seferHtml(), ik = n => window.svgIk ? svgIk(n, 18) : '';
-    const T = [['compass', 'Sefer', "kartAc('sefer')", /Sefer döndü/.test(sef)], ['heart', 'Hatıralar', 'hatiraAc()', !!(window.hatiraYeni && window.hatiraYeni())], ['scroll', 'Kayıt', 'kayitAc()', hasarlar().length > 0]];
-    return T.map(([i, ad, fn, nk]) => `<button type="button" data-noemoji="1" onclick="${fn}">${ik(i)}<span style="max-width:100%;overflow:hidden;text-overflow:ellipsis">${ad}</span>${nk ? '<i></i>' : ''}</button>`).join('');
-  }
+  /* Günlük penceresinin satırları (js/37zz6); Teleskop ve Tabela sahnedeki nesnelerinden açılır */
+  window.kolGunlukSatir = () => [{ ik: 'compass', ad: 'Sefer', fn: "kartAc('sefer')", nokta: /Sefer döndü/.test(seferHtml()) }, { ik: 'heart', ad: 'Hatıralar', fn: 'hatiraAc()', nokta: !!(window.hatiraYeni && window.hatiraYeni()) }, { ik: 'scroll', ad: 'Kayıt', fn: 'kayitAc()', nokta: hasarlar().length > 0 }];
   window.kolCekmeceAc = () => { const c = G('kolCek'); if (c) { c.classList.add('ac'); yenile(); } };
   window.kolCekmeceKapat = () => { const c = G('kolCek'); if (c) c.classList.remove('ac'); };
   function ipucuHtml() { const st = S(), bos = GZ(st.cur).plots.filter((p, j) => !p && plotAcikMi(j)).length, yap = GZ(st.cur).plots.filter(p => p && p.born).length; return `<div class="sub" style="text-align:center;padding:10px 6px;line-height:1.5">➕ ${bos ? 'Boş arsaya dokun: yapı kur.' : 'Tüm arsalar dolu.'}${yap ? ' Yapıya dokun: yükselt.' : ''}</div>`; }
@@ -1622,6 +1620,9 @@
   /* --- ses bağlantıları --- */
   const _kk3 = window.kolonKapat; window.kolonKapat = function () { try { KolSes.cik(); } catch (e) { hataKaydi(e); } return _kk3.apply(this, arguments); };
   const _ka3 = window.kolonAc; window.kolonAc = function () { const acikti = kolAcik(); _ka3.apply(this, arguments); if (!kolAcik() || acikti) return; try { KolSes.gir(); kolSesDurum(); } catch (e) { console.error(e); } };
+  /* ana sayfa: panel açılınca koloniyi yalnız sakla / geri getir (karşılama, ziyaret ve kayıt tekrarlanmaz) */
+  window.kolonGoster = v => { const e = G('kolEkran'); if (!e) return; window.__kolGizli = v ? 0 : 1; e.style.display = v ? 'flex' : 'none'; if (!v) { try { KolSes.cik(); } catch (x) { hataKaydi(x); } return; }
+    try { sigdir(); yenile(); KolSes.gir(); kolSesDurum(); } catch (x) { hataKaydi(x, 'kol-goster'); } sonTs = 0; if (!raf) raf = requestAnimationFrame(dongu); };
   const _sa = window.kolonSeferAl; window.kolonSeferAl = function () { const r = _sa.apply(this, arguments); try { KolSes.olay('sef'); } catch (e) { hataKaydi(e); } return r; };
   setInterval(() => { if (kolAcik()) kolSesDurum(); }, 1500);
 

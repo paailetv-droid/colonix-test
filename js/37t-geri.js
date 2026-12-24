@@ -8,7 +8,6 @@
   /* en üstten alta: [ad, açık mı?, kapat] */
   const KATMAN = [
     ['tel', () => !!G('telEkran'), null],                                   // teleskopun kendi "← Geri" düğmesi var
-    ['kol', () => gorunur('kolEkran'), null],                                // koloninin kendi "Ana menü" düğmesi var
     ['duel', () => !!(G('duelKutu') || G('duelSon')), () => { ['duelKutu', 'duelSon'].forEach(i => G(i) && G(i).remove()); }],
     ['harita', () => gorunur('haritaSheet'), () => { G('haritaSheet').style.display = 'none'; }],
     ['ayar', () => acik('ekranAyarlar'), () => ayarlariKapat()],

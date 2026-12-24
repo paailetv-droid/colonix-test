@@ -59,11 +59,11 @@ function seraSifirla() {
   const d = oyunDurumu; d.sera = 0; d.farkliPatlamaSayisi = 0; d.kirmiziAlarm = false; d.dusmeBirikimi = 0; kasaEl.classList.remove('kirmizi-alarm-ekran');
 }
 /* Kara delikten dönüş: oyuncu KALDIĞI YERDEN sürer, bölüm onun yerine geçilmez. Hedef, puan ve sera değişmez.
-   Süre bittiyse tahta aynen durur, süre eklenir. Tahta dolduysa yalnız en üst sıralar açılır (yoksa yeni parça sığmaz). Yalnız kayıp ekranında çalışır. */
+   Toparlansın diye tahtanın üst yarısı boşalır, süre en az 60 sn olur (süre de bitse, tahta da dolsa aynı). Yalnız kayıp ekranında çalışır. */
 function canlan() {
   const d = oyunDurumu, D = ZORLUK.ekonomi.devam; if (d.aktifEkran !== 'blackhole') return false;
-  if (d.bitis !== 'sure') for (let r = 0; r < D.satir; r++) d.izgara[r] = Array(SUTUN).fill(null);
+  ustYariBosalt();
   meteorKapat(); d.kalpSn = 0;
-  d.kalanSure = Math.max(d.kalanSure, d.bitis === 'sure' ? D.sureSn : D.tavanSn);
+  d.kalanSure = Math.max(d.kalanSure, D.sureSn);
   showScreen('game'); hudYenile(); toastGoster('Devam!', 'emerald'); return true;
 }

@@ -172,7 +172,7 @@
   }, 30);
   kayipSonra('kayip-ekrani-metni', function () {
     const d = D(), Z = ZORLUK.ekonomi.devam, kalan = Z.reklam - (d.devam || 0), q = f => document.querySelector(`#karaDelikDugmeleri button[onclick="${f}()"]`), b = q('ikinciSansBaslat'), ga = q('altinlaDevam');
-    const kazan = d.bitis === 'sure' ? `tahtan aynen durur, +${Z.sureSn} saniye` : `en üst ${Z.satir} sıra açılır`;
+    const kazan = d.kalanSure < Z.sureSn ? `tahtanın yarısı boşalır, ${Z.sureSn} saniyen olur` : 'tahtanın yarısı boşalır';
     if (b) { b.style.display = kalan > 0 ? '' : 'none'; b.textContent = `🎬 Reklam izle, devam et (${kalan})`; }
     if (ga) ga.textContent = `🪙 ${devamBedeli()} altınla devam et`;
     const p = $('karaDelikPuan'); if (p) p.textContent = `Devam edersen: ${kazan}`;
