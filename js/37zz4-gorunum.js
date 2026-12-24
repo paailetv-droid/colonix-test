@@ -30,11 +30,11 @@
   function roketKart() { const k = G('roketKart'); if (!k) return; let e = G('kartArac'); if (e && e.parentNode !== k) { e.remove(); e = null; } if (!e) { e = document.createElement('span'); e.id = 'kartArac'; e.style.cssText = 'position:absolute;right:8px;top:8px;pointer-events:none'; k.style.position = 'relative'; k.appendChild(e); } const a = (v3.kuf && v3.kuf.roket) || '🚀'; if (e.dataset.k !== a) { e.dataset.k = a; e.innerHTML = aracSvg(a, 36); } }
   menuSonra('arac-kart', roketKart); roketKart();
 
-  /* müzik: 12 sn'lik deneme; bitince eski müziğe döner */
+  /* müzik: 20 sn'lik deneme; bitince eski müziğe döner */
   let dnl = 0;
   window.ufukDinle = b => {
     if (KM.muted || !KM.vol) return toastGoster(t('Müzik kapalı. Ayarlar’dan aç.', 'Music is off. Turn it on in Settings.'), 'amber');
     const dur = () => { clearTimeout(dnl); dnl = 0; KM.setPack(v3.kuf.muzik === 'ufuk' ? 'ufuk' : ''); const e = G('ufukDn'); if (e) e.textContent = t('DİNLE', 'LISTEN'); };
-    if (dnl) return dur(); KM.start(); KM.setPack('ufuk'); if (b) b.textContent = t('DURDUR', 'STOP'); toastGoster(t('Çalıyor: Olay Ufku', 'Playing: Event Horizon'), 'sky'); dnl = setTimeout(dur, 12000);
+    if (dnl) return dur(); KM.start(); KM.setPack('ufuk'); KM.bar = 7; /* dorukla başlasın */ if (b) b.textContent = t('DURDUR', 'STOP'); toastGoster(t('Çalıyor: Olay Ufku', 'Playing: Event Horizon'), 'sky'); dnl = setTimeout(dur, 20000);
   };
 })();

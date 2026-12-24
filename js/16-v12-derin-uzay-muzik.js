@@ -249,16 +249,45 @@
     if (idx === 7 && !menu) riser(g, t0 + barLen * 0.5, barLen * 0.5, 0.03);
   }
 
-  /* OLAY UFKU (mağaza, js/13 GOR): kendi bestesi. Mi Frig, 8 ölçü, ağır; alttan kabaran uğultu, seyrek çan ezgisi, kalp atışı gibi çift vuruş. */
-  const UF = [[28, [52, 59, 64], [76, 0, 0, 77, 0, 76, 0, 71]], [29, [53, 60, 65], [72, 0, 0, 0, 77, 0, 76, 0]], [28, [52, 59, 67], [71, 0, 74, 0, 0, 76, 0, 0]], [26, [50, 57, 65], [69, 0, 0, 74, 0, 72, 0, 0]],
-    [28, [52, 59, 64], [83, 0, 0, 84, 0, 83, 0, 79]], [24, [48, 55, 64], [79, 0, 0, 0, 76, 0, 0, 72]], [29, [53, 57, 64], [77, 0, 76, 0, 72, 0, 69, 0]], [28, [52, 59, 65], [71, 0, 0, 0, 0, 0, 0, 0]]];
+  /* OLAY UFKU (mağaza, js/13 GOR): kendi bestesi, re minör, 16 ölçülük tek büyük dalga (~50 sn).
+     Üslup: katedral orgu, saat tıkırtısı, üçerli akan arpej, giderek büyüyen ses, doruktan sonra ani sessizlik. Ezgi ve akor dizisi özgündür; hiçbir film müziğinden alınmadı.
+     0-3 uzaklık (tik-tak + pedal) → 4-7 yaklaşma (arpej) → 8-14 doruk (tam org) → 15 sessizlik. */
+  const UF = [ // [pedal, akor, ezgi: [başlangıç(1/12 ölçü), uzunluk, nota]]
+    [38, [57, 62, 65, 69], []], [38, [57, 62, 64, 69], [[6, 6, 81]]], [34, [58, 62, 65, 69], [[0, 9, 74], [9, 3, 72]]], [36, [55, 60, 64, 67], [[0, 12, 67]]],
+    [38, [57, 62, 65, 69], [[0, 6, 69], [6, 6, 77]]], [33, [57, 60, 65, 69], [[0, 9, 72], [9, 3, 74]]], [31, [55, 58, 62, 70], [[0, 12, 70]]], [33, [57, 62, 64, 69], [[0, 6, 69], [6, 6, 73]]],
+    [34, [58, 62, 65, 70], [[0, 6, 74], [6, 3, 77], [9, 3, 81]]], [36, [55, 60, 64, 72], [[0, 9, 79], [9, 3, 76]]], [38, [57, 62, 65, 74], [[0, 6, 77], [6, 6, 81]]], [33, [57, 60, 65, 72], [[0, 9, 84], [9, 3, 81]]],
+    [31, [55, 58, 62, 70], [[0, 6, 82], [6, 3, 81], [9, 3, 79]]], [34, [58, 62, 65, 74], [[0, 6, 77], [6, 6, 82]]], [33, [57, 61, 64, 73], [[0, 8, 81], [8, 4, 85]]], [38, [62, 69], [[0, 9, 74]]]];
+  const UFG = [.42, .46, .5, .54, .58, .62, .68, .75, .9, .92, .95, 1, 1, 1.05, 1.1, .4], UFP = [0, 2, 3, 1, 3, 2, 0, 2, 4, 3, 2, 1];
+  function boru(g, t, note, len, v, o) { // org borusu: tek salınıcıda gerçek boru üst sesleri (8', 4', 2⅔', 2') + büyük salon yankısı
+    const ctx = KM.ctx; o = o || {};
+    if (!g.ufk) { // ilk çalışta bir kez kurulur
+      const dalga = h => ctx.createPeriodicWave(new Float32Array(h.length), new Float32Array(h));
+      const salon = ctx.createConvolver(), cik = ctx.createGain(); salon.buffer = impulse(ctx, 3.2, 3); cik.gain.value = 0.7; salon.connect(cik); cik.connect(g.tone);
+      g.ufk = { tam: dalga([0, 1, .72, .4, .5, .14, .28, .05, .3, .04, .1, .02, .12]), flut: dalga([0, 1, .3, .14, .08, .02, .03]), salon };
+    }
+    const fl = ctx.createBiquadFilter(), a = ctx.createGain(), A = o.giris || .05, B = o.cikis || .35, son = t + Math.max(len, A + .02);
+    fl.type = 'lowpass'; fl.Q.value = .3; fl.frequency.value = o.parlak || 2200;
+    a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(v, t + A); if (o.vur) a.gain.exponentialRampToValueAtTime(Math.max(.0002, v * .35), son); else a.gain.setValueAtTime(v, son); a.gain.linearRampToValueAtTime(0.0001, son + B);
+    (o.tek ? [0] : [-4, 5]).forEach(d => { const s = ctx.createOscillator(); s.setPeriodicWave(o.tam ? g.ufk.tam : g.ufk.flut); s.frequency.value = midiHz(note); s.detune.value = d; s.connect(fl); s.start(t); s.stop(son + B + .05); });
+    fl.connect(a); a.connect(g.duck); const y = ctx.createGain(); y.gain.value = o.yanki == null ? .5 : o.yanki; a.connect(y); y.connect(g.ufk.salon);
+  }
+  function tik(g, t, v, tak) { // saat: tik (tiz) / tak (pes), ahşap ve kısa
+    const ctx = KM.ctx, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), a = ctx.createGain();
+    s.buffer = g.noise; f.type = 'bandpass'; f.Q.value = 9; f.frequency.value = tak ? 1750 : 2500;
+    a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(0.0008, t + .06); s.connect(f); f.connect(a); a.connect(g.tone); a.connect(g.verbIn); s.start(t, .3); s.stop(t + .08);
+  }
   function scheduleUfuk(g, bar, t0, sd, mode, danger) {
-    const i = bar % 8, [kok, akor, ezgi] = UF[i], menu = mode === 'menu', L = sd * 16;
-    organ(g, t0, kok + 12, L, menu ? 0.1 : 0.12, 1.1); organ(g, t0 + L * 0.5, kok + 19, L * 0.5, 0.035, 1);
-    akor.forEach((n, k) => organ(g, t0 + k * sd * 1.5, n, L - k * sd * 1.5, menu ? 0.034 : 0.04, 1));
-    ezgi.forEach((n, k) => { if (n) organ(g, t0 + k * sd * 2, n, sd * 3.6, menu ? 0.03 : 0.036, 0.012, true); });
-    if (!menu) for (let b = 0; b < 2; b++) { kick(g, t0 + b * sd * 8, 0.42); kick(g, t0 + b * sd * 8 + sd * 1.5, 0.24); hat(g, t0 + b * sd * 8 + sd * 4, 0.03, false); }
-    if (danger && !menu) for (let b = 0; b < 8; b++) organ(g, t0 + b * sd * 2, kok + 12, sd * 1.2, 0.05, 0.01, true);
+    const i = bar % 16, [kok, akor, ezgi] = UF[i], menu = mode === 'menu', L = sd * 16, u = L / 12, k = UFG[i] * (menu ? .6 : .7), doruk = i >= 8 && i < 15, sus = i === 15;
+    const par = 900 + 3600 * Math.max(0, UFG[i] - .3);
+    for (let b = 0; b < 4; b++) tik(g, t0 + b * sd * 4, sus ? .36 : doruk ? .2 : .28, b % 2);
+    boru(g, t0, kok, sus ? L * .45 : L, .2 * k, { giris: .25, cikis: .6, parlak: 500 + 900 * k, tam: true, yanki: .3 }); // ayak pedalı (küçük hoparlörde üst sesleri duyulur)
+    if (doruk) boru(g, t0, kok + 12, L, .085 * k, { giris: .12, cikis: .5, parlak: 1500, tam: true });
+    akor.forEach(n => boru(g, t0, n, sus ? L * .35 : L, (doruk ? .052 : .05) * k, { giris: doruk ? .08 : .7, cikis: .6, parlak: par, tam: doruk }));
+    if (i >= 2 && !sus) { const ton = akor.concat(akor[1] + 12); for (let s = 0; s < 12; s++) boru(g, t0 + s * u, ton[UFP[s]] + 12, u * .8, .062 * k * (s % 3 ? .78 : 1.15), { giris: .012, cikis: .3, vur: true, tek: true, parlak: par * 1.2, yanki: .6 }); }
+    ezgi.forEach(([b, n, nota]) => { boru(g, t0 + b * u, nota, n * u * .96, .1 * k, { giris: .06, cikis: .4, parlak: par * 1.3, tam: doruk, yanki: .8 }); if (doruk) boru(g, t0 + b * u, nota - 12, n * u * .96, .06 * k, { giris: .06, cikis: .4, parlak: par, tam: true }); });
+    if (i === 7) riser(g, t0 + L * .4, L * .6, .05); if (i === 8) impact(g, t0, menu ? .35 : .6);
+    if (!menu && i >= 4 && !sus) for (let b = 0; b < 2; b++) { kick(g, t0 + b * sd * 8, doruk ? .5 : .32); if (doruk) kick(g, t0 + b * sd * 8 + u, .26); }
+    if (danger && !menu) for (let s = 0; s < 12; s += 2) boru(g, t0 + s * u, kok + 12, u * .9, .07, { giris: .01, cikis: .1, vur: true, tek: true, tam: true, parlak: 1200 });
   }
   KM.yaBar = scheduleBar8;
   KM.track = 'yildiz';
@@ -266,7 +295,7 @@
   try { const sv = localStorage.getItem('cosmos_track'); if (sv === 'cosmos') KM.track = 'cosmos'; /* eski kayıtlı diğer parçalar → Yıldızlar Arası */ } catch (e) { hataKaydi(e); }
 
   /* ---- Zamanlayıcı ---- */
-  function bpmNow() { if (KM.pack === 'ufuk') return (KM.mode === 'menu' ? 58 : 76) * (KM.danger && KM.mode !== 'menu' ? 1.12 : 1); if (KM.track === 'yildiz') return (KM.mode === 'menu' ? 66 : 88) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); return 112.35; }
+  function bpmNow() { if (KM.pack === 'ufuk') return (KM.mode === 'menu' ? 66 : 76) * (KM.danger && KM.mode !== 'menu' ? 1.12 : 1); if (KM.track === 'yildiz') return (KM.mode === 'menu' ? 66 : 88) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); return 112.35; }
   function pump() {
     const ctx = KM.ctx; if (!ctx || !KM.started) return;
     while (KM.nextBarTime < ctx.currentTime + 0.45) {
@@ -324,7 +353,8 @@
   KM.stinger = function (k) {
     if (!KM.ctx || !KM.started || KM.mode === 'menu' || KM.muted) return;
     const g = KM.bus, t = KM.ctx.currentTime + 0.02, sd = KM.stepDur, sc = KM.track === 'cosmos' ? [70, 73, 75, 77, 80, 82, 85] : KM.track === 'ref' ? [74, 76, 78, 81, 83, 86, 88] : KM.track === 'hiper' ? [74, 77, 79, 81, 84, 86, 89] : KM.track === 'pulsar' ? [81, 84, 86, 88, 91, 93, 96] : [76, 79, 83, 86, 88, 91, 95], n = Math.min(7, 2 + k);
-    for (let i = 0; i < n; i++) pluck(g, t + i * sd * 0.75, sc[i] + (KM.pack === 'ufuk' ? -5 : 0), sd * 3, 0.1, 6000);
+    const uf = KM.pack === 'ufuk' && [74, 77, 81, 84, 86, 89, 93]; // Olay Ufku re minör
+    for (let i = 0; i < n; i++) pluck(g, t + i * sd * 0.75, (uf || sc)[i], sd * 3, 0.1, 6000);
     KM.comboEnergy = 2;
   };
   window.KM = KM;
