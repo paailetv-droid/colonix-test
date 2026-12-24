@@ -15,7 +15,7 @@
   };
   window.aracSvg = (k, px, ic) => { const i = 'ar' + (++no), c = (CIZ[k || arac()] || CIZ['🚀'])(i); return ic ? c : `<svg data-arac="${k || arac()}" width="${px}" height="${px}" viewBox="0 0 64 64" style="flex:none;display:inline-block;vertical-align:middle;overflow:visible" aria-hidden="true">${c}</svg>`; };
   const st = document.createElement('style');
-  st.textContent = '@keyframes arAlev{50%{opacity:.55}}@keyframes arIsik{50%{opacity:.25}}.arAlev{animation:arAlev .7s infinite}.arIsik{animation:arIsik 1s infinite}#kutlama11.orta{top:50%!important;bottom:auto!important;transform:translateY(-50%);z-index:9200!important;background:#12143a!important;box-shadow:0 0 0 100vmax rgba(3,4,16,.78)}#panelEkran::before{content:"";flex:none;position:sticky;top:-56px;display:block;height:56px;margin:-56px -20px 0;z-index:5;background:linear-gradient(#090a24 82%,transparent);pointer-events:none}';
+  st.textContent = '@keyframes arAlev{50%{opacity:.55}}@keyframes arIsik{50%{opacity:.25}}.arAlev{animation:arAlev .7s infinite}.arIsik{animation:arIsik 1s infinite}#panelEkran::before{content:"";flex:none;position:sticky;top:-56px;display:block;height:56px;margin:-56px -20px 0;z-index:5;background:linear-gradient(#090a24 82%,transparent);pointer-events:none}';
   document.head.appendChild(st);
 
   /* GÖR: Galaksi haritasında almadan dene */

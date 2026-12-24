@@ -79,18 +79,3 @@
     sonF = f;
   }, 150);
 })();
-
-/* v16: kutlama kartı butonları kapatmasın: dokununca/3.5 sn sonra/ekran değişince kapanır */
-(function(){
-  const kapat=()=>{const k=document.getElementById('kutlama11');if(k)k.remove();};
-  setInterval(()=>{
-    const k=document.getElementById('kutlama11'); if(!k) return;
-    if(!k.__t){k.__t=Date.now();k.addEventListener('click',kapat);}
-    if(Date.now()-k.__t>3500||oyunDurumu.aktifEkran==='game') kapat();
-  },300);
-})();
-
-/* v17: tek dokunuşla sonraki bölüm */
-bolumGecisOnce('kutlama-temizligi', function () {
-  const k = document.getElementById('kutlama11'); if (k) k.remove();
-});

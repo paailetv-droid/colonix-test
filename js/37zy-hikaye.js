@@ -55,9 +55,9 @@
   /* Karşılık hemen çıkmaz: oyuncu yazdıktan sonra gelen mesaj 'g' (gizli) işaretiyle kaydedilir, panelde önce üç nokta görünür, 10–15 sn sonra açılır.
      Ödül ve ilerleme beklemeden kaydedilir; panel kapanırsa süre işlemeye devam eder. */
   let canli = false; const BEKLE = () => 10000 + Math.random() * 5000;
-  const gizli = () => { const h = HK(), m = h.log.find(x => x.g); if (!m) return null; const n = Date.now(); if (!m.ac || m.ac - n > 15000) { m.ac = n + BEKLE(); v3Yaz(); } if (n < m.ac) return m; delete m.g; delete m.ac; v3Yaz(); return gizli(); };
+  const gizli = () => { const h = HK(), m = h.log.find(x => x.g); if (!m) return null; const n = Date.now(); if (!m.ac || m.ac - n > 15000) { m.ac = n + BEKLE(); v3Yaz(); } if (n < m.ac) return m; delete m.g; delete m.ac; v3Yaz(); const s = gizli(); if (!s && hediye) { const o = hediye; hediye = null; setTimeout(() => { try { odulSahne({ bas: t('Mesajla gelen hediye', 'Gift with the message'), liste: (o.altin ? [{ tur: 'altin', n: o.altin }] : []).concat(Object.entries(o.el || {}).map(([k, n]) => ({ tur: 'el', k, n }))) }); } catch (x) { hataKaydi(x, 'hk-hediye'); } }, 1400); } return s; };
   const push = (kim, tr, en) => { const h = HK(), m = { kim, tr, en }; if (canli && kim !== 'ben' && kim !== 'sis') m.g = 1; h.log.push(m); if (h.log.length > 60) h.log.shift(); };
-  const ode = o => { if (!o) return; if (o.altin) oyunDurumu.altin += o.altin; if (o.el) { try { const d = window.__evIc.E().dolap; Object.keys(o.el).forEach(k => { d[k] = (d[k] || 0) + o.el[k]; }); } catch (e) { hataKaydi(e, 'hk-ode'); } } try { hudYenile(); } catch (e) { } };
+  let hediye = null; const ode = o => { if (!o) return; if (canli) hediye = o; /* mesaj 10–15 sn sonra görünür: ödül sahnesi de o an açılır */ if (o.altin) oyunDurumu.altin += o.altin; if (o.el) { try { const d = window.__evIc.E().dolap; Object.keys(o.el).forEach(k => { d[k] = (d[k] || 0) + o.el[k]; }); } catch (e) { hataKaydi(e, 'hk-ode'); } } try { hudYenile(); } catch (e) { } };
   function ilerle() {
     const h = HK(); if (h.bek) return;
     while (CH[h.i] && Z() >= CH[h.i].b) {

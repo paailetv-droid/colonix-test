@@ -39,7 +39,7 @@
     let bos = 0; const z = setInterval(() => {
       const kart = $('kzKart'), ek = oyunDurumu.aktifEkran, kol = $('kolEkran');
       if (kol && getComputedStyle(kol).display !== 'none') { clearInterval(z); return; }
-      const dolu = (kart && !kart.classList.contains('kapali')) || $('kutlama11') || $('adEkran') || $('avSec') || (ek !== 'life' && ek !== 'splash');
+      const dolu = (kart && !kart.classList.contains('kapali')) || $('odulEkran') || $('adEkran') || $('avSec') || (ek !== 'life' && ek !== 'splash');
       bos = dolu ? 0 : bos + 1; if (bos < 8) return; // 1,6 sn boş: sıradaki keşif kartı da bitmiştir
       clearInterval(z); koloniAcildi();
     }, 200);

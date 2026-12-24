@@ -101,21 +101,15 @@
       const v = V();
       if (window.ST) { if (sonSatir != null && ST.satir > sonSatir) v11Ev('lines', ST.satir - sonSatir); sonSatir = ST.satir; }
       if (!kombo3 && oyunDurumu.maxKombo >= 3) { kombo3 = true; v11Ev('combo'); }
-      if (v.seen == null) { v.seen = v3.kesif.slice(); kay(); }
-      else if (v3.kesif.length > v.seen.length) { const yeni = v3.kesif.filter(e => !v.seen.includes(e)); v.seen = v3.kesif.slice(); yeni.forEach(e => kuyruk.push(e)); v11Ev('elem', yeni.length); v11Xp(25 * yeni.length); }
-      if (oyunDurumu.aktifEkran === 'blackhole' && $id('kutlama11')) $id('kutlama11').remove(); // yenilgide keşif kartı çıkmaz; kuyrukta bekler
-      if (kuyruk.length && oyunDurumu.aktifEkran === 'life' && !$id('kutlama11')) kutla(kuyruk.shift()); // yalnız bölüm kazanılınca
+      kesifBak();
       SETS.forEach((s, i) => { if (!v.sets.includes(i) && !v.bil && s[1].every(e => v3.kesif.includes(e))) { toastGoster(s[0] + ' koleksiyonu tamamlandı. Görevler sekmesinden ödülü al', 'sky'); } });
       if ($id('v11Sure')) { const k = Math.max(0, v.st + 48 * 36e5 - Date.now()); $id('v11Sure').textContent = Math.floor(k / 36e5) + ':' + String(Math.floor(k / 6e4) % 60).padStart(2, '0') + ':' + String(Math.floor(k / 1e3) % 60).padStart(2, '0'); if (k <= 0) yenile(); }
     } catch (e) { hataKaydi(e); }
   }, 1000);
-  function kutla(e) {
-    const d = ELEMENTLER[e]; if (!d) return;
-    kasaEl.insertAdjacentHTML('beforeend', `<div id="kutlama11" class="kutlama"><div class="sub">Yeni element keşfettin</div><span class="tile pop" style="background:${d.ust};color:${d.alt}"><small>${TUM_EL.indexOf(e) + 1}</small>${d.simge}</span><div class="h1">${d.ad}</div><div class="sub">${v3.kesif.length} / 118 element • sezon +25 puan</div><button class="btn-pri" style="margin-top:14px;max-width:260px" onclick="document.getElementById('kutlama11').remove()">Harika</button></div>`);
-    try { KM.stinger(4); } catch (x) { hataKaydi(x); }
-  }
-
-  window.v11Kutla = e => { const v = V(); if (v.seen && !v.seen.includes(e)) { v.seen.push(e); v11Ev('elem', 1); v11Xp(25); kay(); } if ($id('kutlama11')) $id('kutlama11').remove(); kutla(e); $id('kutlama11') && $id('kutlama11').classList.add('orta'); }; // keşif kutusu: açılan element hemen gösterilir
+  /* Yeni keşfedilen element: bölüm sonunda kazanç kartının içinde görünür (js/37r), keşif kutusunda ödül sahnesiyle (js/37zz5) */
+  function kesifBak() { const v = V(); if (v.seen == null) { v.seen = v3.kesif.slice(); kay(); } else if (v3.kesif.length > v.seen.length) { const yeni = v3.kesif.filter(e => !v.seen.includes(e)); v.seen = v3.kesif.slice(); kuyruk.push(...yeni); v11Ev('elem', yeni.length); v11Xp(25 * yeni.length); } }
+  window.v11YeniEl = bosalt => { kesifBak(); const k = kuyruk.slice(); if (bosalt) kuyruk.length = 0; return k; };
+  window.v11Kutla = e => { kesifBak(); kuyruk.length = 0; const en = window.dilAl && dilAl() === 'en'; odulSahne({ bas: en ? 'New element' : 'Yeni element', sandik: 1, dg: en ? 'Great' : 'Harika', liste: [{ tur: 'el', k: e }], alt: `${v3.kesif.length}/118` }); };
 
   /* ---------- Başlangıç paketi / Reklamsız / ödeme taslağı ---------- */
   const URUN = { starter: ['Başlangıç paketi', '₺79,99', '1.500 altın • 3 Element Radarı • 3 Çift Element • Neon blok teması'], noads: ['Reklamsız paket', '₺149,99', 'Ödülleri reklam izlemeden al.'] };
