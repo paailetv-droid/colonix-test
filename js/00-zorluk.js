@@ -22,6 +22,7 @@ const ZORLUK_VARSAYILAN = {
     bolumKesinti: 0.08, seraKesinti: 0.04,        // her biten bölüm: tüm bitkilerin süresinin %8'i (+ sera varsa %4) kadar kısalır
     uykuDk: 0.5, uykuEsik: 75, uykuDkSaat: 4, uykuAclik: [[30, .5], [50, .8]], uykuGunduz: .6, uykuReklamDk: 15,                    // uyku: geri gelen her enerji puanı için 0,5 dk atlatır; enerji ≥90 iken uyunmaz
     zindelik: { bolumTok: 4, bolumEn: 5, madenEn: 6, tokDk: 28, enDk: 36, dusEng: 15, uykuTok: 1 }, // tokluk/enerji düşüşü: bölüm başına puan, madenden en çok geri gelen enerji, kaç gerçek dakikada 1 puan, oyunda yokken en çok düşüş, uykuda saat başına tokluk (24 Ara: kullanıcı isteğiyle yavaşladı)
+    gaz: { lambaSaat: 1.4, pisir: 3 }, // ev gazı: oyun saati başına lamba yüzdesi (eskiden 4,2: depo 1 oyun gününde bitiyordu, şimdi 3), bir yemeğin harcadığı (eskiden 5)
     yuru: { esik: 20, biri: .4, ikisi: .28, alarmSn: 60 }, // enerji ya da tokluk esik altındaysa yürüyüş hızı çarpanı; alarm kaç sn'de bir tekrarlanır
     sulamaOran: 0.1, sulamaEng: 2, suMal: 4,      // sula: süre %10 kısalır, bitki başına ≤2, 4 su
     kutuCarpan: 0.4, seraLv: [0.4, 0.44, 0.48, 0.52, 0.56], // hasat altını: kutu ×0,4; sera ×0,4…0,56. HEP buyutOran'dan (0,6) küçük kalmalı: yoksa altınla büyüt → hasat = sonsuz altın

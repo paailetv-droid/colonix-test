@@ -131,7 +131,7 @@
   const EVD = icDunya({ OB, sinir: kisit }), evKay = EVD.kay; // yürüme kuralı ortak: js/25b
   const saatTxt = h => { const m = Math.round(h * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   const karanlik = h => { h = ((h % 24) + 24) % 24; return h >= 21 || h < 5 ? 1 : h >= 19 ? (h - 19) / 2 : h < 7 ? (7 - h) / 2 : 0; };
-  function saatEkle(dk) { const e = E(); { const gz = gaz(); gz.depo = Math.max(0, gz.depo - dk / 60 * (100 / 24) * (1 - evOzellik(evLv()).gaz)); } e.saat = (e.saat == null ? 8 : e.saat) + dk / 60; while (e.saat >= 24) { e.saat -= 24; e.gun = (e.gun || 1) + 1; } }
+  function saatEkle(dk) { const e = E(); { const gz = gaz(); gz.depo = Math.max(0, gz.depo - dk / 60 * C.gaz.lambaSaat * (1 - evOzellik(evLv()).gaz)); } e.saat = (e.saat == null ? 8 : e.saat) + dk / 60; while (e.saat >= 24) { e.saat -= 24; e.gun = (e.gun || 1) + 1; } }
   window.__evIc.saatEkle = saatEkle; window.__evIc.saatTxt = saatTxt;
   function rect(x, c, a, b, w, h, r) { x.fillStyle = c; x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, r || 0) : x.rect(a, b, w, h); x.fill(); }
   const poly = (x, c, pts) => { x.fillStyle = c; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.fill(); };
@@ -423,7 +423,7 @@
   const Y = (tr, en) => window.dilAl && dilAl() === 'en' ? en : tr;
   const sebAd = id => { try { return window.DIL_EN && dilAl() === 'en' ? (DIL_EN.tam[TOHUM[id].sebze] || TOHUM[id].sebze) : TOHUM[id].sebze; } catch (x) { return TOHUM[id].sebze; } };
   function adim(yer) {
-    senk(); if (sofraOto()) return null; const e = E(), m = mut(), var_ = Object.keys(e.tohum).filter(id => TOHUM[id] && e.tohum[id] > 0), n = kutuSayi(), gz = gaz().depo >= 5, ac = e.tokluk < 90;
+    senk(); if (sofraOto()) return null; const e = E(), m = mut(), var_ = Object.keys(e.tohum).filter(id => TOHUM[id] && e.tohum[id] > 0), n = kutuSayi(), gz = gaz().depo >= C.gaz.pisir, ac = e.tokluk < 90;
     let bos = false, hazir = false, buyuyen = false; for (let i = 0; i < n; i++) { const k = e.kutu[i]; if (!k) bos = true; else if (k.buy >= k.gerek) hazir = true; else buyuyen = true; }
     const ekK = var_.find(id => !seraOzel(id)), ekS = var_.find(seraOzel), sebzeler = Object.keys(e.sebze || {}).filter(id => TOHUM[id] && e.sebze[id] > 0);
     const pis = Object.keys(YEMEK).filter(id => !YEMEK[id].cig && yemekAcik(id) && yemekHesap(id, e).tamam).sort((a, b) => yemekHesap(b, e).tok - yemekHesap(a, e).tok)[0], cigV = sebzeler.some(id => TOHUM[id].cig), kat = !pis && Object.keys(YEMEK).map(id => { const y = YEMEK[id]; if (y.cig || !yemekAcik(id)) return 0; const h = yemekHesap(id, Object.assign({}, e, { tuz: 9, seker: 9 })); return h.tamam ? (y.tuz && !(e.tuz >= 1) ? 'tuz' : 'seker') : 0; }).find(Boolean), mesgul = !!(m.pis || m.tabak);
@@ -579,11 +579,11 @@
   }
   window.evYemek = tur => {
     const e = E(); if (!A) return; const m = mut(); if (m.pis || m.tabak) return toastGoster(m.tabak ? 'Önce yemeği ye.' : 'Yemek pişiyor.', 'sky');
-    if (gaz().depo < 5) return toastGoster('Gaz bitti: metan dalışı.', 'amber');
+    if (gaz().depo < C.gaz.pisir) return toastGoster('Gaz bitti: metan dalışı.', 'amber');
     let tok, ad, en = 0, altin = 0;
     if (tur === 'erzak') { if (e.erzak < 1) return; e.erzak--; tok = 40; ad = 'Erzak yemeği'; }
     else { const y = YEMEK[tur]; if (!y) return; const r = yemekHesap(tur, e); if (!r.tamam) return; Object.entries(r.mal).forEach(([k, n]) => { e.sebze[k] -= n; }); if (y.tuz) e.tuz--; if (y.seker) e.seker--; if (r.yag) e.yag--; tok = r.tok; ad = y.ad; en = y.enerji || 0; altin = y.altin || 0; }
-    gaz().depo = Math.max(0, gaz().depo - 5); saatEkle(20); const n = Date.now(); m.pis = { id: tur, ad, tok, en, altin, bas: n, bit: n + sureDk(tok) * 6e4 }; v3Yaz();
+    gaz().depo = Math.max(0, gaz().depo - C.gaz.pisir); saatEkle(20); const n = Date.now(); m.pis = { id: tur, ad, tok, en, altin, bas: n, bit: n + sureDk(tok) * 6e4 }; v3Yaz();
     try { muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(`${ad}: ${sureDk(tok)} dk`, 'emerald'); panel('mutfak');
   };
   window.evHizlandir = () => { const m = mut(); if (!m.pis) return; const dk = Math.max(1, Math.ceil((m.pis.bit - Date.now()) / 6e4)), u = dk * HIZ_ALTIN; if (oyunDurumu.altin < u) return toastGoster(`${u} altın gerek`, 'amber'); oyunDurumu.altin -= u; m.pis.bit = Date.now(); try { hudYenile(); } catch (x) { } mutKontrol(); v3Yaz(); if (A && A.pk) panel(A.pk); };
@@ -594,7 +594,7 @@
   /* ---------- MİNİBAR: hasat edilen sebzeler burada durur; ne eksik, ne kadar doyurur görünür ---------- */
   const CIG = 0.5; // çiğ yemek: sebzenin tokluğunun yarısı
   /* EVİN GAZI: tek depo; ocak, lamba, (güneş paneli yoksa) duş ve Öncü-1 buradan beslenir. Tüpe ya da lambaya dokununca aynı kart. */
-  const PIS_GAZ = 5, DUS_GAZ = 10, YAK_GAZ = 50, YAK_ART = 10, yakitVar = () => window.hkYakitEkle && (v3.zirve || 0) >= 50 && v3.hk && !v3.hk.bit && (v3.hk.yakit || 0) < 100;
+  const PIS_GAZ = C.gaz.pisir, DUS_GAZ = 10, YAK_GAZ = 50, YAK_ART = 10, yakitVar = () => window.hkYakitEkle && (v3.zirve || 0) >= 50 && v3.hk && !v3.hk.bit && (v3.hk.yakit || 0) < 100;
   function gazPanel() {
     const p = gazDurum().pct, n = Math.floor(p / PIS_GAZ), sat = (ad, d) => `<div class="tpS"><span>${ad}</span><b>${d}</b></div>`, bugun = E().gazYak === gunNoE();
     sheet(`<div class="evK"><div class="tpB"><b>${Y('Evin gazı', 'House gas')}</b><b style="color:${p <= 20 ? '#fca5a5' : '#5eead4'}">%${p}</b></div>
