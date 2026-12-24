@@ -77,8 +77,8 @@
   let _gizSon = null;
   function arayuz() {
     const b = oyunDurumu.bolumNo || 1, A = ad => kademeAcik(ad, b), $ = id => document.getElementById(id);
-    gizle($('btnKalkan'), !A('kalkan')); gizle($('btnKaraDelik'), !A('karaDelik')); gizle($('btnFirlat'), !A('yabanci')); [['btnSoguk', 'soguk'], ['btnErit', 'erit'], ['btnZaman', 'zaman']].forEach(([i, k]) => gizle($(i), !A(k) || !!window.__duel));
-    const bk = $('btnKalkan'); if (bk && bk.parentElement) gizle(bk.parentElement, !A('kalkan') && !A('karaDelik') && !A('yabanci'));
+    const dl = !!window.__duel; /* düelloda kalkan ve kara delik her bölümde açık */ gizle($('btnKalkan'), !dl && !A('kalkan')); gizle($('btnKaraDelik'), !dl && !A('karaDelik')); gizle($('btnFirlat'), !A('yabanci')); [['btnSoguk', 'soguk'], ['btnErit', 'erit'], ['btnZaman', 'zaman']].forEach(([i, k]) => gizle($(i), !A(k) || !!window.__duel));
+    const bk = $('btnKalkan'); if (bk && bk.parentElement) gizle(bk.parentElement, !dl && !A('kalkan') && !A('karaDelik') && !A('yabanci'));
     const sm = $('hudSeraMetin'); if (sm && sm.parentElement && sm.parentElement.parentElement) gizle(sm.parentElement.parentElement, !A('sera'));
     const imza = [A('kalkan'), A('karaDelik'), A('yabanci'), A('sera')].join(); if (_gizSon !== null && imza !== _gizSon) [0, 150, 500].forEach(ms => setTimeout(() => window.dispatchEvent(new Event('resize')), ms)); _gizSon = imza;
   }

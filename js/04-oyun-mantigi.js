@@ -359,7 +359,7 @@
 
     function karaDelikSatirSil() {} // sürüklenen 6×6 kara delik: js/27
 
-    /* Oyun içi reklam teklifi: TEK pencere (+süre ve düelloda kara delik). Reklam yalnız "Reklam izle" düğmesiyle başlar. */
+    /* Oyun içi reklam teklifi: TEK pencere (+süre; düelloda kara delik ve kalkan). Reklam yalnız "Reklam izle" düğmesiyle başlar. */
     let teklif = null;
     function reklamTeklif(t) {
       const p = document.getElementById('hakYenilePencere'); if (!p || !DURUM.oyunda() || oyunDurumu.duraklatildi) return;
@@ -367,7 +367,7 @@
       document.getElementById('yenileBaslik').textContent = t.baslik; document.getElementById('yenileMetin').textContent = t.metin;
       p.classList.remove('katman-kapali'); p.classList.add('katman-acik');
     }
-    function hakYenileAc() { reklamTeklif({ baslik: '+1 Kara delik', metin: 'Hakkın bitti.', reklam: 'KARA DELİK', odul() { oyunDurumu.karaDelikHak += 1; toastGoster('+1 Kara delik', 'emerald'); } }); }
+    function hakYenileAc(tur) { if (tur === 'kalkan') return reklamTeklif({ baslik: '+1 Kalkan', metin: 'Hakkın bitti.', reklam: 'KALKAN', odul() { oyunDurumu.kalkanHak += 1; toastGoster('+1 Kalkan', 'emerald'); } }); reklamTeklif({ baslik: '+1 Kara delik', metin: 'Hakkın bitti.', reklam: 'KARA DELİK', odul() { oyunDurumu.karaDelikHak += 1; toastGoster('+1 Kara delik', 'emerald'); } }); }
     function hakYenileKapat() {
       const p = document.getElementById('hakYenilePencere'); if (p) { p.classList.remove('katman-acik'); p.classList.add('katman-kapali'); }
       teklif = null; DURUM.surdur('teklif');

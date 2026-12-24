@@ -24,7 +24,7 @@
       if (!d.kalkanAktif && gucHak('kalkan') > 0) {
         const mw = d.meteorUyari;
         if (mw && window.__ustSatir && SATIR - window.__ustSatir(mw.sutun) > 3) kalkan = 'meteor';
-        else if ((d.sera || 0) >= 80) kalkan = 'sera';
+        else if (!window.__duel && (d.sera || 0) >= 80) kalkan = 'sera';
       }
       if (gucHak('karadelik') > 0 && kademeAcik('karaDelik', d.bolumNo) && enYuksek(d) >= SATIR - 5) kara = 'tavan';
     }

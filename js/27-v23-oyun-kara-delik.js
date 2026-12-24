@@ -288,7 +288,7 @@
     if (!window.__duel && (d.mtSay || 0) >= kalanHak(d) && !(opt && opt.zorla)) return; // 3-4. bölümde tek meteor
     d.mtSay = (d.mtSay || 0) + 1;
     kur(); if (!ov) return;
-    const fin = (d.bolumNo % 10 === 0);
+    const fin = !window.__duel && (d.bolumNo % 10 === 0);
     // sütun: parçanın indiği sütundan uzak, tercihen yüksek bir sütun
     const adaylar = []; for (let c = 0; c < SUTUN; c++) adaylar.push(c);
     adaylar.sort(() => Math.random() - 0.5);
@@ -323,6 +323,8 @@
       try { for (let k = 0; k < SUTUN; k++) parcacikUret((k + 0.5) * cw, (r0 + 0.5) * ch, '#FB923C', 4); for (let r = 0; r < SATIR; r += 2) parcacikUret((c + 0.5) * cw, (r + 0.5) * ch, '#FB923C', 4); parcacikUret((c + 0.5) * cw, (r0 + 0.5) * ch, '#FDE68A', 30); } catch (e) { hataKaydi(e); }
     return yok;
   }
+  /* düelloda durdurulan meteor puan verir */
+  const duelPuan = () => { if (!window.__duel) return ''; const n = ZORLUK.duello.puan.meteor; oyunDurumu.oyunPuan = (oyunDurumu.oyunPuan || 0) + n; return `: +${n} puan`; };
   function carpisi() {
     const d = oyunDurumu, mw = d.meteorUyari; d.meteorUyari0 = mw; d.meteorUyari = null; try { tahtaCerceve.style.transform = ''; muzikMotoru.efektCal('patlama'); muzikMotoru.titret([90, 30, 120]); } catch (e0) { hataKaydi(e0); }
     const bn = G('meteorUyariBanner'); if (bn) { bn.classList.remove('katman-acik'); bn.classList.add('katman-kapali'); }
@@ -333,9 +335,9 @@
     d.sonMeteorMs = performance.now();
     meteorSisi();
     if (d.kalkanAktif) {                                    // kalkan her durumda durdurur: hiçbir şey silinmez
-      if (!window.__duel) d.kalkanAktif = false;            // düelloda kalkan oyun boyu açık kalır
+      d.kalkanAktif = false; const dp = duelPuan();
       try { parcacikUret((c + 0.5) * cw, top * ch, '#34D399', 24); } catch (e) { hataKaydi(e); }
-      toastGoster('🛡️ Kalkan meteoru durdurdu', 'emerald');
+      toastGoster('🛡️ Kalkan meteoru durdurdu' + dp, 'emerald');
     } else if (h <= GUVENLI) {                                    // temiz iniş
       sil();
       const ka = oyunAltin(10); v3Yaz();
@@ -357,7 +359,7 @@
     if (c < c0 || c >= c0 + 6 || L < r0 || L >= r0 + 6) return false; // etki alanı 6×6 (BS)
     meteorKapat();
     const ka = oyunAltin(15); v3Yaz();
-    toastGoster('🕳️ Meteor yutuldu' + (ka ? ': +15 altın' : ''), 'violet');
+    toastGoster('🕳️ Meteor yutuldu' + (ka ? ': +15 altın' : duelPuan()), 'violet'); try { hudYenile(); } catch (e) { hataKaydi(e); }
     d.mtGeri = aralik(d.bolumNo || 1);
     return true;
   };
@@ -366,7 +368,11 @@
   let son = performance.now();
   setInterval(() => {
     const now = performance.now(), dt = Math.min(1, (now - son) / 1000); son = now;
-    const d = oyunDurumu; if (!d || d.aktifEkran !== 'game' || d.duraklatildi || window.__duel) return;
+    const d = oyunDurumu; if (!d || d.aktifEkran !== 'game' || d.duraklatildi) return;
+    if (window.__duel) { // düello: koddan gelen takvim (js/22 duelMeteorSira)
+      const D = window.__duel; D.mtS = D.mtS || duelMeteorSira(D); if (D.bitti || (D.gecen || 0) < D.mtS.sn) return;
+      const m = D.mtS; D.mtS = duelMeteorSira(D); baslat({ sutun: m.sutun }); return;
+    }
     if (!meteorAcik()) return;
     if (d.mtGeri === undefined) d.mtGeri = ilkBekleme(d.bolumNo || 1);
     if (d.meteorUyari) return;

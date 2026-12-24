@@ -60,8 +60,10 @@ const ZORLUK_VARSAYILAN = {
   duello: { // düello (js/22): altın yok, yalnız puan: süre sınırı yok, zorluk geçen süreyle artar
     asama: [[0, 2, 1, 8], [2.5, 2, 2, 12], [5, 3, 2, 14], [6, 3, 3, 17], [9, 4, 3, 20], [10, 4, 4, 23], [12, 4, 5, 27], [15, 4, 6, 32]], // [dakika, hedef element sayısı, yabancı tür sayısı, yabancı payı %]
     hiz: [[0, 490], [5, 490], [10, 370], [15, 250], [20, 180]], // [dakika, ms/satır]: aradaki dakikalarda doğrusal; son değer taban
-    kara: 3, reklamDevam: 4,                     // ücretsiz kara delik (bitince reklamla +1); reklamla devam hakkı, bitince oyun biter. Kalkan bir kez basılır, oyun boyu açık kalır
-    puan: { satir: 100, element: 10, kombo: 75 }  // temizlenen satır/sütun; içindeki her hedef element; üst üste patlatmada satır başına ek
+    kara: 3, reklamDevam: 4,                     // ücretsiz kara delik (bitince reklamla +1); reklamla devam hakkı, bitince oyun biter
+    kalkan: 3,                                   // ücretsiz kalkan (bitince reklamla +1); her kalkan TEK meteoru durdurur
+    meteor: { ilk: 120, bas: 55, azalis: 3, taban: 22 }, // ilk meteor 120. sn; aralık max(taban, bas − azalis × dakika) sn. Saniye ve sütun koddan gelir: iki oyuncuya aynı
+    puan: { satir: 100, element: 10, kombo: 75, meteor: 150 }  // temizlenen satır/sütun; içindeki her hedef element; üst üste patlatmada satır başına ek; kalkan ya da kara delikle durdurulan meteor
   },
   /* Maden malzemeleri (js/28b): yalnız element dolabında üretilir; bölüm, mağaza, sandık vermez. b: iki elementin kesin hedef olduğu ve tarifin açıldığı bölüm; düğme sonraki bölümde görünür (kademe). */
   malzeme: { kalkan: { el: ['C', 'K'], b: 3 }, kara: { el: ['P', 'Cl'], b: 10 }, soguk: { el: ['H', 'Na'], b: 15, sn: 15, kat: 2.2 }, erit: { el: ['C', 'Cl'], b: 18 }, zaman: { el: ['O', 'Cl'], b: 21, sn: 15 } },
