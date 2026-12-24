@@ -1,6 +1,6 @@
 /* ColoniX — Bileşim tezgâhı: dolaptaki tüpler (H, C, O, N, P, K; bölüm 10'da Na, Cl), 2 yuvalı karışım ([A] + [B]); bölüm 15'te 3. yuva.
    Sebze tohumları: C+O Havuç | H+N Marul | K+N Domates (b13) | C+N Mısır (b12) | O+P Patates (b20) | H+P Kabak (b30).
-   Diğer: C+H Gaz +%5 (asıl gaz metan dalışından) | O+K Frekans Bandı | C+K Kalkan İzi | P+K Enerji içeceği (günde 1) | Na+Cl Tuz ×3 (b10) | C+H+O Şeker ×2 (b15).
+   Diğer: C+H Gaz +%5 (asıl gaz metan dalışından) | O+K Sinyal güçlendirici (frekans tarayıcı o gün 2 kat kolay) | C+K Yedek kalkan +1 | P+K Enerji içeceği (günde 1) | Na+Cl Tuz ×3 (b10) | C+H+O Şeker ×2 (b15).
    Tepkimesiz çift harcanmaz. Maliyet: her elementten 2 (içecek 1). */
 (function () {
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
@@ -14,8 +14,8 @@
     'N+Na': { tohum: 'patlican', yer: ['Deneme kutusu', 'Seed box'] }, 'K+Na': { tohum: 'sogan', yer: ['Deneme kutusu', 'Seed box'] }, 'Cl+K': { tohum: 'acibiber', yer: ['Deneme kutusu', 'Seed box'] }, 'Cl+H': { tohum: 'brokoli', yer: ['Deneme kutusu', 'Seed box'] },
     'H+O': { ad: ['Su Deposu', 'Water Tank'], yer: ['Duş • Sera', 'Shower • Greenhouse'], b: 8, f: () => { const e = E(), cap = window.evSuCap ? evSuCap() : 100; if ((e.su | 0) >= cap) return 'dolu'; e.su = Math.min(cap, (e.su | 0) + 20); } },
     'C+H': { ad: ['Ev gazı +%5', 'House gas +5%'], yer: ['Ocak • Lamba', 'Stove • Lamp'], f: () => { const g = IC().gaz(); if (g.depo >= 99) return 'dolu'; g.depo = Math.min(100, g.depo + 5); } },
-    'K+O': { ad: ['Frekans Bandı', 'Frequency Band'], yer: ['Öncü-1', 'Pioneer-1'], f: () => { const R = (v3.rk = v3.rk || { tarGun: -1, n: 0 }); R.bant = gunNo(); } },
-    'C+K': { ad: ['Kalkan İzi', 'Shield Trace'], yer: ['Maden', 'Mine'], f: () => { v3.ek = v3.ek || {}; v3.ek.kalkan = (v3.ek.kalkan || 0) + 1; } },
+    'K+O': { ad: ['Sinyal güçlendirici', 'Signal booster'], yer: ['Öncü-1’de sinyali kolay bulursun', 'Find the signal easily in Pioneer-1'], f: () => { const R = (v3.rk = v3.rk || { tarGun: -1, n: 0 }); if (R.bant === gunNo()) return 'acik'; R.bant = gunNo(); } },
+    'C+K': { ad: ['Yedek kalkan +1', 'Spare shield +1'], yer: ['Madende meteoru durdurur', 'Stops a meteor in the mine'], f: () => { v3.ek = v3.ek || {}; v3.ek.kalkan = (v3.ek.kalkan || 0) + 1; } },
     'K+P': { ad: ['Enerji içeceği', 'Energy drink'], yer: ['Enerji', 'Energy'], mal: 1, f: () => { const e = E(); if (e.icecek === gunNo()) return 'bugun'; if (e.enerji >= 99) return 'dolu'; e.enerji = 100; e.icecek = gunNo(); } },
     'Cl+Na': { ad: ['Tuz', 'Salt'], yer: ['Mutfak', 'Kitchen'], b: 10, f: () => { const e = E(); e.tuz = (e.tuz || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
     'C+H+P': { ad: ['Yağ', 'Oil'], yer: ['Mutfak', 'Kitchen'], b: 18, f: () => { const e = E(); e.yag = (e.yag || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
@@ -48,7 +48,7 @@
     if (SEL.length < 2) return; const ev = E(), l = SEL.slice(), T = TARIF[anahtar(l)]; if (!T) return;
     if (!window.__kademeHepsi && bolum() < kilit(T)) return toastGoster(t(`Bölüm ${kilit(T)}'de açılır.`, `Unlocks at level ${kilit(T)}.`), 'sky');
     const m = T.mal || ADET, ek = l.filter(s => (ev.dolap[s] || 0) < m); if (ek.length) { try { muzikMotoru.titret(30); } catch (x) { } return toastGoster(t(`Madende ${ek.map(s => '+' + (m - (ev.dolap[s] || 0)) + ' ' + s).join(' • ')}`, `In the mine: ${ek.map(s => '+' + (m - (ev.dolap[s] || 0)) + ' ' + s).join(' • ')}`), 'amber'); }
-    if (T.f) { const r = T.f(); if (r === 'dolu') return toastGoster(t('Zaten dolu.', 'Already full.'), 'sky'); if (r === 'bugun') return toastGoster(t('Bugün içtin. Yarın yine.', 'Already had one today.'), 'sky'); }
+    if (T.f) { const r = T.f(); if (r === 'dolu') return toastGoster(t('Zaten dolu.', 'Already full.'), 'sky'); if (r === 'acik') return toastGoster(t('Bugün zaten açık.', 'Already on today.'), 'sky'); if (r === 'bugun') return toastGoster(t('Bugün içtin. Yarın yine.', 'Already had one today.'), 'sky'); }
     if (T.tohum) { const n = window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2; ev.tohum[T.tohum] = (ev.tohum[T.tohum] || 0) + n; ev.rec[T.tohum] = 1; }
     l.forEach(s => { ev.dolap[s] -= m; }); (ev.yap = ev.yap || {})[anahtar(l)] = 1; try { IC().saatEkle(15); } catch (x) { } v3Yaz(); SEL.length = 0;
     const nm = T.tohum ? t(`${ad(T)} tohumu`, `${ad(T)} seed`) : ad(T);

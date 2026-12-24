@@ -442,7 +442,7 @@
     const acik_ = SIRA.filter(acik), uretir = acik_.find(id => eksik(id, e).length === 0 && !(seraOzel(id) && !seraN())), stok = id => Math.min(...TOHUM[id].mal.map(s => e.dolap[s] || 0)), az = acik_.slice().sort((a, b) => stok(a) - stok(b))[0];
     const hazT = acik_.filter(id => !(e.tohum[id] > 0) && eksik(id, e).length === 0 && !(seraOzel(id) && !seraN())).slice(0, 3), hazL = (hazT.length ? hazT : [uretir]).filter(q => q && seraOzel(q) === seraOzel(uretir)).map(sebAd), ekL = var_.filter(id => !seraOzel(id)).slice(0, 2).map(sebAd); // hazT: elementi hazır, tohumu henüz yok → hepsi gösterilir
     const S1 = {
-      tabak: m.tabak && { m: Y('Yemek hazır. Masaya otur.', 'Meal is ready. Take a seat.'), b: Y('Masaya git', 'Go to table'), k: 'masa' },
+      tabak: m.tabak && !tokMu() && { m: Y('Yemek hazır. Masaya otur.', 'Meal is ready. Take a seat.'), b: Y('Masaya git', 'Go to table'), k: 'masa' },
       hasat: hazir && { m: Y('Ürün hazır. Topla.', 'Crop is ready. Harvest it.'), b: Y('Hasada git', 'Go harvest'), k: 'pencere' },
       ek: ekK && bos && { m: Y(`${ekL.join(' ve ')} tohumunu ek.`, `Plant the ${ekL.join(' and ')} seed${ekL.length > 1 ? 's' : ''}.`), s: Y('Kutuya ek', 'Plant in the box'), ad: ekL.join(', '), b: Y('Kutuya git', 'Go to the box'), k: 'pencere' },
       ekS: ekS && bos && (seraN() ? { s: Y('Seraya ek', 'Plant in greenhouse'), ad: sebAd(ekS), m: Y(`${sebAd(ekS)} serada yetişir.`, `${sebAd(ekS)} grows in the greenhouse.`), b: Y('Seraya git', 'Go to greenhouse'), f: 'evSeraya()' } : { s: Y('Sera kur', 'Build a greenhouse'), ad: sebAd(ekS), m: Y(`${sebAd(ekS)} için sera kur.`, `Build a greenhouse for ${sebAd(ekS)}.`), b: Y('Koloniye çık', 'Go to colony'), f: 'evIcKapat()' }),
@@ -450,7 +450,7 @@
       katki: ac && kat && !mesgul && { m: kat === 'tuz' ? Y('Tuz gerekli: Na + Cl.', 'Salt needed: Na + Cl.') : Y('Şeker gerekli: C + H + O.', 'Sugar needed: C + H + O.'), b: Y('Dolaba git', 'Go to the locker'), k: 'dolap' },
       dus: !(E().su >= DUS_SU) ? { m: Y('Su gerekli: H + O.', 'Water needed: H + O.'), b: Y('Dolaba git', 'Go to the locker'), k: 'dolap' } : !panelVar() && gaz().depo < DUS_GAZ && { m: Y('Suyu ısıtacak gaz yok.', 'No gas to heat the water.'), b: Y('Metan dalışına git', 'Go methane diving'), f: 'evGazDoldur()' },
       gaz: ac && pis && !gz && !mesgul && { m: Y('Ocak için gaz yok.', 'No gas for the stove.'), b: Y('Metan dalışına git', 'Go methane diving'), f: 'evGazDoldur()' },
-      cig: ac && cigV && { m: Y('Çiğ yenecek sebzen var.', 'You have veggies to eat raw.'), b: Y('Minibara git', 'Go to the minibar'), k: 'minibar' },
+      cig: ac && cigV && !tokMu() && { m: Y('Çiğ yenecek sebzen var.', 'You have veggies to eat raw.'), b: Y('Minibara git', 'Go to the minibar'), k: 'minibar' },
       erzak: e.tokluk < 50 && (e.erzak | 0) > 0 && gz && !mesgul && { m: Y('Acıktın. Erzaktan pişir.', 'Hungry? Cook from supplies.'), b: Y('Ocağa git', 'Go to the stove'), k: 'mutfak' },
       sakla: sebzeler.length && { m: Y('Sebzeler minibarda.', 'Vegetables are in the minibar.'), b: Y('Minibara git', 'Go to the minibar'), k: 'minibar' },
       uret: uretir && bos && !ekK && { m: Y(`${hazL.join(', ')} için element hazır.`, `Elements ready for ${hazL.join(', ')}.`), b: seraOzel(uretir) ? Y('Tezgâha git', 'Go to the bench') : Y('Dolaba git', 'Go to the locker'), k: seraOzel(uretir) ? 'lab' : 'dolap' },
@@ -475,7 +475,7 @@
     const e = E(); zamanDus();
     if (k === 'yatak') yatakGir();
     else if (k === 'sarj') sheet(window.pinSarjHtml ? pinSarjHtml() : '');
-    else if (k === 'masa') { const m = mut(); if (m.tabak) yemeyeBasla(); else if (m.pis) sheet(`<div class="evK"><b>Masa</b><div class="sub" style="margin:4px 0;color:#b9b4f5">${m.pis.ad} pişiyor • kalan ${kalanTxt(m.pis.bit - Date.now())}</div>${hizBtn(m)}</div>`); else sheet('<div class="evK"><b>Masa</b><div class="sub" style="margin-top:4px;color:#b9b4f5">Masa boş.</div></div>'); }
+    else if (k === 'masa') { const m = mut(); if (m.tabak && tokMu()) { sheet(`<div class="evK"><b>${m.tabak.ad}</b><div class="sub" style="margin:4px 0;color:#b9b4f5">${Y('Tokluk dolu. Yemek masada bekler.', 'You are full. The meal waits on the table.')}</div></div>`); } else if (m.tabak) yemeyeBasla(); else if (m.pis) sheet(`<div class="evK"><b>Masa</b><div class="sub" style="margin:4px 0;color:#b9b4f5">${m.pis.ad} pişiyor • kalan ${kalanTxt(m.pis.bit - Date.now())}</div>${hizBtn(m)}</div>`); else sheet('<div class="evK"><b>Masa</b><div class="sub" style="margin-top:4px;color:#b9b4f5">Masa boş.</div></div>'); }
     else if (k === 'mutfak') {
       mutfakPanel();
     } else if (k === 'lamba' || k === 'tup') { gazPanel();
@@ -576,8 +576,9 @@
   function mutKontrol() { const m = E().mut; if (m && m.pis && Date.now() >= m.pis.bit) { m.tabak = m.pis; m.pis = null; v3Yaz(); if (A) { try { toastGoster(`${m.tabak.ad} hazır`, 'emerald'); muzikMotoru.efektCal('saf'); } catch (x) { hataKaydi(x, 'ev-ses'); } if (A.pk === 'mutfak') panel('mutfak'); } } }
   /* Yemek hazırsa kahraman kendiliğinden masaya yürür ve yer. Oyuncu o sırada sürüyorsa, uyuyorsa ya da bir kartla ilgileniyorsa bitmesini bekler;
      yolda eliyle yön değiştirirse zorlanmaz (aynı yemek için bir kez denenir), "Masaya git" kartı kalır. */
+  const tokMu = () => E().tokluk >= 99; // tokken yenmez: tabak masada, sebze minibarda bekler
   function sofrayaGit() {
-    const d = mut().tabak; if (!d || !A || A.sofra === (d.bas || 1) || mesgul() || A.cubuk || A.yol.length || G('pinSor')) return;
+    const d = mut().tabak; if (E().tokluk > 90) return; if (!d || !A || A.sofra === (d.bas || 1) || mesgul() || A.cubuk || A.yol.length || G('pinSor')) return;
     if (performance.now() - (A.dok || 0) < (!A.pk || A.pk === 'mutfak' || A.pk === 'masa' ? 900 : 2500)) return;
     A.sofra = d.bas || 1; git('masa');
   }
@@ -650,6 +651,9 @@
   const yakin = (ids, e) => ids.slice().sort((a, b) => eksikler(a, e).length - eksikler(b, e).length);
   function minibarPanel() {
     const e = E(), sb = e.sebze || {}, tk = e.tokluk >= 99, sal = Object.keys(YEMEK).filter(id => YEMEK[id].cig && yemekAcik(id)), hz = sal.filter(id => yemekHesap(id, e).tamam), tl = Y('tokluk', 'fullness');
+    /* Tokken yenmez, hiçbir şey harcanmaz: yalnız ne kadar saklı olduğu görünür (hasat edilen adet aynen). */
+    if (tk && topla(sb) > 0) return sheet(basHtml('Minibar', Y('Tokluk dolu', 'You are full')) + `<div class="sub evSakli" style="padding:10px 4px 4px;color:#fde68a">${Y(`${topla(sb)} sebze saklı. Bozulmaz, acıkınca yersin.`, `${topla(sb)} vegetables stored. They never spoil; eat when hungry.`)}</div>`
+      + SIRA.filter(id => (sb[id] || 0) > 0).map(id => satirHtml(sebIk(id), sebAd(id), TOHUM[id].cig ? `+${Math.round(TOHUM[id].tok * CIG)} ${tl}` : Y('Pişmesi gerek', 'Needs cooking'), `<b class="evAdet" style="font-size:18px;color:#fff;white-space:nowrap">${sb[id]} ${Y('adet', 'pcs')}</b>`)).join(''));
     const ye = f => `<button class="evB" onclick="${f}" ${tk ? 'disabled' : ''}>${Y('Ye', 'Eat')}</button>`;
     const s1 = hz.map(id => { const r = yemekHesap(id, e); return satirHtml(yemekIk(id, e), yemekAd(id), `+${r.tok} ${tl}`, ye(`evSalata('${id}')`)); });
     const s2 = SIRA.filter(id => (sb[id] || 0) > 0).sort((a, b) => (TOHUM[b].cig || 0) - (TOHUM[a].cig || 0)).map(id => { const T = TOHUM[id]; return satirHtml(sebIk(id), `${sebAd(id)} ×${sb[id]}`, T.cig ? `+${Math.round(T.tok * CIG)} ${tl}` : Y('Pişmesi gerek', 'Needs cooking'), T.cig ? ye(`evCigYe('${id}')`) : `<button class="evB" onclick="git('mutfak')">${Y('Pişir', 'Cook')}</button>`); });
@@ -661,7 +665,7 @@
     const e = E(), g = gaz().depo, gz = g >= PIS_GAZ, m = mut(), bas = basHtml(Y('Ocak', 'Stove'), `<span style="color:${gz ? '#5eead4' : '#fca5a5'}">${Y(`Gaz %${Math.round(g)}`, `Gas ${Math.round(g)}%`)}</span>`), tl = Y('tokluk', 'fullness'), dkY = Y('dk', 'min');
     if (m.pis) { const w = Math.round(100 * (Date.now() - m.pis.bas) / (m.pis.bit - m.pis.bas)), id = m.pis.id, dk = Math.max(1, Math.ceil((m.pis.bit - Date.now()) / 6e4)), u = dk * HIZ_ALTIN;
       return sheet(bas + satirHtml(YEMEK[id] ? (YEMEK[id].herhangi ? sebIk('guvec') : Object.keys(YEMEK[id].mal).map(k => sebIk(k)).join('')) : sebIk('erzak'), YEMEK[id] ? yemekAd(id) : m.pis.ad, `${Y('Pişiyor', 'Cooking')} • ${kalanTxt(m.pis.bit - Date.now())}<i style="display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:${w}%;background:#fbbf24"></i></i>`, `<button class="evB" onclick="evHizlandir()" ${oyunDurumu.altin >= u ? '' : 'disabled'}>${Y('Bitir', 'Finish')} ◎${u}</button>`)); }
-    if (m.tabak) return sheet(bas + satirHtml(sebIk('guvec'), m.tabak.ad, Y('Hazır', 'Ready'), `<button class="evB" onclick="git('masa')">${Y('Masada ye', 'Eat at table')}</button>`));
+    if (m.tabak) return sheet(bas + satirHtml(sebIk('guvec'), m.tabak.ad, tokMu() ? Y('Tokluk dolu, masada bekliyor', 'You are full, it waits') : Y('Hazır', 'Ready'), tokMu() ? '' : `<button class="evB" onclick="git('masa')">${Y('Masada ye', 'Eat at table')}</button>`));
     const ids = Object.keys(YEMEK).filter(id => yemekAcik(id) && !YEMEK[id].cig), hz = ids.filter(id => yemekHesap(id, e).tamam).sort((a, b) => yemekHesap(b, e).tok - yemekHesap(a, e).tok), yok = yakin(ids.filter(id => !hz.includes(id)), e);
     const pisir = f => `<button class="evB" onclick="evYemek('${f}')" ${gz ? '' : 'disabled'}>${Y('Pişir', 'Cook')}</button>`;
     const s = hz.map(id => { const r = yemekHesap(id, e); return satirHtml(yemekIk(id, e), yemekAd(id), `+${r.tok} ${tl} • ${sureDk(r.tok)} ${dkY}`, pisir(id)); });
