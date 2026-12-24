@@ -59,7 +59,7 @@
       if (ip) { const bayat = ip.dataset.dgM && ip.textContent === ip.dataset.dgM;
         if (d.metin && (bayat || /^(Koloni madenle yaşar|Madene in: koloni|Yapı kurabilirsin|Kaynak yeterli|Sıradaki|Arsalar dolu|Sıradaki yapı|Tüm arsalar dolu|Koloni güçlendi)/.test(ip.textContent))) { ip.textContent = d.metin; ip.dataset.dgM = d.metin; }
         else if (!d.metin && bayat) { ip.textContent = t('Koloni madenle yaşar.', 'The colony lives on the mine.'); delete ip.dataset.dgM; } }
-      if (k) { if (d.taraf) { k.dataset.dg = d.taraf; if (!k.querySelector('.kk-nokta')) k.insertAdjacentHTML('beforeend', '<i class="kk-nokta"></i>'); const al = k.querySelector('.kk-alt'); if (al && d.metin && /^(Koloni madenle yaşar|Bir ziyaretçi|Koloni element bekliyor|)$/.test(al.textContent.trim()) ) al.textContent = d.metin; } else delete k.dataset.dg; }
+      if (k) { if (d.taraf) { k.dataset.dg = d.taraf; if (!k.querySelector('.kk-nokta')) k.insertAdjacentHTML('beforeend', '<i class="kk-nokta"></i>'); const al = k.querySelector('.kk-alt'); if (al && d.metin && /^(Koloni madenle yaşar|Vael bir iz getirdi|Koloni element bekliyor|)$/.test(al.textContent.trim()) ) al.textContent = d.metin; } else delete k.dataset.dg; }
     } catch (e) { hataKaydi(e, 'denge-tazele'); }
   };
   setInterval(tazele, 700);

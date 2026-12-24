@@ -61,9 +61,10 @@ function yasamBaslat2() { // bölüm sonu ödülü: tamamlama + kalan süre + g�
   d.ciftEl = !window.__duel && v3.ek.boost > 0; if (d.ciftEl) v3.ek.boost--; // Çift Element: bu bölümün elementleri dolaba 2 kat girer (js/37u ev-dolap)
   if (!v3.gun || v3.gun.t !== bugunStr()) v3.gun = { t: bugunStr(), ok: 0 };
   let gunB = 0; if (!v3.gun.ok) { v3.gun.ok = 1; gunB = E.ilkGunAltin; }
-  const tamam = Math.round(Math.min(E.tamam.ust, E.tamam.taban + E.tamam.artis * d.bolumNo)), sureB = Math.min(E.sureUst, Math.floor(Math.max(0, d.kalanSure) / E.sureBolu));
-  const altin = tamam + sureB + gunB; /* devam (altın/reklam) ödülü DÜŞÜRMEZ: kullanıcı kararı */
-  d.altin += altin; d.sira = { altin, kalem: { tamam, sureB, gunB, oyunIci } }; v3Yaz(); _yasam();
+  const hizli = !window.__duel && (d.gecenSn || 0) <= E.hizli.sn ? E.hizli.altin : 0;
+  const tamam = hizli ? 0 : Math.round(Math.min(E.tamam.ust, E.tamam.taban + E.tamam.artis * d.bolumNo)), sureB = hizli ? 0 : Math.min(E.sureUst, Math.floor(Math.max(0, d.kalanSure) / E.sureBolu));
+  const altin = hizli + tamam + sureB + gunB; /* devam (altın/reklam) ödülü DÜŞÜRMEZ: kullanıcı kararı */
+  d.altin += altin; d.sira = { altin, kalem: { hizli, tamam, sureB, gunB, oyunIci } }; v3Yaz(); _yasam();
 }
 /* İlk oyuncu kural ekranı görmez: oynanabilir öğretici (js/30) başlar. Kurallar menüden açılır. */
 function oynaBasla() { window.__duel = null; muzikMotoru.kilidiAcVeCal(); document.getElementById('panelEkran').classList.replace('katman-acik', 'katman-kapali'); oyunuHemenBaslat(); }

@@ -36,7 +36,7 @@ const ZORLUK_VARSAYILAN = {
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok
     bolumMin: 1, bolumK: 0.25, bolumMax: 4,      // bölüm sonu: her inşaattan clamp(1 + 0.25 × element, 1, 4) dk düşer
     ilkGunAltin: 20,                             // günün ilk galibiyeti
-    tamam: { taban: 36, artis: 0.5, ust: 62 }, sureBolu: 8, sureUst: 25, // bölüm tamamlama: min(62, 36 + bölüm/2); kalan süre: ⌊sn/8⌋ (≤25)
+    tamam: { taban: 36, artis: 0.5, ust: 62 }, sureBolu: 8, sureUst: 25, hizli: { sn: 60, altin: 100 }, // hizli: ilk 60 sn içinde biten bölüm 100 altın (tamamlama + süre bonusunun yerine). Diğerleri: bölüm tamamlama: min(62, 36 + bölüm/2); kalan süre: ⌊sn/8⌋ (≤25)
     koloniAltin: 4,                              // türbin ve sera: seviye başına bölüm sonu altını
     malzemeUst: 5,                               // element dolabında üretilen maden malzemesi: her türden en çok 5
     haftaAltin: 200, sandikAltin: 30,
@@ -44,7 +44,7 @@ const ZORLUK_VARSAYILAN = {
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
     hedefAltin: 1, seri: [10, 15, 20, 25, 30, 40, 75],
     devamAltin: [100, 200, 300], // altınla devam: 1.=100, 2.=200, sonra hep 300 (sınırsız); devam etmek bölüm ödülünü düşürmez
-    devam: { sureSn: 120, tavanSn: 30, reklam: 2 }, // canlanma (js/03b canlan): üst yarı boşalır; süre bittiyse en az 120 sn, tahta dolduysa en az 30 sn; oyun başına 2 reklam hakkı. Altın ve reklam aynı sonucu verir
+    devam: { sureSn: 60, tavanSn: 30, satir: 4, reklam: 2 }, // canlanma (js/03b canlan) KALDIĞI YERDEN: süre bittiyse tahta aynen kalır, +60 sn; tahta dolduysa yalnız en üst 4 sıra açılır, süre kaldığı yerden (en az 30 sn). Bölümü geçirtmez; oyun başına 2 reklam hakkı. Altın ve reklam aynı sonucu verir
     sureReklam: { sn: 30, hak: 3 },              // süre kutusu: reklamla +30 sn, bölüm başına 3
   },
   /* Yapı yükseltme: YALNIZ element (altın yok). el: iki element; b: Sv2, Sv3, Sv4, Sv5'in bölümü. O bölümde bu iki element mutlaka hedeftir, bölüm bitince yükseltme açılır.

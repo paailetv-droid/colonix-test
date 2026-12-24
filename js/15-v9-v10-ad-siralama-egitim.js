@@ -162,7 +162,7 @@
   /* Oyun başı: oyunun sayaçları tek yerde sıfırlanır */
   baslatKanca('oyun-sayaclari', _o => function () {
     const d = D(); _o();
-    if (d.aktifEkran === 'game') { d.kombo = 0; d.maxKombo = 0; d.oyunPuan = 0; d.t0 = Date.now(); d.devam = 0; d.devamAlt = 0; d.sureRek = 0; d.kalpSn = 0; d.sayildi = false; hudP(); }
+    if (d.aktifEkran === 'game') { d.kombo = 0; d.maxKombo = 0; d.oyunPuan = 0; d.gecenSn = 0; d.t0 = Date.now(); d.devam = 0; d.devamAlt = 0; d.sureRek = 0; d.kalpSn = 0; d.sayildi = false; hudP(); }
   });
 
   /* Oyun bitişi (süre doldu / tahta doldu) */
@@ -172,7 +172,7 @@
   }, 30);
   kayipSonra('kayip-ekrani-metni', function () {
     const d = D(), Z = ZORLUK.ekonomi.devam, kalan = Z.reklam - (d.devam || 0), q = f => document.querySelector(`#karaDelikDugmeleri button[onclick="${f}()"]`), b = q('ikinciSansBaslat'), ga = q('altinlaDevam');
-    const kazan = d.bitis === 'sure' ? `+${Z.sureSn / 60} dakika, üst yarı boşalır` : 'Üst yarı boşalır';
+    const kazan = d.bitis === 'sure' ? `tahtan aynen durur, +${Z.sureSn} saniye` : `en üst ${Z.satir} sıra açılır`;
     if (b) { b.style.display = kalan > 0 ? '' : 'none'; b.textContent = `🎬 Reklam izle, devam et (${kalan})`; }
     if (ga) ga.textContent = `🪙 ${devamBedeli()} altınla devam et`;
     const p = $('karaDelikPuan'); if (p) p.textContent = `Devam edersen: ${kazan}`;

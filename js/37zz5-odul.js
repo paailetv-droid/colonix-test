@@ -33,6 +33,7 @@
   const ADE = { sure: ['Ek süre', 'Extra time'], radar: ['Element Radarı', 'Element Radar'], boost: ['Çift Element', 'Double Element'], koruma: ['Seri koruma', 'Streak shield'], altin: ['Altın', 'Gold'], enerji: ['Enerji', 'Energy'], tokluk: ['Tokluk', 'Fullness'], yakit: ['Yakıt', 'Fuel'] };
   function resim(o) {
     if (o.tur === 'el') return `<span class="odEl" style="${blokStil(o.k)}"></span>`;
+    if (o.tur === 'iz') return vaelLevha(o.k + 1, o.k);
     if (o.tur === 'tema') return `<img alt="" src="${window.temaOnizle ? temaOnizle(o.k) : ''}">`;
     if (o.tur === 'roket') return window.aracSvg ? aracSvg(o.k, 96) : R.hediye();
     return (R[o.tur] || R.hediye)();
@@ -47,7 +48,7 @@
   function ac() {
     const o = sira.shift(); if (!o) return; const L = o.liste.slice(0, 8), al = L.find(q => q.tur === 'altin'), e = document.createElement('div'), son = oyunDurumu.altin, bas = al ? Math.max(0, son - al.n) : son;
     e.className = 'odSahne' + (sade() ? ' sade' : '') + (o.sandik ? ' sandikli' : ''); e.id = 'odulEkran'; e.dataset.noemoji = '1'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', o.bas);
-    e.innerHTML = `<div class="odCuz"><span id="odCuz">${bas}</span><i>${para()}</i></div><div class="odOrta"><div class="odIsin"></div><div class="odBas">${o.bas}</div>${o.sandik ? SANDIK : ''}<div class="odL n${Math.min(L.length, 4)}">${L.map((q, i) => `<div class="odK" style="--g:${i}" data-tur="${q.tur}"><div class="odR">${resim(q)}</div>${q.n == null ? '' : `<b>${adet(q)}</b>`}<span>${adi(q)}</span></div>`).join('')}</div>${o.alt ? `<div class="odAlt">${o.alt}</div>` : ''}</div><button type="button" class="btn-pri" id="odTopla">${o.dg || t('Topla', 'Collect')}</button>`;
+    e.innerHTML = `<div class="odCuz"><span id="odCuz">${bas}</span><i>${para()}</i></div><div class="odOrta"><div class="odIsin"></div><div class="odBas">${o.bas}</div>${o.sandik ? SANDIK : ''}<div class="odL n${Math.min(L.length, 4)}">${L.map((q, i) => `<div class="odK" style="--g:${i}" data-tur="${q.tur}"><div class="odR">${resim(q)}</div>${q.n == null ? '' : `<b>${adet(q)}</b>`}<span>${adi(q)}</span></div>`).join('')}</div>${o.soz ? `<div class="odSoz">${o.soz}</div>` : ''}${o.alt ? `<div class="odAlt">${o.alt}</div>` : ''}</div><button type="button" class="btn-pri" id="odTopla">${o.dg || t('Topla', 'Collect')}</button>`;
     for (let i = 0; i < 26 && !sade(); i++) { const k = document.createElement('i'); k.className = 'odKon'; k.style.cssText = `left:${4 + Math.random() * 92}%;background:${['#ffd25e', '#5eead4', '#f472b6', '#7dd3fc', '#a78bfa'][i % 5]};animation-delay:${(o.sandik ? 1 : .25) + Math.random() * .9}s;animation-duration:${2.2 + Math.random() * 1.6}s;--d:${Math.round(Math.random() * 720 - 360)}deg`; e.appendChild(k); }
     { const k = G('kzBar'); if (k) k.classList.remove('ac'); } document.body.appendChild(e); acik = { e, o, bas, son, al }; const b = G('odTopla'); b.onclick = topla; try { b.focus({ preventScroll: true }); } catch (x) { hataKaydi(x, 'odul-odak'); }
     try { if (o.sandik) { muzikMotoru.efektCal('kaydir'); setTimeout(() => { if (acik && acik.e === e) { muzikMotoru.efektCal('saf'); muzikMotoru.titret([15, 40, 30]); } }, sade() ? 0 : 850); } else { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } } catch (x) { hataKaydi(x, 'odul-ses'); }

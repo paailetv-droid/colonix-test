@@ -51,17 +51,19 @@ function meteorKapat() {
 }
 DURUM.cikis('meteor', meteorKapat);
 
-/* Üst yarıyı boşaltır: düello ve normal canlanma aynı kuralı kullanır */
+/* Üst yarıyı boşaltır: yalnız düello */
 function ustYariBosalt() {
   const g = oyunDurumu.izgara, n = Math.floor(SATIR / 2); g.splice(0, n); for (let i = 0; i < n; i++) g.unshift(Array(SUTUN).fill(null));
 }
 function seraSifirla() {
   const d = oyunDurumu; d.sera = 0; d.farkliPatlamaSayisi = 0; d.kirmiziAlarm = false; d.dusmeBirikimi = 0; kasaEl.classList.remove('kirmizi-alarm-ekran');
 }
-/* Kara delikten dönüş: üst yarı boşalır, sera sıfırlanır, süre en az ZORLUK.ekonomi.devam[bitiş] sn olur. Yalnız kayıp ekranında çalışır. */
+/* Kara delikten dönüş: oyuncu KALDIĞI YERDEN sürer, bölüm onun yerine geçilmez. Hedef, puan ve sera değişmez.
+   Süre bittiyse tahta aynen durur, süre eklenir. Tahta dolduysa yalnız en üst sıralar açılır (yoksa yeni parça sığmaz). Yalnız kayıp ekranında çalışır. */
 function canlan() {
   const d = oyunDurumu, D = ZORLUK.ekonomi.devam; if (d.aktifEkran !== 'blackhole') return false;
-  ustYariBosalt(); seraSifirla(); meteorKapat(); d.kalpSn = 0;
+  if (d.bitis !== 'sure') for (let r = 0; r < D.satir; r++) d.izgara[r] = Array(SUTUN).fill(null);
+  meteorKapat(); d.kalpSn = 0;
   d.kalanSure = Math.max(d.kalanSure, d.bitis === 'sure' ? D.sureSn : D.tavanSn);
   showScreen('game'); hudYenile(); toastGoster('Devam!', 'emerald'); return true;
 }

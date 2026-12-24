@@ -514,7 +514,8 @@
       } });
     });
     gez.kesif.forEach((k, i) => { if (!k) nesneler.push({ y: KESIF[i].y, c: () => { const p = KESIF[i], pul = .5 + .5 * Math.sin(ts / 300 + i); x.save(); x.translate(p.x, p.y); const s = sc(p.y); x.scale(s, s); const r = x.createRadialGradient(0, -10, 2, 0, -10, 24); r.addColorStop(0, `rgba(255,240,150,${.6 + .3 * pul})`); r.addColorStop(1, 'rgba(255,240,150,0)'); x.fillStyle = r; x.beginPath(); x.arc(0, -10, 24, 0, 7); x.fill(); x.fillStyle = '#fff3b0'; x.beginPath(); x.moveTo(0, -22 - pul * 2); x.lineTo(5, -10); x.lineTo(0, -2); x.lineTo(-5, -10); x.closePath(); x.fill(); x.restore(); } }); });
-    if (son && zvBekle()) nesneler.push({ y: 252, c: () => { const s0 = sc(252); if (ZV().n === 0) cizIsik(x, 600, 252, s0, ts); else cizVael(x, 600, 252, s0, ts, 1); const pu = .5 + .5 * Math.sin(ts / 350); x.fillStyle = `rgba(45,212,191,${.8 + .2 * pu})`; x.beginPath(); x.arc(600, 252 - 112 * s0, 9, 0, 7); x.fill(); x.fillStyle = '#04201c'; x.font = '800 13px Figtree,sans-serif'; x.textAlign = 'center'; x.fillText('!', 600, 252 - 107.5 * s0); } });
+    if (son && zvBekle()) nesneler.push({ y: 252, c: () => { const s0 = sc(252); if (!(ZV().iz || 0)) cizIsik(x, 600, 252, s0, ts); else cizVael(x, 600, 252, s0, ts, 1); const pu = .5 + .5 * Math.sin(ts / 350); x.fillStyle = `rgba(45,212,191,${.8 + .2 * pu})`; x.beginPath(); x.arc(600, 252 - 112 * s0, 9, 0, 7); x.fill(); x.fillStyle = '#04201c'; x.font = '800 13px Figtree,sans-serif'; x.textAlign = 'center'; x.fillText('!', 600, 252 - 107.5 * s0); } });
+    if (son && zvGit) { const u = (performance.now() - zvGit) / 2200; if (u >= 1) zvGit = 0; else nesneler.push({ y: 252, c: () => cizVael(x, 600, 252 - 90 * u * u, sc(252), ts, 1 - u) }); }
     try { ekNesneler(nesneler, x, ts, gece, pal); } catch (er) { console.error(er); }
     if (!avGizli) nesneler.push({ y: av.y, c: () => cizAvatar(x, st.avatar, av.x, av.y, sc(av.y), av.dir, av.yur, ts, av.ins > 0) });
     nesneler.sort((a, b) => a.y - b.y).forEach(o => o.c()); rozetler.forEach(f => f());
@@ -677,10 +678,11 @@
       if (Math.abs(wx - GOL.x) < GOL.rx * 1.25 && Math.abs(vy - GOL.y) < GOL.ry * 1.45) { const q = golIt(cl(wx, 24, WW - 24), cl(vy, YT, YB), 1.04); av.tx = q.x; av.ty = q.y; av.hedefPlot = -1; av.ins = 0; window.kolEylemGoster(GOL.x - 70, GOL.y - 20, [[(() => { const g = window.gazDurum ? gazDurum() : null; return g && g.seviye !== 'normal' ? t(`Metan Dalışı • %${g.pct} → %100`, `Methane Dive • ${g.pct}% → 100%`) : t('Metan Dalışı', 'Methane Dive'); })(), () => (window.suAltiAc ? window.suAltiAc() : window.arsGolTikla())]]); return; } // su birikintisi: kıyıya yürü, üstünde seçenek
       if (Math.abs(wx - TEL.x) < 30 && vy > TEL.y - 85 * sc(TEL.y) && vy < TEL.y + 12) { if (telYakin) { teleskopKisayol(); return; } av.tx = TEL.x - 34; av.ty = TEL.y; av.hedefPlot = -1; av.ins = 0; return; } // teleskoba yürü
       if (vy < 130 && geceMi() && yapiSay() >= 3) { gokAc(); return; }
-      if (zvBekle() && Math.abs(wx - 600) < 34 && vy > 120 && vy < 270) { zvKonus(); return; }
-      const ep = POS.findIndex((p, i) => !gez.plots[i] && !plotArka(i) && Math.abs(p.x - wx) < 54 * sc(p.y) && vy > p.y - 40 * sc(p.y) && vy < p.y + 18); if (ep >= 0) { if (bosPlotAcik(ep)) plotAc(ep); else if (!plotAcikMi(ep)) return; else { const sn = siradakiYapi(); toastGoster(SLOT_T[ep] && slotMu() ? t(`${YAPI[SLOT_T[ep]].ad}: Bölüm ${plotKilit(ep)} sonrası açılır`, `${YAPI[SLOT_T[ep]].ad}: opens after level ${plotKilit(ep)}`) : sn ? `Bu arsa: Bölüm ${plotKilit(ep)} bitince` : 'Önce kurduklarını yükselt', 'amber'); } return; }
+      if (zvBekle() && Math.abs(wx - 600) < 34 && vy > 120 && vy < 270) { zvIzAl(); return; }
+      /* önce kurulu yapı: arkasındaki boş arsa dokunuşu çalmasın */
       const ip = POS.findIndex((p, i) => gez.plots[i] && (gez.plots[i].born || gez.plots[i].bitis) && Math.abs(p.x - wx) < 42 * sc(p.y) && vy > p.y - 100 * sc(p.y) && vy < p.y + 12);
-      if (ip >= 0) { const pl = gez.plots[ip]; if (pl && pl.t === 'ev' && pl.born && !pl.bitis && view === S().cur) { const P0 = POS[ip]; window.kolEylemGoster(P0.x, P0.y - 96 * sc(P0.y), [[t('Eve gir', 'Enter house'), () => girEv(ip)], [t('Yönet', 'Manage'), () => yapiAc(ip)]]); return; } if (pl && pl.born && !pl.bitis && view === S().cur) { const P0 = POS[ip]; window.kolEylemGoster(P0.x, P0.y - 80 * sc(P0.y), [[t('Gir', 'Enter'), () => yapiAc(ip)]]); return; } yapiAc(ip); return; }
+      if (ip >= 0) { const pl = gez.plots[ip]; if (pl && pl.t === 'ev' && pl.born && !pl.bitis && view === S().cur) { const P0 = POS[ip]; window.kolEylemGoster(P0.x, P0.y - 96 * sc(P0.y), [[t('Eve gir', 'Enter house'), () => girEv(ip)], [t('Yönet', 'Manage'), () => yapiAc(ip)]]); return; } if (pl && pl.t === 'sera' && pl.born && !pl.bitis && view === S().cur) { /* içine girilen yapı; panel, türbin ve depo doğrudan seviye kartını açar */ const P0 = POS[ip]; window.kolEylemGoster(P0.x, P0.y - 80 * sc(P0.y), [[t('Gir', 'Enter'), () => yapiAc(ip)]]); return; } yapiAc(ip); return; }
+      const ep = POS.findIndex((p, i) => !gez.plots[i] && !plotArka(i) && Math.abs(p.x - wx) < 54 * sc(p.y) && vy > p.y - 40 * sc(p.y) && vy < p.y + 18); if (ep >= 0) { if (bosPlotAcik(ep)) plotAc(ep); else if (!plotAcikMi(ep)) return; else { const sn = siradakiYapi(); toastGoster(SLOT_T[ep] && slotMu() ? t(`${YAPI[SLOT_T[ep]].ad}: Bölüm ${plotKilit(ep)} sonrası açılır`, `${YAPI[SLOT_T[ep]].ad}: opens after level ${plotKilit(ep)}`) : sn ? `Bu arsa: Bölüm ${plotKilit(ep)} bitince` : 'Önce kurduklarını yükselt', 'amber'); } return; }
       av.tx = cl(wx, 24, WW - 24); av.ty = cl(vy < YT ? YT : vy, YT, YB); av.hedefPlot = -1; av.ins = 0;
     };
   }
@@ -757,10 +759,10 @@
     { const cp = G('yasamIlerlemeCubuk'), ku = cp && cp.closest('.sicak-cam'); if (ku) ku.style.visibility = 'hidden'; } // canlılık kutusu kartın altında kalmasın
     b.style.display = 'block';
   });
-  /* Bölüm sonu kartı: oyuncuyu koloniye YENİ olan şeyle çağırır. Öncelik: 0) meteor 1) ilk kez açılan yapı 2) okunmamış mesaj (Öncü-1) 3) yeni açılan özellik ya da sebze (her biri bir kez)
+  /* Bölüm sonu kartı: oyuncuyu koloniye YENİ olan şeyle çağırır. Öncelik: 0) meteor 1) ilk kez açılan yapı 2) okunmamış mesaj (Öncü-1) 2b) Vael'in yeni izi 3) yeni açılan özellik ya da sebze (her biri bir kez)
      4) hazır yükseltme 5) maden malzemesi 6) kurulmamış yapı hatırlatması 7) yeni bir şey yok: sade "Koloniye git". Element sayan dolgu yazısı YOK. */
   const YENI = { // ZORLUK.kilit anahtarı: [[ad, EN], [ne işe yarar, EN]]
-    dus: [['Duşakabin', 'Shower'], ['Duş al, enerjin artsın.', 'Take a shower, gain energy.']], sir: [['Bugünün Sırrı', 'Today’s Secret'], ['Arazide parlayan nesneyi bul.', 'Find the glowing object outside.']],
+    dus: [['Duşakabin', 'Shower'], ['Eve gir, duş al.', 'Go inside, take a shower.']], sir: [['Bugünün Sırrı', 'Today’s Secret'], ['Arazide parlayan nesneyi bul.', 'Find the glowing object outside.']],
     kolonim: [['Bayrak ve fotoğraf', 'Flag and photo'], ['Bayrağını seç, fotoğraf çek.', 'Pick your flag, take a photo.']], uzayli: [['Uzaylı ziyaretçiler', 'Alien visitors'], ['Artık kolonine uğrayabilirler.', 'They may now visit your colony.']],
     stil: [['Stil', 'Style'], ['Görünüşünü değiştir.', 'Change your look.']], arsiv: [['Su altı arşivi', 'Undersea archive'], ['Gölete dal, kayıtları bul.', 'Dive in the pond, find records.']], etkinlik: [['Gökyüzü etkinliği', 'Sky events'], ['Düşen parıltılara dokun, altın topla.', 'Tap falling sparkles for gold.']]
   };
@@ -794,6 +796,8 @@
       if (oz && (!sb || ZORLUK.kilit[oz] <= sb.b)) { gor[oz] = 1; v3Yaz(); const q = YENI[oz], e = en ? 1 : 0; return { yeni: 1, bas: `${t('Yeni', 'New')}: ${q[0][e]}`, ic: `<span>${q[1][e]}</span>`, dg: git[0], is: git[1] }; }
       if (sb) { gor['s_' + sb.id] = 1; v3Yaz(); return { yeni: 1, bas: `${t('Yeni sebze', 'New vegetable')}: ${sb.ad}`, ic: `<div class="skF">${sb.el.map(s => `<i class="skEl" style="${blokStil(s)}"></i>`).join('<em>+</em>')}</div><b>${t('Tohumu üret, ek.', 'Make the seed, plant it.')}</b>`, dg: sb.sera ? git[0] : t('Tohumu üret', 'Make the seed'), is: !sb.sera ? `bilDolabaGit('${sb.k}')` : git[1] }; }
     }
+    /* yeni özellik/sebze yoksa: Vael iz getirdi (iz alınana kadar bekler, kaybolmaz) */
+    { const q = giris && zvSira(zr), k = 'v_' + (ZV().iz || 0); if (q && !gor[k]) { gor[k] = 1; v3Yaz(); return { yeni: 1, bas: t('Vael geldi', 'Vael is here'), ic: `<div style="width:84px;height:84px;margin:0 auto">${vaelLevha(ZV().iz || 0, ZV().iz || 0)}</div><span>${t('Sana bir iz getirdi.', 'They brought you a trace.')}</span>`, dg: git[0], is: git[1] }; } }
     /* yükseltmenin elementleri tamamlandı: aynı yükseltme en çok 3 bölüm sonunda hatırlatılır */
     if (giris) {
       const ek = {}; Object.entries(d.ilerleme || {}).forEach(([s, n]) => { ek[s] = n * (d.ciftEl ? 2 : 1); });
@@ -849,7 +853,7 @@
     const st = S(), yb = ekipMesgul() ? 0 : yapilabilir().length, n = GZ(st.cur).plots.filter(p => p && p.born).length;
     const sfx = SEF(), sefHazir = sfx.aktif && sfx.aktif.bitis <= Date.now(), zvh = zvBekle();
     const insN = aktifInsaat(), insKalan = (() => { let m = 1e15; Object.values(S().gez).forEach(g => g.plots.forEach(p => { if (p && p.bitis && p.bitis > Date.now()) m = Math.min(m, p.bitis - Date.now()); })); return m; })();
-    const alt = hasarlar().length ? `${hasarlar().length} yapı hasarlı: onar` : insN && insKalan < 1e15 ? `🔨 İnşaat sürüyor • en yakın ${fmt(insKalan)}` : zvh ? 'Bir ziyaretçi seni bekliyor' : window.__kolHayat() <= 60 ? 'Koloni element bekliyor' : sefHazir ? 'Keşif ekibi döndü: teslim al' : !st.ogr ? 'Yeni! Gezegende koloni kur' : yb ? 'Yeni yapı kurabilirsin' : `${isim(st.cur)} • ${n}/${NP} yapı`;
+    const alt = hasarlar().length ? `${hasarlar().length} yapı hasarlı: onar` : insN && insKalan < 1e15 ? `🔨 İnşaat sürüyor • en yakın ${fmt(insKalan)}` : zvh ? 'Vael bir iz getirdi' : window.__kolHayat() <= 60 ? 'Koloni element bekliyor' : sefHazir ? 'Keşif ekibi döndü: teslim al' : !st.ogr ? 'Yeni! Gezegende koloni kur' : yb ? 'Yeni yapı kurabilirsin' : `${isim(st.cur)} • ${n}/${NP} yapı`;
     oy.insertAdjacentHTML('beforebegin', window.kolKartHtml('Kolonin', alt, { dot: !st.ogr || yb || zvh || sefHazir }));
   }
   function bolgeMujde() { // yeni gezegen = koloniye yeni arsa; oyuncuya bir kez, kısa söylenir
@@ -884,7 +888,7 @@
   const fmtDk = m => m >= 60 ? Math.floor(m / 60) + ' sa' + (m % 60 ? ' ' + (m % 60) + ' dk' : '') : m + ' dk';
   const altinYaz = () => { try { hudYenile(); } catch (e) { hataKaydi(e); } try { ayarlariYaz(muzikMotoru.ayarlar); } catch (e) { hataKaydi(e); } v3Yaz(); };
   const SEF = () => { const st = S(); if (!st.sef) st.sef = { yakit: 1, aktif: null, parca: 0, bos: 0 }; return st.sef; };
-  const ZV = () => { const st = S(); if (!st.zv) st.zv = { g: 0, n: 0, son: 0, h: {} }; return st.zv; };
+  const ZV = () => { const st = S(); if (!st.zv || st.zv.log || st.zv.n != null) st.zv = { iz: 0, zs: 0 }; return st.zv; /* iz: alınan iz sayısı, zs: son iz alındığındaki bölüm */ };
   const TIER = [
     { ad: 'Yakın bölge', dk: 10, yakit: 1, kaynak: [8, 12], sans: .35 },
     { ad: 'Uzak vadi', dk: 30, yakit: 1, kaynak: [16, 24], sans: .6 },
@@ -897,44 +901,26 @@
     { b: 'Boş hücre', m: "Boş hücrenin sırası 119. Periyodik tablo burada bitmiyor, bir adım daha ileri gidiyor. Levhayı bırakan her kimse, tabloyu bizden fazla biliyordu." },
     { b: 'Spektrum', m: "Alıcıda gürültü sandığımız şey, element spektral çizgilerinin sıralı bir dizisi. Hidrojenden başlıyor, yüz on sekizde kesiliyor. Sonra sessizlik, sonra yeniden başa dönüyor." },
     { b: 'İzler', m: "Kolonin kenarında ağırlıksız bir yürüyüşün izleri var. Toprak basılmamış, yalnızca hafifçe eğilmiş. Birileri bizi izliyor. Saldırgan değil. Sabırlı." },
-    { b: 'Vael', m: "Ziyaretçi kendine ad vermedi; biz ona Vael dedik. Ağzı yok, konuşmuyor, ama ne dediğini anlıyoruz. Bize 'eksik halka sizsiniz' dedi. Ne demek istediğini hâlâ bilmiyorum." },
+    { b: 'Vael', m: "Ziyaretçi kendine ad vermedi; biz ona Vael dedik. Ağzı yok, hiç konuşmuyor. Gelir, bir iz bırakır, gider. İzler birbirine uyuyor." },
     { b: 'Hesap', m: "Gezegenlerin yörünge aralıkları tesadüf değil. Oranlar elementlerin atom ağırlıklarıyla örtüşüyor. Bu gezegenler yerleştirilmiş. Yaşanabilir olmaları bir amaçmış." },
-    { b: 'Bekleyiş', m: "Vael: 'Biz kurmadık. Biz bekledik.' Kimi beklediklerini sorduğumda cevap vermedi. Yalnızca koloninin binalarına baktı. Sanki sayıyordu." },
+    { b: 'Bekleyiş', m: "Vael koloninin binalarına uzun uzun baktı. Sanki sayıyordu. Burayı kuran o değil; yalnızca beklemiş." },
     { b: 'Madde', m: "119. madde doğada bulunmuyor. Yalnızca su, ısı, düzen ve canlı bir topluluğu aynı yerde tutan bir koloninin içinde oluşabiliyor. Yani bu maddeyi biz yapacağız." },
-    { b: 'Seçim', m: "Vael bu kez açık konuştu: dizi tamamlanırsa gezegenler arasında bir kapı açılacak. Kapının ardında ne olduğunu onlar da bilmiyor. Seçim bizde." },
+    { b: 'Seçim', m: "İzler yan yana gelince anlam çıktı: dizi tamamlanırsa gezegenler arasında bir kapı açılacak. Ardında ne olduğunu bilen yok. Seçim bizde." },
     { b: 'Coloniks', m: "Madde oluştu: CX, atom numarası 119. Bizim eserimiz. Kapı artık açık. Geriye tek soru kaldı: bu gezegenleri hazırlayan bizi mi bekliyordu, yoksa biz de bir başkasının eksik halkası mıyız?" }
   ];
-  const ZVD = [
-    { m: "Tepenin ardından uzun bir figür süzülüyor. Yüzü yok. Sesi kulağına değil, doğrudan düşüncene yerleşiyor: 'Burası yıllardır sessizdi. Siz geldiniz, toprak titremeye başladı.'",
-      s: [{ t: 'Sen kimsin?', g: 1, r: "'Adımız sizin dillerinizde yok. Bize Vael diyebilirsin. Biz yalnızca izleriz.'" },
-          { t: 'Barış içinde geldik.', g: 1, r: "'Barış bir kelimedir. Onu yapıların gösterir. Devam et.'", k: ['kristal', 10] },
-          { t: 'Sessiz kal.', g: 0, r: "'Sessizlik de bir cevaptır. Tekrar geleceğiz.'" }] },
-    { m: "Vael sana ışıldayan, düzensiz bir kristal uzatıyor: 'Bunu bizden önce gelenler bıraktı. Ne için olduğunu bilmiyoruz. Belki sen bilirsin.'",
-      s: [{ t: 'Kristali al.', g: 1, r: "'Güzel. Onda bir sayı saklı. Yüz on sekizden sonrası.'", k: ['kristal', 14], p: 1 },
-          { t: 'Önce bize anlat.', g: 1, r: "'Anlatacak çok şey yok. Yalnızca sayılar var: bir, yüz on sekiz ve eksik olan.'", p: 1 },
-          { t: 'Almayacağım.', g: 0, r: "'Dikkatli olman iyi. Ama bilgi hep bir risk taşır.'" }] },
-    { m: "Vael eğilip toprağa dokunuyor: 'Bu gezegen hazırlandı. Rastlantı değil bu. Suyu, ağırlığı, ısısı tam senin gibilerin yaşayacağı kadar.'",
-      s: [{ t: 'Kim hazırladı?', g: 1, r: "'Bilmiyoruz. Biz de sizin gibi sorarız.'" },
-          { t: 'Bizden ne istiyorsunuz?', g: 1, r: "'İstemek bizim işimiz değil. Beklemek. Kolonileriniz eksik halkayı tamamlıyor.'", p: 1 },
-          { t: 'Hazırlandıysa neden terk edildi?', g: 1, r: "'Terk edilmedi. Beklendi.'" }] },
-    { m: "Vael senden bir şey istiyor: 'Bir ölçü su. Yalnızca bir ölçü. Karşılığında sana bir şey göstereceğiz.'",
-      s: [{ t: 'Ver. (10 Su)', g: 2, r: "'Suyunda hafıza var. Teşekkür ederiz.' Avucunda soğuk, ağır bir damla beliriyor.", c: ['su', 10], p: 1 },
-          { t: 'Neden su?', g: 1, r: "'Her şeyin başı o. Yüz on dokuzuncu maddenin de.'" },
-          { t: 'Veremem.', g: 0, r: "'Anlıyoruz. Beklemek bizim için kolay.'" }] },
-    { m: "Gece. Vael gökyüzünü gösteriyor: 'Her gezegende aynı ışık, aynı aralıkla yanıp söner. Yüz on dokuz saniye. Saymayı denedin mi?'",
-      s: [{ t: 'Evet, saydım.', g: 1, r: "'O zaman duydun. Çoğu sizin gibiler duymaz.'", k: ['su', 12] },
-          { t: 'Ne anlama geliyor?', g: 1, r: "'Bir hesabın sonu. Eksik madde: bir yüz on dokuz.'", p: 1 },
-          { t: 'Beni korkutuyorsun.', g: 0, r: "'Korku, bilmenin kapısıdır.'" }] },
-    { m: "Vael gitmeden önce durup bakıyor: 'Dizi tamamlanırsa dönüş olmaz. Kolonin bir çiçek değil, bir anahtar.' Gözlerindeki ışık CX harfleri gibi yanıp sönüyor.",
-      s: [{ t: 'Anahtar mı?', g: 1, r: "'Evet. Eksik halkanın adı Coloniks. Onu sen yapacaksın.'", p: 1 },
-          { t: 'Dizi tamamlansın.', g: 2, r: "'Cesaret. Seni izlemeye devam edeceğiz.'" },
-          { t: 'Durdurmak istiyorum.', g: 0, r: "'Seçim senin. Hep senindi.'" }] }
+  /* Vael KONUŞMAZ (kullanıcı kararı): gelir, bir iz bırakır, gider. Her iz bir kez gelir, tekrarı yoktur; on iz 119'un sırrını anlatır. b: hangi bölüm bitince; el: izin yanında bıraktığı element (×6) */
+  const IZ = [
+    { b: 7, el: 'H', m: ['Bu toprak 119 saniyede bir titriyor. Ses aşağıdan geliyor.', 'This ground trembles every 119 seconds. The sound comes from below.'] },
+    { b: 12, el: 'C', m: ['Levhada 119 hücre var. Yüz on sekizi dolu, biri boş.', 'The plate has 119 cells. 118 are full, one is empty.'] },
+    { b: 17, el: 'O', m: ['Bu gezegen rastlantı değil. Biri onu yaşanacak hâle getirdi.', 'This planet is no accident. Someone made it fit for life.'] },
+    { b: 22, el: 'N', m: ['Yapıların yerleri önceden belliydi. Birileri burayı kurmaya başlamıştı.', 'The building plots were set long ago. Someone had begun to build here.'] },
+    { b: 27, el: 'P', m: ['Boş hücrenin adı CX. Tablodaki son element.', 'The empty cell is named CX. The last element of the table.'] },
+    { b: 33, el: 'K', m: ['CX doğada yok. Yalnız yaşayan bir kolonide oluşur.', 'CX is not found in nature. It forms only in a living colony.'] },
+    { b: 38, el: 'Na', m: ['Sırrın yarısı göletin altında, mühürlü arşivde.', 'Half of the secret lies under the pond, in the sealed archive.'] },
+    { b: 43, el: 'Cl', m: ['Titreşim bir adres. Gökteki 119. Kapı’yı gösteriyor.', 'The pulse is an address. It points to the 119th Gate in the sky.'] },
+    { b: 48, el: 'H', m: ['Kapı’ya Öncü-1 gider. Yakıtı: H, N ve O.', 'Pioneer-1 can reach the Gate. Its fuel: H, N and O.'] },
+    { b: 53, el: 'O', m: ['Son hücreyi dolduran sensin. Kapı seni bekliyordu.', 'You are the one who fills the last cell. The Gate was waiting for you.'] }
   ];
-  const ZVF = [
-    { m: "Vael sessizce yanında durup ufka bakıyor. Bir şey söylemiyor. Ayrılırken avucuna küçük bir parça bırakıyor.", s: [{ t: 'Teşekkür et.', g: 1, r: "Başını hafifçe eğiyor. Aranızda söze gerek olmayan bir şey var.", k: ['rastgele', 10] }, { t: 'Yanında dur.', g: 1, r: "İkiniz de uzun süre gökyüzünü izliyorsunuz. Titreşim yüz on dokuz saniyede bir geliyor.", k: ['rastgele', 8] }] },
-    { m: "Vael kolonin kenarında duruyor. Binalarının sayısını saymış gibi bir hareketle başını sallıyor: 'Ritim doğru. Devam.'", s: [{ t: 'Devam edeceğiz.', g: 1, r: "'Biliyoruz.'", k: ['rastgele', 10] }, { t: 'Neyin ritmi?', g: 1, r: "'Kurmanın. Her yapı bir vuruş.'", k: ['rastgele', 6] }] }
-  ];
-  const ZV_ARA = 30 * 60000;
 
   /* --- seviye / inşaat --- */
   function aktifInsaat() { let n = 0; Object.values(S().gez).forEach(g => g.plots.forEach(p => { if (p && ((p.bitis && p.bitis > Date.now()) || (!p.born && p.yolda))) n++; })); return n; }
@@ -1044,13 +1030,12 @@
     if (plotModal.tip === 'bos') { if (gez.plots[plotModal.i]) { plotModal = null; return ''; } return `<div class="h2" style="margin:0 0 2px">Ne kuralım?</div>${ekipBanner()}<div class="sub" style="margin-bottom:8px">Bu arsaya bir yapı seç. Karakterin gidip kurar.</div><div id="plotMsj" class="sub" style="color:#fca5a5;min-height:0"></div>` + SIRA.filter(t => KA('yapi_' + t) && !turDolu(t) && (!slotMu() || SLOT_T[plotModal.i] === t)).map(t => yapiKarti(t, plotModal.i)).join('') + (slotMu() ? [] : SIRA.filter(t => !KA('yapi_' + t))).map(t => `<div class="card" data-noemoji="1" style="opacity:.55;margin:4px 0;display:flex;align-items:center;gap:8px">${window.svgIk ? svgIk('lock', 18) : ''}<span><b>${YAPI[t].ad}</b> <span class="sub">• Bölüm ${ZORLUK.kilit['yapi_' + t]} bitince açılır</span></span></div>`).join('') + `<button class="btn-sec" style="width:100%;height:42px" onclick="kolModalKapat()">Kapat</button>`; }
     if (plotModal.tip === 'kart') { const K = { sefer: ['🧭 Keşif seferleri', seferHtml], eylem: ['🕊 Sessiz köşe', eylemHtml] }[plotModal.f]; if (!K) { plotModal = null; return ''; } return `<div class="h2" style="margin:0 0 8px">${K[0]}</div>${K[1]()}<button class="btn-sec" style="width:100%;height:42px;margin-top:10px" onclick="kolModalKapat()">Kapat</button>`; }
     const p = gez.plots[plotModal.i]; if (!p || (!p.born && !p.bitis)) { plotModal = null; return ''; }
-    return `<div class="h2" style="margin:0 0 6px">${YAPI[p.t].ad}${p.born ? '' : ' (inşaat)'}</div>${ekipBanner()}${yapiSatirHtml(plotModal.i)}${p.t === 'ev' && p.born ? `<button class="btn-pri" style="width:100%;height:44px;margin-bottom:8px" onclick="evGir(${plotModal.i})">🏠 Eve gir</button>` : ''}${p.t === 'sera' && p.born ? `<button class="btn-pri" style="width:100%;height:44px;margin-bottom:8px" onclick="seraGir(${plotModal.i})">Sera içine gir</button>` : ''}${yapiAdim(p)}<button class="btn-sec" style="width:100%;height:42px" onclick="kolModalKapat()">Kapat</button>`;
+    return `<div class="h2" style="margin:0 0 6px">${YAPI[p.t].ad}${p.born ? '' : ' (inşaat)'}</div>${p.t === 'panel' && !p.bitis ? '' : ekipBanner()}${yapiSatirHtml(plotModal.i)}${p.t === 'ev' && p.born ? `<button class="btn-pri" style="width:100%;height:44px;margin-bottom:8px" onclick="evGir(${plotModal.i})">🏠 Eve gir</button>` : ''}${p.t === 'sera' && p.born ? `<button class="btn-pri" style="width:100%;height:44px;margin-bottom:8px" onclick="seraGir(${plotModal.i})">Sera içine gir</button>` : ''}${yapiAdim(p)}<button class="btn-sec" style="width:100%;height:42px" onclick="kolModalKapat()">Kapat</button>`;
   }
   /* yapı penceresi: bu yapının evde/lab'da karşılığı (birbirine bağlı işler) */
   function yapiAdim(p) {
     if (!p.born || !window.__evIc) return ''; const e = __evIc.E(), en = window.dilAl && dilAl() === 'en', b = (tr, eng, k) => `<button class="btn-pri" style="width:100%;height:44px;margin-bottom:8px" onclick="kolModalKapat();evdeGit('${k}')">${en ? eng : tr}</button>`;
     if (p.t === 'kule' && (e.su | 0) < 20) return b('Su üret', 'Make water', 'dolap');
-    if (p.t === 'panel') return b(e.dusK ? 'Duş al' : 'Duşakabin kur', e.dusK ? 'Take a shower' : 'Build the shower', 'dus');
     if (p.t === 'bahce' && window.pinSarjHtml) return b('Pin’i şarj et', 'Charge Pin', 'sarj');
     return '';
   }
@@ -1093,8 +1078,8 @@
   }
   window.kolHikaye = i => hikayeModal(i, true);
   window.kayitAc = function () {
-    const sf = SEF(), zv = ZV(); const list = HIKAYE.map((h, i) => i < sf.parca ? `<div style="margin:8px 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)"><b style="color:var(--sun)">${i + 1}. ${h.b}</b><div class="sub" style="line-height:1.45;color:#e5e7eb">${h.m}</div></div>` : `<div class="sub" style="margin:8px 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)">${i + 1}. Kilitli: sefere çık ya da ziyaretçiyle konuş</div>`).join('');
-    modal(`<div class="h2" style="margin:0 0 2px">Kayıt defteri</div><div class="sub">119 Dizisi • ${sf.parca}/${HIKAYE.length} kayıt • Vael güveni ${zv.g}/10</div>${list}${kapHtml()}${satirHtml()}<button class="btn-pri" style="width:100%;height:44px;margin-top:10px" onclick="kolModalKapat()">Kapat</button>`);
+    const sf = SEF(); const list = HIKAYE.map((h, i) => i < sf.parca ? `<div style="margin:8px 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)"><b style="color:var(--sun)">${i + 1}. ${h.b}</b><div class="sub" style="line-height:1.45;color:#e5e7eb">${h.m}</div></div>` : `<div class="sub" style="margin:8px 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)">${i + 1}. Kilitli: sefere çık</div>`).join('');
+    modal(`<div class="h2" style="margin:0 0 2px">Kayıt defteri</div><div class="sub">119 Dizisi • ${sf.parca}/${HIKAYE.length} kayıt</div>${izHtml()}${list}${kapHtml()}${satirHtml()}<button class="btn-pri" style="width:100%;height:44px;margin-top:10px" onclick="kolModalKapat()">Kapat</button>`);
   };
   function kayitHtml() { const sf = SEF(); return `<div class="card rowx" style="justify-content:space-between;gap:8px;margin-top:6px"><div style="min-width:0"><b>Kayıt defteri</b><div class="sub">119 Dizisi • ${sf.parca}/${HIKAYE.length} kayıt • ${kapSayi()} not</div></div><button class="btn-sec" onclick="kayitAc()">Oku</button></div>`; }
 
@@ -1132,9 +1117,11 @@
   const gunNo = () => Math.floor(Date.now() / 864e5);
 
   /* --- Vael: ziyaretçi ve diyalog --- */
-  let zvT = 0, zvX = 0;
   const yapiSayisi = () => Object.values(S().gez).reduce((n, g) => n + g.plots.filter(p => p && p.born).length, 0);
-  const zvBekle = () => { const zv = ZV(); return yapiSayisi() >= 2 && (zv.n === 0 || Date.now() - zv.son > ZV_ARA); };
+  /* sıradaki iz: bölümü geçilmiş olmalı ve son izden bu yana en az bir bölüm bitmeli (eski oyuncuda izler yığılmaz) */
+  const zvSira = zr => { const zv = ZV(), n = zv.iz || 0, q = IZ[n]; return q && zr >= q.b && zr > (zv.zs || 0) && yapiSayisi() >= 2 ? q : null; };
+  const zvBekle = () => !!zvSira(v3.zirve || 0);
+  let zvGit = 0; // iz alındı: Vael yükselip kaybolur
   function cizVael(x, px, py, s, ts, al) {
     const bob = Math.sin(ts / 700) * 3 * s; x.save(); x.globalAlpha = al; x.translate(px, py + bob); x.scale(s, s);
     const g = x.createRadialGradient(0, -48, 4, 0, -48, 58); g.addColorStop(0, 'rgba(45,212,191,.30)'); g.addColorStop(1, 'rgba(45,212,191,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, -48, 58, 0, 7); x.fill();
@@ -1146,91 +1133,28 @@
     for (let k = 0; k < 3; k++) { const a = ts / 900 + k * 2.1; x.fillStyle = 'rgba(94,234,212,.85)'; x.fillRect(Math.cos(a) * 22 - 2, -50 + Math.sin(a) * 11 - 2, 4, 4); }
     x.restore();
   }
-  window.zvKonus = function () {
-    const zv = ZV(), n = zv.n, E = n < ZVD.length ? ZVD[n] : ZVF[(n - ZVD.length) % ZVF.length];
-    modal(`<canvas id="zvPort" width="120" height="120" style="display:block;margin:0 auto 6px;width:100px;height:100px"></canvas><div class="sub" style="text-align:center;color:#5eead4">Vael • güven ${zv.g}/10</div>${zvHafiza()}<div style="line-height:1.5;margin:8px 0 10px">${E.m}</div>${E.s.map((s, j) => `<button class="btn-sec" style="width:100%;height:auto;min-height:40px;padding:8px 12px;margin-top:6px;text-align:left" onclick="zvSec(${j})">${s.t}</button>`).join('')}${n >= 1 ? '<button class="btn-sec" style="width:100%;height:42px;margin-top:10px" onclick="zvSohbet()">💬 Vael ile sohbet et</button>' : ''}`);
-    const c = G('zvPort'); if (c) { const x = c.getContext('2d'); const gg = x.createLinearGradient(0, 0, 0, 120); gg.addColorStop(0, '#0f1130'); gg.addColorStop(1, '#1b1a45'); x.fillStyle = gg; x.fillRect(0, 0, 120, 120); cizVael(x, 60, 116, 1.15, performance.now(), 1); }
+  /* on parçalı taş levha: bulunan parçalar ışır, ortadaki hücre hepsi bulununca 119 olur */
+  window.vaelLevha = function (n, yeni) {
+    const P = IZ.map((_, i) => { const a = i * Math.PI / 5 - Math.PI / 2 + .07, b = a + Math.PI / 5 - .14, q = (r, u) => `${(50 + r * Math.cos(u)).toFixed(1)} ${(50 + r * Math.sin(u)).toFixed(1)}`, c = i < n; return `<path d="M${q(43, a)}A43 43 0 0 1 ${q(43, b)}L${q(27, b)}A27 27 0 0 0 ${q(27, a)}Z" fill="${c ? '#1f8f84' : '#262a45'}" stroke="${i === yeni ? '#fff3b8' : c ? '#7ff5df' : '#3d4266'}" stroke-width="${i === yeni ? 3 : 1.6}"/><path d="M${q(39, a + .16)}L${q(32, a + .3)}L${q(38, b - .14)}" fill="none" stroke="${c ? '#dcfff7' : '#3d4266'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`; }).join('');
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="53" r="47" fill="#05060f" opacity=".6"/><circle cx="50" cy="50" r="47" fill="#3a3f5e" stroke="#767da6" stroke-width="2"/>${P}<circle cx="50" cy="50" r="23" fill="#12142a" stroke="${n >= 10 ? '#ffd25e' : '#4d5380'}" stroke-width="2.4"/><text x="50" y="${n >= 10 ? 56 : 59}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="${n >= 10 ? 16 : 24}" fill="${n >= 10 ? '#ffd25e' : '#5f669a'}">${n >= 10 ? '119' : '?'}</text></svg>`;
   };
-  window.zvSec = function (j) {
-    const st = S(), zv = ZV(), n = zv.n, E = n < ZVD.length ? ZVD[n] : ZVF[(n - ZVD.length) % ZVF.length], s = E.s[j];
-    if (s.c) { if (st.depo[s.c[0]] < s.c[1]) return toastGoster(`${s.c[1] - st.depo[s.c[0]]} ${KAT[s.c[0]].ad} eksik`, 'amber'); st.depo[s.c[0]] -= s.c[1]; }
-    const kg = zv.g; zv.g = Math.min(10, zv.g + s.g); zv.hf = (zv.hf || []).concat([{ t: s.t, g: s.g }]).slice(-8); zv.sm = 0; zv.n++; zv.son = Date.now(); let ekle = [];
-    if (s.k) { const kat = s.k[0] === 'rastgele' ? Object.keys(KAT)[Math.floor(Math.random() * Object.keys(KAT).length)] : s.k[0]; st.depo[kat] += s.k[1]; ekle.push(`+${s.k[1]} ${KAT[kat].ad}`); }
-    zv.h = zv.h || {}; if (zv.g >= 5 && kg < 5 && !zv.h.a) { zv.h.a = 1; const kat = Object.keys(KAT)[Math.floor(Math.random() * Object.keys(KAT).length)]; st.depo[kat] += 40; ekle.push(`Vael hediyesi: +40 ${KAT[kat].ad}`); }
-    if (zv.g >= 10 && kg < 10 && !zv.h.b) { zv.h.b = 1; oyunDurumu.altin += 150; ekle.push('Vael güveni tam: +150 altın'); altinYaz(); }
-    let p = -1; if (s.p) p = parcaVer(); v3Yaz();
-    modal(`<div class="sub" style="text-align:center;color:#5eead4">Vael</div><div style="line-height:1.5;margin:8px 0">${s.r}</div>${ekle.map(l => `<div class="kol-gel"><span>Karşılık</span><b>${l}</b></div>`).join('')}${p >= 0 ? '<div class="sub" style="color:var(--sun);margin-top:8px">Vael sana bir kayıt bıraktı.</div>' : ''}<button class="btn-pri" style="width:100%;height:44px;margin-top:12px" onclick="${p >= 0 ? `kolHikaye(${p})` : 'kolModalKapat()'}">${p >= 0 ? 'Kaydı oku' : 'Tamam'}</button>`);
-    yenile();
+  const izDil = q => q.m[window.dilAl && dilAl() === 'en' ? 1 : 0];
+  let zvGiris = false;
+  window.zvIzAl = function () { // ilk gelişte iniş sahnesi, sonra doğrudan iz
+    if (zvGiris || !zvBekle()) return; if (!(ZV().iz || 0)) { zvGiris = true; return sinema('in', () => { zvGiris = false; izVer(); }); } izVer();
   };
-  function zvHtml() { if (!zvBekle()) return ''; return `<div class="card" style="margin-top:6px;border-color:#5eead4"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0"><b>${ZV().n === 0 ? 'Gökyüzünde garip bir ışık var' : 'Bir ziyaretçi geldi'}</b><div class="sub">${ZV().n === 0 ? 'Kolonin kenarına doğru alçalıyor. Gidip bakmak ister misin?' : 'Kolonin kenarında uzun bir figür bekliyor.'}</div></div><button class="btn-pri" onclick="zvKonus()">${ZV().n === 0 ? 'İncele' : 'Konuş'}</button></div></div>`; }
-
-
-  /* --- Vael ile serbest sohbet: kısa hafıza (önceki seçimler, konuşulan konular), tekrarsız cevap. KURMACA karakter; yerel motor, internet gerekmez. --- */
-  const VK = [
-    ['gercek', /gerçek mi|gercek mi|yapay zek|\bai\b|insan mısın|bot musun|kurmaca/i, 'gerçek olup olmadığın'],
-    ['kimlik', /kimsin|nesin|adın|adin|vael|nerelisin|nereden/i, 'kim olduğun'],
-    ['su', /\bsu\b|suyu|yağmur|yagmur|nehir|göl\b|gol\b|deniz/i, 'su'],
-    ['yildiz', /yıldız|yildiz|gökyüz|gokyuz|ışık|isik|ay\b|gece|119|sayı|sayi|sinyal/i, 'gökyüzü ve sayılar'],
-    ['koloni', /koloni|yapı|yapi|bina|ev\b|kur(du|dum|mak)|inşa|insa|bahçe|bahce/i, 'kolonimiz'],
-    ['korku', /korku|endişe|endise|kork|tedirgin|yalnız|yalniz|üzgün|uzgun/i, 'korku ve yalnızlık'],
-    ['dunya', /dünya|dunya|gezegen|ev gezegen|uzay|galaksi/i, 'gezegenler'],
-    ['baris', /barış|baris|dost|arkadaş|arkadas|iyi niyet|güven|guven/i, 'güven ve dostluk'],
-    ['sefer', /sefer|keşif|kesif|yolculuk|macera/i, 'seferler'],
-    ['muzik', /müzik|muzik|şarkı|sarki|ses\b|melodi/i, 'müzik'],
-    ['hal', /nasılsın|nasilsin|iyi misin|ne yapıyorsun|ne yapiyorsun/i, 'hâl hatır'],
-    ['tesekkur', /teşekkür|tesekkur|sağ ol|sag ol|eyvallah/i, 'teşekkür'],
-    ['selam', /^(selam|merhaba|hey|slm|günaydın|gunaydin)/i, 'selamlaşma'],
-    ['veda', /hoşça|hosca|görüşürüz|gorusuruz|bye|bay bay|kendine iyi bak/i, 'vedalaşma']
-  ];
-  const VC = {
-    gercek: ["Ben bu oyunun kurmaca bir karakteriyim. Vael bir hikâye parçası, gerçek bir varlık değil. Ama burada anlattığımız şeyler sana iyi gelirse, bunun bir değeri vardır.", "Gerçek değilim, dürüst olayım: Vael, ColoniX hikâyesinin yazılmış bir karakteri. Seninle konuşurken yalnızca bu dünyanın sınırları içinde kalırım."],
-    kimlik: ["Adımız sizin dillerinizde yok. Vael dedin, o kaldı. Biz izleriz, beklemeyi biliriz.", "Ben bu gezegenin sessizliğinden geliyorum. Daha fazlasını söylesem sır bozulur.", "Kim olduğumu sorman güzel. Çoğu kişi önce ne istediğimi sorar."],
-    su: ["Su hafıza taşır. Her damlası bir yerden geçmiştir.", "Suyun sesi, bizim dilimize en yakın şey. Dinledin mi hiç?", "Bu gezegende su, yıldızlardan önce konuşur."],
-    yildiz: ["Gökyüzündeki ışık aynı aralıkla gelir. Saymayı bırakma, sayılar sabırlıdır.", "Yüz on dokuz. O sayıyı kolonin da duyuyor, fark etmesen de.", "Gece geldiğinde ufka bak. Orada her zaman biri bakıyordur."],
-    koloni: ["Kolonin büyüyor. Her yapı bir vuruş, ritim giderek netleşiyor.", "Kurduklarında bir düzen görüyorum. Acele etmiyorsun, bu iyi.", "Bir ev yalnızca duvar değildir. İçinde yaşayan bekleyiş de onun parçasıdır."],
-    korku: ["Korku, bilmenin kapısıdır. Kapıyı kapatma, aralık bırak.", "Yalnız hissetmek, bir yerde birinin seni beklediğinin işareti olabilir.", "Anlıyorum. Burada acele yok, istersen yalnızca yanında dururum."],
-    dunya: ["Her gezegen bir cümle gibi. Sizin ki henüz yazılıyor.", "Gezegenler birbirini duyar. Sinyaller yalnızca ışıkla gitmez.", "Bu gezegen hazırlanmıştı. Neden sizin için olduğunu zamanla anlarsın."],
-    baris: ["Güven, bir seferde kurulmaz. Ama sen her gelişinde bir taş koyuyorsun.", "Dost kelimesini yapıların söylüyor. Devam et.", "Barış bir söz değil, tekrar eden bir davranıştır."],
-    sefer: ["Yoldan dönen kişi, yolun bir parçasını yanında getirir. Ne buldun?", "Sefer sırasında gördüklerini bana da anlat, kayıtları dinlemeyi severim.", "Her keşif bir soru bırakır. Bu iyi bir işaret."],
-    muzik: ["Müzik, titreşimin sana ait kısmı. Biz de titreşimle konuşuruz.", "Bazı sesler düşünceden önce gelir. Onları dinle."],
-    hal: ["Sessizim, ama iyiyim. Sen geldin, ritim biraz değişti.", "Bekliyorum. Beklemek bizde bir yetenektir. Sen nasılsın?"],
-    tesekkur: ["Karşılığı gerekmez. Yeter ki devam et.", "Teşekkürün duyuldu. Sessizlikte de duyulur."],
-    selam: ["Geldin. Ritim yerine oturdu.", "Selam. Bugün gökyüzü sakin."],
-    veda: ["Git, ama dönmeyi unutma. Burası seni bekler.", "Ritim seninle kalsın. Tekrar geleceğiz."],
-    belirsiz: ["Bunu düşünmem gerek. Başka bir yönden anlatabilir misin?", "Tam anlayamadım, ama dinliyorum. Biraz daha anlat.", "Bazı şeyler kelimeye sığmaz. Yine de dene, kelimeler iz bırakır.", "Hmm. Bu soruya şimdi cevap veremem, ama aklımda tutarım."]
-  };
-  const vHtml = t => esc(t);
-  function zvHafiza() {
-    const zv = ZV(); let r = [];
-    const son = (zv.hf || []).slice(-1)[0];
-    if (zv.sk && zv.sk !== 'selam' && zv.sk !== 'veda' && zv.sk !== 'belirsiz') { const e = VK.find(k => k[0] === zv.sk); if (e) r.push(`Geçen sefer ${e[2]} üzerine konuşmuştuk. Hâlâ aklımda.`); }
-    if (son) r.push(son.g === 0 ? 'Geçen sefer mesafe koymuştun. Bugün biraz daha yakın duracağım.' : son.g >= 2 ? 'Geçen sefer cömertçe karşılık verdin. Bunu unutmadım.' : '');
-    if (zv.g >= 8) r.push('Aramızdaki güven artık kolay kolay sarsılmaz.'); else if (zv.n >= 3 && zv.g <= 2) r.push('Henüz birbirimizi tam tanımıyoruz. Acele yok.');
-    r = r.filter(Boolean); if (!r.length || zv.n === 0) return '';
-    return `<div class="sub" style="font-style:italic;color:#99f6e4;margin:6px 0">${vHtml(r[(zv.n + zv.g) % r.length])}</div>`;
+  function izVer() {
+    const q = zvSira(v3.zirve || 0); if (!q) return; const zv = ZV(), i = zv.iz || 0, en = window.dilAl && dilAl() === 'en', L = [{ tur: 'iz', k: i, ad: en ? `Trace ${i + 1}` : `${i + 1}. iz` }];
+    zv.iz = i + 1; zv.zs = v3.zirve || 0;
+    try { const D = window.__evIc.E().dolap, v = D[q.el] || 0, y = Math.max(v, Math.min(v + 6, window.__denge ? __denge.kap() : 30)); D[q.el] = y; if (y > v) L.push({ tur: 'el', k: q.el, n: y - v }); } catch (e) { hataKaydi(e, 'vael-element'); }
+    v3Yaz(); try { KolSes.olay('vael'); } catch (e) { hataKaydi(e, 'vael-ses'); }
+    odulSahne({ bas: en ? 'Vael left a trace' : 'Vael bir iz bıraktı', soz: izDil(q), alt: en ? `The secret of 119: ${zv.iz}/${IZ.length}` : `119’un sırrı: ${zv.iz}/${IZ.length}`, liste: L, dg: en ? 'Take' : 'Al', sonra: [() => { if (zv.iz >= IZ.length) return sinema('out', yenile); /* son iz: Vael mekiğiyle ayrılır */ zvGit = performance.now(); yenile(); }] });
   }
-  function zvCevap(metin) {
-    const zv = ZV(); zv.kul = zv.kul || []; zv.konu = zv.konu || {};
-    const e = VK.find(k => k[1].test(metin)), k = e ? e[0] : 'belirsiz', L = VC[k];
-    let i = 0, tr = 0; for (let q = 0; q < L.length; q++) { const id = k + ':' + q; if (!zv.kul.includes(id)) { i = q; tr = 1; break; } }
-    if (!tr) { i = (zv.konu[k] || 0) % L.length; zv.kul = zv.kul.filter(x => x.indexOf(k + ':') !== 0); } // hepsi kullanılmışsa o konunun geçmişi sıfırlanır
-    zv.kul.push(k + ':' + i); zv.kul = zv.kul.slice(-24);
-    zv.konu[k] = (zv.konu[k] || 0) + 1; if (k !== 'belirsiz') zv.sk = k;
-    let cev = L[i];
-    const bk = zv.konu[k]; if (bk >= 3 && k !== 'belirsiz' && k !== 'gercek') cev += ' ' + ['Bu konuya sık dönüyoruz. Demek ki önemli.', 'Aynı yere üçüncü kez geliyoruz; belki cevap orada saklıdır.'][bk % 2];
-    return cev;
+  function izHtml() { // Kayıt defterinin başı: levha + bulunan izler
+    const n = ZV().iz || 0, en = window.dilAl && dilAl() === 'en';
+    return `<div id="izKutu" data-noemoji="1" style="text-align:center;margin:10px 0 4px"><div style="width:148px;height:148px;margin:0 auto">${vaelLevha(n, -1)}</div><b style="display:block;margin-top:6px;color:#7ff5df">${en ? 'The secret of 119' : '119’un sırrı'} ${n}/${IZ.length}</b>${n ? IZ.slice(0, n).map((q, i) => `<div style="margin-top:8px;text-align:left;line-height:1.4"><b style="color:var(--sun)">${i + 1}.</b> ${izDil(q)}</div>`).join('') : `<div class="sub" style="margin-top:4px">${en ? 'Vael will bring the traces.' : 'İzleri Vael getirecek.'}</div>`}</div>`;
   }
-  window.zvSohbet = function () {
-    const zv = ZV(); zv.log = zv.log || []; const kalan = 8 - (zv.sm || 0);
-    const bal = zv.log.slice(-6).map(m => `<div style="margin:6px 0;text-align:${m[0] === 'o' ? 'right' : 'left'}"><span style="display:inline-block;max-width:88%;padding:7px 10px;border-radius:12px;line-height:1.4;background:${m[0] === 'o' ? '#1e3a8a' : '#0f3d3a'};color:#fff;font-size:13px">${vHtml(m[1])}</span></div>`).join('');
-    modal(`<div class="sub" style="text-align:center;color:#5eead4">Vael <span style="opacity:.7">• kurmaca karakter</span></div><div id="zvLog" style="margin:8px 0;max-height:240px;overflow-y:auto">${bal || '<div class="sub" style="text-align:center;margin:10px 0">Vael seni dinliyor. Bir şey yaz.</div>'}</div>${kalan > 0 ? `<input id="zvIn" maxlength="120" placeholder="Vael'e bir şey yaz…" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;height:50px;background:#0b0b2e;color:#fff;border:2px solid #5eead4;border-radius:14px;padding:0 14px;font:600 17px/1.2 Figtree,sans-serif" onkeydown="if(event.key==='Enter')zvGonder()"><button class="btn-pri" style="display:block;width:100%;height:46px;margin-top:8px" onclick="zvGonder()">Gönder</button><div class="sub" style="margin-top:6px">Bu ziyarette ${kalan} mesaj hakkın var.</div>` : '<div class="sub" style="text-align:center">Vael sessizliğe çekildi. Bir sonraki ziyaretinde devam edersiniz.</div>'}<button class="btn-sec" style="width:100%;height:42px;margin-top:10px" onclick="zvKonus()">← Konuşmaya dön</button>`);
-    const l = G('zvLog'); if (l) l.scrollTop = 1e6;
-  };
-  window.zvGonder = function () {
-    const zv = ZV(), inp = G('zvIn'); if (!inp) return; const t = inp.value.trim().replace(/[\u0000-\u001f]/g, ' '); if (!t || (zv.sm || 0) >= 8) return;
-    zv.log = zv.log || []; zv.sm = (zv.sm || 0) + 1;
-    zv.log.push(['o', t.slice(0, 120)]); zv.log.push(['v', zvCevap(t)]); zv.log = zv.log.slice(-12); v3Yaz(); zvSohbet();
-  };
+  function zvHtml() { if (!zvBekle()) return ''; return `<div class="card" style="margin-top:6px;border-color:#5eead4"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0"><b>Vael geldi</b><div class="sub">Sana bir iz getirdi.</div></div><button class="btn-pri" onclick="kolCekmeceKapat();zvIzAl()">İzi al</button></div></div>`; }
 
   /* --- 1 sn'lik zamanlayıcı --- */
   let sefBildir = 0;
@@ -1352,13 +1276,6 @@
   window.__sinema = sinema;
 
   /* --- sarmalayıcılar --- */
-  let zvGiris = false, zvCikis = false;
-  const _zk = window.zvKonus;
-  window.zvKonus = function () { const zv = ZV(); if (zv.n === 0 && !zvGiris) { zvGiris = true; sinema('in', () => { zvGiris = false; _zk(); }); return; } _zk(); };
-  const _zs = window.zvSec;
-  window.zvSec = function (j) { const n0 = ZV().n; _zs(j); if (n0 === ZVD.length - 1 && ZV().n > n0) zvCikis = true; };
-  const _mk = window.kolModalKapat;
-  window.kolModalKapat = function () { const c = zvCikis; zvCikis = false; _mk(); if (c) setTimeout(() => sinema('out', () => { yenile(); }), 250); };
   const _on = window.kolonOnar; window.kolonOnar = function (gi, i) { const h = (S().gez[gi] && S().gez[gi].plots[i] || {}).hasar; _on(gi, i); if (h && !((S().gez[gi].plots[i] || {}).hasar)) avSoz('onar'); try { KolSes.olay('onar'); } catch (e) { hataKaydi(e); } };
   const _ka = window.kolonAc;
   window.kolonAc = function () { _ka.apply(this, arguments); if (!kolAcik()) return; setTimeout(() => { if (!kolAcik() || G('kolSin')) return; if (!notOku()) avSoz('ac'); }, 700); try { gecmisNot(); } catch (e) { hataKaydi(e, 'gecmis-not'); } };
@@ -1563,7 +1480,7 @@
   /* --- takımyıldızlar --- */
   const TK = [
     { ad: 'Kapı', not: 'Yüz on sekiz kapı ve bir boş çerçeve. Rüya bu muydu?', p: [[.30, .78], [.30, .40], [.40, .24], [.55, .20], [.70, .30], [.74, .52], [.74, .78]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]] },
-    { ad: 'Anahtar', not: 'Vael demişti: kolonin bir çiçek değil, bir anahtar.', p: [[.22, .5], [.30, .34], [.46, .30], [.52, .46], [.38, .56], [.62, .5], [.84, .5], [.84, .64], [.74, .62]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [3, 5], [5, 6], [6, 7], [5, 8]] },
+    { ad: 'Anahtar', not: 'Kolonin bir çiçek değil, bir anahtar.', p: [[.22, .5], [.30, .34], [.46, .30], [.52, .46], [.38, .56], [.62, .5], [.84, .5], [.84, .64], [.74, .62]], e: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [3, 5], [5, 6], [6, 7], [5, 8]] },
     { ad: 'Fener', not: 'Her akşam yakılan ışık, birinin geri dönmesi için.', p: [[.5, .18], [.38, .34], [.62, .34], [.5, .5], [.5, .62], [.5, .82], [.4, .82], [.6, .82]], e: [[0, 1], [0, 2], [1, 3], [2, 3], [1, 2], [3, 4], [4, 5], [5, 6], [5, 7]] },
     { ad: 'Bekleyen', not: 'Biz kurmadık. Biz bekledik.', p: [[.5, .2], [.5, .34], [.5, .58], [.32, .5], [.68, .5], [.4, .84], [.6, .84]], e: [[0, 1], [1, 2], [1, 3], [1, 4], [2, 5], [2, 6]] },
     { ad: 'Boş Hücre', not: 'Yüz on sekiz dolu hücre. Birinin yeri hâlâ boş.', p: [[.32, .3], [.5, .3], [.68, .3], [.32, .5], [.68, .5], [.32, .7], [.5, .7], [.68, .7]], e: [[0, 1], [1, 2], [2, 4], [4, 7], [7, 6], [6, 5], [5, 3], [3, 0]] },

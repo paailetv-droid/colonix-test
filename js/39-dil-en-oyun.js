@@ -8,8 +8,6 @@ Object.assign(DIL_EN.tam, {
   '🛡️ Kalkan Devreye Alındı!': '🛡️ Shield Activated!', '🕳️ Kara Delik Alt 3 Satırı Emdi!': '🕳️ Black Hole Swallowed the Bottom 3 Rows!',
   'Kara Delik Hakkı Bitti': 'Out of Black Hole Charges', '+1 Yeni Hak Alındı!': '+1 New Charge Gained!',
   '✨ İkinci Şans! Kaldığın süreden devam ediyorsun': "✨ Second Chance! Continuing from where you left off",
-  
-  
   '1 / 3 • Güneş ve Sıcak Yörünge': '1 / 3 • The Sun and the Hot Orbit', "Güneş'in altın ışıkları ve gezegen yörüngeleri arasından süzülüyoruz...": "We glide between the Sun's golden rays and the planetary orbits…",
   '2 / 3 • Dünya & Yaşam Kuşağı': '2 / 3 • Earth & the Habitable Zone', 'Mavi Dünya ve yaşam kuşağı boyunca ilerleyerek hedef koordinata kilitleniyoruz...': 'Moving past blue Earth and the habitable zone, we lock onto the target coordinates…',
   'GIF 2/4 • Sera Dengesi & Kırmızı Alarm': 'GIF 2/4 • Greenhouse Balance & Red Alert', 'GIF 3/4 • Yardımcı Meteor Temizliği': 'GIF 3/4 • Helper Meteor Cleanup',
@@ -36,8 +34,6 @@ Object.assign(DIL_EN.tam, {
   '⚡ Güçlendiriciler': '⚡ Power-ups', '🎨 Görünümler': '🎨 Skins', '✓ Kullanımda': '✓ In use', 'ÇIKAR': 'UNEQUIP', '🧪 Keşif': '🧪 Discovery', '📦 Element Keşif Kutusu': '📦 Element Discovery Box',
   'Yetersiz altın! Mağazadan alabilirsin': 'Not enough gold! You can buy more in the shop', "Dünya'dan kalkış… 🚀": 'Leaving Earth… 🚀', 'Gezegenler arasında yolculuk 🪐': 'Traveling between planets 🪐',
   'Her bölüm bir gezegene yaşam getirir 🌱': 'Every level brings life to a planet 🌱', 'Dikkat: Kara delik! Tahtayı doldurma ⚠️': "Careful: black hole! Don't fill the board ⚠️", 'Hazır mısın?': 'Ready?', 'kilidi açılır': 'unlocks',
-  
-  
   'Bu bölümde reklam hakkın bitti': "You're out of ads this level", '+30 SANİYE': '+30 SECONDS', '⏱ +30 sn kazandın!': '⏱ You gained +30 s!', 'Yıldız Geçidi': 'Star Gate', '🏆 YENİ REKOR:': '🏆 NEW RECORD:',
   'Reklam şu an gösterilemiyor, ödül verilmedi': 'Ad unavailable right now, no reward given', '🎬 Reklam hakkın bitti': "🎬 You're out of ads", '🎬 Reklam izle → +2 DAKİKA kazan': '🎬 Watch ad → gain +2 MINUTES',
   '🎬 Reklam izle → İkinci şans': '🎬 Watch ad → Second chance', 'Bu oyunda reklam hakkın bitti': "You're out of ads this game", '+2 DAKİKA KAZAN': 'GAIN +2 MINUTES', 'İKİNCİ ŞANS': 'SECOND CHANCE',
@@ -59,7 +55,7 @@ Object.assign(DIL_EN.tam, {
 });
 Object.assign(DIL_EN.parca, {});
 Object.assign(DIL_EN.tam, {
-  'TAVAN YAKLAŞIYOR!': 'CEILING NEAR!', 'KARA DELİK AÇILDI!': 'BLACK HOLE UNLOCKED!', 'Düğmeye bas, yığına bırak': 'Tap the button, drop on the stack', '⌂ Ana Menü': '⌂ Main Menu', 'Vael\'e bir şey yaz…': 'Write something to Vael…', 'YABANCI ELEMENT!': 'FOREIGN ELEMENT!', 'Fırlat’a bas': 'Tap Launch', 'Çift dokun ya da Fırlat’a bas': 'Double-tap or tap Launch', 'Yabancıyı çift dokun ya da Fırlat’la at': 'Double-tap or Launch the foreign block away', 'SERA BOZULUYOR!': 'GREENHOUSE FAILING!', 'Yabancıyı Fırlat’la at': 'Launch the foreign block away', 'SERA ÇÖKÜYOR!': 'GREENHOUSE COLLAPSING!', 'RÜZGÂR ESİYOR!': 'WIND BLOWING!', 'Parça yana kayar, düzelt': 'Piece drifts sideways, correct it', 'SİS ÇÖKTÜ!': 'FOG ROLLED IN!', 'Sıradaki parça gizli': 'Next piece is hidden', 'TAŞ GELDİ!': 'STONE ARRIVED!', 'Satırı doldur, taş kırılır': 'Fill the row, the stone breaks', 'Kara Delik’e bas, yığına bırak': 'Tap Black Hole, drop on the stack', 'METEOR GELİYOR!': 'METEOR INCOMING!', 'Kalkan’a bas': 'Tap Shield', 'Kalkan hazır': 'Shield ready', 'Sütun alçak: güvenli': 'Low column: safe', 'Alçalt, Kalkan ya da Kara Delik!': 'Lower it, Shield or Black Hole!',
+  'TAVAN YAKLAŞIYOR!': 'CEILING NEAR!', 'KARA DELİK AÇILDI!': 'BLACK HOLE UNLOCKED!', 'Düğmeye bas, yığına bırak': 'Tap the button, drop on the stack', '⌂ Ana Menü': '⌂ Main Menu', 'YABANCI ELEMENT!': 'FOREIGN ELEMENT!', 'Fırlat’a bas': 'Tap Launch', 'Çift dokun ya da Fırlat’a bas': 'Double-tap or tap Launch', 'Yabancıyı çift dokun ya da Fırlat’la at': 'Double-tap or Launch the foreign block away', 'SERA BOZULUYOR!': 'GREENHOUSE FAILING!', 'Yabancıyı Fırlat’la at': 'Launch the foreign block away', 'SERA ÇÖKÜYOR!': 'GREENHOUSE COLLAPSING!', 'RÜZGÂR ESİYOR!': 'WIND BLOWING!', 'Parça yana kayar, düzelt': 'Piece drifts sideways, correct it', 'SİS ÇÖKTÜ!': 'FOG ROLLED IN!', 'Sıradaki parça gizli': 'Next piece is hidden', 'TAŞ GELDİ!': 'STONE ARRIVED!', 'Satırı doldur, taş kırılır': 'Fill the row, the stone breaks', 'Kara Delik’e bas, yığına bırak': 'Tap Black Hole, drop on the stack', 'METEOR GELİYOR!': 'METEOR INCOMING!', 'Kalkan’a bas': 'Tap Shield', 'Kalkan hazır': 'Shield ready', 'Sütun alçak: güvenli': 'Low column: safe', 'Alçalt, Kalkan ya da Kara Delik!': 'Lower it, Shield or Black Hole!',
   'Yabancı element! Fırlat’a bas.': 'Foreign element! Tap Launch.', 'Yabancı element! Çift dokun ya da Fırlat’a bas.': 'Foreign element! Double-tap or tap Launch.', 'Yabancı yığılırsa sera bozulur. Fırlat!': 'Piled-up foreign blocks hurt the greenhouse. Launch!',
   'Meteor geliyor! Kalkana dokun.': 'Meteor incoming! Tap the shield.', 'Kara delik: 6×6 alanı yutar.': 'Black hole: swallows a 6×6 area.',
   'Rüzgâr: parça yana itilir.': 'Wind: pieces drift sideways.', 'Sis: sıradaki parça gizli.': 'Fog: the next piece is hidden.', 'Taş: satırı tamamla, kırılır.': 'Stone: complete the row to break it.'
@@ -91,7 +87,6 @@ DIL_EN.kalip.push([/^Koloni madenle yaşar\. Bölüm oyna\. Keşif: (\d+)\/5\.$/
 Object.assign(DIL_EN.tam, { 'GÖR': 'SEE', 'DİNLE': 'LISTEN', 'Ana ekran, harita ve bölüm sonunda görünür': 'Shown on home, map and level end', 'Yolculuk': 'Journey', 'Çift element': 'Double elements', 'Bölümdeki 2 hakkın bitince kullanılır': 'Used after your 2 free ones in a level' });
 Object.assign(DIL_EN.tam, { 'Neon Bloklar': 'Neon Blocks', 'Buz Bloklar': 'Ice Blocks', 'Kristal Bloklar': 'Crystal Blocks', 'UFO Roketi': 'UFO Rocket', 'Kuyruklu Yıldız': 'Comet', 'Pin’s Song': 'Pin’s Song',
   'Satın alındı ve kullanımda:': 'Bought and in use:', 'Neon Bloklar. Bölümde görürsün.': 'Neon Blocks. You will see it in a level.', 'Buz Bloklar. Bölümde görürsün.': 'Ice Blocks. You will see it in a level.', 'Kristal Bloklar. Bölümde görürsün.': 'Crystal Blocks. You will see it in a level.',
-  
   });
 DIL_EN.kalip.unshift([/^SIRA ÇARPANI x(.+)$/, 'RANK MULTIPLIER x$1'], [/^Satın alındı ve kullanımda: (.+)$/, 'Bought and in use: $1']);
 /* maden malzemeleri + düello puanı */
