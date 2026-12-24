@@ -1,6 +1,6 @@
 /* ColoniX — Bileşim tezgâhı: dolaptaki tüpler (H, C, O, N, P, K; bölüm 10'da Na, Cl), 2 yuvalı karışım ([A] + [B]); bölüm 15'te 3. yuva.
    Sebze tohumları: 16 sebze, elementleri ve açılış bölümleri js/37u TOHUM.
-   Diğer: C+H Gaz +%5 (asıl gaz metan dalışından) | C+K Yedek kalkan +1 | P+K Enerji içeceği (günde 1) | Na+Cl Tuz ×3 (b14) | C+H+O Şeker ×2 (b41, kabakla birlikte).
+   Diğer: C+H Gaz +%5 (asıl gaz metan dalışından) | C+K Yedek kalkan +1 | P+K Enerji içeceği (günde 1 üretilir, minibara girer, oradan içilir) | Na+Cl Tuz ×3 (b14) | C+H+O Şeker ×2 (b41, kabakla birlikte).
    Tepkimesiz çift harcanmaz. Maliyet: her elementten 2 (içecek 1). */
 (function () {
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
@@ -17,7 +17,7 @@
     'H+O': { ad: ['Su Deposu', 'Water Tank'], yer: ['Duş • Sera', 'Shower • Greenhouse'], b: 11, f: () => { const e = E(), cap = window.evSuCap ? evSuCap() : 100; if ((e.su | 0) >= cap) return 'dolu'; e.su = Math.min(cap, (e.su | 0) + 20); } },
     'C+H': { ad: ['Ev gazı +%5', 'House gas +5%'], yer: ['Ocak • Lamba', 'Stove • Lamp'], f: () => { const g = IC().gaz(); if (g.depo >= 99) return 'dolu'; g.depo = Math.min(100, g.depo + 5); } },
     'C+K': { ad: ['Yedek kalkan +1', 'Spare shield +1'], yer: ['Madende kullanılır', 'Used in the mine'], sende: () => `${Math.min(YEDEK, (v3.ek && v3.ek.kalkan) || 0)}/${YEDEK}`, f: () => { v3.ek = v3.ek || {}; if ((v3.ek.kalkan || 0) >= YEDEK) return 'kalkan'; v3.ek.kalkan = (v3.ek.kalkan || 0) + 1; } },
-    'K+P': { ad: ['Enerji içeceği', 'Energy drink'], yer: ['Enerji', 'Energy'], mal: 1, f: () => { const e = E(); if (e.icecek === gunNo()) return 'bugun'; if (e.enerji >= 99) return 'dolu'; e.enerji = 100; e.icecek = gunNo(); } },
+    'K+P': { ad: ['Enerji içeceği', 'Energy drink'], yer: ['Minibar', 'Minibar'], mal: 1, sende: () => E().icS | 0, f: () => { const e = E(); if (e.icecek === gunNo()) return 'bugun'; e.icS = (e.icS | 0) + 1; e.icecek = gunNo(); } },
     'Cl+Na': { ad: ['Tuz', 'Salt'], yer: ['Mutfak', 'Kitchen'], b: 14, f: () => { const e = E(); e.tuz = (e.tuz || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
     'C+H+P': { ad: ['Yağ', 'Oil'], yer: ['Mutfak', 'Kitchen'], b: 20, f: () => { const e = E(); e.yag = (e.yag || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
     'H+N+O': { ad: ['Roket yakıtı', 'Rocket fuel'], yer: ['Öncü-1', 'Pioneer-1'], b: 50, f: () => window.hkYakitEkle ? hkYakitEkle(10) : 'dolu' },
@@ -49,11 +49,11 @@
     if (SEL.length < 2) return; const ev = E(), l = SEL.slice(), T = TARIF[anahtar(l)]; if (!T) return;
     if (!window.__kademeHepsi && bolum() < kilit(T)) return toastGoster(t(`Bölüm ${kilit(T)}'de açılır.`, `Unlocks at level ${kilit(T)}.`), 'sky');
     const m = T.mal || ADET, ek = l.filter(s => (ev.dolap[s] || 0) < m); if (ek.length) { try { muzikMotoru.titret(30); } catch (x) { } return toastGoster(t(`Madende ${ek.map(s => '+' + (m - (ev.dolap[s] || 0)) + ' ' + s).join(' • ')}`, `In the mine: ${ek.map(s => '+' + (m - (ev.dolap[s] || 0)) + ' ' + s).join(' • ')}`), 'amber'); }
-    if (T.f) { const r = T.f(); if (r === 'dolu') return toastGoster(t('Zaten dolu.', 'Already full.'), 'sky'); if (r === 'kalkan') return toastGoster(t(`${YEDEK} yedek kalkanın var. Önce madende kullan.`, `You have ${YEDEK} spare shields. Use them in the mine first.`), 'sky'); if (r === 'bugun') return toastGoster(t('Bugün içtin. Yarın yine.', 'Already had one today.'), 'sky'); }
+    if (T.f) { const r = T.f(); if (r === 'dolu') return toastGoster(t('Zaten dolu.', 'Already full.'), 'sky'); if (r === 'kalkan') return toastGoster(t(`${YEDEK} yedek kalkanın var. Önce madende kullan.`, `You have ${YEDEK} spare shields. Use them in the mine first.`), 'sky'); if (r === 'bugun') return toastGoster(t('Bugün ürettin. Yarın yine.', 'Already made one today.'), 'sky'); }
     if (T.tohum) { const n = window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2; ev.tohum[T.tohum] = (ev.tohum[T.tohum] || 0) + n; ev.rec[T.tohum] = 1; }
     l.forEach(s => { ev.dolap[s] -= m; }); (ev.yap = ev.yap || {})[anahtar(l)] = 1; try { IC().saatEkle(15); } catch (x) { } v3Yaz(); SEL.length = 0;
     const nm = T.tohum ? t(`${ad(T)} tohumu`, `${ad(T)} seed`) : ad(T);
-    son = `<div class="sub" style="color:#86efac;margin-bottom:6px">${nm} ✓</div>` + (() => { const k = anahtar(l), Q = { 'Cl+Na': 1, 'C+H+P': 1, 'C+H+O': 1, 'C+H': 1 }, d = T.tohum ? null : Q[k] ? ["git('mutfak')", t('Ocağa git', 'Go to the stove')] : k === 'H+O' && seraVar() ? ['evSeraya()', t('Seraya git', 'Go to greenhouse')] : null; return d ? `<button class="evB" style="width:100%;margin-bottom:8px" onclick="${d[0]}">${d[1]}</button>` : ''; })();
+    son = `<div class="sub" style="color:#86efac;margin-bottom:6px">${nm} ✓</div>` + (() => { const k = anahtar(l), Q = { 'Cl+Na': 1, 'C+H+P': 1, 'C+H+O': 1, 'C+H': 1 }, d = T.tohum ? null : Q[k] ? ["git('mutfak')", t('Ocağa git', 'Go to the stove')] : k === 'K+P' ? ["git('minibar')", t('Minibara git', 'Go to the minibar')] : k === 'H+O' && seraVar() ? ['evSeraya()', t('Seraya git', 'Go to greenhouse')] : null; return d ? `<button class="evB" style="width:100%;margin-bottom:8px" onclick="${d[0]}">${d[1]}</button>` : ''; })();
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 30, 20]); toastGoster(`${nm} • ${yerOf(T)}`, 'emerald'); } catch (x) { hataKaydi(x, 'bil-ses'); }
     bilesimPanel();
   };

@@ -36,6 +36,7 @@
       if (window.hkBekle && hkBekle()) return { taraf: 'koloni', metin: t('📡 Yeni mesaj: Öncü-1’e gir.', '📡 New message: board Pioneer-1.') };
       const g = window.gazDurum ? gazDurum() : { pct: 100, seviye: 'normal' };
       if (g.seviye !== 'normal') return { taraf: 'koloni', metin: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`) };
+      if ((e.enerji || 0) < 25 && (e.icS | 0) > 0) return { taraf: 'koloni', metin: t('Enerji düşük: minibardan iç.', 'Low energy: drink from the minibar.') };
       if ((e.enerji || 0) < 25 && !(e.icecek === gunNo())) return { taraf: 'koloni', metin: t('Enerji düşük: dolapta içecek hazırla.', 'Low energy: brew a drink in the lab.') };
       if (verim() < 1) return { taraf: 'tetris', metin: t(`Maden bekliyor: bugün ${DG().satir}/${HEDEF} satır.`, `Elements needed: ${DG().satir}/${HEDEF} lines today.`) };
       return { taraf: null, metin: '' };

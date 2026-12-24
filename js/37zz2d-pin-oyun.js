@@ -123,6 +123,7 @@ minibar|salata & nasil/yap/ye/hazir
 cig_liste|cig & ye/yen/hangi/hangisi
 katki|tuz/seker/yag /yagi & nasil/yap/ise yara/uret/elde/nere/kazan
 icecek|icecek/iceceg & enerji/nasil/ne & nasil/ne/gunde/kac/yap
+icecek|icecek/iceceg & nerede/nereye/minibar/sakla/dolap/iceyim/icilir
 icecek|icecek/iceceg & ${NS}/gunde/ise
 dusus|tokluk/toklug/enerji/enerjim & neden/niye/cabuk/hizla/hizli/kac/her bolum/surekli & ${DUS}/bit
 tokluk|tokluk/toklug/karnim/aclik/aciktim/acim & ${NS}/art/gec/yukselt/ac
