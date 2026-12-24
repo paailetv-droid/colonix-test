@@ -128,19 +128,7 @@
   const OB = [[0, 288, 152, 396], [166, 290, 290, 352], [308, 288, 382, 348]]; // engeller (yatak, tezgâh) — pay bırakılmış
   const xMin = y => 14 + Math.max(0, 40 - (y - 250) * .2667), xMax = y => W - xMin(y);
   const kisit = (x, y) => { y = cl(y, 264, 392); return { x: cl(x, xMin(y), xMax(y)), y }; };
-  const icinde = (p, r) => p.x > r[0] + 1 && p.x < r[2] - 1 && p.y > r[1] + 1 && p.y < r[3] - 1;
-  function kesisir(a, b, r) { // doğru parçası dikdörtgenin içinden geçiyor mu (Liang–Barsky)
-    const x0 = r[0] + 1, y0 = r[1] + 1, x1 = r[2] - 1, y1 = r[3] - 1, dx = b.x - a.x, dy = b.y - a.y; let t0 = 0, t1 = 1;
-    for (const [p, q] of [[-dx, a.x - x0], [dx, x1 - a.x], [-dy, a.y - y0], [dy, y1 - a.y]]) { if (p === 0) { if (q < 0) return false; } else { const r2 = q / p; if (p < 0) { if (r2 > t1) return false; if (r2 > t0) t0 = r2; } else { if (r2 < t0) return false; if (r2 < t1) t1 = r2; } } }
-    return t0 < t1;
-  }
-  function yolBul(s, g) { // engelleri dolanan en kısa yol (görünürlük grafiği)
-    const N = [s, g]; OB.forEach(r => [[r[0], r[1]], [r[2], r[1]], [r[0], r[3]], [r[2], r[3]]].forEach(([x, y]) => { const k = kisit(x, y); if (!OB.some(o => icinde(k, o))) N.push(k); }));
-    const gor = (a, b) => !OB.some(r => kesisir(a, b, r)), d = N.map(() => 1e9), on = N.map(() => -1), bit = N.map(() => false); d[0] = 0;
-    for (let n = 0; n < N.length; n++) { let u = -1; N.forEach((_, i) => { if (!bit[i] && (u < 0 || d[i] < d[u])) u = i; }); if (u < 0 || d[u] >= 1e9) break; bit[u] = true; if (u === 1) break;
-      N.forEach((_, v) => { if (bit[v]) return; if (!gor(N[u], N[v])) return; const w = d[u] + Math.hypot(N[u].x - N[v].x, N[u].y - N[v].y); if (w < d[v]) { d[v] = w; on[v] = u; } }); }
-    if (on[1] < 0) return [g]; const y = []; for (let i = 1; i > 0; i = on[i]) y.unshift(N[i]); return y;
-  }
+  const EVD = icDunya({ OB, sinir: kisit }), evKay = EVD.kay; // yürüme kuralı ortak: js/25b
   const saatTxt = h => { const m = Math.round(h * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   const karanlik = h => { h = ((h % 24) + 24) % 24; return h >= 21 || h < 5 ? 1 : h >= 19 ? (h - 19) / 2 : h < 7 ? (7 - h) / 2 : 0; };
   function saatEkle(dk) { const e = E(); { const gz = gaz(); gz.depo = Math.max(0, gz.depo - dk / 60 * (100 / 24) * (1 - evOzellik(evLv()).gaz)); } e.saat = (e.saat == null ? 8 : e.saat) + dk / 60; while (e.saat >= 24) { e.saat -= 24; e.gun = (e.gun || 1) + 1; } }
@@ -362,12 +350,10 @@
     rect(x, 'rgba(0,0,0,.45)', TX - 9, TU + 31, 18, 3, 1.5); rect(x, p <= 20 ? '#f87171' : '#5eead4', TX - 9, TU + 31, 18 * p / 100, 3, 1.5); x.restore();
   }
   /* ---------- yürüme + zaman ---------- */
-  function yuru(hx, hy, bitir, dogrudan) { const a = A.av, h = kisit(hx, hy); A.yol = dogrudan ? [{ x: hx, y: hy }] : yolBul({ x: a.x, y: a.y }, h); A.bitir = bitir || null; }
-  /* parmakla sürüş: duvar ve eşyada durmaz, kenarından kayar */
-  const evKay = (x, y, a) => { const bos = q => !OB.some(o => icinde(q, o)), k = kisit(x, y), ic = !bos(a); if (ic || bos(k)) return k; const kx = kisit(x, a.y), ky = kisit(a.x, y); return bos(kx) ? kx : bos(ky) ? ky : { x: a.x, y: a.y }; };
+  function yuru(hx, hy, bitir, dogrudan) { const a = A.av, h = kisit(hx, hy); A.yol = dogrudan ? [{ x: hx, y: hy }] : EVD.yol({ x: a.x, y: a.y }, h); A.bitir = bitir || null; }
   const mesgul = () => !A || !!A.uyku || !!A.yatakta || !!A.lab || !!A.yeme || !!A.modal || uykuAktif() || (A.dus && performance.now() - A.dus < DUS_MS);
   G('evIc').addEventListener('pointerdown', () => { if (A) A.dok = performance.now(); }, true);
-  icSurus(G('evSahne'), { A: () => A, engel: mesgul, basla: () => { A.pisir = false; genelSheet(); }, bitti: konumKaydet });
+  icSurus(G('evIc'), { A: () => A, engel: mesgul, kay: '#evSheet', pencere: '#evModal', basla: () => { A.pisir = false; genelSheet(); }, bitti: konumKaydet });
   function dongu(ts) {
     if (!A) return; A.raf = requestAnimationFrame(dongu);
     const a = A.av, dt = Math.min(.05, (ts - (A.son || ts)) / 1000); A.son = ts;
@@ -389,7 +375,7 @@
     try { window.sirEsya && sirEsya(); } catch (x) { hataKaydi(x, 'ev-sir-esya'); }
     const s = G('evSahne'); s.querySelectorAll('.evHs').forEach(b => b.remove());
     Object.entries(A.L).forEach(([k, r]) => { if (!hotGor(k)) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'evHs'; b.setAttribute('aria-label', ETKT[k]); b.style.cssText = `left:${r.x / W * 100}%;top:${r.y / H * 100}%;width:${r.w / W * 100}%;height:${r.h / H * 100}%`; b.onclick = () => git(k); s.appendChild(b); });
-    G('evCan').onclick = ev => { if (!A || A.uyku || A.yatakta || A.lab || A.yeme || (A.dus && performance.now() - A.dus < DUS_MS)) return; if (uykuAktif()) return toastGoster('Uyuyorsun: kalan ' + kalanTxt(E().uy2.bit - Date.now()), 'sky'); const r = G('evCan').getBoundingClientRect(), p = kisit((ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H); if (OB.some(o => icinde(p, o))) return; A.hedef = { x: p.x, y: p.y, t: performance.now() }; yuru(p.x, p.y, konumKaydet); };
+    G('evCan').onclick = ev => { if (!A || A.uyku || A.yatakta || A.lab || A.yeme || (A.dus && performance.now() - A.dus < DUS_MS)) return; if (uykuAktif()) return toastGoster('Uyuyorsun: kalan ' + kalanTxt(E().uy2.bit - Date.now()), 'sky'); const r = G('evCan').getBoundingClientRect(), p = kisit((ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H); if (EVD.dolu(p)) return; A.hedef = { x: p.x, y: p.y, t: performance.now() }; yuru(p.x, p.y, konumKaydet); };
   }
   function git(k) {
     if (A.uyku || A.lab || A.yatakta || A.yeme || (A.dus && performance.now() - A.dus < DUS_MS)) return; if (uykuAktif() && k !== 'yatak') return toastGoster('Uyuyorsun: kalan ' + kalanTxt(E().uy2.bit - Date.now()), 'sky'); const r = A.L[k]; if (!hotGor(k)) return; A.pisir = false; A.hedef = null;
@@ -704,7 +690,7 @@
     adimBas('genel');
   }
   window.evIcAc = function (ip) {
-    const lv = evLv(); zamanDus(); const e = E(), k = e.konum && e.konum.x != null ? kisit(e.konum.x, e.konum.y) : { x: 228, y: 376 }, ic = OB.some(o => icinde(k, o)) ? { x: 228, y: 376 } : k;
+    const lv = evLv(); zamanDus(); const e = E(), k = e.konum && e.konum.x != null ? kisit(e.konum.x, e.konum.y) : { x: 228, y: 376 }, ic = EVD.dolu(k) ? { x: 228, y: 376 } : k;
     A = { lv, L: yerlesim(), av: { x: ic.x, y: ic.y, dir: 1, yur: 0 }, yol: [], son: 0, raf: 0, dok: performance.now() };
     G('evIc').style.display = 'flex'; G('evModal').style.display = 'none'; hsKur(); G('evSheet').scrollTop = 0;
     genelSheet();
