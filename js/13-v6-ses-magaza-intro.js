@@ -84,6 +84,9 @@ function gunlukOdul() {
   v3.seri = { t: bugunStr(), n: v3.seri.t === dun ? v3.seri.n + 1 : 1 };
   const g = ZORLUK.ekonomi.seri[(v3.seri.n - 1) % 7] * (gecisAktif() ? 2 : 1); oyunDurumu.altin += g; toastGoster(`🎁 ${v3.seri.n}. gün serisi: +${g} altın`); kaydet(); navGit('magaza');
 }
+/* Müziğin eski adı "Olay Ufku Müziği" idi; satın alınanlar adla kayıtlı: eski kayıt yeni ada taşınır */
+function eskiAdTasi() { const i = (v3.sahip || []).indexOf('🎼 Olay Ufku Müziği'); if (i < 0) return; v3.sahip[i] = '🎼 Pin’s Song'; try { v3Yaz(); } catch (e) { hataKaydi(e, 'ad-tasi'); } }
+eskiAdTasi();
 function esyaIslem(i) {
   const [tur, ad, f, v] = GOR[i];
   let msg; const yeni = !v3.sahip.includes(ad); // yeni alınan araç hemen Galaksi haritasında gösterilir
