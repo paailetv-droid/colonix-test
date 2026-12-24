@@ -77,13 +77,12 @@ button.chip{cursor:pointer}
 #toastMetni{background:var(--panel)!important;border:1px solid var(--sun)!important;color:var(--star)!important;font-family:'Figtree'!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important;display:inline-flex;align-items:center;gap:6px}
 
 /* Eski ekranlar: tek tip arka plan ve vurgu */
-#ekranRules,#ekranTournament,#ekranOrbit,#ekranKaraDelik,#ekranYasam{background:var(--ink)!important}
+#ekranTournament,#ekranKaraDelik,#ekranYasam{background:var(--ink)!important}
 #ekranSplash{background:transparent!important}
-#odemeSheet,#reklamSim,#egitimEl,#ekranKural2,#adEkran,#ekranAyarlar,#istatEkran{background-image:none!important}
+#odemeSheet,#reklamSim,#ekranKural2,#adEkran,#ekranAyarlar,#istatEkran{background-image:none!important}
 #reklamSim,#adEkran,#ekranKural2{background:var(--ink)!important}
 #ekranAyarlar{background:rgba(13,18,32,.94)!important;backdrop-filter:none!important}
 #odemeSheet{background:rgba(5,8,16,.72)!important}
-#egitimEl{background:rgba(8,12,24,.78)!important}
 #adInput{border:1px solid var(--line)!important;background:var(--panel)!important;font-family:'Unbounded',sans-serif!important;font-weight:700!important;font-size:18px!important;border-radius:14px!important}
 .text-amber-200,.text-amber-300,.text-amber-100{color:var(--sun)!important}
 .text-emerald-300,.text-emerald-400{color:var(--ion)!important}

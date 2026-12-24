@@ -77,13 +77,7 @@ function testVer(i) {
   else { const g = PAKET[i][1] * (v3.ilk ? 1 : 2); v3.ilk = 1; oyunDurumu.altin += g; toastGoster('🪙 +' + g + ' altın' + (g > PAKET[i][1] ? ' (ilk alım x2!)' : '')); }
   odemeKapat(); kaydet(); navGit('magaza');
 }
-function reklamIzle() {
-  if (v3.rek.t !== bugunStr()) v3.rek = { t: bugunStr(), n: 0 };
-  if (v3.rek.n >= 5) return toastGoster('Bugünlük reklam hakkın bitti');
-  const el = document.getElementById('reklamSim'); el.classList.replace('katman-kapali', 'katman-acik'); let s = 5;
-  const yaz = () => el.innerHTML = `<div style="font-size:60px">🎬</div><div class="font-display" style="font-size:22px;font-weight:900;color:#fcd34d">TEST REKLAMI</div><div style="font-size:40px;font-weight:900">${s}</div>`; yaz();
-  const iv = setInterval(() => { s--; if (s <= 0) { clearInterval(iv); el.classList.replace('katman-acik', 'katman-kapali'); const g = gecisAktif() ? 100 : 50; v3.rek.n++; oyunDurumu.altin += g; toastGoster('🪙 +' + g + ' altın'); kaydet(); navGit('magaza'); } else yaz(); }, 1000);
-}
+let reklamIzle = () => {}; // js/18: tek reklam hattı
 function gunlukOdul() {
   const dun = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
   if (v3.seri.t === bugunStr()) return toastGoster('Bugünün ödülünü aldın');
@@ -126,17 +120,15 @@ navRota('magaza', function (k) { // Mağaza paneli (v11 'Özel teklifler' eklent
     kart('<b>Pro İpuçları</b><br><small>• Hold (⇄ TUT / C): uygun olmayan parçayı sakla.<br>• Karanlık madde izi parçanın düşeceği yeri gösterir.<br>• Düz yüzey bırak, boşluk kalmasın.<br>• Sonraki parçaya bakıp 2 hamle önceden planla.</small>');
   p.classList.replace('katman-kapali', 'katman-acik');
 });
-document.getElementById('karaDelikDugmeleri').insertAdjacentHTML('afterbegin', '<button type="button" onclick="altinlaDevam()" class="lingo-btn lingo-altin w-full py-3.5 px-3 rounded-2xl font-black text-sm">🪙 Altınla Devam Et (100)</button>');
+document.getElementById('karaDelikDugmeleri').insertAdjacentHTML('afterbegin', '<button type="button" onclick="altinlaDevam()" class="lingo-btn lingo-altin w-full py-3.5 px-3 rounded-2xl font-black text-sm">🪙 Altınla devam et</button>');
+const devamBedeli = () => { const B = ZORLUK.ekonomi.devamAltin; return B[Math.min(oyunDurumu.devamAlt || 0, B.length - 1)]; }; // 100, 200, sonra hep 300
 function altinlaDevam() {
-  const d = oyunDurumu, E = ZORLUK.ekonomi, n = d.devamAlt || 0;
-  const bedel = E.devamAltin[Math.min(n, E.devamAltin.length - 1)]; // sınırsız: 4. ve sonrası 300
+  const d = oyunDurumu, bedel = devamBedeli(); if (d.aktifEkran !== 'blackhole' || DURUM.var('reklam')) return;
   if (d.altin < bedel) return toastGoster(`${bedel - d.altin} altın eksik`, 'rose');
-  d.altin -= bedel; d.devamAlt = n + 1; ayarlariYaz(muzikMotoru.ayarlar); const sil = Math.floor(SATIR / 2); d.izgara.splice(0, sil); for (let i = 0; i < sil; i++) d.izgara.unshift(Array(SUTUN).fill(null));
-  d.sera = 0; d.farkliPatlamaSayisi = 0; d.kirmiziAlarm = false; kasaEl.classList.remove('kirmizi-alarm-ekran'); d.kalanSure = d.kalanSure > 0 ? d.kalanSure : 30; showScreen('game'); hudYenile(); toastGoster('🪙 Devam! Kaldığın süreden');
+  d.altin -= bedel; d.devamAlt = (d.devamAlt || 0) + 1; ayarlariYaz(muzikMotoru.ayarlar); canlan();
 }
 /* Element Radarı: hedef elementler havuzda ikiye katlanır */
 baslatKanca('radar-esyasi', _ob2 => function () {
-  if (oyunDurumu.bolumNo === 1 && !kuralGosterildi) return _ob2();
   if (v3.ek.radar > 0 && !window.__duel) { const s = bolumElSec(oyunDurumu.bolumNo); if (!s.radar) { s.havuz.push(...s.cift, ...s.cift); s.radar = 1; v3.ek.radar--; v3Yaz(); } } // düelloda ve radarı açık bölümün tekrarında harcanmaz
   _ob2();
 });
@@ -147,7 +139,7 @@ kasaEl.insertAdjacentHTML('beforeend', `<div id="ekranIntro" class="absolute ins
  <canvas id="introKanvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
  <div id="introYazi" class="font-display" style="position:absolute;left:0;right:0;bottom:14%;text-align:center;font-size:28px;font-weight:900;color:#fff;text-shadow:0 3px 14px #000;padding:0 16px;line-height:1.2"></div>
  <div id="introBasla" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle,#2a1a5e,#02010a)"><div style="font-size:72px">🪐</div><div class="font-display" style="font-size:36px;font-weight:900;color:#fcd34d;text-align:center">COLONIX</div><button class="lingo-btn lingo-yesil" onclick="introBasla()" style="padding:16px 34px;border-radius:22px;font:900 24px 'Unbounded'">▶ UZAYA ÇIK</button><div style="font-size:13px;color:#bfdbfe">🔊 Sesini aç</div></div>
- <button id="introAtla" class="pill" style="position:absolute;top:14px;right:12px;display:none" onclick="introBitir()">Atla ⏭</button></div>`);
+ <button id="introAtla" class="pill" style="position:absolute;top:14px;right:12px;display:none;min-height:44px;padding:0 20px;font-size:15px;z-index:2" onclick="introBitir()">Geç</button></div>`);
 const IN = { on: false, t: 0, son: 0, sc: -1, y: Array.from({ length: 140 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() })), p: Array.from({ length: 70 }, () => ({ a: Math.random() * 6.28, r: .15 + Math.random() * .5 })) };
 const INYAZI = ['Dünya\'dan kalkış… 🚀', 'Gezegenler arasında yolculuk 🪐', 'Her bölüm bir gezegene yaşam getirir 🌱', 'Dikkat: Kara delik! Tahtayı doldurma ⚠️', 'Hazır mısın?'];
 function introBasla() {

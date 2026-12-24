@@ -28,12 +28,22 @@
         if (gos.length) b.insertAdjacentHTML('afterbegin', `<div data-noemoji="1" id="yeniAcildi" role="button" onclick="this.remove()" style="cursor:pointer;margin:0 0 8px;padding:8px 10px;border-radius:12px;border:2px solid #fde68a;background:rgba(253,230,138,.1)"><b style="color:#fde68a">${t('Yeni açıldı', 'Unlocked')}:</b> ${gos.map(ad).join(', ')}</div>`);
         try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 40, 20]); } catch (e) { hataKaydi(e, 'kilit-ses'); }
         if (window.analitik) analitik('kilit_acildi', { bolum: v3.zirve, n: yeni.length });
-        if (yeni.includes('koloni')) koloniAcildi();
+        if (yeni.includes('koloni')) koloniSirada();
       }
     } catch (e) { hataKaydi(e, 'kilit-zirve'); }
   });
 
   /* ---- Koloni açılış anı (Bölüm 5): kısa, tek kart ---- */
+  /* Bölüm sonu kartı kapanmadan açılmaz: iki kart üst üste binmez. Oyuncu bu arada koloniye girdiyse gerek kalmaz. */
+  function koloniSirada() {
+    let bos = 0; const z = setInterval(() => {
+      const kart = $('kzKart'), ek = oyunDurumu.aktifEkran, kol = $('kolEkran');
+      if (kol && getComputedStyle(kol).display !== 'none') { clearInterval(z); return; }
+      const dolu = (kart && !kart.classList.contains('kapali')) || $('kutlama11') || $('adEkran') || $('avSec') || (ek !== 'life' && ek !== 'splash');
+      bos = dolu ? 0 : bos + 1; if (bos < 8) return; // 1,6 sn boş: sıradaki keşif kartı da bitmiştir
+      clearInterval(z); koloniAcildi();
+    }, 200);
+  }
   function koloniAcildi() {
     if ($('kilitKutla')) return;
     const e = document.createElement('div'); e.id = 'kilitKutla'; e.setAttribute('data-noemoji', '1'); e.setAttribute('role', 'dialog');
@@ -68,5 +78,5 @@
     const s = siradaki(); if (!s) return '';
     return `<div class="card" style="margin-top:6px;opacity:.8" data-noemoji="1"><div style="display:flex;gap:8px;align-items:center">${window.svgIk ? svgIk('lock', 18) : ''}<span><b>${t('Sıradaki', 'Next')}:</b> ${grup(s[1]).map(ad).join(', ')} <span class="sub">• ${t('Bölüm', 'Level')} ${s[1]} ${t('bitince', 'cleared')}</span></span></div></div>`;
   };
-  window.__kilitTest = { siradaki, grup, acik, zirve, AD, koloniAcildi };
+  window.__kilitTest = { koloniSirada, siradaki, grup, acik, zirve, AD, koloniAcildi };
 })();

@@ -1,17 +1,16 @@
 /* ColoniX — v4: görsel kural ekranları
    Klasik betik: tüm js/*.js dosyaları index.html'deki sırayla TEK ortak kapsamda çalışır (modül değil). */
 /* ===== v4: BÜYÜK YAZILI, TAM EKRAN GÖRSEL KURALLAR ===== */
-const KS = [
-  ['HEDEFİ TOPLA', 'Satırı veya sütunu doldur! Hedef elementleri topla, sayaç dolunca bölüm biter.'],
-  ['KONTROLLER', 'Kaydır: sağa sola git.\nDokun: döndür.\nAşağı çek: hızlı indir.'],
-  ['ÇOĞUNLUK KURALI', 'Satırda iki hedef varsa, sayısı fazla olan element o kadar puan toplar.'],
-  ['SERA DENGESİ', 'Hedef dışı element dengeyi bozar. Çubuk kırmızı olursa tehlike!'],
-  ['FIRLAT & SAKLA', 'İstemediğin elementi uzaya fırlat (F). Parçayı TUT ile sakla, sonra kullan.'],
-  ['SÜRE & BÖLÜMLER', 'Her bölümde hedef sayısı ve süre artar. Her bölüm yeni elementler getirir!']
+const KS = [ // 6. sayfa (KOLONİ) js/25'te eklenir
+  ['HEDEFİ TOPLA', 'Satırı ya da sütunu doldur. Hedef elementler sayılır.'],
+  ['KONTROLLER', 'Kaydır: yana git.\nDokun: döndür.\nAşağı çek: indir.'],
+  ['ÇOĞUNLUK', 'İki hedef varsa çok olan sayılır. Eşitse ikisi de.'],
+  ['SERA', 'Yabancı element serayı bozar. Sera çökerse koloni hasar alır.'],
+  ['FIRLAT', 'Yabancı elemente çift dokun, uzaya gitsin.']
 ];
 let ks = { i: 0, t: 0, on: false, son: 0, yardim: false };
 kasaEl.insertAdjacentHTML('beforeend', `<div id="ekranKural2" class="katman-kapali absolute inset-0 z-[53] flex-col items-center justify-between p-4 text-center" style="background:radial-gradient(circle at 50% 15%,#2a1a5e,#070512 70%)">
-  <div style="width:100%;display:flex;justify-content:space-between;align-items:center"><span id="k2Sayac" class="pill"></span><button onclick="k2Bitir()" class="pill">Atla ✕</button></div>
+  <div style="width:100%;display:flex;justify-content:space-between;align-items:center"><span id="k2Sayac" class="pill"></span><button onclick="k2Bitir()" class="pill" style="min-height:44px;padding:0 18px">Geç</button></div>
   <div id="k2Govde" style="width:100%">
     <div id="k2Baslik" class="font-display" style="font-size:34px;font-weight:900;color:#fcd34d;text-shadow:0 3px 0 #78350f"></div>
     <canvas id="k2Kanvas" width="300" height="300" style="width:min(86vw,340px);height:auto;margin:10px auto;border-radius:24px;border:3px solid #fcd34d77;background:#080616;display:block"></canvas>
@@ -24,7 +23,7 @@ function k2Yaz() {
   const [b, y] = KS[ks.i], g = document.getElementById('k2Govde');
   document.getElementById('k2Baslik').textContent = b; document.getElementById('k2Yazi').textContent = y;
   document.getElementById('k2Sayac').textContent = `${ks.i + 1} / ${KS.length}`;
-  document.getElementById('k2Ileri').textContent = ks.i === KS.length - 1 ? (ks.yardim ? 'TAMAM ✓' : 'OYUNA BAŞLA ▶') : 'SONRAKİ ▶';
+  document.getElementById('k2Ileri').textContent = ks.i === KS.length - 1 ? (ks.yardim ? 'TAMAM ✓' : 'BAŞLA ▶') : 'SONRAKİ ▶';
   document.getElementById('k2Nokta').innerHTML = KS.map((_, i) => `<i style="width:${i === ks.i ? 28 : 12}px;height:12px;border-radius:9px;background:${i === ks.i ? '#fcd34d' : '#ffffff44'};transition:.3s"></i>`).join('');
   { const geri = document.querySelector('button[onclick="k2Git(-1)"]'); if (geri) { geri.style.opacity = ks.i === 0 ? .3 : 1; geri.disabled = ks.i === 0; } }
   g.style.animation = 'none'; void g.offsetWidth; g.style.animation = 'kuralGecis .6s ease';
@@ -32,13 +31,7 @@ function k2Yaz() {
 function k2Git(d) { if (ks.i + d >= KS.length) return k2Bitir(); ks.i = Math.max(0, ks.i + d); ks.t = 0; k2Yaz(); }
 function k2Bitir() {
   ks.on = false; const y = ks.yardim; v3.kural = 1; v3Yaz();
-  if (y) showScreen('splash'); else oyunuHemenBaslat();
-}
-function k2Dongu(ts) {
-  if (!ks.on) return;
-  ks.t += Math.min(0.1, (ts - (ks.son || ts)) / 1000); ks.son = ts;
-  if (ks.t > 5.2) { if (ks.i < KS.length - 1) k2Git(1); else ks.t = 0; }
-  k2Ciz(ks.t); requestAnimationFrame(k2Dongu);
+  showScreen('splash');
 }
 function k2Ciz(t) {
   const c = document.getElementById('k2Kanvas'), x = c.getContext('2d'), S = 50, i = ks.i;
@@ -75,20 +68,14 @@ function k2Ciz(t) {
     [0, 1, 2, 3].forEach(cl => tile(cl, 5, cl % 2 ? B : A));
     tile(1, 4, A); const dy = Math.min(3, Math.max(0, (t - 1.5) * 3)); if (t > 1.5) tile(2, 1, X, 0, dy * S);
     x.fillStyle = '#0006'; x.fillRect(262, 20, 26, 250); x.fillStyle = kr ? '#f43f5e' : '#34d399'; x.fillRect(262, 270 - 250 * sev, 26, 250 * sev);
-    txt(kr ? '⚠ TEHLİKE!' : '🌱 Denge güvenli', 22, kr ? '#fda4af' : '#6ee7b7');
+    txt(kr ? 'Tehlike' : 'Güvenli', 22, kr ? '#fda4af' : '#6ee7b7');
   } else if (i === 4) {
     tile(2, 4, A); tile(3, 4, B);
     const u = t > 0.8 && t < 2.4; if (t < 2.4) tile(1, 4, X, 0, t > 0.8 ? -(t - 0.8) * 230 : 0, 1 - Math.max(0, (t - 0.8) * 0.5));
     if (u) { x.font = '34px serif'; x.fillText('✨', 1 * S + 25, 4 * S - (t - 0.8) * 230 + 70); }
     x.strokeStyle = '#fcd34d'; x.lineWidth = 3; x.strokeRect(215, 10, 76, 56); x.lineWidth = 1; txt('⇄ TUT', 38, '#fcd34d', 16);
     if (t > 2.4) tile(4.3 + Math.max(0, 0.6 - (t - 2.4)) * 1.5, 0.3, A, 0, 0, 1);
-    txt(t < 2.4 ? 'F: UZAYA FIRLAT 🚀' : 'C: PARÇAYI SAKLA', 270, '#6ee7b7');
-  } else {
-    [[1, 'Bölüm 1'], [5, 'Bölüm 5'], [10, 'Bölüm 10'], [20, 'Bölüm 20']].forEach(([b, ad], k) => {
-      const es = hedefEsigiHesapla(b), sr = Math.round(Math.min(420, Math.max(170, es * 2 * Math.max(11, 24 - 0.45 * (b - 1))))), w = Math.min(1, t / 1.5) * (sr / 420) * 280;
-      x.fillStyle = '#ffffff22'; x.fillRect(10, 40 + k * 62, 280, 20); x.fillStyle = ['#34d399', '#38bdf8', '#f59e0b', '#f472b6'][k]; x.fillRect(10, 40 + k * 62, w, 20);
-      x.fillStyle = '#fff'; x.font = '900 16px Figtree'; x.textAlign = 'left'; x.fillText(`${ad}: ${es} hedef`, 10, 32 + k * 62); x.textAlign = 'right'; x.fillText(`⏱ ${Math.floor(sr / 60)}:${String(sr % 60).padStart(2, '0')}`, 290, 32 + k * 62);
-    });
+    txt(t < 2.4 ? 'ÇİFT DOKUN: FIRLAT' : 'TUT: PARÇAYI SAKLA', 270, '#6ee7b7');
   }
 }
 ekranKanca('kural-ekrani-2', _s2 => function (h) {

@@ -13,7 +13,6 @@
       sera: 0,
       farkliPatlamaSayisi: 0,
       kirmiziAlarm: false,
-      gifKuralIdx: 0,
       kalanSure: 180,
       altin: baslangicAyarlari.altin,
       kalkanHak: 1,
@@ -25,7 +24,6 @@
       dusmeBirikimi: 0,
       sonKare: 0,
       duraklatildi: false,
-      orbitGecen: 0,
       karaDelikGecen: 0,
       karaDelikSure: 6.5,
       karaDelikParcaciklar: [],
@@ -39,10 +37,6 @@
     const kasaEl = document.getElementById('kozmosKasa');
     const nebulaKanvas = document.getElementById('nebulaKanvas');
     const nebulaCtx = nebulaKanvas.getContext('2d');
-    const yorungeTuval = document.getElementById('yorungeTuval');
-    const yorungeCtx = yorungeTuval.getContext('2d');
-    const gifKuralKanvas = document.getElementById('gifKuralKanvas');
-    const gifKuralCtx = gifKuralKanvas.getContext('2d');
     const tahtaCerceve = document.getElementById('tahtaCerceve');
     const tahtaKanvas = document.getElementById('tahtaKanvas');
     const tahtaCtx = tahtaKanvas.getContext('2d');
@@ -102,7 +96,8 @@
         if (yazi && kutu) {
           yazi.textContent = mesaj;
           yazi.className = `inline-block px-3 py-1 rounded-full text-xs font-black bg-[#0c081d]/95 border shadow-lg ${tonSiniflari[ton] || tonSiniflari.amber}`;
-          kutu.style.top = 'auto'; kutu.style.bottom = '112px'; if (window.madenMesajYeri) madenMesajYeri(kutu); // madende blokların üstünü kapatmaz (js/06)
+          const kart = document.getElementById('kzKart'), kartVar = kart && !kart.classList.contains('kapali'); // bölüm sonu kartının düğmelerini örtmez
+          kutu.style.top = kartVar ? '44px' : 'auto'; kutu.style.bottom = kartVar ? 'auto' : '112px'; if (window.madenMesajYeri) madenMesajYeri(kutu); // madende blokların üstünü kapatmaz (js/06)
           kutu.style.opacity = '1';
           clearTimeout(kutu._zamanlayici);
           kutu._zamanlayici = setTimeout(() => {
@@ -120,8 +115,6 @@
         oyunDurumu.aktifEkran = hedefEkran;
         const harita = {
           splash: 'ekranSplash',
-          orbit: 'ekranOrbit',
-          rules: 'ekranRules',
           game: 'ekranGame',
           blackhole: 'ekranKaraDelik',
           life: 'ekranYasam'
@@ -138,19 +131,6 @@
             el.classList.add('katman-kapali');
           }
         });
-
-        if (hedefEkran === 'orbit') {
-          oyunDurumu.orbitGecen = 0;
-          const { gezegen } = aktifGezegenVeHedefleriAl();
-          const etiket = document.getElementById('orbitGezegenEtiket');
-          if (etiket) etiket.textContent = `${gezegen.ad} • Güneş Yörüngesi`;
-        } else if (hedefEkran === 'rules') {
-          const { gezegen, hedefMetni } = aktifGezegenVeHedefleriAl();
-          const rozet = document.getElementById('kuralGezegenRozet');
-          const hedefMetin = document.getElementById('kuralHedefMetin');
-          if (rozet) rozet.textContent = `${gezegen.ad} • Bölüm ${oyunDurumu.bolumNo}`;
-          if (hedefMetin) hedefMetin.textContent = hedefMetni;
-        }
 
         tuvaliBoyutlandir();
       } catch (e) {

@@ -192,3 +192,23 @@ Object.assign(DIL_EN.tam, { 'Buluntu rafı': 'Finds shelf', 'Rafa koy': 'Put on 
 /* ev seviyeleri (js/37t2) */
 [['Cilalı ahşap oda', 'Polished wood room'], ['Metal modül', 'Metal module'], ['Konfor odası', 'Comfort room'], ['Yıldız odası', 'Star room']].forEach(([a, b]) => { DIL_EN.kalip.push([new RegExp('^Ev Sv (\\d): ' + a + '$'), 'House Lv $1: ' + b], [new RegExp('^Sv (\\d): ' + a + ' • uyku \\+%(\\d+) • dolap (\\d+) • gaz −%(\\d+)$'), 'Lv $1: ' + b + ' • sleep +$2% • locker $3 • gas −$4%']); });
 Object.assign(DIL_EN.tam, { 'Pancar tohumu': 'Beet seed', 'Pancar': 'Beet', 'Potasyum ve oksijen: tatlı kök, çok doyurur.': 'Potassium and oxygen: a sweet, filling root.', 'Bezelye tohumu': 'Pea seed', 'Bezelye': 'Peas', 'Karbon ve sodyum: en doyurucu taneler.': 'Carbon and sodium: the most filling peas.', 'Pancar çorbası': 'Beet soup', 'Havuçlu bezelye': 'Peas and carrots', 'Karbon ve oksijen: tatlı ve çıtır.': 'Carbon and oxygen: sweet and crunchy.', 'Hidrojen ve azot: ilk sebze, hızlı büyür.': 'Hydrogen and nitrogen: the first vegetable, grows fast.' });
+/* tek durum makinesi ve sadeleşen maden metinleri */
+Object.assign(DIL_EN.tam, {
+  'Mola': 'Paused', '▶ Devam': '▶ Resume', '⌂ Ana menü': '⌂ Main menu', '↻ Baştan başla': '↻ Start over', 'Baştan başla': 'Start over', 'Devam et': 'Continue', 'Geç': 'Skip', 'BAŞLA ▶': 'START ▶', 'TAMAM ✓': 'OK ✓',
+  'Süre doldu': "Time's up", 'Tahta doldu': 'Board is full', 'Kara delik çekiyor': 'Black hole is pulling', 'Devam edersen: +2 dakika, üst yarı boşalır': 'If you continue: +2 minutes, top half clears', 'Devam edersen: Üst yarı boşalır': 'If you continue: top half clears',
+  '+1 Kara delik': '+1 Black hole', 'Hakkın bitti.': 'None left.', '+30 saniye': '+30 seconds', '+30 sn': '+30 s', '🎬 Reklam izle': '🎬 Watch ad', 'Vazgeç': 'Cancel', 'Bu bölümde hakkın bitti': 'None left this level', 'Reklam yok, sonra dene': 'No ad now, try later',
+  'Canlılık': 'Life', 'Sonraki bölüm →': 'Next level →', 'Sonraki gezegen →': 'Next planet →', 'Tekrar oyna': 'Play again', 'Yabancı element: sera bozuldu': 'Foreign element: greenhouse hurt', 'Kesişim: ortak kare ×2': 'Crossing: shared tile ×2',
+  'Kalkan açık': 'Shield on', 'Kalkan zaten açık': 'Shield is already on', 'Kara delik iptal': 'Black hole cancelled', 'Sera bozuluyor: yabancıları temizle': 'Greenhouse dropping: clear foreign ones', 'Sera çöküyor!': 'Greenhouse collapsing!', 'Fırtına: meteor sık, ödül büyük': 'Storm: more meteors, bigger reward',
+  'Kolonide onar': 'Repair in the colony', 'Hedefi topla!': 'Collect the target!', 'Tekrar dene': 'Try again', 'Sağa sola kaydır': 'Swipe left and right', 'Dokun, dönsün': 'Tap to rotate', 'Aşağı çek, insin': 'Pull down to drop', 'Boşluğu doldur': 'Fill the gap', 'Dolan satır hedefe sayılır': 'A full row counts',
+  'HEDEFİ TOPLA': 'COLLECT THE TARGET', 'Satırı ya da sütunu doldur. Hedef elementler sayılır.': 'Fill a row or column. Target elements count.', 'KONTROLLER': 'CONTROLS', 'ÇOĞUNLUK': 'MAJORITY', 'İki hedef varsa çok olan sayılır. Eşitse ikisi de.': 'With two targets, the larger one counts. If equal, both do.',
+  'SERA': 'GREENHOUSE', 'Yabancı element serayı bozar. Sera çökerse koloni hasar alır.': 'Foreign elements hurt the greenhouse. If it collapses, the colony is damaged.', 'FIRLAT': 'LAUNCH', 'Yabancı elemente çift dokun, uzaya gitsin.': 'Double-tap a foreign element to launch it.', 'KOLONİ': 'COLONY', 'Topladığın elementlerle gezegeninde yapı kurarsın.': 'Build on your planet with the elements you collect.',
+  'Arka plan müziği': 'Background music', 'Patlama ve uyarı sesleri': 'Blast and alert sounds', 'Parçalar daha yavaş düşer': 'Pieces fall more slowly', 'Sürükle, bırakınca yutar': 'Drag, release to swallow'
+});
+DIL_EN.kalip.push(
+  [/^Kaydır: yana git\.\s*Dokun: döndür\.\s*Aşağı çek: indir\.$/, () => 'Swipe: move.\nTap: rotate.\nPull down: drop.'],
+  [/^(.+) (canlanıyor|canlandı)$/, (m, a, b) => a + (b === 'canlandı' ? ' is alive' : ' is coming alive')],
+  [/^(🪙 )?(\d+) altınla devam et$/, (m, a, n) => (a || '') + 'Continue for ' + n + ' gold'],
+  [/^(🎬 )?Reklam izle, devam et \((\d+)\)$/, (m, a, n) => (a || '') + 'Watch ad, continue (' + n + ')'],
+  [/^(\d+) hakkın var\.$/, (m, n) => n + ' left.'],
+  [/^(.+) fırlatıldı$/, (m, a) => a + ' launched']
+);

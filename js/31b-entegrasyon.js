@@ -16,8 +16,8 @@
     admob: {
       test: true, // GERÇEK kimlikleri yazınca false yap
       // Google'ın herkese açık test kimlikleri (developers.google.com/admob). Gerçek: AdMob panelinde uygulama + 2 reklam birimi aç.
-      android: { app: 'ca-app-pub-3940256099942544~3347511713', ara: 'ca-app-pub-3940256099942544/1033173712', odul: 'ca-app-pub-3940256099942544/5224354917' },
-      ios: { app: 'ca-app-pub-3940256099942544~1458002511', ara: 'ca-app-pub-3940256099942544/4411468910', odul: 'ca-app-pub-3940256099942544/1712485313' }
+      android: { app: 'ca-app-pub-3940256099942544~3347511713', odul: 'ca-app-pub-3940256099942544/5224354917' },
+      ios: { app: 'ca-app-pub-3940256099942544~1458002511', odul: 'ca-app-pub-3940256099942544/1712485313' }
     },
     rc: { android: '', ios: '' }, // RevenueCat genel SDK anahtarları: "goog_…" (Android) ve "appl_…" (iOS)
     // oyun ürün kimliği → mağaza ürün kimliği (Google Play / App Store Connect'te AYNI kimlikle oluşturulur)
@@ -29,10 +29,9 @@
     hak: { gecis: 'gecis', reklamsiz: 'noads' },                 // RevenueCat "entitlement" kimlikleri
     fiyat: {}                                                    // mağazadan okunan yerel fiyat metinleri (otomatik dolar)
   };
-  const KA = window.KOZMOS_ADS = window.KOZMOS_ADS || {}; // js/15'te { test, odul, ara }; kimlikler platforma göre seçilir
+  const KA = window.KOZMOS_ADS = window.KOZMOS_ADS || {}; // js/15'te { test, odul }; kimlikler platforma göre seçilir
   const kimlik = tur => (CFG.admob[platform() === 'ios' ? 'ios' : 'android'] || CFG.admob.android)[tur];
   Object.defineProperty(KA, 'odul', { get: () => kimlik('odul'), configurable: true });
-  Object.defineProperty(KA, 'ara', { get: () => kimlik('ara'), configurable: true });
   Object.defineProperty(KA, 'test', { get: () => !!CFG.admob.test, set: v => { CFG.admob.test = !!v; }, configurable: true });
 
   /* ---------------- REKLAM: onay + izin + başlatma (bir kez) ---------------- */

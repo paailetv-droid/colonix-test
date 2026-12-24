@@ -41,6 +41,7 @@
     kuyruk.push(id); sirada(); return true;
   }
   window.ipucuGoster = id => { if (id === 'meteor') { if (!(gucHak('kalkan') > 0 && !oyunDurumu.kalkanAktif) || !aktifMi() || !kademeAcik('meteor', oyunDurumu.bolumNo)) return; if (window.buyukUyari) { v3.mek = v3.mek || {}; v3.mek.meteor = 1; return window.buyukUyari('meteor'); } } return goster(id); };
+  DURUM.cikis('ipucu', () => window.__ipucu.sifirla()); // maden ipucu başka ekranda kalmaz
   window.mekanikKartlariniSifirla = () => { v3.mek = {}; try { v3Yaz(); } catch (e) { hataKaydi(e); } };
   window.__ipucu = { goster, bekleyen: () => kuyruk.slice(), suanki: () => suanki, sifirla: () => { kuyruk = []; suanki = null; clearTimeout(zaman); const e = document.getElementById('ipucuSerit'); if (e) e.remove(); } };
 

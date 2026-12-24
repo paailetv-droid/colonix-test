@@ -30,7 +30,7 @@ const ZORLUK_VARSAYILAN = {
   },
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
     kur: { ev: 26, bahce: 220, panel: 700, kule: 1000, sera: 1300 }, // yapı kurma (altın). Ölçü: ilk 3 bölümün ölçülen geliri 285 (ek ödülsüz) → türbin açıldığı an alınabilmeli (tasarim/ekonomi.md)
-    reklamAltin: 60, reklamGun: 5, zorunluAra: false, tasmaBol: 5,
+    reklamAltin: 60, reklamGun: 5, tasmaBol: 5,
     insaatDk: [4, 8, 15, 30, 55, 90, 150, 240], // n. yapının inşaat süresi (dk)
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok
     bolumMin: 1, bolumK: 0.25, bolumMax: 4,      // bölüm sonu: her inşaattan clamp(1 + 0.25 × element, 1, 4) dk düşer
@@ -43,6 +43,8 @@ const ZORLUK_VARSAYILAN = {
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
     hedefAltin: 1, seri: [10, 15, 20, 25, 30, 40, 75],
     devamAltin: [100, 200, 300], // altınla devam: 1.=100, 2.=200, sonra hep 300 (sınırsız); devam etmek bölüm ödülünü düşürmez
+    devam: { sureSn: 120, tavanSn: 30, reklam: 2 }, // canlanma (js/03b canlan): üst yarı boşalır; süre bittiyse en az 120 sn, tahta dolduysa en az 30 sn; oyun başına 2 reklam hakkı. Altın ve reklam aynı sonucu verir
+    sureReklam: { sn: 30, hak: 3 },              // süre kutusu: reklamla +30 sn, bölüm başına 3
   },
   /* Yapı yükseltme: YALNIZ element (altın yok). el: iki element; b: Sv2, Sv3, Sv4, Sv5'in bölümü. O bölümde bu iki element mutlaka hedeftir, bölüm bitince yükseltme açılır.
      Bölümler yeni sebze bölümleriyle (js/37u TOHUM.bolum) çakışmamalı: tests/yukselt_element.js */
@@ -54,7 +56,7 @@ const ZORLUK_VARSAYILAN = {
   sonBolum: 60, // ilk sürüm: 1 galaksi (6 gezegen × 10 bölüm). Oyuncu gelirse artırılır (harita NG'si de).
   kilit: { koloni: 1, yapi_ev: 1, yapi_bahce: 3, robot: 1, iletisim: 5, yapi_panel: 10, dus: 10, yapi_kule: 18, yapi_sera: 25, sir: 20, kolonim: 30, stil: 36, uzayli: 30, arsiv: 44, etkinlik: 52, teleskop: 1 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
   meteor: { ilk: 4, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 3, ilkBekle: [0, 0, 0, 0, 40, 50], tekBolum: 6 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum bölümde en çok 1 meteor
-  duello: { // düello (js/22): altın yok, yalnız puan;: süre sınırı yok, zorluk geçen süreyle artar
+  duello: { // düello (js/22): altın yok, yalnız puan: süre sınırı yok, zorluk geçen süreyle artar
     asama: [[0, 2, 1, 8], [2.5, 2, 2, 12], [5, 3, 2, 14], [6, 3, 3, 17], [9, 4, 3, 20], [10, 4, 4, 23], [12, 4, 5, 27], [15, 4, 6, 32]], // [dakika, hedef element sayısı, yabancı tür sayısı, yabancı payı %]
     hiz: [[0, 490], [5, 490], [10, 370], [15, 250], [20, 180]], // [dakika, ms/satır]: aradaki dakikalarda doğrusal; son değer taban
     kara: 3, reklamDevam: 4,                     // ücretsiz kara delik (bitince reklamla +1); reklamla devam hakkı, bitince oyun biter. Kalkan bir kez basılır, oyun boyu açık kalır

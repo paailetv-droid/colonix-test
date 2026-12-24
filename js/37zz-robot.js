@@ -216,6 +216,7 @@
     c.style.top = ''; c.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + 210px)'; { const m = oyunDurumu && oyunDurumu.aktifEkran === 'game', k = c.querySelector('canvas'); c.style.padding = m ? '1px 12px 1px 6px' : '6px 12px 6px 8px'; k.style.width = k.style.height = m ? '20px' : '26px'; } if (window.madenMesajYeri) madenMesajYeri(c); c.style.background = 'rgba(8,14,30,.88)'; c.querySelector('span').textContent = m; c.style.opacity = 1; c.style.transform = 'translate(-50%,0)'; clearTimeout(bSure); bSure = setTimeout(() => { c.style.opacity = 0; c.style.transform = 'translate(-50%,10px)'; setTimeout(bSira, 400); }, Math.max(4200, 2400 + m.length * 75));
   }
   function bSira() { if (!bq.length || (G('pinBild') && G('pinBild').style.opacity === '1')) return; const m = bq.shift(); bGoster(m); }
+  DURUM.cikis('pin-bildirim', () => { bq.length = 0; const c = G('pinBild'); if (c) c.style.opacity = 0; });
   window.pinBildir = function (m, key, bekle) { // key: aynı hatırlatma 'bekle' ms içinde tekrarlanmaz
     if (!m) return; const n = Date.now(), kk = key || m; if (bKey[kk] && n - bKey[kk] < (bekle || 480000)) return; bKey[kk] = n;
     if (bq.length > 1) bq.shift(); bq.push(m); bSira(); try { if (rb.var) soyle(m, 3600); } catch (e) { }

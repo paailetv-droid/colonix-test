@@ -19,7 +19,7 @@
     cer.appendChild(ov); cx = ov.getContext('2d');
     bar = document.createElement('div'); bar.id = 'bdBar';
     bar.style.cssText = 'position:absolute;left:8px;right:8px;bottom:8px;z-index:16;display:none;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:rgba(14,8,40,.92);border:2px solid #8B5CF6;color:#fff;font:700 13px Figtree,sans-serif';
-    bar.innerHTML = '<span style="flex:1;line-height:1.2">Kara deliği sürükle, bırakınca 6×6 alanı yutar</span><button type="button" id="bdIptal" style="border:2px solid #C4B5FD;background:#4C1D95;color:#fff;border-radius:10px;padding:4px 12px;font:700 13px Figtree,sans-serif">İptal</button>';
+    bar.innerHTML = '<span style="flex:1;line-height:1.2">Sürükle, bırakınca yutar</span><button type="button" id="bdIptal" style="border:2px solid #C4B5FD;background:#4C1D95;color:#fff;border-radius:10px;padding:4px 12px;font:700 13px Figtree,sans-serif">İptal</button>';
     cer.appendChild(bar);
     G('bdIptal').addEventListener('click', e => { e.stopPropagation(); bitir(false); });
     ov.addEventListener('pointerdown', e => { if (!st || st.anim) return; try { ov.setPointerCapture(e.pointerId); } catch (x) { hataKaydi(x); } st.surukle = true; konum(e); });
@@ -155,7 +155,7 @@
     cx.clearRect(0, 0, W, H);
     if (!st.anim) {
       const kalan = SURE - (performance.now() - st.t0) / 1000;
-      if (kalan <= 0 && !st.surukle) { toastGoster('Süre doldu: kara delik iptal', 'amber'); bitir(false); return; }
+      if (kalan <= 0 && !st.surukle) { toastGoster('Kara delik iptal', 'amber'); bitir(false); return; }
       // karartma
       cx.fillStyle = 'rgba(6,3,20,.35)'; cx.fillRect(0, 0, W, H);
       // etki alanı
@@ -203,6 +203,7 @@
   }
 
   karaDelikSatirSil = baslat;
+  DURUM.cikis('kara-delik-nisan', () => bitir(false));
   window.__bdTest = { baslat, yut, get st() { return st; }, set(c0, r0) { if (st) { st.c0 = c0; st.r0 = r0; } } };
 
   // yutulan hedef/yabancı hücrelerin yarısı koloniye gönderilir
@@ -213,7 +214,7 @@
     }
     return _y0.apply(this, arguments);
   });
-  baslatKanca('duello-ve-ek-kara-delik', _ob => function () { if (st) { try { bitir(false); } catch (e) { hataKaydi(e); } } oyunDurumu.bdYut = {}; const r = _ob.apply(this, arguments); if (!window.__duel && (oyunDurumu.bolumNo || 1) <= 2) { oyunDurumu.karaDelikHak += 1; try { hudYenile(); } catch (e) { hataKaydi(e); } } return r; });
+  baslatKanca('duello-ve-ek-kara-delik', _ob => function () { if (st) { try { bitir(false); } catch (e) { hataKaydi(e); } } oyunDurumu.bdYut = {}; const r = _ob.apply(this, arguments); return r; });
 })();
 
 /* ---------- 2) Uyarılı meteor: boş sütun = ödül, yüksek sütun = çarpma ---------- */
@@ -306,9 +307,9 @@
       const d = oyunDurumu; if (d.aktifEkran !== 'game' || window.__duel || document.getElementById('sisKat')) return;
       const el = document.createElement('div'); el.id = 'sisKat'; el.setAttribute('data-noemoji', '1');
       el.style.cssText = 'position:absolute;inset:0;z-index:40;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 50% 55%,rgba(215,225,240,.32),rgba(130,145,170,.45));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;transition:opacity .35s';
-      if (!d.duraklatildi) { d.duraklatildi = true; el.__dur = true; }
+      DURUM.durakla('sis');
       tahtaCerceve.appendChild(el); requestAnimationFrame(() => { el.style.opacity = 1; });
-      setTimeout(() => { el.style.opacity = 0; if (el.__dur && oyunDurumu.aktifEkran === 'game') { const dv = document.getElementById('devamEkran'); if (!(dv && dv.classList.contains('katman-acik'))) oyunDurumu.duraklatildi = false; } setTimeout(() => el.remove(), 380); }, 2500);
+      setTimeout(() => { el.style.opacity = 0; DURUM.surdur('sis'); setTimeout(() => el.remove(), 380); }, 2500);
     } catch (e) { if (window.hataKaydi) hataKaydi(e); }
   }
 
@@ -351,9 +352,8 @@
   window.__mtKarsila = function (c0, r0) {
     const d = oyunDurumu, mw = d.meteorUyari; if (!mw) return false;
     const c = mw.sutun, L = Math.max(0, Math.min(SATIR - 1, ustSatir(c) - 1));
-    if (c < c0 || c >= c0 + 4 || L < r0 || L >= r0 + 4) return false;
-    d.meteorUyari = null; try { tahtaCerceve.style.transform = ''; } catch (e0) { hataKaydi(e0); }
-    const bn = G('meteorUyariBanner'); if (bn) { bn.classList.remove('katman-acik'); bn.classList.add('katman-kapali'); }
+    if (c < c0 || c >= c0 + 6 || L < r0 || L >= r0 + 6) return false; // etki alanı 6×6 (BS)
+    meteorKapat();
     const ka = oyunAltin(15); v3Yaz();
     toastGoster('🕳️ Meteor yutuldu' + (ka ? ': +15 altın' : ''), 'violet');
     d.mtGeri = aralik(d.bolumNo || 1);
@@ -374,7 +374,6 @@
 
   meteorUyarisiBaslat = baslat;
   meteorCarpisi = carpisi;
-  yardimciMeteorDurumunuDenetle = function () {};      // yabancı element artık meteoru tetiklemez
   window.__mtTest = { baslat, carpisi, aralik, ilkBekleme };
 
   baslatKanca('meteor-geri-sayim', _ob => function () { const r = _ob.apply(this, arguments); oyunDurumu.mtSay = 0; try { tahtaCerceve.style.transform = ''; } catch (e) { hataKaydi(e); } oyunDurumu.mtGeri = ilkBekleme(oyunDurumu.bolumNo || 1); if (ov) cx.clearRect(0, 0, ov.width, ov.height); return r; });
@@ -400,7 +399,7 @@
     if (kart) kart.remove();
     kart = document.createElement('div'); kart.id = 'hasarKart';
     kart.style.cssText = 'position:absolute;left:50%;top:84px;transform:translateX(-50%) scale(.9);z-index:70;width:300px;border-radius:18px;overflow:hidden;border:3px solid #F87171;background:#14091f;box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 30px rgba(239,68,68,.5);pointer-events:none;opacity:0;transition:opacity .22s,transform .22s';
-    kart.innerHTML = '<canvas width="300" height="130" style="display:block;width:100%"></canvas><div style="padding:8px 12px 10px;text-align:center;color:#fff"><div style="font:700 16px Unbounded,sans-serif;color:#FCA5A5">Koloni hasar aldı</div><div style="font:600 13px Figtree,sans-serif;margin-top:3px;opacity:.95">' + ad + ' hasarlı: ' + perkMetni + '</div><div style="font:600 12px Figtree,sans-serif;margin-top:3px;color:#FDE68A">Seranı dengede tut, koloniden onar</div></div>';
+    kart.innerHTML = '<canvas width="300" height="130" style="display:block;width:100%"></canvas><div style="padding:8px 12px 10px;text-align:center;color:#fff"><div style="font:700 16px Unbounded,sans-serif;color:#FCA5A5">Koloni hasar aldı</div><div style="font:600 13px Figtree,sans-serif;margin-top:3px;opacity:.95">' + ad + ': ' + perkMetni + '</div><div style="font:600 12px Figtree,sans-serif;margin-top:3px;color:#FDE68A">Kolonide onar</div></div>';
     kasaEl.appendChild(kart);
     requestAnimationFrame(() => { kart.style.opacity = 1; kart.style.transform = 'translateX(-50%) scale(1)'; });
     const cv = kart.querySelector('canvas'), t0 = performance.now();
@@ -409,7 +408,7 @@
     const k0 = kart; setTimeout(() => { if (k0.isConnected) { k0.style.opacity = 0; k0.style.transform = 'translateX(-50%) scale(.95)'; setTimeout(() => k0.remove(), 260); } }, 2700);
   }
 
-  const PERK = { sure: 'süre bonusu durdu', altin: 'altın bonusu durdu', kalkan: 'kalkan bonusu durdu', kara: 'kara delik bonusu durdu' };
+  const PERK = { ev: 'süre bonusu durdu', kule: 'süre bonusu durdu', bahce: 'altın bonusu durdu', sera: 'altın bonusu durdu', panel: 'sıcak su durdu' }; // js/25 YAPI.perk ile aynı
 
   function hasarOlayi() {
     const d = oyunDurumu, now = performance.now();
@@ -423,7 +422,7 @@
     d.sera = 70;
     try { muzikMotoru.efektCal('alarm'); muzikMotoru.titret([80, 40, 80, 40, 120]); } catch (e) { hataKaydi(e); }
     tahtaCerceve.classList.add('kasa-sars'); setTimeout(() => tahtaCerceve.classList.remove('kasa-sars'), 500);
-    if (r) kartGoster(r.ad, PERK[r.perk] || 'bonusu durdu', r.kat, r.t, r.gi);
+    if (r) kartGoster(r.ad, PERK[r.t] || 'bonusu durdu', r.kat, r.t, r.gi);
     else { d.kalanSure = Math.max(5, d.kalanSure - 8); toastGoster('Sera bozuldu: −8 sn', 'rose'); }
     try { hudYenile(); } catch (e) { hataKaydi(e); }
   }
@@ -433,8 +432,8 @@
     const d = oyunDurumu; if (!d || d.aktifEkran !== 'game' || d.duraklatildi || window.__duel) { evre = 0; return; }
     const s = d.sera || 0, yeni = s >= 65 ? 2 : s >= 35 ? 1 : 0;
     if (yeni > evre) {
-      if (yeni === 1) { toastGoster('Denge bozuluyor: yabancı elementleri temizle', 'amber'); try { muzikMotoru.titret([25, 20]); } catch (e) { hataKaydi(e); } }
-      else { toastGoster('Tehlike: sera çökerse koloni hasar alır!', 'rose'); try { muzikMotoru.efektCal('alarm'); muzikMotoru.titret([40, 25, 40]); } catch (e) { hataKaydi(e); } }
+      if (yeni === 1) { toastGoster('Sera bozuluyor: yabancıları temizle', 'amber'); try { muzikMotoru.titret([25, 20]); } catch (e) { hataKaydi(e); } }
+      else { toastGoster('Sera çöküyor!', 'rose'); try { muzikMotoru.efektCal('alarm'); muzikMotoru.titret([40, 25, 40]); } catch (e) { hataKaydi(e); } }
     }
     evre = yeni;
     if (s >= 99 && (d.hasarSayisi || 0) < EN_COK && performance.now() - (d.sonHasarMs || -1e9) > BEKLEME) hasarOlayi();
@@ -447,7 +446,7 @@
 (function () {
   baslatKanca('firtina-bolumu', _ob => function () {
     const r = _ob.apply(this, arguments);
-    if (!window.__duel && oyunDurumu.bolumNo % 10 === 0) { try { setTimeout(() => toastGoster('Fırtına bölümü: meteorlar sık, ödül büyük', 'rose'), 600); } catch (e) { hataKaydi(e); } }
+    if (!window.__duel && oyunDurumu.bolumNo % 10 === 0) { try { setTimeout(() => { if (DURUM.oyunda()) toastGoster('Fırtına: meteor sık, ödül büyük', 'rose'); }, 600); } catch (e) { hataKaydi(e); } }
     return r;
   });
   yasamKanca('firtina-odulu', _y => function () {

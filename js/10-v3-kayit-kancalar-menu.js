@@ -188,19 +188,9 @@ function satinAl(key, f, m) {
   if (oyunDurumu.altin < f) return toastGoster(`${f - oyunDurumu.altin} altın eksik`, 'rose');
   oyunDurumu.altin -= f; v3.ek[key] += m; v3Yaz(); ayarlariYaz(muzikMotoru.ayarlar); navGit('magaza'); toastGoster('Satın alındı: sende ' + v3.ek[key], 'emerald');
 }
-/* 9) OYNA: ilk kez kurallar (tam ekran video), sonra doğrudan oyun */
-function oynaBasla() {
-  try { const u = window.__uykuBilgi && __uykuBilgi(); if (u && !window.__duel) { toastGoster('Uyuyorsun: oyun kapalı', 'sky'); return; } } catch (e) { }
-  muzikMotoru.kilidiAcVeCal(); document.getElementById('panelEkran').classList.replace('katman-acik', 'katman-kapali');
-  if (!v3.kural) { showScreen('rules'); } else oyunuHemenBaslat();
-}
-document.getElementById('btnOyunaGir').addEventListener('click', () => { v3.kural = 1; v3Yaz(); });
 ekranKanca('alt-menu-paneli', _show => function (h) {
   _show(h); const nav = document.getElementById('altNav'), p = document.getElementById('panelEkran'), s = h === 'splash';
   if (nav) { nav.style.display = s ? 'flex' : 'none'; if (s) menuYenile(); }
   if (p && !s) { p.classList.remove('katman-acik'); p.classList.add('katman-kapali'); }
 });
-const _gm = gifKuralMetniniGuncelle;
-gifKuralMetniniGuncelle = function () { _gm(); const c = document.getElementById('gifKuralKanvas'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = 'kuralGecis .7s ease'; };
-GIF_KURALLAR[3].aciklama = 'Hedef 5 ile başlar, bölüm geçtikçe 20\'ye kadar artar; süre de kademeli uzar. Her bölümde cetvelden farklı elementler gelir!';
 menuKur(); showScreen('splash');

@@ -10,11 +10,7 @@
 
         nebulaArkaPlaniCiz(sn);
 
-        if (oyunDurumu.aktifEkran === 'orbit') {
-          yorungeTanitimiCiz(dt);
-        } else if (oyunDurumu.aktifEkran === 'rules') {
-          gifKuralSahnesiCiz(sn);
-        } else if (oyunDurumu.aktifEkran === 'blackhole') {
+        if (oyunDurumu.aktifEkran === 'blackhole') {
           karaDelikSahnesiCiz(dt);
         } else if (oyunDurumu.aktifEkran === 'life') {
           yasamSahnesiCiz(dt);
@@ -28,10 +24,8 @@
           if (window.__duel) { window.__duel.gecen = (window.__duel.gecen || 0) + dt; oyunDurumu.kalanSure = 99999; const g = Math.floor(window.__duel.gecen); if (sureEl) { sureEl.textContent = `${String(Math.floor(g / 60)).padStart(2, '0')}:${String(g % 60).padStart(2, '0')}`; sureEl.style.color = ''; } } else if (sureEl) sureEl.textContent = `${dk}:${snKalan}`;
           if (s <= 10 && s > 0 && oyunDurumu.kalpSn !== s) { oyunDurumu.kalpSn = s; muzikMotoru.efektCal('kalp'); muzikMotoru.titret([30, 90, 30]); if (sureEl) { sureEl.style.color = '#fb7185'; } } else if (s > 10 && oyunDurumu.kalpSn) { oyunDurumu.kalpSn = 0; if (sureEl) sureEl.style.color = ''; }
 
-          if (oyunDurumu.kalanSure <= 0) {
-            karaDelikBaslat('03:00 süre doldu ve kara delik gezegenini yörüngeden çekti!');
-          }
-
+          if (oyunDurumu.kalanSure <= 0) karaDelikBaslat('Süre doldu');
+          if (DURUM.oyunda()) { // süre bitti ise bu karede parça ve meteor işlemez
           const dusmeMs = window.__dusmeMs ? window.__dusmeMs() : 880;
           oyunDurumu.dusmeBirikimi += dt * 1000 * (oyunDurumu.bdAim ? 0.12 : 1);
           if (oyunDurumu.dusmeBirikimi >= dusmeMs) {
@@ -39,7 +33,8 @@
             if (!parcaKaydir(0, 1)) parcayiSabitle();
           }
 
-          if (oyunDurumu.meteorUyari) {
+          }
+          if (DURUM.oyunda() && oyunDurumu.meteorUyari) {
             oyunDurumu.meteorUyari.kalan -= dt * (oyunDurumu.bdAim ? 0.12 : 1);
             const kalanEl = document.getElementById('meteorKalanSn');
             if (kalanEl) kalanEl.textContent = Math.max(0, oyunDurumu.meteorUyari.kalan).toFixed(1);
@@ -60,7 +55,7 @@
     function ayarlariAc() {
       muzikMotoru.kilidiAcVeCal();
       ayarDugmeleriniGuncelle();
-      oyunDurumu.duraklatildi = true;
+      DURUM.durakla('ayar');
       const modal = document.getElementById('ekranAyarlar');
       modal.classList.remove('katman-kapali');
       modal.classList.add('katman-acik');
@@ -70,7 +65,7 @@
       const modal = document.getElementById('ekranAyarlar');
       modal.classList.remove('katman-acik');
       modal.classList.add('katman-kapali');
-      oyunDurumu.duraklatildi = false;
+      DURUM.surdur('ayar'); // mola ekranı altta açıksa oyun durmaya devam eder
     }
 
     function muzikAcKapat() {
@@ -249,7 +244,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       tuvaliBoyutlandir();
       ayarDugmeleriniGuncelle();
-      gifKuralMetniniGuncelle();
       kontrolleriBagla();
       showScreen('splash');
       requestAnimationFrame(anaDongu);

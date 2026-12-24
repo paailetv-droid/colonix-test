@@ -15,40 +15,27 @@
   };
   menuSonra('ad-sor', () => setTimeout(() => { const ei = document.getElementById('ekranIntro'); if ((v3.zirve || 0) >= 1 && !v3.ad && oyunDurumu.aktifEkran === 'splash' && !(ei && ei.style.display !== 'none') && !document.getElementById('avSec')) adSor(); }, 80)); // gecikme: evden doğrudan oyuna geçilirken açılmasın
 
-  /* 3) Kalan süreden devam: ikinci şans süreyi sıfırlamaz / uzatmaz (süre bittiyse 30 sn) */
-  /* 4) Reklam akışı (test reklamı; gerçek reklam SDK'sı uygulama sürümünde bağlanır) */
-  /* (eski sahte reklam tanımı burada idi; aşağıdaki gerçek akış tarafından tamamen ezildiği için kaldırıldı) */
-
-  /* oyun içi: süre kutusuna dokun → reklam izle +30 sn (bölüm başına en çok 3) */
-  const sk = document.getElementById('hudSure'), kutu = sk && sk.parentElement; let hakR = 0, sonBolum = -1;
+  /* süre kutusuna dokun → teklif penceresi; reklam yalnız oradaki düğmeyle başlar */
+  const sk = document.getElementById('hudSure'), kutu = sk && sk.parentElement;
   if (kutu) {
-    kutu.insertAdjacentHTML('beforeend', '<span id="sureReklam" style="font-size:12px">🎬</span>'); kutu.style.cursor = 'pointer';
+    kutu.insertAdjacentHTML('beforeend', '<span id="sureReklam" style="font:800 12px Figtree,sans-serif;color:var(--ion)">+30</span>'); kutu.style.cursor = 'pointer';
     kutu.addEventListener('click', () => {
-      const d = oyunDurumu; if (d.aktifEkran !== 'game' || window.__duel) return; /* düelloda süre sınırı yok */ if (sonBolum !== d.bolumNo) { sonBolum = d.bolumNo; hakR = 0; }
-      if (hakR >= 3) return toastGoster('Bu bölümde reklam hakkın bitti', 'rose');
-      reklamGoster('+30 SANİYE', () => { hakR++; d.kalanSure += 30; hudYenile(); toastGoster('⏱ +30 sn kazandın!', 'emerald'); }, 5);
+      const d = oyunDurumu, S = ZORLUK.ekonomi.sureReklam; if (d.aktifEkran !== 'game' || window.__duel || (window.__ogr && window.__ogr.on)) return;
+      const kalan = S.hak - (d.sureRek || 0); if (kalan <= 0) return toastGoster('Bu bölümde hakkın bitti', 'rose');
+      reklamTeklif({ baslik: `+${S.sn} saniye`, metin: `${kalan} hakkın var.`, reklam: `+${S.sn} SANİYE`, odul() { d.sureRek = (d.sureRek || 0) + 1; d.kalanSure += S.sn; toastGoster(`+${S.sn} sn`, 'emerald'); } });
     });
   }
-  /* bölüm geçişlerinde ara reklam (Kozmik Geçiş sahiplerine yok) */
-  bolumGecisKapi('ara-reklam', function (devam) { if (ZORLUK.ekonomi.zorunluAra && !(v3.gecis > Date.now()) && oyunDurumu.bolumNo % 2 === 0) reklamGoster('SPONSORLU', () => devam(), 5); else devam(); });
 
-  /* 5) Uygulama arka plana gidince oyun duraklar; geri dönünce oyuncu "Devam" ile sürdürür
-        (eskiden anında devam ediyor, düşen parçaya hazırlıksız yakalıyordu) */
-  let oto = false;
-  kasaEl.insertAdjacentHTML('beforeend', '<div id="devamEkran" class="katman-kapali absolute inset-0 z-[56] flex-col items-center justify-center" style="background:rgba(4,3,13,.82);gap:14px"><div class="font-display" style="font-size:26px;font-weight:900;color:#fcd34d">Duraklatıldı</div><button class="lingo-btn lingo-yesil" style="padding:14px 34px;border-radius:18px;font-weight:900;font-size:16px" onclick="devamEt()">▶ DEVAM</button><button class="lingo-btn" style="padding:11px 34px;border-radius:18px;font-weight:800;font-size:14px" onclick="devamEt();ayarlariAc()">⚙️ Ayarlar</button><button class="lingo-btn" style="padding:11px 34px;border-radius:18px;font-weight:800;font-size:14px" onclick="devamEt();ekranGecis(\'splash\')">⌂ Ana Menü</button></div>');
-  window.oyunuDurdur = function () { const d = oyunDurumu; if (d.aktifEkran === 'game' && d.duraklatildi) { const uk = document.getElementById('uyariKart'); if (uk && uk.__dur) { uk.__dur = false; d.duraklatildi = false; }  const sk = document.getElementById('sisKat'); if (sk && sk.__dur) { sk.__dur = false; d.duraklatildi = false; } } /* uyarı kartının kendi duraklatması varsa oyuncu devralır */ if (d.aktifEkran !== 'game' || d.duraklatildi) return; d.duraklatildi = true; oto = true; const e = document.getElementById('devamEkran'); if (e) e.classList.replace('katman-kapali', 'katman-acik'); };
-  window.devamEt = function () {
-    const e = document.getElementById('devamEkran'); if (e) e.classList.replace('katman-acik', 'katman-kapali');
-    if (oto) { oyunDurumu.duraklatildi = false; oto = false; }
+  /* 5) MOLA: duraklat düğmesi ya da uygulamanın arka plana gitmesi. Oyuncu "Devam" ile sürdürür. */
+  const molaE = ac => { const e = document.getElementById('devamEkran'); if (e) e.classList.replace(ac ? 'katman-kapali' : 'katman-acik', ac ? 'katman-acik' : 'katman-kapali'); };
+  kasaEl.insertAdjacentHTML('beforeend', `<div id="devamEkran" class="katman-kapali absolute inset-0 z-[56] flex-col items-center justify-center" style="background:rgba(4,3,13,.88);gap:14px"><div class="font-display" style="font-size:26px;font-weight:900;color:#fcd34d">Mola</div>${[['devamEt()', '▶ Devam', 'lingo-yesil'], ['ayarlariAc()', '⚙️ Ayarlar', 'lingo-cam'], ["ekranGecis('splash')", '⌂ Ana menü', 'lingo-cam']].map(([f, y, s]) => `<button type="button" class="lingo-btn ${s}" style="width:230px;min-height:52px;border-radius:18px;font-weight:900;font-size:16px" onclick="${f}">${y}</button>`).join('')}</div>`);
+  window.oyunuDurdur = function () {
+    if (!DURUM.oyunda() || DURUM.var('mola', 'ayar', 'levha', 'teklif', 'reklam', 'dis')) return; // bu katmanlar zaten oyunu durdurur
+    if (window.buyukUyariKapat) buyukUyariKapat(); DURUM.durakla('mola'); molaE(true);
   };
-  document.addEventListener('visibilitychange', () => {
-    const d = oyunDurumu;
-    if (document.hidden && d.aktifEkran === 'game' && !d.duraklatildi) { d.duraklatildi = true; oto = true; }
-    else if (!document.hidden && oto) {
-      if (d.aktifEkran === 'game') { const e = document.getElementById('devamEkran'); if (e) e.classList.replace('katman-kapali', 'katman-acik'); }
-      else { d.duraklatildi = false; oto = false; }
-    }
-  });
+  window.devamEt = function () { molaE(false); DURUM.surdur('mola'); };
+  DURUM.cikis('mola', () => { molaE(false); const a = document.getElementById('ekranAyarlar'); if (a) a.classList.replace('katman-acik', 'katman-kapali'); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) oyunuDurdur(); });
 })();
 
 /* ===== v10: HIZLI KOZMİK MÜZİK, KOMBO, REKLAM AKIŞI, EĞİTİM, REKOR/İSTATİSTİK ===== */
@@ -124,36 +111,36 @@
   });
 
   /* ---------- 3) REKLAM: gerçek AdMob (Capacitor) varsa onu, yoksa test reklamını kullanır ---------- */
-  window.KOZMOS_ADS = { test: true, odul: 'ca-app-pub-3940256099942544/5224354917', ara: 'ca-app-pub-3940256099942544/1033173712' };
-  async function nativeAd(A, tur) { // gerçek AdMob: eklenti v8 olay adları ('interstitialAdDismissed'…) ve eski adlar ('onInterstitialAdDismissed'…) ikisi de dinlenir
+  window.KOZMOS_ADS = { test: true, odul: 'ca-app-pub-3940256099942544/5224354917' };
+  async function nativeAd(A) { // gerçek AdMob ödüllü reklam; ödül YALNIZ 'onRewardedVideoAdReward' olayıyla verilir (dönüş değerine güvenilmez)
     if (window.KOZMOS_ENTEG_HAZIR && !(await window.KOZMOS_ENTEG_HAZIR())) throw new Error('reklam-hazir-degil'); // onay/izin/başlatma
     return new Promise(async (res, rej) => {
-      let got = tur === 'ara', bitti = false, gosterildi = false; const hs = [], C = window.KOZMOS_ADS, odul = tur === 'odul';
-      const off = () => { hs.forEach(h => h && h.remove && h.remove()); clearTimeout(zm); }, son = (ok, hata) => { if (bitti) return; bitti = true; off(); ok ? res(got) : rej(hata || new Error('nofill')); };
-      const L = async (adlar, f) => { for (const n of adlar) { try { hs.push(await A.addListener(n, f)); } catch (e) { /* bu olay adı yok */ } } };
+      let got = false, bitti = false, gosterildi = false; const hs = [], C = window.KOZMOS_ADS;
+      const son = (ok, hata) => { if (bitti) return; bitti = true; hs.forEach(h => h && h.remove && h.remove()); clearTimeout(zm); ok ? res(got) : rej(hata || new Error('nofill')); };
+      const L = async (n, f) => { try { hs.push(await A.addListener(n, f)); } catch (e) { /* bu olay adı yok */ } };
       const zm = setTimeout(() => { if (!gosterildi) son(false, new Error('zaman-asimi')); }, 25000); // yüklenemez/gösterilemezse arayüz asılı kalmasın
       try {
-        if (odul) await L(['onRewardedVideoAdReward'], () => { got = true; });
-        await L(odul ? ['onRewardedVideoAdShowed'] : ['interstitialAdShowed', 'onInterstitialAdShowed'], () => { gosterildi = true; clearTimeout(zm); });
-        await L(odul ? ['onRewardedVideoAdDismissed'] : ['interstitialAdDismissed', 'onInterstitialAdDismissed'], () => son(true));
-        await L(odul ? ['onRewardedVideoAdFailedToLoad', 'onRewardedVideoAdFailedToShow'] : ['interstitialAdFailedToLoad', 'interstitialAdFailedToShow', 'onInterstitialAdFailedToLoad', 'onInterstitialAdFailedToShow'], () => son(false));
-        if (odul) { await A.prepareRewardVideoAd({ adId: C.odul, isTesting: C.test }); await A.showRewardVideoAd(); } // ödül YALNIZ 'onRewardedVideoAdReward' olayıyla verilir (dönüş değerine güvenilmez)
-        else { await A.prepareInterstitial({ adId: C.ara, isTesting: C.test }); await A.showInterstitial(); }
+        await L('onRewardedVideoAdReward', () => { got = true; });
+        await L('onRewardedVideoAdShowed', () => { gosterildi = true; clearTimeout(zm); });
+        await L('onRewardedVideoAdDismissed', () => son(true));
+        await L('onRewardedVideoAdFailedToLoad', () => son(false)); await L('onRewardedVideoAdFailedToShow', () => son(false));
+        await A.prepareRewardVideoAd({ adId: C.odul, isTesting: C.test }); await A.showRewardVideoAd();
       } catch (e) { son(false, e); }
     });
   }
-  /* ---- Reklam hattı ----
+  /* ---- Reklam hattı ---- yalnız ödüllü ve oyuncunun bastığı düğmeyle (zorunlu/ara reklam yok)
      reklamGoster(baslik, cb, sn): REKLAM_ONCE kuralları (öncelik sırasıyla; f(ctx) 'atla' → ekranı göstermeden cb() çağır,
      'iptal' → ne gösterir ne cb çağırır) → reklamCekirdek (AdMob varsa o, yoksa test reklamı) → reklam bitince REKLAM_BITTI → cb.
-     Katmanlar sarmaz: reklamOnce(ad, f, oncelik) / reklamBitti(ad, f) / reklamAtlandi(ad, f). ctx = { baslik, ara, cb, sn }.
-     Öncelikler: 5 analitik isteği, 10 üretim koruması, 20 koloni dengesi, 30 v11 kuralları. Kural hatası kayda geçer, kural yok sayılır. */
+     Katmanlar sarmaz: reklamOnce(ad, f, oncelik) / reklamBitti(ad, f) / reklamAtlandi(ad, f). ctx = { baslik, cb, sn }.
+     Öncelikler: 4 reklamsız paket, 5 analitik isteği, 10 üretim koruması. Kural hatası kayda geçer, kural yok sayılır. */
   const REKLAM_ONCE = [], REKLAM_BITTI = [], REKLAM_ATLANDI = [];
   window.reklamOnce = (ad, f, oncelik = 50) => { REKLAM_ONCE.push([ad, f, oncelik]); REKLAM_ONCE.sort((a, b) => a[2] - b[2]); };
   window.reklamBitti = (ad, f) => { REKLAM_BITTI.push([ad, f]); };
   window.reklamAtlandi = (ad, f) => { REKLAM_ATLANDI.push([ad, f]); };
   window.__reklamAsamalari = () => ({ once: REKLAM_ONCE.map(x => x[0] + ':' + x[2]), bitti: REKLAM_BITTI.map(x => x[0]), atlandi: REKLAM_ATLANDI.map(x => x[0]) });
+  let adOn = false;
   window.reklamGoster = function (baslik, cb, sn) {
-    const ctx = { baslik, cb, sn, ara: /^(REKLAM|SPONSORLU)$/.test(baslik) };
+    if (adOn) return; const ctx = { baslik, cb, sn }; // aynı anda tek reklam
     for (const [ad, f] of REKLAM_ONCE) {
       let s; try { s = f(ctx); } catch (e) { hataKaydi(e, 'reklam-once:' + ad); }
       if (s === 'atla') { ctx.neden = ad; for (const [a2, g] of REKLAM_ATLANDI) { try { g(ctx); } catch (e) { hataKaydi(e, 'reklam-atlandi:' + a2); } } return cb && cb(); }
@@ -161,57 +148,39 @@
     }
     return reklamCekirdek(baslik, function () { for (const [ad, f] of REKLAM_BITTI) { try { f(ctx); } catch (e) { hataKaydi(e, 'reklam-bitti:' + ad); } } cb && cb(); }, sn);
   };
-  let adOn = false;
   function reklamCekirdek(baslik, cb, sn) {
-    if (adOn) return; const el = $('reklamSim'); if (!el) return cb && cb();
-    const d = D(), tur = /^(REKLAM|SPONSORLU)$/.test(baslik) ? 'ara' : 'odul', A = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.AdMob, p = d.duraklatildi;
-    adOn = true; d.duraklatildi = true;
-    const bit = ok => { adOn = false; d.duraklatildi = p; if (ok) cb && cb(); else toastGoster('Reklam şu an gösterilemiyor, ödül verilmedi', 'rose'); };
-    if (A) { nativeAd(A, tur).then(bit, () => bit(tur === 'ara')); return; }
+    const el = $('reklamSim'); if (!el) return;
+    const A = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.AdMob;
+    adOn = true; DURUM.durakla('reklam');
+    const bit = ok => { adOn = false; DURUM.surdur('reklam'); if (ok) cb && cb(); else toastGoster('Reklam yok, sonra dene', 'rose'); };
+    if (A) { nativeAd(A).then(bit, () => bit(false)); return; }
     let s = sn || 5; const yaz = () => el.innerHTML = `<div style="font-size:60px">🎬</div><div class="font-display" style="font-size:22px;font-weight:900;color:#fcd34d">${baslik}</div><div style="font-size:12px;color:#93c5fd">Reklam (test)</div><div style="font-size:40px;font-weight:900">${s}</div>`;
     yaz(); el.classList.replace('katman-kapali', 'katman-acik');
     const iv = setInterval(() => { s--; if (s <= 0) { clearInterval(iv); el.classList.replace('katman-acik', 'katman-kapali'); bit(true); } else yaz(); }, 1000);
   }
 
-  /* Oyun başı: sıfırla; önceki oyun bittiyse ara reklam (Kozmik Geçiş sahiplerine yok); ilk oyunda eğitim */
-  baslatKanca('reklam-borcu-ve-egitim', _o => function () {
-    const d = D();
-    if (d.reklamBorc && !(v3.gecis > Date.now())) { d.reklamBorc = false; reklamGoster('REKLAM', () => oyunuHemenBaslat()); return; }
-    d.reklamBorc = false; _o();
-    if (d.aktifEkran === 'game') { d.kombo = 0; d.maxKombo = 0; d.oyunPuan = 0; d.t0 = Date.now(); d.devam = 0; d.devamAlt = 0; d.sayildi = false; hudP(); if (!v3.egitim) egitimAc(); }
-  });
-  ekranKanca('reklam-borcu-splash', _sh => function (h) {
-    const d = D();
-    if (h === 'splash' && d.reklamBorc && d.aktifEkran === 'blackhole' && !(v3.gecis > Date.now())) { d.reklamBorc = false; reklamGoster('REKLAM', () => _sh('splash')); return; }
-    _sh(h);
+  /* Oyun başı: oyunun sayaçları tek yerde sıfırlanır */
+  baslatKanca('oyun-sayaclari', _o => function () {
+    const d = D(); _o();
+    if (d.aktifEkran === 'game') { d.kombo = 0; d.maxKombo = 0; d.oyunPuan = 0; d.t0 = Date.now(); d.devam = 0; d.devamAlt = 0; d.sureRek = 0; d.kalpSn = 0; d.sayildi = false; hudP(); }
   });
 
   /* Oyun bitişi (süre doldu / tahta doldu) */
   kayipOnce('istatistik', function () {
-    const d = D(); if (d.aktifEkran === 'blackhole') return false;
-    d.bitis = d.kalanSure <= 0 ? 'sure' : 'tavan'; d.reklamBorc = !!ZORLUK.ekonomi.zorunluAra; // reklam yalnız oyuncunun isteğiyle
+    const d = D(); d.bitis = d.kalanSure <= 0 ? 'sure' : 'tavan';
     if (!d.sayildi) { d.sayildi = true; ST.oyun++; ST.kayip++; ST.sn += Math.round((Date.now() - (d.t0 || Date.now())) / 1000); rekor(d.oyunPuan || 0); stY(); }
   }, 30);
   kayipSonra('kayip-ekrani-metni', function () {
-    const d = D();
-    const b = document.querySelector('#karaDelikDugmeleri button[onclick="ikinciSansBaslat()"]');
-    if (b) b.textContent = (d.devam || 0) >= 2 ? '🎬 Reklam hakkın bitti' : d.bitis === 'sure' ? '🎬 Reklam izle → +2 DAKİKA kazan' : '🎬 Reklam izle → İkinci şans';
-    { const ga = document.querySelector('#karaDelikDugmeleri button[onclick="altinlaDevam()"]'), E = ZORLUK.ekonomi, n = d.devamAlt || 0; if (ga) { ga.textContent = `🪙 Altınla Devam Et (${E.devamAltin[Math.min(n, E.devamAltin.length - 1)]})`; ga.style.opacity = 1; } }
-    const nd = $('karaDelikNeden'); if (nd) nd.innerHTML += `<br><b style="color:#fde68a">⭐ ${d.oyunPuan || 0} puan • 🔥 en iyi kombo x${d.maxKombo || 0}</b>`;
+    const d = D(), Z = ZORLUK.ekonomi.devam, kalan = Z.reklam - (d.devam || 0), q = f => document.querySelector(`#karaDelikDugmeleri button[onclick="${f}()"]`), b = q('ikinciSansBaslat'), ga = q('altinlaDevam');
+    const kazan = d.bitis === 'sure' ? `+${Z.sureSn / 60} dakika, üst yarı boşalır` : 'Üst yarı boşalır';
+    if (b) { b.style.display = kalan > 0 ? '' : 'none'; b.textContent = `🎬 Reklam izle, devam et (${kalan})`; }
+    if (ga) ga.textContent = `🪙 ${devamBedeli()} altınla devam et`;
+    const p = $('karaDelikPuan'); if (p) p.textContent = `Devam edersen: ${kazan}`;
   });
   ikinciSansBaslat = function () {
-    const d = D(); muzikMotoru.kilidiAcVeCal();
-    if ((d.devam || 0) >= 2) return toastGoster('Bu oyunda reklam hakkın bitti', 'rose');
-    reklamGoster(d.bitis === 'sure' ? '+2 DAKİKA KAZAN' : 'İKİNCİ ŞANS', () => {
-      d.devam = (d.devam || 0) + 1; d.reklamBorc = false;
-      if (d.bitis !== 'sure') { const sil = Math.floor(SATIR / 2); d.izgara.splice(0, sil); for (let i = 0; i < sil; i++) d.izgara.unshift(Array(SUTUN).fill(null)); }
-      d.sera = 0; d.farkliPatlamaSayisi = 0; d.kirmiziAlarm = false; kasaEl.classList.remove('kirmizi-alarm-ekran');
-      d.kalanSure = d.bitis === 'sure' ? 120 : Math.max(d.kalanSure, 30);
-      showScreen('game'); hudYenile(); toastGoster(d.bitis === 'sure' ? '⏱ +2 dakika kazandın!' : '✨ İkinci şans!', 'emerald');
-    }, 5);
+    const d = D(); muzikMotoru.kilidiAcVeCal(); if (d.aktifEkran !== 'blackhole' || (d.devam || 0) >= ZORLUK.ekonomi.devam.reklam) return;
+    reklamGoster('DEVAM ET', () => { if (canlan()) d.devam = (d.devam || 0) + 1; }, 5);
   };
-  const _a = altinlaDevam;
-  altinlaDevam = function () { const d = D(), a = d.altin; _a(); if (d.altin < a) { d.reklamBorc = false; if (d.bitis === 'sure') d.kalanSure = 120; } };
 
   /* ---------- 4) Bölüm sonu: ödülü reklamla ikiye katla ---------- */
   window.odulIki = function () {
@@ -228,15 +197,6 @@
     d.iki = false;
     if (!d.sayildi) { d.sayildi = true; ST.oyun++; ST.kazan++; ST.sn += sn; ST.rekBolum = Math.max(ST.rekBolum, d.bolumNo); if (!ST.enHizli || sn < ST.enHizli) ST.enHizli = sn; rekor(d.oyunPuan); stY(); }
   });
-
-  /* ---------- 5) Kısa ilk oyun eğitimi ---------- */
-  const EG = [['🎯', 'Hedef', 'Üstteki iki elementi topla: satırı ya da sütunu doldurup patlat. Sayaçlar dolunca bölüm biter!'], ['👆', 'Kontroller', 'Kaydır = sağa/sola, dokun = döndür, aşağı çek = hızlı indir. ⇄ TUT parçayı saklar.'], ['🔥', 'Kombo', 'Üst üste patlatırsan KOMBO! Her kombo ekstra puan, ✦ altın ve süre kazandırır.'], ['⏱', 'Süre & Sera', 'Süre bitmeden hedefi tamamla. Hedef dışı elementler sera dengesini bozar; tahta dolarsa kara delik seni çeker!']];
-  kasaEl.insertAdjacentHTML('beforeend', '<div id="egitimEl" class="katman-kapali absolute inset-0 z-[54] flex-col justify-end p-4" style="background:rgba(4,3,13,.72)"></div>');
-  let ei = 0;
-  function egYaz() { const [s, t, m] = EG[ei]; $('egitimEl').innerHTML = `<div class="sicak-cam" style="border-radius:24px;padding:18px;text-align:center;margin-bottom:70px"><div style="font-size:52px">${s}</div><div style="font:900 24px 'Unbounded';color:#fcd34d">${t}</div><div style="font-size:15px;font-weight:700;line-height:1.4;margin:8px 0 12px">${m}</div><div style="color:#7dd3fc;font-size:12px;font-weight:800;margin-bottom:8px">${ei + 1} / ${EG.length}</div><button class="lingo-btn lingo-yesil" style="width:100%;padding:13px;border-radius:18px;font:900 18px 'Unbounded'" onclick="egitimIleri()">${ei < EG.length - 1 ? 'SONRAKİ ▶' : 'OYNA 🚀'}</button><button style="margin-top:8px;font-size:12px;color:#bfdbfe;font-weight:800" onclick="egitimBit()">Atla</button></div>`; }
-  window.egitimAc = function () { ei = 0; D().duraklatildi = true; egYaz(); $('egitimEl').classList.replace('katman-kapali', 'katman-acik'); };
-  window.egitimIleri = function () { if (ei < EG.length - 1) { ei++; egYaz(); } else egitimBit(); };
-  window.egitimBit = function () { v3.egitim = 1; v3Yaz(); $('egitimEl').classList.replace('katman-acik', 'katman-kapali'); D().duraklatildi = false; };
 
   /* ---------- 6) Rekor & istatistik ekranı ---------- */
   kasaEl.insertAdjacentHTML('beforeend', '<div id="istatEkran" class="katman-kapali absolute inset-0 z-[56] flex-col p-4 overflow-y-auto" style="background:radial-gradient(circle at 50% 10%,#2a1b6b,#04030d)"></div>');

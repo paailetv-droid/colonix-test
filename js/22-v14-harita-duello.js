@@ -97,9 +97,9 @@
   }
   function duelSurdur() {
     const d = oyunDurumu, k = $i('duelDevam'); if (k) k.remove();
-    const sil = Math.floor(SATIR / 2); d.izgara.splice(0, sil); for (let i = 0; i < sil; i++) d.izgara.unshift(Array(SUTUN).fill(null));
+    ustYariBosalt();
     { const hs = new Set(window.__duel.hedef); d.izgara.forEach(s => s.forEach((h, c) => { if (h && !hs.has(h)) s[c] = null; })); } // yabancılar da gider: sera sıfırdan başlar, hemen yeniden çökmez
-    d.sera = 0; d.farkliPatlamaSayisi = 0; d.kirmiziAlarm = false; d.dusmeBirikimi = 0; kasaEl.classList.remove('kirmizi-alarm-ekran');
+    seraSifirla();
     showScreen('game'); hudYenile(); toastGoster('Devam!', 'emerald');
   }
   window.duelReklamDevam = function () {
@@ -119,7 +119,6 @@
   window.duelBaslat = function (seed, rakip) {
     document.getElementById('duelKutu') && document.getElementById('duelKutu').remove();
     duelKur(seed, rakip); navGit('ana');
-    try { k2Bitir(); } catch (e) { hataKaydi(e); }
     oyunuHemenBaslat();
     const d = oyunDurumu; d.kalanSure = DSN; d.kalkanHak = 1; d.karaDelikHak = ZORLUK.duello.kara; try { hudYenile(); } catch (e) { hataKaydi(e); }
   };

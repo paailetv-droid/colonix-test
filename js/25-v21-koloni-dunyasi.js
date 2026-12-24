@@ -723,7 +723,7 @@
       <div id="avAd" class="h2" style="margin:4px 0 0"></div>
       <button class="btn-pri" style="width:100%;max-width:340px;height:54px;margin-top:auto" id="avTamam">Bu karakterle başla</button></div>`);
     const iz = G('avIzgara');
-    iz.innerHTML = AV.map((a, i) => `<button data-i="${i}" class="card" style="margin:0;padding:6px;display:flex;flex-direction:column;align-items:center;cursor:pointer"><canvas width="120" height="140" style="width:100%;height:auto;display:block"></canvas><span class="sub">${a.ad}</span><span class="sub" style="font-size:10px;text-align:center;line-height:1.2;color:#5eead4">${a.p}</span></button>`).join('');
+    iz.innerHTML = AV.map((a, i) => `<button data-i="${i}" class="card" style="margin:0;padding:6px;display:flex;flex-direction:column;align-items:center;cursor:pointer"><canvas width="120" height="140" style="width:100%;height:auto;display:block"></canvas><span class="sub">${a.ad}</span> <span class="sub" style="font-size:10px;text-align:center;line-height:1.2;color:#5eead4">${a.p}</span></button>`).join('');
     const ciz = () => { iz.querySelectorAll('button').forEach((b, i) => { const c = b.querySelector('canvas'), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 120, 140); const g = x.createLinearGradient(0, 0, 0, 140); g.addColorStop(0, '#2b2a7a'); g.addColorStop(1, '#3a2c5e'); x.fillStyle = g; x.beginPath(); x.roundRect(0, 0, 120, 140, 12); x.fill(); cizAvatarOrj(x, i, 60, 120, 2.2, 1, 0, performance.now(), false); b.style.borderColor = i === secim ? 'var(--sun)' : 'var(--line)'; b.style.borderWidth = i === secim ? '2px' : '1px'; }); G('avAd').innerHTML = AV[secim].ad + '<div class="sub" style="color:#5eead4">' + AV[secim].p + '</div>'; };
     ciz(); iz.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { secim = +b.dataset.i; ciz(); } });
     G('avTamam').onclick = () => { st.avatar = secim; v3Yaz(); G('avSec').remove(); avKucuk(); if (sonra) sonra(); else if (degis) yenile(); };
@@ -818,7 +818,7 @@
 <g transform="translate(262 84)"><ellipse cx="2" cy="12" rx="52" ry="6" fill="#000" opacity=".35"/><rect x="-44" y="-30" width="92" height="38" rx="9" fill="url(#kkHg)"/><rect x="-44" y="0" width="92" height="8" fill="#d9b351"/><rect x="14" y="-22" width="26" height="12" rx="2" fill="#ffd88a"/><rect x="-36" y="-24" width="16" height="30" rx="2" fill="#7b828f"/><circle cx="-28" cy="-14" r="4" fill="#9fd0ee"/><path d="M-34 -30 L-26 -42 L30 -42 L40 -30Z" fill="#2f5fb0"/><path d="M26 -42 V-62" stroke="#8b919d" stroke-width="2"/><ellipse cx="26" cy="-62" rx="6" ry="2.4" fill="#c9ced8"/></g>
 <g transform="translate(214 96)"><ellipse cx="0" cy="3" rx="7" ry="2" fill="#000" opacity=".35"/><rect x="-3" y="-20" width="6" height="14" rx="2.6" fill="#f1f3f6"/><circle cx="0" cy="-24" r="4.2" fill="#f1f3f6"/><ellipse cx="1.2" cy="-24" rx="2.4" ry="2" fill="#5b8fd6"/><rect x="-3" y="-6" width="2.4" height="9" fill="#2f5fb0"/><rect x="0.8" y="-6" width="2.4" height="9" fill="#2f5fb0"/></g></svg><span class="kk-gol"></span>`;
     const kilit = !!o.kilit, ik = window.svgIk ? svgIk('lock', 12) : '';
-    return `<button id="kolKart" class="card kk-hero${kilit ? ' kk-kilit' : ''}" onclick="${kilit ? '' : 'kolonAc()'}" data-noemoji="1">${sahne}<span class="kk-ic"><span class="kk-et">${kilit ? ik : '<span style="width:6px;height:6px;border-radius:50%;background:#7dffb0;box-shadow:0 0 8px #7dffb0"></span>'}KOLONİ</span><span class="kk-bs">${baslik}</span><span class="kk-alt">${alt}</span>${o.ilerleme != null ? `<span class="kk-il"><b style="width:${Math.round(o.ilerleme * 100)}%"></b></span>` : ''}</span>${kilit ? '' : '<span class="kk-gir">Gir<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>'}${o.dot ? '<i class="kk-nokta"></i>' : ''}</button>`;
+    return `<button id="kolKart" class="card kk-hero${kilit ? ' kk-kilit' : ''}" onclick="${kilit ? '' : 'kolonAc()'}" data-noemoji="1">${sahne}<span class="kk-ic"><span class="kk-et">${kilit ? ik : '<span style="width:6px;height:6px;border-radius:50%;background:#7dffb0;box-shadow:0 0 8px #7dffb0"></span>'}KOLONİ</span> <span class="kk-bs">${baslik}</span> <span class="kk-alt">${alt}</span>${o.ilerleme != null ? `<span class="kk-il"><b style="width:${Math.round(o.ilerleme * 100)}%"></b></span>` : ''}</span>${kilit ? '' : ' <span class="kk-gir">Gir<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>'}${o.dot ? '<i class="kk-nokta"></i>' : ''}</button>`;
   };
   /* ---------- Ana ekran kartı ---------- */
   function anaKart() {
@@ -835,45 +835,21 @@
   menuSonra('koloni-ana-kart', function () { anaKart(); bolgeMujde(); });
 
   /* ---------- Öğretici sayfaları ---------- */
-  KS.push(['ELEMENT → KOLONİ', 'Bölümde topladığın elementler madde ve kristal olur. Onlarla gezegeninde yapılar kurarsın.']);
-  KS.push(['GEZEGENİNİ YAŞAT', 'Karakterinle gezegende dolaş, ev, gölet ve bahçe kur, keşif noktalarını bul. Hepsini bitirince yeni bir gezegene göç et!']);
+  KS.push(['KOLONİ', 'Topladığın elementlerle gezegeninde yapı kurarsın.']);
   const _kc = k2Ciz;
   k2Ciz = function (t) {
-    if (ks.i < 6) return _kc.apply(this, arguments);
+    if (ks.i < 5) return _kc.apply(this, arguments);
     const c = G('k2Kanvas'), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 300, 300);
     const g = x.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, '#1b2a66'); g.addColorStop(1, '#2a1f4d'); x.fillStyle = g; x.fillRect(0, 0, 300, 300);
     for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(255,255,255,${.25 + .5 * ((i * 37) % 10) / 10})`; x.fillRect((i * 71) % 300, (i * 53) % 120, 2, 2); }
     x.textAlign = 'center'; x.textBaseline = 'middle';
-    if (ks.i === 6) {
-      [['H', '#38bdf8', 'Su'], ['C', '#4ade80', 'Bitki'], ['Fe', '#cbd5e1', 'Metal'], ['Si', '#c084fc', 'Kristal']].forEach(([s, col, a], j) => { const px = 40 + j * 74, bob = Math.sin(t * 2 + j) * 3; x.fillStyle = col; x.beginPath(); x.roundRect(px - 26, 50 + bob, 52, 52, 12); x.fill(); x.fillStyle = '#0b0b30'; x.font = '900 22px Figtree'; x.fillText(s, px, 76 + bob); x.fillStyle = '#fcd34d'; x.font = '900 18px Figtree'; x.fillText('↓', px, 130); x.fillStyle = '#fff'; x.font = '800 14px Figtree'; x.fillText(a, px, 158); });
-      x.fillStyle = '#fcd34d'; x.font = '900 20px Figtree'; x.fillText('Kolonide yapıya dönüşür', 150, 230);
-    } else {
+    {
       const pal = PAL[0]; x.fillStyle = '#7a3a2e'; x.beginPath(); x.ellipse(150, 330, 300, 100, 0, 0, 7); x.fill();
       cizYapi(x, 'sera', 62, 262, .62, false, t * 1000, pal); cizYapi(x, 'ev', 160, 262, .66, false, t * 1000, pal); cizYapi(x, 'bahce', 256, 266, .5, false, t * 1000, pal);
       cizAvatarOrj(x, 0, 112, 282, 1.3, 1, Math.sin(t) > 0 ? t : 0, t * 1000, false);
       x.fillStyle = '#fcd34d'; x.font = '900 19px Figtree'; x.fillText('Gezegeni sen yaşatırsın', 150, 40);
     }
   };
-
-  /* ---------- Meteor: 3 yabancıda, aralıkla ---------- */
-  let sonMeteor = -1e9;
-  const _mt = meteorUyarisiBaslat;
-  meteorUyarisiBaslat = function () { sonMeteor = performance.now(); return _mt.apply(this, arguments); };
-  yardimciMeteorDurumunuDenetle = function () {
-    const d = oyunDurumu; if (d.meteorUyari || d.aktifEkran !== 'game') return;
-    let f = 0; const hs = new Set(Object.keys(aktifGezegenVeHedefleriAl().hedefler));
-    for (let r = 0; r < SATIR; r++) for (let c = 0; c < SUTUN; c++) { const h = d.izgara[r][c]; if (h && h !== TAS && !hs.has(h)) f++; }
-    const bekle = f >= 5 ? 9000 : f >= 4 ? 13000 : 18000;
-    if (f >= 3 && performance.now() - sonMeteor > bekle) { try { meteorUyarisiBaslat(); } catch (e) { hataKaydi(e); } }
-  };
-
-  /* ---------- Reklam dengesi ---------- */
-  let sonAra = -1e9;
-  window.__reklamDurumSifirla = () => { sonAra = -1e9; }; // test için
-  reklamOnce('koloni-dengesi', function (ctx) { // ara reklam: ilk bölümlerde ve 150 sn içinde tekrar yok
-    if (ctx.baslik !== 'SPONSORLU' && ctx.baslik !== 'REKLAM') return;
-    sonAra = performance.now(); // (eski sıklık sınırı kaldırıldı: her 2 bölümde bir zorunlu ara reklam)
-  }, 20);
 
   /* ---------- Süre dengesi: ilk bölümler rahat, ileride sıkı ---------- */
   /* (koloni-sure kancası kaldırıldı: süre artık tek, düzenli eğriden gelir — js/19 sureHesapla) */

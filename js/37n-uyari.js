@@ -1,4 +1,4 @@
-/* ColoniX — Büyük uyarılar + kısa simülasyon, kara delik vakum sesi, meteor patlama sesi.
+/* ColoniX — Büyük uyarılar + kısa canlandırma, kara delik vakum sesi, meteor patlama sesi.
    Klasik betik: tüm js/*.js dosyaları index.html'deki sırayla TEK ortak kapsamda çalışır (modül değil).
    İLKE: uyarı KISA (en çok 3-4 kelime başlık + tek satır talimat), BÜYÜK puntolu, oyunu durdurmaz; ne yapılacağı küçük bir animasyonla gösterilir.
    Öğretici kart her tür için YALNIZ ilk görünüşte (v3.uyd); sonra hiç çıkmaz (meteor hariç: kısa "METEOR!" kartı).
@@ -92,7 +92,7 @@
     window.__uyariSes = { vakum, patlama, dusus, emis };
   }
 
-  /* =================== BÜYÜK UYARI + SİMÜLASYON =================== */
+  /* =================== BÜYÜK UYARI + CANLANDIRMA =================== */
   const RENK = { tavan: '#a78bfa', meteor: '#fbbf24', yabanci: '#fb923c', sera: '#f87171', seraKalkan: '#f87171', ruzgar: '#67e8f9', sis: '#cbd5e1', tas: '#d6d3d1', karaDelik: '#a78bfa' };
   const MET = { tavan: ['TAVAN YAKLAŞIYOR!', 'Kara Delik’e bas, yığına bırak'], meteor: ['METEOR GELİYOR!', 'Kalkan’a bas'], yabanci: ['YABANCI ELEMENT!', 'Çift dokun ya da Fırlat’a bas'], sera: ['SERA BOZULUYOR!', 'Yabancıyı çift dokun ya da Fırlat’la at'], seraKalkan: ['SERA ÇÖKÜYOR!', 'Kalkan’a bas'], ruzgar: ['RÜZGÂR ESİYOR!', 'Parça yana kayar, düzelt'], sis: ['SİS ÇÖKTÜ!', 'Sıradaki parça gizli'], tas: ['TAŞ GELDİ!', 'Satırı doldur, taş kırılır'], karaDelik: ['KARA DELİK AÇILDI!', 'Düğmeye bas, yığına bırak'] };
   const ONEM = { meteor: 3, tavan: 2, yabanci: 1, sera: 1, seraKalkan: 1, ruzgar: 1, sis: 1, tas: 1, karaDelik: 1 };
@@ -302,17 +302,18 @@
   }
   window.okGoster = okGoster; window.okKaldir = okKaldir;
   let kart = null, raf = 0, zam = 0;
-  function kapat() { cancelAnimationFrame(raf); raf = 0; clearTimeout(zam); const k = kart; kart = null; if (k && k.__dur) { const dv = document.getElementById('devamEkran'); if (oyunDurumu.aktifEkran === 'game' && !(dv && dv.classList.contains('katman-acik'))) oyunDurumu.duraklatildi = false; } if (k) { k.style.opacity = 0; k.style.transform = 'scale(.94)'; setTimeout(() => k.remove(), 320); } }
+  function kapat() { cancelAnimationFrame(raf); raf = 0; clearTimeout(zam); const k = kart; kart = null; DURUM.surdur('uyari'); if (k) { k.style.opacity = 0; k.style.transform = 'scale(.94)'; setTimeout(() => k.remove(), 320); } }
   function buyukUyari(id) {
     try {
       const d = oyunDurumu; if (!d || d.aktifEkran !== 'game' || window.__duel || (window.__ogr && window.__ogr.on)) return false;
       if (id !== 'meteor' && ((v3.uyd && v3.uyd[id]) || 0) >= 1) return false; // öğretici kart yalnız İLK seferde; meteor sonrasında kısa kart
+      if (DURUM.baska('uyari')) { const b = d.bolumNo; setTimeout(() => { if (oyunDurumu.bolumNo === b) buyukUyari(id); }, 300); return true; } // başka katman açık: kapanınca gösterilir, ikisi üst üste binmez
       if (kart) { if (kart.__id === id || (ONEM[kart.__id] || 0) > (ONEM[id] || 0)) return false; kapat(); } // önemli uyarı (meteor > tavan > diğerleri) küçüğüyle değiştirilmez
       v3.uyd = v3.uyd || {}; const n = v3.uyd[id] || 0; v3.uyd[id] = n + 1; try { v3Yaz(); } catch (e) { if (window.hataKaydi) hataKaydi(e); }
       const demo = n < 1, kisa = !demo && id === 'meteor', M = MET[id], el = document.createElement('div'); el.id = 'uyariKart'; el.__id = id; el.setAttribute('role', 'alert'); el.setAttribute('data-noemoji', '1'); el.style.setProperty('--uc', RENK[id]);
       el.innerHTML = '<div class="ub">' + T(kisa ? 'METEOR!' : M[0]) + '</div>' + (kisa ? '' : '<div class="ua">' + T(M[1]) + '</div>') + (demo ? '<canvas width="580" height="352"></canvas>' : '');
       (typeof tahtaCerceve !== 'undefined' ? tahtaCerceve : document.body).appendChild(el); kart = el;
-      if (!kisa && !d.duraklatildi) { d.duraklatildi = true; el.__dur = true; }
+      if (!kisa) DURUM.durakla('uyari');
       if (kisa) { try { tahtaCerceve.classList.add('kasa-sars'); setTimeout(() => tahtaCerceve.classList.remove('kasa-sars'), 700); } catch (e) { } } // uyarı açıkken oyun durur
       el.style.pointerEvents = 'auto'; el.addEventListener('pointerdown', () => { if (kart === el) kapat(); }); // dokununca hemen kapanır, oyun sürer
       if (demo && OKBTN[id]) okGoster(OKBTN[id], 9000);
@@ -331,5 +332,5 @@
   window.__uyariTest = { kart: () => kart, demoTavan, demoMeteor, demoYabanci, demoSera, demoSeraKalkan, demoRuzgar, demoSis, demoTas };
   // ekran değişince / yeni oyunda kapat
   if (typeof baslatKanca === 'function') baslatKanca('uyari-kapat', ic => function () { kapat(); okKaldir(); return ic.apply(this, arguments); });
-  setInterval(() => { if (okEl && oyunDurumu.aktifEkran !== 'game') okKaldir(); if (kart && !window.__uyariDonuk && (oyunDurumu.aktifEkran !== 'game' || (oyunDurumu.duraklatildi && !kart.__dur))) kapat(); }, 400);
+  setInterval(() => { if (okEl && oyunDurumu.aktifEkran !== 'game') okKaldir(); if (kart && !window.__uyariDonuk && (oyunDurumu.aktifEkran !== 'game' || DURUM.baska('uyari'))) kapat(); }, 400);
 })();

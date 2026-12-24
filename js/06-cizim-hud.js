@@ -398,8 +398,6 @@
 
         nebulaKanvas.width = kw;
         nebulaKanvas.height = kh;
-        yorungeTuval.width = kw;
-        yorungeTuval.height = kh;
         karaDelikTuval.width = kw;
         karaDelikTuval.height = kh;
         yasamTuval.width = kw;

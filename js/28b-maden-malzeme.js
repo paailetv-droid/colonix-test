@@ -17,17 +17,19 @@
   const oyunda = () => d().aktifEkran === 'game' && !d().duraklatildi && !window.__duel;
 
   /* ---------- bilgi levhası ---------- */
+  const levhaKapat = () => { const l = G('mlzLevha'); if (l) l.remove(); DURUM.surdur('levha'); };
+  DURUM.cikis('malzeme', () => { levhaKapat(); eritBitir(); });
   window.mlzLevha = function (k) {
-    const b = BILGI[k], kasa = G('ekranGame'); if (!b || !kasa || G('mlzLevha')) return; d().duraklatildi = true;
+    const b = BILGI[k], kasa = G('ekranGame'); if (!b || !kasa || G('mlzLevha')) return; DURUM.durakla('levha');
     const o = document.createElement('div'); o.id = 'mlzLevha'; o.setAttribute('role', 'dialog'); o.setAttribute('data-noemoji', '1');
     const kare = s => `<i style="${blokStil(s)}"></i>`;
     o.innerHTML = `<div class="mlzK"><span class="mlzIk">${ik(b.ik, 34)}</span><b class="mlzAd">${MLZ.ad(k)}</b><p>${MLZ.is(k)}</p><div class="mlzEl">${kare(M[k].el[0])}<em>+</em>${kare(M[k].el[1])}</div><p class="mlzYer">${t('Yalnız kolonide üretilir:', 'Made only in the colony:')}<br><b>${t('Element dolabı', 'Element locker')}</b></p><button type="button" class="btn-pri">${t('Tamam', 'OK')}</button></div>`;
-    o.querySelector('button').onclick = () => { o.remove(); d().duraklatildi = false; try { muzikMotoru.efektCal('kaydir'); } catch (e) { hataKaydi(e, 'mlz-levha'); } };
+    o.querySelector('button').onclick = () => { levhaKapat(); try { muzikMotoru.efektCal('kaydir'); } catch (e) { hataKaydi(e, 'mlz-levha'); } };
     kasa.appendChild(o); v3.mlzG = v3.mlzG || {}; v3.mlzG[k] = 1; v3Yaz();
   };
   /* ilk açılışta kendiliğinden, bölüm başına en çok bir levha */
   baslatKanca('malzeme-bolum', _b => function () {
-    const l = G('mlzLevha'); if (l) l.remove(); eritBitir(); d().sogukSn = 0; d().zamanSn = 0; const r = _b.apply(this, arguments), b = d().bolumNo;
+    levhaKapat(); eritBitir(); d().sogukSn = 0; d().zamanSn = 0; const r = _b.apply(this, arguments), b = d().bolumNo;
     if (!window.__duel && !window.__kademeHepsi) {
       const k = TUR.find(k => kademeAcik(BILGI[k].kd, b) && !(v3.mlzG && v3.mlzG[k])); let n = 0;
       if (k) { const iv = setInterval(() => { if (d().bolumNo !== b || d().aktifEkran !== 'game' || ++n > 60) return clearInterval(iv); if (oyunda() && !(window.__ogr && window.__ogr.on)) { clearInterval(iv); mlzLevha(k); } }, 700); }

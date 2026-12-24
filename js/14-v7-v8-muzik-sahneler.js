@@ -174,8 +174,7 @@ mzSentez = function (mod) {
   /* 5) KAZANMA: cansız gezegende yaşamın başlaması (12 sn) */
   yasamSahnesiCiz = function (dt) {
     const d = oyunDurumu; if (d.aktifEkran !== 'life') return;
-    d.yasamGecen = Math.min(d.yasamSure, d.yasamGecen + dt); const t = d.yasamGecen, yz = Math.round(t / d.yasamSure * 100);
-    document.getElementById('yasamZamanEtiket').textContent = `${t.toFixed(1)} / 12.0 sn`;
+    d.yasamGecen = Math.min(d.yasamSure, d.yasamGecen + dt); const t = d.yasamGecen, yz = Math.round(Math.min(1, t / 2) * gezegenYuzde());
     document.getElementById('yasamYuzdeDeger').textContent = yz; document.getElementById('yasamIlerlemeCubuk').style.width = yz + '%';
     const W = yasamTuval.width, H = yasamTuval.height, x = yasamCtx; fondo(x, W, H, t);
     const z = Math.min(1, t / 4), R = Math.min(W, H) * (.2 + .2 * z * z * (3 - 2 * z)) * (t > 10 ? 1 - .06 * (t - 10) : 1), cx = W * .5 - W * .06 * (1 - z), cy = H * .4;
@@ -190,7 +189,6 @@ mzSentez = function (mod) {
   karaDelikSahnesiCiz = function (dt) {
     const d = oyunDurumu; if (d.aktifEkran !== 'blackhole') return;
     d.karaDelikGecen = Math.min(d.karaDelikSure, d.karaDelikGecen + dt); const t = d.karaDelikGecen;
-    document.getElementById('karaDelikSayacYazi').textContent = `Olay Ufku Vakumu: ${t.toFixed(1)} / ${d.karaDelikSure.toFixed(1)} sn`;
     const W = karaDelikTuval.width, H = karaDelikTuval.height, x = karaDelikCtx, cx = W / 2, cy = H * .4, M = Math.max(W, H);
     if (BH.key !== d.karaDelikParcaciklar) { BH.key = d.karaDelikParcaciklar; BH.tr = []; BH.st = Array.from({ length: 260 }, () => ({ a: rnd() * T, r: .15 + rnd() * 1.1, s: .3 + rnd() * 1.2 })); }
     texHazirla(); const R = Math.min(W, H) * (.07 + .03 * Math.min(1, t / 6.5)), shk = t > 4.5 ? (t - 4.5) * 2.2 : 0;

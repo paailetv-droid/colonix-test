@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ColoniX</title><meta name="theme-color" content="#070614"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="claude:search" content="ColoniX: kimya elementleriyle oynanan uzay temalı mobil blok bulmaca oyunu. Hedef elementleri topla, gezegenlere yaşam getir, yörüngede yüksel.">
-  <link rel="stylesheet" href="css/fontlar.css?v=202612241221"><link rel="stylesheet" href="css/tailwind.css?v=202612241221">
-  <link rel="stylesheet" href="css/oyun.css?v=202612241221">
-<link rel="stylesheet" href="css/tayf.css?v=202612241221">
+  <link rel="stylesheet" href="css/fontlar.css?v=202612241308"><link rel="stylesheet" href="css/tailwind.css?v=202612241308">
+  <link rel="stylesheet" href="css/oyun.css?v=202612241308">
+<link rel="stylesheet" href="css/tayf.css?v=202612241308">
 </head>
 <body>
 
@@ -29,108 +29,13 @@
   <div id="v11Ana" style="display:flex;flex-direction:column;gap:10px"></div>
 </section>
     <!-- =====================================================================
-         3. EKRAN: GÜNEŞ YÖRÜNGESİ TANITIM SİMÜLASYONU (6 SANİYE)
-    ====================================================================== -->
-    <section id="ekranOrbit" class="katman-kapali absolute inset-0 z-40 bg-[#080614]/85 flex-col justify-between p-4 text-center">
-      <canvas id="yorungeTuval" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
-
-      <div class="relative z-10 flex items-center justify-between gap-2">
-        <span id="orbitGezegenEtiket" class="sicak-cam px-3 py-1.5 rounded-2xl text-xs font-black text-amber-200">
-          Kepler-452b • Güneş Yörüngesi
-        </span>
-        <button id="btnOrbitGec" type="button" onclick="ekranGecis('rules')"
-          class="lingo-btn lingo-altin px-3 py-1.5 rounded-2xl text-xs font-black">
-          Geç →
-        </button>
-      </div>
-
-      <div class="relative z-10 mt-auto sicak-cam rounded-2xl p-3.5 text-left">
-        <div class="flex items-center justify-between text-xs font-black mb-1">
-          <span id="orbitAsamaBaslik" class="text-amber-300">1 / 3 • Güneş ve Dünya Yörüngesi</span>
-          <span id="orbitZamanEtiket" class="text-slate-200 tabular-nums">0.0 / 6.0 sn</span>
-        </div>
-        <p id="orbitAciklama" class="text-xs font-semibold text-amber-50/90 leading-snug mb-2">
-          Güneş'in altın ışıkları, mavi Dünya ve hedef gezegenin yörüngesinden geçerek yaşam kuşağına yaklaşıyoruz...
-        </p>
-        <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden">
-          <div id="orbitCubuk" class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400 transition-all duration-100" style="width: 0%"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         4. EKRAN: KURALLAR EKRANI (GIF GİBİ CANLI OYUN GÖRSELLİ SİMÜLASYON)
-    ====================================================================== -->
-    <section id="ekranRules" class="katman-kapali absolute inset-0 z-40 flex-col justify-between p-3.5 bg-gradient-to-b from-[#170e33]/95 via-[#0e0a24]/98 to-[#070512]/99">
-      <div class="flex items-center justify-between">
-        <span id="kuralGezegenRozet" class="sicak-cam px-3 py-1 rounded-2xl text-xs font-black text-amber-200">
-          Kepler-452b • Görev Kuralları
-        </span>
-        <span class="sicak-cam px-3 py-1 rounded-2xl text-xs font-black text-emerald-300">03:00 Süre</span>
-      </div>
-
-      <div class="my-auto space-y-2">
-        <div class="text-center">
-          <h2 class="font-display text-xl font-black text-white">Görev Kuralları</h2>
-          <p class="text-[11px] font-semibold text-amber-100/80">Oynamadan önce kuralları canlı görsel sahnede incele:</p>
-        </div>
-
-        <!-- GIF Döngülü Canlı Kural Sahnesi (Gerçek Kristal Taşlar & Aksiyonlar) -->
-        <div class="sicak-cam rounded-2xl p-2.5">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span id="gifKuralBaslik" class="text-base text-xs font-black text-emerald-300 truncate">
-              GIF 1/4 • Çoğunluk Hedef Toplama
-            </span>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="gifKuralDegistir(-1)" class="lingo-btn lingo-cam px-2 py-0.5 rounded-lg text-xs font-black">◀</button>
-              <button type="button" onclick="gifKuralDegistir(1)" class="lingo-btn lingo-altin px-2.5 py-0.5 rounded-lg text-[11px] font-black">Sonraki ▶</button>
-            </div>
-          </div>
-          <canvas id="gifKuralKanvas" width="340" height="300" class="w-full rounded-xl bg-[#080616] border border-amber-300/25 block"></canvas>
-          <p id="gifKuralAciklama" class="text-base font-bold text-amber-50 mt-1.5 leading-snug">
-            Satır/sütunda iki hedef varsa hangisi fazlaysa o sayı kadar hanesine eklenir (ör. Li &amp; B).
-          </p>
-        </div>
-
-        <!-- 4 Temel Kural Özeti -->
-        <div class="hidden grid-cols-1 gap-1.5 text-[11px] font-semibold text-amber-50/95">
-          <div class="sicak-cam rounded-xl px-2.5 py-2 flex items-start gap-2">
-            <span class="w-5 h-5 rounded-lg bg-sky-500/25 border border-sky-400/50 text-sky-200 flex items-center justify-center font-black shrink-0 text-[11px]">1</span>
-            <p class="leading-snug">
-              <strong class="text-white font-black">0/5 → 20/20 Hedef:</strong> İlk 5 bölüm <strong id="kuralHedefMetin" class="text-emerald-300">0/5</strong> başlar; sonraki bölümlerde 20/20'ye çıkar. İki hedef varsa çoğunlukta olanın hanesine o kadar eklenir.
-            </p>
-          </div>
-
-          <div class="sicak-cam rounded-xl px-2.5 py-2 flex items-start gap-2">
-            <span class="w-5 h-5 rounded-lg bg-rose-500/25 border border-rose-400/50 text-rose-200 flex items-center justify-center font-black shrink-0 text-[11px]">2</span>
-            <p class="leading-snug">
-              <strong class="text-white font-black">Sera Alarmı:</strong> Hedef dışı elementler tahtada biriktikçe sera bozulur. Sera çökerse koloninden bir yapı hasar alır, onarmak için kolonine git.
-            </p>
-          </div>
-
-          <div class="sicak-cam rounded-xl px-2.5 py-2 flex items-start gap-2">
-            <span class="w-5 h-5 rounded-lg bg-amber-500/25 border border-amber-400/50 text-amber-200 flex items-center justify-center font-black shrink-0 text-[11px]">3</span>
-            <p class="leading-snug">
-              <strong class="text-white font-black">Yardımcı Meteor &amp; Fırlatma:</strong> Farklı elementler doldukça yardımcı meteor düşer. Hedef dışı elementleri sınırsız fırlatabilirsin; hedef element fırlatılamaz.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <button id="btnOyunaGir" type="button" onclick="oyunuHemenBaslat()"
-        class="lingo-btn lingo-yesil w-full py-3.5 rounded-2xl font-display font-black text-base tracking-wide">
-        OYUNA GİR
-      </button>
-    </section>
-
-    <!-- =====================================================================
          5. EKRAN: ANA OYUN (100dvh - 8x12 SICAK KOZMİK TAHTA)
     ====================================================================== -->
     <div id="ekranGame" class="katman-kapali relative z-10 w-full h-full flex-col justify-between">
       <!-- Kompakt Üst HUD -->
       <header class="relative z-20 flex flex-col shrink-0" style="gap:8px">
         <div style="display:flex;align-items:center;gap:8px">
-          <button type="button" id="hudBolum" onclick="ekranGecis('splash')" class="chip" aria-label="Ana menü"><span class="hbEv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.500V10"/></svg></span><span class="hbIc"><span class="hbSt"><span id="hbAd">Bölüm</span><b id="hbNo">1</b><span id="hbTop">/60</span></span><i class="hbYol"><i id="hbDol"></i></i></span><span id="hudGezegenAd">Bölüm 1</span></button>
+          <button type="button" id="hudBolum" onclick="oyunuDurdur()" class="chip" aria-label="Duraklat ve ana menü"><span class="hbEv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.500V10"/></svg></span><span class="hbIc"><span class="hbSt"><span id="hbAd">Bölüm</span><b id="hbNo">1</b><span id="hbTop">/60</span></span><i class="hbYol"><i id="hbDol"></i></i></span><span id="hudGezegenAd">Bölüm 1</span></button>
           <button id="btnHudDurdur" type="button" onclick="oyunuDurdur()" aria-label="Duraklat" class="ibtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg></button>
           <button id="btnHudMuzik" type="button" onclick="muzikAcKapat()" aria-label="Müzik aç kapat" class="ibtn"><span data-ik="music" data-s="20"></span></button>
           <button id="btnHudAyarlar" type="button" onclick="ayarlariAc()" aria-label="Ayarlar" class="ibtn"><span data-ik="settings" data-s="20"></span></button>
@@ -145,7 +50,7 @@
             <div style="display:flex;flex-direction:column;align-items:center;gap:2px;border-left:1px solid var(--line);padding-left:10px"><span id="siradakiEtiket" class="sub" style="font-size:11px">Sıradaki</span><canvas id="siradakiTuval" width="44" height="24" style="width:44px;height:24px"></canvas></div>
           </div>
           <div style="margin-top:10px">
-            <div style="display:flex;justify-content:space-between;margin-bottom:4px" class="sub"><span>Sera dengesi</span><span id="hudSeraMetin" style="font-weight:700;color:var(--ion)">Güvenli</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px" class="sub"><span>Sera dengesi</span> <span id="hudSeraMetin" style="font-weight:700;color:var(--ion)">Güvenli %100</span></div>
             <div class="sera-bar" style="position:relative;background:var(--ink)"><i style="width:68%;background:var(--ion)"></i><i style="width:17%;background:var(--sun)"></i><i style="width:15%;background:var(--neb)"></i><div id="hudSeraIbre" style="position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;border-radius:2px;background:var(--star);transition:left .2s;left:4%"></div></div>
           </div>
         </div>
@@ -167,20 +72,17 @@
             <span id="toastMetni" class="inline-block px-3 py-1 rounded-full text-xs font-black bg-[#0c081d]/95 border border-amber-400/70 text-amber-100 shadow-lg"></span>
           </div>
 
-          <!-- Düello: kara delik hakkı bitince -->
+          <!-- Tek reklam teklifi: +30 sn ve düelloda +1 kara delik -->
           <div id="hakYenilePencere" class="katman-kapali absolute inset-0 bg-[#080514]/92 backdrop-blur-md flex-col items-center justify-center p-4 text-center z-30">
-            <div id="yenileSimge" class="text-3xl mb-1">🕳️</div>
-            <h3 id="yenileBaslik" class="text-base font-black text-white mb-1">Kara Delik Hakkı Bitti</h3>
-            <p class="text-xs font-semibold text-amber-100/85 mb-3 max-w-[220px]">
-              Reklam izle, bir tane daha al.
-            </p>
+            <h3 id="yenileBaslik" class="text-base font-black text-white mb-1">+1 Kara delik</h3>
+            <p id="yenileMetin" class="text-sm font-semibold text-amber-100/85 mb-3 max-w-[220px]">Hakkın bitti.</p>
 
             <div class="flex flex-col gap-2 w-full max-w-[210px]">
               <button type="button" onclick="odulluReklamAc()"
-                class="lingo-btn lingo-yesil py-2.5 px-3 rounded-2xl text-xs font-black">
+                class="lingo-btn lingo-yesil px-3 rounded-2xl text-sm font-black" style="min-height:48px">
                 🎬 Reklam izle
               </button>
-              <button type="button" onclick="hakYenileKapat()" class="mt-1 text-xs font-bold text-slate-300 underline">
+              <button type="button" onclick="hakYenileKapat()" class="lingo-btn lingo-cam rounded-2xl text-sm font-bold text-slate-100" style="min-height:44px">
                 Vazgeç
               </button>
             </div>
@@ -203,68 +105,50 @@
     </div>
 
     <!-- =====================================================================
-         6. KAYBETME SİMÜLASYONU: KARA DELİK VAKUM SAHNESİ + SINIRSIZ İKİNCİ ŞANS
+         6. KAYIP: KARA DELİK SAHNESİ + TEK DEVAM KARTI
     ====================================================================== -->
     <section id="ekranKaraDelik" class="katman-kapali absolute inset-0 z-50 bg-[#06040f]/97 flex-col justify-between p-5 text-center">
       <canvas id="karaDelikTuval" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
       <div class="relative z-10 mt-3 flex flex-col items-center gap-1.5">
-        <span class="sicak-cam px-3 py-1 rounded-full text-xs font-black text-rose-200">
-          ⚠️ KARA DELİK VAKUMU AKTİF
-        </span>
-        <span id="karaDelikSayacYazi" class="text-xs font-black text-amber-300 tabular-nums">
-          Olay Ufku Vakumu: 0.0 / 6.5 sn
-        </span>
+        <span class="sicak-cam px-3 py-1 rounded-full text-xs font-black text-rose-200">Kara delik çekiyor</span>
       </div>
 
       <div id="karaDelikSonucKart" class="katman-kapali relative z-10 sicak-cam rounded-3xl p-5 border border-rose-500/45 max-w-[325px] w-full mx-auto flex-col">
-        <h2 class="text-xl font-black text-white mb-1.5">Kara Deliğe Çekildin</h2>
-        <p id="karaDelikNeden" class="text-xs font-semibold text-amber-100/90 leading-relaxed mb-4">
-          Süre doldu ve kara delik gezegenini yörüngeden çekti.
-        </p>
-
-        <div id="ikinciSansReklamAlani" class="katman-kapali mb-3.5 p-3 rounded-2xl bg-slate-900/95 border border-amber-400/50 flex-col">
-          <div class="flex items-center justify-between text-xs font-black text-amber-300 mb-1.5">
-            <span>🎬 Ödüllü Reklam Oynatılıyor...</span>
-            <span id="ikinciSansKalanSn" class="tabular-nums">3 sn</span>
-          </div>
-          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-            <div id="ikinciSansCubuk" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-100" style="width: 0%"></div>
-          </div>
-        </div>
+        <h2 id="karaDelikNeden" class="text-xl font-black text-white mb-1.5">Süre doldu</h2>
+        <p id="karaDelikPuan" class="text-xs font-semibold text-amber-100/90 leading-relaxed mb-3"></p>
 
         <div id="karaDelikDugmeleri" class="flex flex-col gap-2">
           <button type="button" onclick="ikinciSansBaslat()"
             class="lingo-btn lingo-yesil w-full py-3.5 px-3 rounded-2xl font-black text-xs tracking-wide">
-            🎬 Reklam İzle — İkinci Şans
+            🎬 Reklam izle, devam et
           </button>
           <button type="button" onclick="oyunuHemenBaslat()"
             class="lingo-btn lingo-cam w-full py-2.5 rounded-2xl text-xs font-black text-slate-100">
-            ↻ Yeniden Başla
+            ↻ Baştan başla
           </button>
           <button type="button" onclick="karaDelikAnaMenu()"
             class="lingo-btn lingo-cam w-full py-2.5 rounded-2xl text-xs font-black text-slate-100">
-            ⌂ Ana Menü
+            ⌂ Ana menü
           </button>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         7. KAZANMA SİMÜLASYONU: 12 SANİYELİK CANLI GEZEGEN YOLCULUĞU
+         7. BÖLÜM SONU: GEZEGEN CANLANIR
     ====================================================================== -->
     <section id="ekranYasam" class="katman-kapali absolute inset-0 z-50 bg-[#070512] flex-col justify-between p-5 text-center">
       <canvas id="yasamTuval" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
       <div class="relative z-10 mt-2">
-        <h2 id="yasamGezegenBaslik" class="font-display text-2xl font-black text-white drop-shadow">Kepler-452b Canlandı!</h2>
+        <h2 id="yasamGezegenBaslik" class="font-display text-2xl font-black text-white drop-shadow">Kepler-452b canlanıyor</h2>
         <div id="yasamKazanc" data-noemoji="1">+0 altın</div>
       </div>
 
       <div class="relative z-10 sicak-cam rounded-2xl p-3 max-w-[305px] w-full mx-auto">
         <div class="flex items-center justify-between text-xs font-black mb-1.5">
-          <span class="text-emerald-300">Canlılık: %<span id="yasamYuzdeDeger">0</span></span>
-          <span id="yasamZamanEtiket" class="text-amber-200 tabular-nums">0.0 / 12.0 sn</span>
+          <span class="text-emerald-300">Canlılık %<span id="yasamYuzdeDeger">0</span></span>
         </div>
         <div class="w-full h-2.5 rounded-full bg-slate-950 overflow-hidden">
           <div id="yasamIlerlemeCubuk" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400 transition-all duration-100" style="width: 0%"></div>
@@ -272,7 +156,7 @@
       </div>
 
       <div class="relative z-10" id="yasamDugme">
-        <button type="button" id="yasamSonraki" onclick="sonrakiGezegeneIlerle()" class="lingo-btn lingo-yesil">Sonraki Gezegen →</button>
+        <button type="button" id="yasamSonraki" onclick="sonrakiGezegeneIlerle()" class="lingo-btn lingo-yesil">Sonraki bölüm →</button>
         <div class="yasamAlt">
           <button type="button" onclick="ekranGecis('splash')" aria-label="Ana menü"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-6h4v6h4.5V10"/></svg><span>Ana menü</span></button>
           <button type="button" onclick="yasamSahnesiniSifirla()">↻ Tekrar</button>
@@ -283,7 +167,7 @@
     <!-- =====================================================================
          8. AYARLAR MODALI (⚙️)
     ====================================================================== -->
-    <div id="ekranAyarlar" class="katman-kapali absolute inset-0 z-50 bg-[#06040f]/90 backdrop-blur-md items-center justify-center p-4">
+    <div id="ekranAyarlar" class="katman-kapali absolute inset-0 z-[58] bg-[#06040f]/90 backdrop-blur-md items-center justify-center p-4">
       <div class="w-full max-w-[335px] sicak-cam rounded-3xl p-4 space-y-3" style="max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y">
         <div class="flex items-center justify-between border-b border-amber-200/15 pb-2.5" style="position:sticky;top:-16px;z-index:2;background:#120d24">
           <h3 class="font-display text-base font-black text-white">⚙️ Ayarlar</h3>
@@ -294,7 +178,7 @@
           <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-950/80 border border-amber-200/10">
             <div>
               <div class="font-black text-white">🎼 Oyun müziği</div>
-              <div class="text-[11px] text-amber-100/70">Arka plan müziğini aç veya kapat</div>
+              <div class="text-[11px] text-amber-100/70">Arka plan müziği</div>
             </div>
             <button id="ayarBtnMuzik" type="button" onclick="muzikAcKapat()" class="lingo-btn px-3.5 py-1.5 rounded-xl font-black"></button>
           </div>
@@ -302,7 +186,7 @@
           <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-950/80 border border-amber-200/10">
             <div>
               <div class="font-black text-white">🔊 Ses Efektleri</div>
-              <div class="text-[11px] text-amber-100/70">Kristal patlama, fırlatma ve uyarılar</div>
+              <div class="text-[11px] text-amber-100/70">Patlama ve uyarı sesleri</div>
             </div>
             <button id="ayarBtnEfekt" type="button" onclick="efektAcKapat()" class="lingo-btn px-3.5 py-1.5 rounded-xl font-black"></button>
           </div>
@@ -310,7 +194,7 @@
           <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-950/80 border border-amber-200/10">
             <div>
               <div class="font-black text-white">🌿 Rahat Akış</div>
-              <div class="text-[11px] text-amber-100/70">Düşme hızını sakin ve sabit tutar</div>
+              <div class="text-[11px] text-amber-100/70">Parçalar daha yavaş düşer</div>
             </div>
             <button id="ayarBtnRahat" type="button" onclick="rahatAkisAcKapat()" class="lingo-btn px-3.5 py-1.5 rounded-xl font-black"></button>
           </div>
@@ -321,90 +205,91 @@
     </div>
   </div>
 
-  <script src="js/00-zorluk.js?v=202612241221"></script>
-  <script src="js/00c-varlik.js?v=202612241221"></script>
-  <script src="js/01-temel.js?v=202612241221"></script>
-  <script src="js/02-muzik-motoru.js?v=202612241221"></script>
-  <script src="js/03-durum-ekran.js?v=202612241221"></script>
-  <script src="js/04-oyun-mantigi.js?v=202612241221"></script>
-  <script src="js/05-sahneler.js?v=202612241221"></script>
-  <script src="js/06-cizim-hud.js?v=202612241221"></script>
-  <script src="js/07-dongu-girdi.js?v=202612241221"></script>
-  <script src="js/10-v3-kayit-kancalar-menu.js?v=202612241221"></script>
-  <script src="js/11-v4-gorsel-kurallar.js?v=202612241221"></script>
-  <script src="js/12-v5-muzik-menu.js?v=202612241221"></script>
-  <script src="js/13-v6-ses-magaza-intro.js?v=202612241221"></script>
-  <script src="js/14-v7-v8-muzik-sahneler.js?v=202612241221"></script>
-  <script src="js/15-v9-v10-ad-siralama-egitim.js?v=202612241221"></script>
-  <script src="js/16-v12-derin-uzay-muzik.js?v=202612241221"></script>
-  <script src="js/17-v11-tayf-arayuz.js?v=202612241221"></script>
-  <script src="js/18-v11-ana-sayfa-gelir.js?v=202612241221"></script>
-  <script src="js/19-v12-bolum-sistemi.js?v=202612241221"></script>
-  <script src="js/20-v12-uzay-sekansi.js?v=202612241221"></script>
-  <script src="js/21-v13-tepkimeler.js?v=202612241221"></script>
-  <script src="js/22-v14-harita-duello.js?v=202612241221"></script>
-  <script src="js/23-v15-duvar-kagidi.js?v=202612241221"></script>
-  <script src="js/23b-tema-tahta.js?v=202612241221"></script>
-  <script src="js/24-v29-koloni-ses.js?v=202612241221"></script>
-  <script src="js/25-v21-koloni-dunyasi.js?v=202612241221"></script>
-  <script src="js/25b-ic-yurume.js?v=202612241221"></script>
-  <script src="js/26-v22-galaksi-haritasi.js?v=202612241221"></script>
-  <script src="js/27-v23-oyun-kara-delik.js?v=202612241221"></script>
-  <script src="js/28-faz2-guc-ipucu.js?v=202612241221"></script>
-  <script src="js/28b-maden-malzeme.js?v=202612241221"></script>
-  <script src="js/29-faz3-ux.js?v=202612241221"></script>
-  <script src="js/30-faz3-ogretici.js?v=202612241221"></script>
-  <script src="js/31-faz4-yayin-odeme.js?v=202612241221"></script>
-  <script src="js/31b-entegrasyon.js?v=202612241221"></script>
-  <script src="js/32-faz4-analitik.js?v=202612241221"></script>
-  <script src="js/33-faz25-ozel-bolum.js?v=202612241221"></script>
-  <script src="js/34-faz5-pil-juice.js?v=202612241221"></script>
-  <script src="js/35-faz2-tas-engel.js?v=202612241221"></script>
-  <script src="js/36-zorluk-paneli.js?v=202612241221"></script>
-  <script src="js/37-mekanik-kartlari.js?v=202612241221"></script>
-  <script src="js/37b-teleskop.js?v=202612241221"></script>
-  <script src="js/37c-arsiv.js?v=202612241221"></script>
-  <script src="js/37d-profil.js?v=202612241221"></script>
-  <script src="js/37e-telsiz.js?v=202612241221"></script>
-  <script src="js/37f-ziyaret.js?v=202612241221"></script>
-  <script src="js/37g-gunluk.js?v=202612241221"></script>
-  <script src="js/37h-kolonim.js?v=202612241221"></script>
-  <script src="js/37i-ilk-adimlar.js?v=202612241221"></script>
-  <script src="js/37j-stil.js?v=202612241221"></script>
-  <script src="js/37k-erisim-kalite.js?v=202612241221"></script>
-  <script src="js/37l-etkinlik.js?v=202612241221"></script>
-  <script src="js/37m-kilitler.js?v=202612241221"></script>
-  <script src="js/37n-uyari.js?v=202612241221"></script>
-  <script src="js/37p-test-atla.js?v=202612241221"></script>
-  <script src="js/37q-acilis-sesi.js?v=202612241221"></script>
-  <script src="js/37r-kazanc.js?v=202612241221"></script>
-  <script src="js/37s-devam-kaydi.js?v=202612241221"></script>
-  <script src="js/37t-geri.js?v=202612241221"></script>
-  <script src="js/37t2-ev-tema.js?v=202612241221"></script>
-  <script src="js/37u-ev-ici.js?v=202612241221"></script>
-  <script src="js/37v-roket.js?v=202612241221"></script>
-  <script src="js/37w-sualti.js?v=202612241221"></script>
-  <script src="js/37x-denge.js?v=202612241221"></script>
-  <script src="js/37y-bilesim.js?v=202612241221"></script>
-  <script src="js/37z-gezegen-gecis.js?v=202612241221"></script>
-  <script src="js/37v-sera.js?v=202612241221"></script>
-  <script src="js/37t-hatira.js?v=202612241221"></script>
-  <script src="js/37zy-hikaye.js?v=202612241221"></script>
-  <script src="js/37zz-robot.js?v=202612241221"></script>
-  <script src="js/37zz2-pin-sor.js?v=202612241221"></script>
-  <script src="js/37zz2b-pin-bilgi.js?v=202612241221"></script>
-  <script src="js/37zz2d-pin-oyun.js?v=202612241221"></script>
-  <script src="js/37zz2c-pin-ai.js?v=202612241221"></script>
-  <script src="js/37zz3-uzayli.js?v=202612241221"></script>
-  <script src="js/37zz4-gorunum.js?v=202612241221"></script>
-  <script src="js/38-erisilebilirlik.js?v=202612241221"></script>
-  <script src="js/39-dil-en.js?v=202612241221"></script>
-  <script src="js/39-dil-en-oyun.js?v=202612241221"></script>
-  <script src="js/39-dil-en-bilgi.js?v=202612241221"></script>
-  <script src="js/39-dil-en-koloni.js?v=202612241221"></script>
-  <script src="js/39-dil-en-ev.js?v=202612241221"></script>
-  <script src="js/39-dil-en-kazanc.js?v=202612241221"></script>
-  <script src="js/40-dil.js?v=202612241221"></script>
+  <script src="js/00-zorluk.js?v=202612241308"></script>
+  <script src="js/00c-varlik.js?v=202612241308"></script>
+  <script src="js/01-temel.js?v=202612241308"></script>
+  <script src="js/02-muzik-motoru.js?v=202612241308"></script>
+  <script src="js/03-durum-ekran.js?v=202612241308"></script>
+  <script src="js/03b-durum.js?v=202612241308"></script>
+  <script src="js/04-oyun-mantigi.js?v=202612241308"></script>
+  <script src="js/05-sahneler.js?v=202612241308"></script>
+  <script src="js/06-cizim-hud.js?v=202612241308"></script>
+  <script src="js/07-dongu-girdi.js?v=202612241308"></script>
+  <script src="js/10-v3-kayit-kancalar-menu.js?v=202612241308"></script>
+  <script src="js/11-v4-gorsel-kurallar.js?v=202612241308"></script>
+  <script src="js/12-v5-muzik-menu.js?v=202612241308"></script>
+  <script src="js/13-v6-ses-magaza-intro.js?v=202612241308"></script>
+  <script src="js/14-v7-v8-muzik-sahneler.js?v=202612241308"></script>
+  <script src="js/15-v9-v10-ad-siralama-egitim.js?v=202612241308"></script>
+  <script src="js/16-v12-derin-uzay-muzik.js?v=202612241308"></script>
+  <script src="js/17-v11-tayf-arayuz.js?v=202612241308"></script>
+  <script src="js/18-v11-ana-sayfa-gelir.js?v=202612241308"></script>
+  <script src="js/19-v12-bolum-sistemi.js?v=202612241308"></script>
+  <script src="js/20-v12-uzay-sekansi.js?v=202612241308"></script>
+  <script src="js/21-v13-tepkimeler.js?v=202612241308"></script>
+  <script src="js/22-v14-harita-duello.js?v=202612241308"></script>
+  <script src="js/23-v15-duvar-kagidi.js?v=202612241308"></script>
+  <script src="js/23b-tema-tahta.js?v=202612241308"></script>
+  <script src="js/24-v29-koloni-ses.js?v=202612241308"></script>
+  <script src="js/25-v21-koloni-dunyasi.js?v=202612241308"></script>
+  <script src="js/25b-ic-yurume.js?v=202612241308"></script>
+  <script src="js/26-v22-galaksi-haritasi.js?v=202612241308"></script>
+  <script src="js/27-v23-oyun-kara-delik.js?v=202612241308"></script>
+  <script src="js/28-faz2-guc-ipucu.js?v=202612241308"></script>
+  <script src="js/28b-maden-malzeme.js?v=202612241308"></script>
+  <script src="js/29-faz3-ux.js?v=202612241308"></script>
+  <script src="js/30-faz3-ogretici.js?v=202612241308"></script>
+  <script src="js/31-faz4-yayin-odeme.js?v=202612241308"></script>
+  <script src="js/31b-entegrasyon.js?v=202612241308"></script>
+  <script src="js/32-faz4-analitik.js?v=202612241308"></script>
+  <script src="js/33-faz25-ozel-bolum.js?v=202612241308"></script>
+  <script src="js/34-faz5-pil-juice.js?v=202612241308"></script>
+  <script src="js/35-faz2-tas-engel.js?v=202612241308"></script>
+  <script src="js/36-zorluk-paneli.js?v=202612241308"></script>
+  <script src="js/37-mekanik-kartlari.js?v=202612241308"></script>
+  <script src="js/37b-teleskop.js?v=202612241308"></script>
+  <script src="js/37c-arsiv.js?v=202612241308"></script>
+  <script src="js/37d-profil.js?v=202612241308"></script>
+  <script src="js/37e-telsiz.js?v=202612241308"></script>
+  <script src="js/37f-ziyaret.js?v=202612241308"></script>
+  <script src="js/37g-gunluk.js?v=202612241308"></script>
+  <script src="js/37h-kolonim.js?v=202612241308"></script>
+  <script src="js/37i-ilk-adimlar.js?v=202612241308"></script>
+  <script src="js/37j-stil.js?v=202612241308"></script>
+  <script src="js/37k-erisim-kalite.js?v=202612241308"></script>
+  <script src="js/37l-etkinlik.js?v=202612241308"></script>
+  <script src="js/37m-kilitler.js?v=202612241308"></script>
+  <script src="js/37n-uyari.js?v=202612241308"></script>
+  <script src="js/37p-test-atla.js?v=202612241308"></script>
+  <script src="js/37q-acilis-sesi.js?v=202612241308"></script>
+  <script src="js/37r-kazanc.js?v=202612241308"></script>
+  <script src="js/37s-devam-kaydi.js?v=202612241308"></script>
+  <script src="js/37t-geri.js?v=202612241308"></script>
+  <script src="js/37t2-ev-tema.js?v=202612241308"></script>
+  <script src="js/37u-ev-ici.js?v=202612241308"></script>
+  <script src="js/37v-roket.js?v=202612241308"></script>
+  <script src="js/37w-sualti.js?v=202612241308"></script>
+  <script src="js/37x-denge.js?v=202612241308"></script>
+  <script src="js/37y-bilesim.js?v=202612241308"></script>
+  <script src="js/37z-gezegen-gecis.js?v=202612241308"></script>
+  <script src="js/37v-sera.js?v=202612241308"></script>
+  <script src="js/37t-hatira.js?v=202612241308"></script>
+  <script src="js/37zy-hikaye.js?v=202612241308"></script>
+  <script src="js/37zz-robot.js?v=202612241308"></script>
+  <script src="js/37zz2-pin-sor.js?v=202612241308"></script>
+  <script src="js/37zz2b-pin-bilgi.js?v=202612241308"></script>
+  <script src="js/37zz2d-pin-oyun.js?v=202612241308"></script>
+  <script src="js/37zz2c-pin-ai.js?v=202612241308"></script>
+  <script src="js/37zz3-uzayli.js?v=202612241308"></script>
+  <script src="js/37zz4-gorunum.js?v=202612241308"></script>
+  <script src="js/38-erisilebilirlik.js?v=202612241308"></script>
+  <script src="js/39-dil-en.js?v=202612241308"></script>
+  <script src="js/39-dil-en-oyun.js?v=202612241308"></script>
+  <script src="js/39-dil-en-bilgi.js?v=202612241308"></script>
+  <script src="js/39-dil-en-koloni.js?v=202612241308"></script>
+  <script src="js/39-dil-en-ev.js?v=202612241308"></script>
+  <script src="js/39-dil-en-kazanc.js?v=202612241308"></script>
+  <script src="js/40-dil.js?v=202612241308"></script>
 
 
 </body>

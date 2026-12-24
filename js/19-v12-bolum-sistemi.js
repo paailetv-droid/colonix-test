@@ -48,12 +48,6 @@
     for (let r = 0; r < SATIR; r++) for (let c = 0; c < SUTUN; c++) { const h = d.izgara[r][c]; if (h) { dolu++; if (h !== TAS && !hs.has(h)) f++; } }
     return { f, dolu };
   };
-  // Meteor: 10 yabancı taş şartı yeni (az yabancılı) bölümlerde hiç oluşmuyordu
-  yardimciMeteorDurumunuDenetle = function () {
-    if (oyunDurumu.meteorUyari || oyunDurumu.aktifEkran !== 'game') return;
-    const { f, dolu } = yabanciSay();
-    if (f >= 3) { try { meteorUyarisiBaslat(); } catch (e) { hataKaydi(e); } }
-  };
   // Sera: tahtadaki yabancı taşlarla canlı yükselir, temizlenince/zamanla düşer
   let son = performance.now();
   setInterval(() => {
@@ -67,6 +61,5 @@
     if (al !== !!d.kirmiziAlarm) { d.kirmiziAlarm = al; try { kasaEl.classList.toggle('kirmizi-alarm-ekran', al); } catch (e) { hataKaydi(e); } }
     if (Math.abs(d.sera - eski) > 0.05) { try { hudYenile(); } catch (e) { hataKaydi(e); } }
     if (window.__duel && d.sera >= 100) return karaDelikBaslat('sera'); // düelloda sera tamamen bozulursa oyun biter (js/22)
-    try { yardimciMeteorDurumunuDenetle(); } catch (e) { hataKaydi(e); }
   }, 250);
 })();

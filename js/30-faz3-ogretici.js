@@ -4,8 +4,7 @@
    Faz 3: Oynanabilir öğretici (yalnız ilk oyunda, v3.egitim yokken)
    Gerçek oyun içinde 4 adım: kaydır → döndür → bırak → satırı tamamla (fırlatma 5. bölümde ipucuyla tanıtılır).
    Yerçekimi ve süre donuk; her adım oyuncunun gerçek hamlesiyle ilerler; "Atla" her an var.
-   Eski 6 sahneli kural ekranı ve açılır eğitim kutusu ilk oyuncular için devre dışı kalır
-   (menüdeki "Kurallar" aynen duruyor).
+   İlk oyuncu kural ekranı görmez; "Kurallar" menüde durur.
    ===================================================================== */
 (function () {
   const OGR = { on: false, adim: 0, altin0: 0, sure0: 0, x0: 0, bitti: false };
@@ -15,11 +14,11 @@
   const hedefler = () => Object.keys(aktifGezegenVeHedefleriAl().hedefler);
   const yabanci = () => { const h = hedefler(); return ['He', 'Ne', 'Ar', 'Kr', 'Xe'].find(e => !h.includes(e)) || 'Rn'; };
   const ADIM = [
-    { b: 'Kaydır', t: 'Dokunmatikle oyna: sağa sola kaydır', a: 'Parmağını tahtada sağa sola sürükle', el: 'kaydir', vurgu: [],
+    { b: 'Kaydır', t: 'Sağa sola kaydır', a: '', el: 'kaydir', vurgu: [],
       hazirla(d) { d.aktifParca = parca('T', hedefler()[0]); d.sonrakiParca = parca('L', hedefler()[1]); OGR.x0 = d.aktifParca.x; } },
-    { b: 'Döndür', t: 'Parçayı döndür', a: 'Tahtaya parmağınla bir kez dokun', el: 'dokun', vurgu: [], hazirla(d) { OGR._m0 = JSON.stringify(d.aktifParca.matris); } },
-    { b: 'Bırak', t: 'Parçayı aşağı bırak', a: 'Parmağını tahtada aşağı çek', el: 'asagi', vurgu: [], hazirla() { } },
-    { b: 'Satırı tamamla', t: 'Boşluğa denk getirip bırak', a: 'Dolan satırdaki hedef elementlerden en çok olan sayılır', vurgu: [], el: 'bosluk', bosluk: [SUTUN - 3, 2],
+    { b: 'Döndür', t: 'Dokun, dönsün', a: '', el: 'dokun', vurgu: [], hazirla(d) { OGR._m0 = JSON.stringify(d.aktifParca.matris); } },
+    { b: 'Bırak', t: 'Aşağı çek, insin', a: '', el: 'asagi', vurgu: [], hazirla() { } },
+    { b: 'Satırı tamamla', t: 'Boşluğu doldur', a: 'Dolan satır hedefe sayılır', vurgu: [], el: 'bosluk', bosluk: [SUTUN - 3, 2],
       hazirla(d) {
         const [A, B] = hedefler(); d.izgara = bosTahtaOlustur();
         [0, 1, 2, 3, 4].forEach(c => { d.izgara[SATIR - 1][c] = A; }); for (let c = 5; c < SUTUN; c++) if (c < SUTUN - 3 || c > SUTUN - 2) d.izgara[SATIR - 1][c] = B; // boşluk: SUTUN-3 ve SUTUN-2
@@ -31,7 +30,7 @@
 #ogrKart .k{display:flex;justify-content:space-between;align-items:center;gap:8px;font:800 12px 'Figtree',sans-serif;color:#fbbf24}
 #ogrKart .t{font:900 17px/1.2 'Figtree',sans-serif;color:#fff;margin-top:3px}
 #ogrKart .a{font:600 13px/1.3 'Figtree',sans-serif;color:#cbd5e1;margin-top:2px}
-#ogrKart button{pointer-events:auto;font:800 12px 'Figtree',sans-serif;color:#fde68a;background:transparent;border:1px solid rgba(251,191,36,.6);border-radius:10px;padding:4px 10px}
+#ogrKart button{pointer-events:auto;font:800 12px 'Figtree',sans-serif;color:#fde68a;background:transparent;border:1px solid rgba(251,191,36,.6);border-radius:10px;padding:0 16px;min-height:44px}
 .ogr-v{box-shadow:0 0 0 3px #34d399,0 0 16px rgba(52,211,153,.8)!important;animation:ogrV .8s ease-in-out infinite alternate}
 @keyframes ogrV{from{filter:brightness(1)}to{filter:brightness(1.5)}}
 @media (prefers-reduced-motion:reduce){.ogr-v{animation:none}}
@@ -51,7 +50,7 @@
   function ui() {
     const a = ADIM[OGR.adim]; let k = G('ogrKart');
     if (!k) { k = document.createElement('div'); k.id = 'ogrKart'; tahtaCerceve.appendChild(k); }
-    k.innerHTML = `<div class="k"><span>${OGR.adim + 1}/${ADIM.length} • ${a.b}</span><button type="button" id="ogrAtla">Atla ⏭</button></div><div class="t">${a.t}</div><div class="a">${a.a}</div>`;
+    k.innerHTML = `<div class="k"><span>${OGR.adim + 1}/${ADIM.length} • ${a.b}</span><button type="button" id="ogrAtla">Geç</button></div><div class="t">${a.t}</div>${a.a ? `<div class="a">${a.a}</div>` : ''}`;
     G('ogrAtla').onclick = () => bitir(false);
     document.querySelectorAll('.ogr-v').forEach(e => e.classList.remove('ogr-v'));
     a.vurgu.forEach(id => { const e = G(id); if (e) e.classList.add('ogr-v'); });
@@ -85,9 +84,9 @@
   function bitir(tamam) {
     if (!OGR.on) return; OGR.on = false; OGR.bitti = true; temizle();
     if (window.analitik) analitik('ogretici_bitti', { atla: !tamam, adim: OGR.adim + 1 });
-    const d = oyunDurumu; d.altin = OGR.altin0; v3.egitim = 1; v3.kural = 1; kuralGosterildi = true; try { v3Yaz(); } catch (e) { hataKaydi(e); }
+    const d = oyunDurumu; d.altin = OGR.altin0; v3.egitim = 1; v3.kural = 1; try { v3Yaz(); } catch (e) { hataKaydi(e); }
     oyunuHemenBaslat();
-    setTimeout(() => toastGoster(tamam ? '🎉 Hazırsın! Bölüm başlıyor' : 'Bölüm başlıyor — kurallar menüde', 'emerald'), 300);
+    setTimeout(() => toastGoster('Hedefi topla!', 'emerald'), 300);
   }
   function ilerle(adim) { if (OGR.on && OGR.adim === adim) { if (adim + 1 < ADIM.length) setTimeout(() => { if (OGR.on && OGR.adim === adim) adimaGec(adim + 1); }, 450); else setTimeout(() => bitir(true), 700); } }
   // --- eylem dinleyicileri ---
@@ -104,14 +103,12 @@
       if (a === 3) { const son = (d.ilerleme[hedefler()[0]] || 0) + (d.ilerleme[hedefler()[1]] || 0); tamam = son > ilk; }
       if (tamam) ilerle(a);
       else if (OGR.on && OGR.adim === a && a !== 2) {      // yanlış hamle: adımı yeniden kur
-        toastGoster(a === 4 ? 'Bu parça hedef değil — Fırlat\'a bas' : 'Olmadı, tekrar deneyelim', 'amber');
+        toastGoster('Tekrar dene', 'amber');
         setTimeout(() => { if (OGR.on && OGR.adim === a) adimaGec(a); }, 500);
       }
     }
     return r;
   };
-  const _f = parcayiUzayaFirlat;
-  parcayiUzayaFirlat = function () { const eski = oyunDurumu.aktifParca; const r = _f.apply(this, arguments); if (OGR.on && OGR.adim === 4 && oyunDurumu.aktifParca !== eski) ilerle(4); return r; };
   // --- parmakla aşağı çekme: öğreticide yerçekimi donuk olduğu için parça dibe inip KİLİTLENMEZ (3/5'te takılma hatası).
   //     'Bırak' ve 'Satırı tamamla' adımlarında belirgin bir aşağı çekiş parçayı hızlı bırakır (İndir düğmesiyle aynı) ---
   let cekis = null;
@@ -128,14 +125,12 @@
   const _dm = window.__dusmeMs; window.__dusmeMs = function () { return OGR.on ? 1e9 : _dm.apply(this, arguments); };
   setInterval(() => { if (OGR.on) oyunDurumu.kalanSure = OGR.sure0; }, 150);
   // --- başlatma: ilk bölüm ve eğitim görülmediyse kural ekranı/kutu yerine öğretici ---
-  const _ea = window.egitimAc; window.egitimAc = function () { if (OGR.on || OGR.hazir) return; return _ea.apply(this, arguments); };
   const gerekli = () => oyunDurumu.bolumNo === 1 && !v3.egitim && !window.__duel;
   baslatKanca('ogretici', ic => function () {
     if (!gerekli() || OGR.on) return ic.apply(this, arguments);
-    kuralGosterildi = true; OGR.hazir = true;
-    const r = ic.apply(this, arguments); OGR.hazir = false;
+    const r = ic.apply(this, arguments);
     const d = oyunDurumu;
-    if (d.aktifEkran === 'game') { OGR.on = true; OGR.altin0 = d.altin; OGR.sure0 = d.kalanSure; d.duraklatildi = false; adimaGec(0); }
+    if (d.aktifEkran === 'game') { OGR.on = true; OGR.altin0 = d.altin; OGR.sure0 = d.kalanSure; DURUM.temizle(); adimaGec(0); }
     return r;
   });
   ekranKanca('ogretici-cikis', ic => function (h) { if (OGR.on && h !== 'game') { OGR.on = false; temizle(); } return ic.apply(this, arguments); });

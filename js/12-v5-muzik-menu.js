@@ -65,17 +65,12 @@ function yasamBaslat2() { // bölüm sonu ödülü: tamamlama + kalan süre + g�
   const altin = tamam + sureB + gunB; /* devam (altın/reklam) ödülü DÜŞÜRMEZ: kullanıcı kararı */
   d.altin += altin; d.sira = { altin, kalem: { tamam, sureB, gunB, oyunIci } }; v3Yaz(); _yasam();
 }
-/* ===== v5: Birinci bölüme geçerken kurallar OTOMATİK, tıklamasız tam ekran ===== */
-let kuralGosterildi = false;
-baslatKanca('ilk-kural-ekrani', _ob => function () {
-  if (oyunDurumu.bolumNo === 1 && !kuralGosterildi) { kuralGosterildi = true; showScreen('rules'); return; }
-  _ob();
-});
-oynaBasla = function () { window.__duel = null; muzikMotoru.kilidiAcVeCal(); document.getElementById('panelEkran').classList.replace('katman-acik', 'katman-kapali'); oyunuHemenBaslat(); };
-k2Dongu = function (ts) {
+/* İlk oyuncu kural ekranı görmez: oynanabilir öğretici (js/30) başlar. Kurallar menüden açılır. */
+function oynaBasla() { window.__duel = null; muzikMotoru.kilidiAcVeCal(); document.getElementById('panelEkran').classList.replace('katman-acik', 'katman-kapali'); oyunuHemenBaslat(); }
+function k2Dongu(ts) {
   if (!ks.on) return;
   ks.t += Math.min(0.1, (ts - (ks.son || ts)) / 1000); ks.son = ts;
   if (ks.t > 4.8) { if (ks.i < KS.length - 1) k2Git(1); else if (!ks.yardim) { k2Bitir(); return; } else ks.t = 0; }
   k2Ciz(ks.t); requestAnimationFrame(k2Dongu);
-};
+}
 menuYenile();

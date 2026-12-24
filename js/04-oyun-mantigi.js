@@ -24,7 +24,7 @@
         oyunDurumu.parcaciklar = [];
         oyunDurumu.firlatIzleri = [];
         oyunDurumu.dusmeBirikimi = 0;
-        oyunDurumu.duraklatildi = false;
+        DURUM.temizle();
         oyunDurumu.birakmaKilidiBitis = 0;
 
         const uyariBanner = document.getElementById('meteorUyariBanner');
@@ -61,7 +61,7 @@
           for (let dx = 1; dx < SUTUN && bul === null; dx++) for (const nx of [mx - dx, mx + dx]) if (nx >= 0 && yerlesebilirMi(ap, nx, 0)) { bul = nx; break; }
           if (bul !== null) { ap.x = bul; hudYenile(); return; }
         }
-        karaDelikBaslat('Bloklar tahtanın tavanına ulaştı ve kara delik çekimi başladı!');
+        karaDelikBaslat('Tahta doldu');
         return;
       }
       hudYenile();
@@ -160,7 +160,7 @@
       parcacikUret(cx, cy, def.ust, 16);
       muzikMotoru.efektCal('firlat');
       muzikMotoru.titret(18);
-      toastGoster(`🚀 ${def.ad} (${def.simge}) Uzaya Fırlatıldı!`, 'sky');
+      toastGoster(`${def.ad} fırlatıldı`, 'sky');
       sonrakiParcayaGec();
     }
 
@@ -233,7 +233,6 @@
       }
 
       if (doluSatirlar.length === 0 && doluSutunlar.length === 0) {
-        yardimciMeteorDurumunuDenetle();
         return;
       }
 
@@ -259,7 +258,7 @@
 
           muzikMotoru.efektCal('alarm');
           muzikMotoru.titret([25, 20]);
-          toastGoster('Yabancı element patladı: sera sarsıldı', 'amber');
+          toastGoster('Yabancı element: sera bozuldu', 'amber');
         }
 
         // KURAL: satır/sütunda iki hedef de varsa yalnızca ÇOĞUNLUKTAKİ element, adedi kadar sayılır.
@@ -274,14 +273,14 @@
           oyunAltin(ZORLUK.ekonomi.hedefAltin);
           hedefToplandi = true;
           parcacikUret(x, y, def.ust, 22);
-          const etiket = kazananlar.length === 2 ? `${h1}+${h2} (Eşit)` : `${def.simge} (${eksen} Çoğunluk)`;
+          const etiket = kazananlar.length === 2 ? `${h1} ve ${h2}` : def.simge;
           toastGoster(`✨ +${eklenecek} ${etiket}`, 'emerald');
         } else if (yabanciElementler.length === 0) {
           parcacikUret(x, y, '#fde68a', 10);
         }
       };
 
-      if (doluSatirlar.length && doluSutunlar.length) setTimeout(() => toastGoster('✦ Kesişim bonusu: ortak hücre ×2', 'violet'), 450);
+      if (doluSatirlar.length && doluSutunlar.length) setTimeout(() => toastGoster('Kesişim: ortak kare ×2', 'violet'), 450);
       for (const r of doluSatirlar) {
         hatAnalizVeUygula(oyunDurumu.izgara[r], tahtaKanvas.width / 2, (r + 0.5) * ch, 'Satır');
       }
@@ -315,11 +314,11 @@
 
       ayarlariYaz(muzikMotoru.ayarlar);
       hudYenile();
-      yardimciMeteorDurumunuDenetle();
       bolumSonucuDenetle();
     }
 
     function bolumSonucuDenetle() {
+      if (!DURUM.oyunda()) return;
       const { hedefler } = aktifGezegenVeHedefleriAl();
       const tumuTamam = Object.entries(hedefler).every(
         ([el, hedef]) => (oyunDurumu.ilerleme[el] || 0) >= hedef
@@ -329,102 +328,9 @@
       }
     }
 
-    /* Tahta farklı (hedef dışı) elementlerle doldukça oyuncuya yardım için meteor düşer */
-    function yardimciMeteorDurumunuDenetle() {
-      if (oyunDurumu.meteorUyari || oyunDurumu.aktifEkran !== 'game') return;
-      const { hedefler } = aktifGezegenVeHedefleriAl();
-      const hedefSet = new Set(Object.keys(hedefler));
-
-      let farkliAdet = 0;
-      for (let r = 0; r < SATIR; r++) {
-        for (let c = 0; c < SUTUN; c++) {
-          const hucre = oyunDurumu.izgara[r][c];
-          if (hucre && hucre !== TAS && !hedefSet.has(hucre)) farkliAdet++;
-        }
-      }
-
-      if (farkliAdet >= 10) {
-        meteorUyarisiBaslat();
-      }
-    }
-
-    function testMeteorGonder() {
-      if (oyunDurumu.aktifEkran !== 'game') oyunuHemenBaslat();
-      meteorUyarisiBaslat();
-    }
-
-    function meteorUyarisiBaslat() {
-      if (oyunDurumu.meteorUyari || oyunDurumu.aktifEkran !== 'game') return;
-      const { hedefler } = aktifGezegenVeHedefleriAl();
-      const hedefSet = new Set(Object.keys(hedefler));
-
-      let enCokSutun = Math.floor(Math.random() * SUTUN);
-      let enCokFarkli = -1;
-      for (let c = 0; c < SUTUN; c++) {
-        let say = 0;
-        for (let r = 0; r < SATIR; r++) {
-          const el = oyunDurumu.izgara[r][c];
-          if (el && el !== TAS && !hedefSet.has(el)) say++;
-        }
-        if (say > enCokFarkli) {
-          enCokFarkli = say;
-          enCokSutun = c;
-        }
-      }
-
-      oyunDurumu.meteorUyari = { sutun: enCokSutun, kalan: 2.0 };
-      const banner = document.getElementById('meteorUyariBanner');
-      if (banner) {
-        banner.classList.remove('katman-kapali');
-        banner.classList.add('katman-acik');
-      }
-      muzikMotoru.efektCal('meteor');
-      muzikMotoru.titret([40, 25, 40]);
-    }
-
-    function meteorCarpisi() {
-      const mw = oyunDurumu.meteorUyari;
-      oyunDurumu.meteorUyari = null;
-
-      const banner = document.getElementById('meteorUyariBanner');
-      if (banner) {
-        banner.classList.remove('katman-acik');
-        banner.classList.add('katman-kapali');
-      }
-
-      tahtaCerceve.classList.add('kasa-sars');
-      setTimeout(() => tahtaCerceve.classList.remove('kasa-sars'), 400);
-
-      const { hedefler } = aktifGezegenVeHedefleriAl();
-      const hedefSet = new Set(Object.keys(hedefler));
-      const merkez = mw ? mw.sutun : 3;
-
-      let silinenFarkli = 0;
-      for (let r = 0; r < SATIR; r++) {
-        for (let dc = -1; dc <= 1; dc++) {
-          const c = merkez + dc;
-          if (c >= 0 && c < SUTUN) {
-            const el = oyunDurumu.izgara[r][c];
-            if (el && el !== TAS && !hedefSet.has(el)) {
-              oyunDurumu.izgara[r][c] = null;
-              silinenFarkli++;
-            }
-          }
-        }
-      }
-
-      oyunDurumu.kalkanAktif = false;
-      oyunDurumu.sera = Math.max(0, oyunDurumu.sera - silinenFarkli * 8);
-      if (oyunDurumu.sera < 55 && oyunDurumu.farkliPatlamaSayisi <= 2) {
-        oyunDurumu.kirmiziAlarm = false;
-        kasaEl.classList.remove('kirmizi-alarm-ekran');
-      }
-
-      parcacikUret((merkez + 0.5) * (tahtaKanvas.width / SUTUN), tahtaKanvas.height * 0.5, '#fbbf24', 28);
-      muzikMotoru.efektCal('meteor');
-      toastGoster(`☄️ Yardımcı Meteor ${silinenFarkli} farklı taşı temizledi!`, 'emerald');
-      hudYenile();
-    }
+    /* Meteor: js/27 doldurur (aralık: ZORLUK.meteor). Yabancı element sayısı meteor çağırmaz. */
+    function meteorUyarisiBaslat() {}
+    function meteorCarpisi() {}
 
     /* Kalkan / Kara Delik sayısı = element dolabında üretilen stok (v3.ek). Stok yoksa bilgi levhası açılır (js/28b).
        Düelloda stok kullanılmaz: kendi hakkı (d.kalkanHak / d.karaDelikHak) vardır, bitince reklam penceresi. */
@@ -437,7 +343,7 @@
       muzikMotoru.kilidiAcVeCal();
       if (oyunDurumu.aktifEkran !== 'game' || oyunDurumu.duraklatildi) return;
       if (oyunDurumu.kalkanAktif) {
-        toastGoster('Kalkan zaten kurulu!', 'emerald');
+        toastGoster('Kalkan zaten açık', 'emerald');
         return;
       }
       if (gucHak('kalkan') <= 0) {
@@ -447,46 +353,30 @@
       gucHarca('kalkan');
       oyunDurumu.kalkanAktif = true;
       muzikMotoru.efektCal('kalkan');
-      toastGoster('🛡️ Kalkan Devreye Alındı!', 'emerald');
+      toastGoster('Kalkan açık', 'emerald');
       hudYenile();
     }
 
-    function karaDelikSatirSil() {
-      muzikMotoru.kilidiAcVeCal();
-      if (oyunDurumu.aktifEkran !== 'game' || oyunDurumu.duraklatildi) return;
-      if (gucHak('karadelik') <= 0) {
-        gucYok('karadelik');
-        return;
-      }
-      gucHarca('karadelik');
-      oyunDurumu.izgara.splice(SATIR - 3, 3);
-      for (let i = 0; i < 3; i++) oyunDurumu.izgara.unshift(Array(SUTUN).fill(null));
-      parcacikUret(tahtaKanvas.width / 2, tahtaKanvas.height * 0.85, '#c084fc', 28);
-      muzikMotoru.efektCal('karadelik');
-      muzikMotoru.titret([35, 20, 45]);
-      toastGoster('🕳️ Kara Delik Alt 3 Satırı Emdi!', 'purple');
-      hudYenile();
+    function karaDelikSatirSil() {} // sürüklenen 6×6 kara delik: js/27
+
+    /* Oyun içi reklam teklifi: TEK pencere (+süre ve düelloda kara delik). Reklam yalnız "Reklam izle" düğmesiyle başlar. */
+    let teklif = null;
+    function reklamTeklif(t) {
+      const p = document.getElementById('hakYenilePencere'); if (!p || !DURUM.oyunda() || oyunDurumu.duraklatildi) return;
+      teklif = t; DURUM.durakla('teklif');
+      document.getElementById('yenileBaslik').textContent = t.baslik; document.getElementById('yenileMetin').textContent = t.metin;
+      p.classList.remove('katman-kapali'); p.classList.add('katman-acik');
     }
-
-    /* yalnız düello: 3 ücretsiz kara delik bitince reklamla +1 (altın yok) */
-    function hakYenileAc() {
-      oyunDurumu.duraklatildi = true;
-
-      const pencere = document.getElementById('hakYenilePencere');
-      pencere.classList.remove('katman-kapali');
-      pencere.classList.add('katman-acik');
-    }
-
+    function hakYenileAc() { reklamTeklif({ baslik: '+1 Kara delik', metin: 'Hakkın bitti.', reklam: 'KARA DELİK', odul() { oyunDurumu.karaDelikHak += 1; toastGoster('+1 Kara delik', 'emerald'); } }); }
     function hakYenileKapat() {
-      const pencere = document.getElementById('hakYenilePencere');
-      pencere.classList.remove('katman-acik');
-      pencere.classList.add('katman-kapali');
-      oyunDurumu.duraklatildi = false;
+      const p = document.getElementById('hakYenilePencere'); if (p) { p.classList.remove('katman-acik'); p.classList.add('katman-kapali'); }
+      teklif = null; DURUM.surdur('teklif');
     }
-
     function odulluReklamAc() {
-      reklamGoster('KARA DELİK', () => { oyunDurumu.karaDelikHak += 1; hakYenileKapat(); hudYenile(); toastGoster('+1 Kara delik', 'emerald'); }, 5);
+      const t = teklif; if (!t) return;
+      reklamGoster(t.reklam, () => { if (teklif !== t || !DURUM.oyunda()) return; t.odul(); hakYenileKapat(); hudYenile(); }, 5);
     }
+    DURUM.cikis('reklam-teklifi', hakYenileKapat);
 
     /* ---- Oyun sonu (kara delik) hattı ----
        karaDelikBaslat(neden): KAYIP_ONCE aşamaları (öncelik sırasıyla; biri false dönerse hat DURUR) → karaDelikCekirdek → KAYIP_SONRA.
@@ -496,12 +386,13 @@
     function kayipSonra(ad, f) { KAYIP_SONRA.push([ad, f]); }
     window.__kayipAsamalari = () => ({ once: KAYIP_ONCE.map(x => x[0] + ':' + x[2]), sonra: KAYIP_SONRA.map(x => x[0]) });
     function karaDelikBaslat(neden) {
+      neden = neden || (oyunDurumu.kalanSure <= 0 ? 'Süre doldu' : 'Tahta doldu');
+      if (!DURUM.oyunda()) return; // kazanınca ya da kaybedince ikinci bir son başlamaz
       for (const [ad, f] of KAYIP_ONCE) { let s; try { s = f(neden); } catch (e) { hataKaydi(e, 'kayip-once:' + ad); } if (s === false) return; }
       karaDelikCekirdek(neden);
       for (const [ad, f] of KAYIP_SONRA) { try { f(neden); } catch (e) { hataKaydi(e, 'kayip-sonra:' + ad); } }
     }
     function karaDelikCekirdek(neden) {
-      if (oyunDurumu.aktifEkran === 'blackhole') return;
       oyunDurumu.karaDelikGecen = 0;
       oyunDurumu.karaDelikParcaciklar = [];
       kasaEl.classList.remove('kirmizi-alarm-ekran');
@@ -520,61 +411,14 @@
       }
 
       document.getElementById('karaDelikNeden').textContent = neden;
-      document.getElementById('karaDelikSayacYazi').textContent = 'Olay Ufku Vakumu: 0.0 / 6.5 sn';
 
       const kart = document.getElementById('karaDelikSonucKart');
       kart.classList.remove('katman-acik');
       kart.classList.add('katman-kapali');
-
-      const rekAlani = document.getElementById('ikinciSansReklamAlani');
-      rekAlani.classList.remove('katman-acik');
-      rekAlani.classList.add('katman-kapali');
-
-      const dugmeler = document.getElementById('karaDelikDugmeleri');
-      dugmeler.classList.remove('katman-kapali');
-      dugmeler.classList.add('katman-acik');
 
       showScreen('blackhole');
       muzikMotoru.efektCal('karadelik');
       muzikMotoru.titret([90, 40, 120, 40, 160]);
     }
 
-    function ikinciSansBaslat() {
-      muzikMotoru.kilidiAcVeCal();
-      const dugmeler = document.getElementById('karaDelikDugmeleri');
-      const rekAlani = document.getElementById('ikinciSansReklamAlani');
-      const cubuk = document.getElementById('ikinciSansCubuk');
-      const snEtiket = document.getElementById('ikinciSansKalanSn');
-
-      dugmeler.classList.remove('katman-acik');
-      dugmeler.classList.add('katman-kapali');
-      rekAlani.classList.remove('katman-kapali');
-      rekAlani.classList.add('katman-acik');
-
-      let gecen = 0;
-      const toplam = 3000;
-      const iv = setInterval(() => {
-        gecen += 100;
-        const oran = Math.min(100, Math.round((gecen / toplam) * 100));
-        const kalan = Math.max(0, Math.ceil((toplam - gecen) / 1000));
-        cubuk.style.width = `${oran}%`;
-        snEtiket.textContent = `${kalan} sn`;
-
-        if (gecen >= toplam) {
-          clearInterval(iv);
-          const silinecek = Math.floor(SATIR / 2);
-          oyunDurumu.izgara.splice(0, silinecek);
-          for (let i = 0; i < silinecek; i++) {
-            oyunDurumu.izgara.unshift(Array(SUTUN).fill(null));
-          }
-          oyunDurumu.sera = 0;
-          oyunDurumu.farkliPatlamaSayisi = 0;
-          oyunDurumu.kirmiziAlarm = false;
-          kasaEl.classList.remove('kirmizi-alarm-ekran');
-          oyunDurumu.kalanSure = oyunDurumu.kalanSure > 0 ? oyunDurumu.kalanSure : 30;
-          showScreen('game');
-          hudYenile();
-          toastGoster('✨ İkinci şans! Kaldığın yerden devam.', 'emerald');
-        }
-      }, 100);
-    }
+    function ikinciSansBaslat() {} // js/15

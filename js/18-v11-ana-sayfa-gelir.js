@@ -17,7 +17,7 @@
     if (v.fw !== hafta()) { v.fw = hafta(); v.freeze = Math.min(2, v.freeze + 1); }
     v.q = v.q || { t: '', a: [], chest: 0 }; v.wk = v.wk || { w: '', n: 0, ok: 0 };
     v.sz = v.sz || { ay: '', xp: 0, f: [], p: [] }; v.sets = v.sets || []; v.st = v.st || Date.now();
-    v.sb = v.sb || 0; v.na = v.na || 0; v.lastAd = v.lastAd || 0; v.skipNext = !!v.skipNext; v.seen = v.seen == null ? null : v.seen;
+    v.sb = v.sb || 0; v.na = v.na || 0; v.seen = v.seen == null ? null : v.seen;
     if (v.sz.ay !== ay()) v.sz = { ay: ay(), xp: 0, f: [], p: [] };
     if (v.wk.w !== hafta()) v.wk = { w: hafta(), n: 0, ok: 0 };
     if (v.q.t !== iso()) { v.q = { t: iso(), a: gunGorevleri(), chest: 0 }; }
@@ -88,18 +88,8 @@
   };
 
   /* ---------- Reklam kuralları ---------- */
-  reklamOnce('reklamsiz-odul', function (ctx) { if (!ctx.ara && (V().na || gecisAktif())) return 'atla'; }, 4); // Reklamsız paket / Kozmik Geçiş: ödül reklam izlemeden gelir (günlük sınırlar aynı)
-  reklamOnce('v11-kurallari', function (ctx) { // ara reklam sıklık/paket kuralları
-    if (!ctx.ara) return;
-    const v = V(), now = Date.now();
-    const atla = gecisAktif() || v.na || v.skipNext; // karar: her 2 bölümde bir zorunlu ara reklam; yalnızca ücretli reklamsız paket/Kozmik Geçiş ve "ikinci şans" sonrası atlanır
-    v.skipNext = false; if (atla) { kay(); return 'atla'; }
-    v.lastAd = now; kay();
-  }, 30);
-  reklamBitti('v11-muhasebe', function (ctx) { // ödüllü reklam bitince: son reklam zamanı, ikinci şans sonrası ara reklam atlama, sezon puanı
-    if (ctx.ara) return;
-    const v = V(); v.lastAd = Date.now(); if (/ŞANS|2 DAKİKA/.test(ctx.baslik)) v.skipNext = true; v11Ev('ad'); v11Xp(5);
-  });
+  reklamOnce('reklamsiz-odul', function (ctx) { if (V().na || gecisAktif()) return 'atla'; }, 4); // Reklamsız paket / Kozmik Geçiş: ödül reklam izlemeden gelir (günlük sınırlar aynı)
+  reklamBitti('v11-muhasebe', function () { v11Ev('ad'); v11Xp(5); }); // görev ve sezon puanı
 
 
   /* ---------- Olay kancaları ---------- */
@@ -225,7 +215,7 @@
       let html = p.innerHTML; const v = V();
       html = html.replace('Kilitli bir elementi açar', setEksik().length ? 'Ödüllü setlerden eksik bir element açar (eşit şans)' : 'Kilitli elementlerden birini eşit şansla açar');
       const ekstra = `<div class="h2">Özel teklifler</div>` +
-        (v.sb ? `<div class="card" style="border-color:rgba(125,255,176,.5)"><b>Başlangıç paketi</b><div class="sub">Alındı • teşekkürler</div></div>` : `<div style="flex:none;position:relative;overflow:hidden;margin:6px 0 10px;padding:16px 14px 14px;border-radius:20px;border:1.5px solid #ffd25c;background:radial-gradient(120% 140% at 85% 0%,rgba(255,170,60,.38),transparent 60%),linear-gradient(135deg,#2a1450,#14103a);box-shadow:0 0 22px rgba(255,170,60,.35)"><span style="position:absolute;top:12px;right:12px;background:#f0a02c;color:#3a2605;font:800 10px Figtree,system-ui;padding:4px 10px;border-radius:10px;letter-spacing:.06em">EN İYİ DEĞER</span><div style="font:800 10px Figtree,system-ui;letter-spacing:.16em;color:#ffd58a">BAŞLANGIÇ PAKETİ</div><div style="font:900 22px Unbounded,Figtree,system-ui;margin:2px 0 8px">Hepsi bir arada</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">1.500 altın</span><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">3 Element Radarı</span><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">3 Çift Element</span><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">Neon blok teması</span></div><button class="btn-pri" style="width:100%;min-height:46px" onclick="v11Odeme('starter')">₺79,99 • Al</button></div>`) +
+        (v.sb ? `<div class="card" style="border-color:rgba(125,255,176,.5)"><b>Başlangıç paketi</b><div class="sub">Alındı • teşekkürler</div></div>` : `<div style="flex:none;position:relative;overflow:hidden;margin:6px 0 10px;padding:16px 14px 14px;border-radius:20px;border:1.5px solid #ffd25c;background:radial-gradient(120% 140% at 85% 0%,rgba(255,170,60,.38),transparent 60%),linear-gradient(135deg,#2a1450,#14103a);box-shadow:0 0 22px rgba(255,170,60,.35)"><span style="position:absolute;top:12px;right:12px;background:#f0a02c;color:#3a2605;font:800 10px Figtree,system-ui;padding:4px 10px;border-radius:10px;letter-spacing:.06em">EN İYİ DEĞER</span><div style="font:800 10px Figtree,system-ui;letter-spacing:.16em;color:#ffd58a">BAŞLANGIÇ PAKETİ</div><div style="font:900 22px Unbounded,Figtree,system-ui;margin:2px 0 8px">Hepsi bir arada</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">1.500 altın</span> <span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">3 Element Radarı</span> <span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">3 Çift Element</span> <span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">Neon blok teması</span></div><button class="btn-pri" style="width:100%;min-height:46px" onclick="v11Odeme('starter')">₺79,99 • Al</button></div>`) +
         `<div class="card"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Reklamsız paket</b><div class="sub">${v.na ? 'Aktif. Ödüller reklamsız gelir.' : 'Ödülleri reklam izlemeden al'}</div></div>${v.na ? `<span class="sub" style="color:var(--ion)">Aktif</span>` : `<button class="btn-sec" onclick="v11Odeme('noads')">${URUN.noads[1]}</button>`}</div></div>` +
         `<div class="card"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Seri koruma</b><div class="sub">Bir gün kaçırırsan serini korur • Sende: ${v.freeze}/2</div></div><button class="btn-sec" onclick="seriKoruAl()">${ik('coin')} 60</button></div></div>`;
       const i = html.search(/<div class="font-display"[^>]*>[^<]*(<svg[\s\S]*?<\/svg>)?\s*Altın Paketleri/);

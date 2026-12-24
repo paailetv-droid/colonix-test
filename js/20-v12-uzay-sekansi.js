@@ -265,7 +265,7 @@
     ei.addEventListener('click', e => { if (!e.target.closest('button')) introIleri(); }); }
   // Açılış kapağı
   const kap = document.getElementById('introBasla');
-  if (kap) { kap.style.background = 'radial-gradient(circle at 50% 38%,#16203a,#02030a 70%)'; kap.innerHTML = `<div class="cxTile" style="transform:scale(1.45);margin-bottom:14px"><small>119</small>CX<em>Coloniks</em></div><div class="cxWord" style="text-align:center;font-size:34px">Coloni<span>X</span></div><button class="btn-pri" style="width:auto;padding:0 38px" onclick="introBasla()">${ik('play', 22)} Uzaya çık</button><div class="sub" style="display:flex;gap:6px;align-items:center">${ik('music')} Sesi açık oynaman önerilir</div>`; }
+  if (kap) { kap.style.background = 'radial-gradient(circle at 50% 38%,#16203a,#02030a 70%)'; kap.innerHTML = `<div class="cxTile" style="transform:scale(1.45);margin-bottom:14px"><small>119</small>CX<em>Coloniks</em></div><div class="cxWord" style="text-align:center;font-size:34px">Coloni<span>X</span></div><button class="btn-pri" style="width:auto;padding:0 38px" onclick="introBasla()">${ik('play', 22)} Uzaya çık</button><button type="button" class="btn-sec" style="width:auto;padding:0 34px;min-height:44px" onclick="introBitir()">Geç</button><div class="sub" style="display:flex;gap:6px;align-items:center">${ik('music')} Sesi açık oynaman önerilir</div>`; }
   const yz = document.getElementById('introYazi'); if (yz) { yz.style.cssText += ';font-family:Unbounded,sans-serif;font-weight:700;font-size:20px;line-height:1.25;bottom:12%;transition:opacity .35s;letter-spacing:-.005em'; }
   // İlk açılışta dokuları arka planda ısıt (kullanıcı dokunana kadar)
   setTimeout(hazirla, 400);
