@@ -7,25 +7,27 @@
   'use strict';
   const K = window.__kolIc; if (!K) return;
   const G = id => document.getElementById(id), kasa = G('kozmosKasa');
-  /* 6 SEBZE (her tarif 2 element × TARIF_ADET → 2 tohum). Dahili kimlikler eski kayıtlarla uyumlu: filiz=Havuç, golet=Marul, isik=Domates.
-     bolum = açılış bölümü, tok = sebzenin temel tokluk değeri (yemek hesabı). C+O Havuç • H+N Marul • K+N Domates • C+N Mısır • O+P Patates • H+P Kabak */
+  /* 16 SEBZE: Marul 1, Havuç 5, sera (25) açılana dek 3 bölümde bir, sonra 4 bölümde bir yenisi (her tarif 2 element × TARIF_ADET → 2 tohum). Dahili kimlikler eski kayıtlarla uyumlu: filiz=Havuç, golet=Marul, isik=Domates.
+     bolum = açılış bölümü, tok = sebzenin temel tokluk değeri (yemek hesabı). */
   const TOHUM = {
-    filiz: { ad: 'Havuç tohumu', sebze: 'Havuç', mal: ['C', 'O'], bolum: 1, tok: 15, not: 'Karbon ve oksijen: ilk sebze, hızlı büyür.' },
-    golet: { ad: 'Marul tohumu', sebze: 'Marul', mal: ['H', 'N'], bolum: 1, tok: 10, not: 'Hidrojen ve azot: hafif, altın getirir.' },
-    turp: { ad: 'Turp tohumu', sebze: 'Turp', mal: ['C', 'P'], bolum: 6, tok: 12, not: 'Karbon ve fosfor: çabuk büyür.' },
-    salatalik: { ad: 'Salatalık tohumu', sebze: 'Salatalık', mal: ['H', 'K'], bolum: 8, tok: 18, not: 'Hidrojen ve potasyum: serin ve sulu.' },
-    fasulye: { ad: 'Fasulye tohumu', sebze: 'Fasulye', mal: ['N', 'P'], bolum: 10, tok: 22, not: 'Azot ve fosfor: güçlü yemek.' },
-    misir: { ad: 'Mısır tohumu', sebze: 'Mısır', mal: ['C', 'N'], bolum: 12, tok: 25, not: 'Karbon ve azot: doyurucu.' },
-    isik: { ad: 'Domates tohumu', sebze: 'Domates', mal: ['K', 'N'], bolum: 13, tok: 20, not: 'Potasyum ve azot: salata ve enerji.' },
-    ispanak: { ad: 'Ispanak tohumu', sebze: 'Ispanak', mal: ['N', 'O'], bolum: 15, tok: 24, not: 'Azot ve oksijen: yeşil ve güçlü.' },
-    patates: { ad: 'Patates tohumu', sebze: 'Patates', mal: ['O', 'P'], bolum: 20, tok: 30, not: 'Oksijen ve fosfor: çorbanın temeli.' },
-    patlican: { ad: 'Patlıcan tohumu', sebze: 'Patlıcan', mal: ['N', 'Na'], bolum: 24, tok: 32, not: 'Azot ve sodyum: közde lezzetli.' },
-    sogan: { ad: 'Soğan tohumu', sebze: 'Soğan', mal: ['K', 'Na'], bolum: 27, tok: 28, not: 'Potasyum ve sodyum: yemeğe tat verir.' },
-    kabak: { ad: 'Kabak tohumu', sebze: 'Kabak', mal: ['H', 'P'], bolum: 30, tok: 35, not: 'Hidrojen ve fosfor: tatlı ve altın.' },
-    acibiber: { ad: 'Biber tohumu', sebze: 'Biber', mal: ['K', 'Cl'], bolum: 36, tok: 34, not: 'Potasyum ve klor: acı ve baharlı.' },
-    brokoli: { ad: 'Brokoli tohumu', sebze: 'Brokoli', mal: ['H', 'Cl'], bolum: 40, tok: 38, not: 'Hidrojen ve klor: en doyurucu yeşil.' }
+    golet: { ad: 'Marul tohumu', sebze: 'Marul', mal: ['H', 'N'], bolum: 1, tok: 10, not: 'Hidrojen ve azot: ilk sebze, hızlı büyür.' },
+    filiz: { ad: 'Havuç tohumu', sebze: 'Havuç', mal: ['C', 'O'], bolum: 5, tok: 15, not: 'Karbon ve oksijen: tatlı ve çıtır.' },
+    turp: { ad: 'Turp tohumu', sebze: 'Turp', mal: ['C', 'P'], bolum: 8, tok: 12, not: 'Karbon ve fosfor: çabuk büyür.' },
+    salatalik: { ad: 'Salatalık tohumu', sebze: 'Salatalık', mal: ['H', 'K'], bolum: 11, tok: 18, not: 'Hidrojen ve potasyum: serin ve sulu.' },
+    fasulye: { ad: 'Fasulye tohumu', sebze: 'Fasulye', mal: ['N', 'P'], bolum: 14, tok: 22, not: 'Azot ve fosfor: güçlü yemek.' },
+    isik: { ad: 'Domates tohumu', sebze: 'Domates', mal: ['K', 'N'], bolum: 17, tok: 20, not: 'Potasyum ve azot: salata ve enerji.' },
+    misir: { ad: 'Mısır tohumu', sebze: 'Mısır', mal: ['C', 'N'], bolum: 20, tok: 25, not: 'Karbon ve azot: doyurucu.' },
+    ispanak: { ad: 'Ispanak tohumu', sebze: 'Ispanak', mal: ['N', 'O'], bolum: 23, tok: 24, not: 'Azot ve oksijen: yeşil ve güçlü.' },
+    patates: { ad: 'Patates tohumu', sebze: 'Patates', mal: ['O', 'P'], bolum: 29, tok: 30, not: 'Oksijen ve fosfor: çorbanın temeli.' },
+    patlican: { ad: 'Patlıcan tohumu', sebze: 'Patlıcan', mal: ['N', 'Na'], bolum: 33, tok: 32, not: 'Azot ve sodyum: közde lezzetli.' },
+    sogan: { ad: 'Soğan tohumu', sebze: 'Soğan', mal: ['K', 'Na'], bolum: 37, tok: 28, not: 'Potasyum ve sodyum: yemeğe tat verir.' },
+    kabak: { ad: 'Kabak tohumu', sebze: 'Kabak', mal: ['H', 'P'], bolum: 41, tok: 35, not: 'Hidrojen ve fosfor: tatlı ve altın.' },
+    acibiber: { ad: 'Biber tohumu', sebze: 'Biber', mal: ['K', 'Cl'], bolum: 45, tok: 34, not: 'Potasyum ve klor: acı ve baharlı.' },
+    brokoli: { ad: 'Brokoli tohumu', sebze: 'Brokoli', mal: ['H', 'Cl'], bolum: 49, tok: 38, not: 'Hidrojen ve klor: en doyurucu yeşil.' },
+    pancar: { ad: 'Pancar tohumu', sebze: 'Pancar', mal: ['K', 'O'], bolum: 53, tok: 40, not: 'Potasyum ve oksijen: tatlı kök, çok doyurur.' },
+    bezelye: { ad: 'Bezelye tohumu', sebze: 'Bezelye', mal: ['C', 'Na'], bolum: 57, tok: 42, not: 'Karbon ve sodyum: en doyurucu taneler.' }
   };
-  ['filiz', 'golet', 'turp', 'isik', 'salatalik', 'ispanak', 'acibiber'].forEach(k => { TOHUM[k].cig = 1; }); // çiğ yenir; diğerleri pişmeli (patates, fasulye, mısır, patlıcan, soğan, kabak, brokoli)
+  ['filiz', 'golet', 'turp', 'isik', 'salatalik', 'ispanak', 'acibiber'].forEach(k => { TOHUM[k].cig = 1; }); // çiğ yenir; diğerleri pişmeli (patates, fasulye, mısır, patlıcan, soğan, kabak, brokoli, pancar, bezelye)
   const TARIF_ADET = 1; // her elementten gereken miktar
   const ESKI_ID = { yaprak: 'filiz', temel: 'filiz', domates: 'golet', biber: 'isik', havuc: 'isik' };
   const C = ZORLUK.ciftlik; Object.keys(TOHUM).forEach(k => { TOHUM[k].dk = C.bitki[k].dk; TOHUM[k].n = C.bitki[k].n || 3; TOHUM[k].altin = C.bitki[k].altin; });
@@ -493,6 +495,8 @@
   const eksik = (id, e) => TOHUM[id].mal.map(s => [s, Math.max(0, TARIF_ADET - (e.dolap[s] || 0))]).filter(a => a[1] > 0);
   /* Tezgâh = SERA SEBZELERİ: yalnız serada yetişen tohumlar burada üretilir; kilitliler gölge olarak görünür (dolap: deneme kutusu tohumları + karışımlar) */
   const SEB_SVG = {
+    pancar: '<path d="M32 25c13 0 19 8 17 17-2 9-11 11-14 13l-3 7-3-7c-3-2-12-4-14-13-2-9 4-17 17-17z" fill="#7d1b45"/><path d="M21 35c2-4 6-5 9-5" stroke="#c4587f" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M20 45c7 4 17 4 24 0" stroke="#a83763" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M30 26C26 17 20 12 13 11M32 26c0-9 1-15 3-20M34 26c3-8 9-12 17-13" stroke="#4f9d4a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M30 26C26 17 20 12 13 11M32 26c0-9 1-15 3-20M34 26c3-8 9-12 17-13" stroke="#b03060" stroke-width="2" stroke-linecap="round" fill="none"/>',
+    bezelye: '<path d="M7 27c4 21 30 31 49 11 2-2 1-5-2-5-17 3-31-1-42-10-3-2-6 0-5 4z" fill="#3f8a3c"/><path d="M12 28c11 10 26 14 41 9-14 11-34 8-41-9z" fill="#a5dc7c"/><g fill="#6cbf4a" stroke="#3f8a3c" stroke-width="1.200"><circle cx="21" cy="35" r="5"/><circle cx="31" cy="39" r="5.500"/><circle cx="42" cy="40" r="5"/></g><path d="M9 23c-1-5-4-7-6-8M9 23c3-3 5-4 9-4" stroke="#4f9d4a" stroke-width="3" stroke-linecap="round" fill="none"/>',
     patates: '<ellipse cx="32" cy="35" rx="22" ry="16" fill="#c99a5b" transform="rotate(-14 32 35)"/><path d="M15 32c4-9 16-13 27-9" stroke="#e8c48c" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#8a6233"><circle cx="24" cy="38" r="1.800"/><circle cx="36" cy="33" r="1.800"/><circle cx="41" cy="40" r="1.500"/><circle cx="31" cy="44" r="1.500"/></g>',
     patlican: '<path d="M41 17c10 8 11 25 1 33-9 7-23 5-26-4-3-8 5-12 11-17 5-4 7-11 14-12z" fill="#5b2a86"/><path d="M40 24c5 6 5 15 0 21" stroke="#a678d6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 20c2-6 9-9 15-5 2 3 1 7-2 9-4-3-8-4-13-4z" fill="#4f9d4a"/><path d="M45 15l5-7" stroke="#3d7d3a" stroke-width="4" stroke-linecap="round"/>',
     sogan: '<path d="M32 14c2 8 19 11 19 25 0 9-8 15-19 15s-19-6-19-15c0-14 17-17 19-25z" fill="#c4693a"/><path d="M32 20c-7 9-9 22-4 33M32 20c7 9 9 22 4 33" stroke="#f0b387" stroke-width="2" fill="none"/><path d="M32 16c-1-5-4-7-6-9M32 16c1-5 3-7 6-9" stroke="#7fae57" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M27 54l-2 5M32 54v5M37 54l2 5" stroke="#d9c3a0" stroke-width="2" stroke-linecap="round"/>',
@@ -501,7 +505,7 @@
     brokoli: '<path d="M27 36h10l3 20H24z" fill="#9ccc65"/><path d="M27 42l-9-6M37 42l9-6" stroke="#9ccc65" stroke-width="6" stroke-linecap="round"/><g fill="#3f8f3f"><circle cx="17" cy="29" r="9"/><circle cx="47" cy="29" r="9"/><circle cx="32" cy="19" r="12"/><circle cx="24" cy="27" r="9"/><circle cx="40" cy="27" r="9"/></g><g fill="#6cbf5c"><circle cx="28" cy="15" r="3"/><circle cx="37" cy="19" r="3"/><circle cx="17" cy="26" r="2.500"/><circle cx="46" cy="26" r="2.500"/></g>'
   };
   function labPanel() {
-    const e = E(), sv = seraN() > 0, sb = ZORLUK.kilit.yapi_sera || 16, sAcik = window.__kademeHepsi || kilitAcik('yapi_sera'), kare = s => `<i class="tzEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'}" data-yok="${(e.dolap[s] || 0) >= TARIF_ADET ? 0 : 1}"></i>`;
+    const e = E(), sv = seraN() > 0, sb = ZORLUK.kilit.yapi_sera || 25, sAcik = window.__kademeHepsi || kilitAcik('yapi_sera'), kare = s => `<i class="tzEl" style="${typeof blokStil === 'function' ? blokStil(s) : 'background:#446'}" data-yok="${(e.dolap[s] || 0) >= TARIF_ADET ? 0 : 1}"></i>`;
     const durum = sv ? `<button class="evS" onclick="evSeraya()">${Y('Seraya git', 'Go to greenhouse')} ›</button>` : sAcik ? `<button class="evS" onclick="evIcKapat();yapiKurGit('sera')">${Y('Sera kur', 'Build greenhouse')} ›</button>` : `<span class="tzKl">${svgIk('lock', 13)} ${Y('Bölüm', 'Level')} ${sb}</span>`;
     sheet(`<div class="evK tzBas"><div><b>${Y('Sera sebzeleri', 'Greenhouse vegetables')}</b><div class="sub" style="color:#b9b4f5">${Y('Tohumu burada üret, serada yetiştir.', 'Make seeds here, grow them in the greenhouse.')}</div></div>${durum}</div><div class="tzIz">${SIRA.filter(seraOzel).map(id => { const T = TOHUM[id], ac = acik(id), ek = ac ? eksik(id, e) : [], n = e.tohum[id] || 0;
       return `<div class="evK tzKart" data-id="${id}" data-kilit="${ac ? 0 : 1}"><svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">${SEB_SVG[id]}</svg><b>${sebAd(id)}</b>${ac ? `<div class="tzEs">${T.mal.map(kare).join('<em>+</em>')}</div><small>${n ? Y(`Tohum ×${n}`, `Seeds ×${n}`) : ek.length ? Y('Eksik: ', 'Missing: ') + ek.map(q => q[0]).join(', ') : sureTxt(T.dk)}</small><button class="evB" onclick="evUret('${id}')" ${ek.length ? 'disabled' : ''}>${Y('Üret', 'Make')}</button>` : `<span class="tzKl">${svgIk('lock', 13)} ${Y('Bölüm', 'Level')} ${T.bolum}</span>`}</div>`; }).join('')}</div>`);
@@ -513,7 +517,7 @@
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 30, 20]); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(`${T.ad} ×${nT} elde edildi`, 'emerald'); panel('lab');
   };
   /* ---------- deneme kutusu / sera ---------- */
-  const seraOzel = id => TOHUM[id].bolum > (ZORLUK.kilit.yapi_sera || 16); // sera açıldıktan sonra gelen sebzeler yalnız serada yetişir (deneme kutusu = başlangıç sebzeleri)
+  const seraOzel = id => TOHUM[id].bolum > (ZORLUK.kilit.yapi_sera || 25); // sera açıldıktan sonra gelen sebzeler yalnız serada yetişir (deneme kutusu = başlangıç sebzeleri)
   window.__seraOzel = seraOzel;
   function kutuPanel() {
     senk(); const e = E(), n = kutuSayi(), sl = []; let bos = -1, bosN = 0;
@@ -557,13 +561,15 @@
     patlican: { ad: 'Patlıcan kızartma', mal: { patlican: 1 }, tuz: 1, yagli: 1 },
     sogan: { ad: 'Soğan çorbası', mal: { sogan: 1 }, tuz: 1 },
     sote: { ad: 'Brokoli biber sote', mal: { brokoli: 1, acibiber: 1 }, yagli: 1 },
+    pancar: { ad: 'Pancar çorbası', mal: { pancar: 1 }, tuz: 1 },
+    bezelye: { ad: 'Havuçlu bezelye', mal: { bezelye: 1, filiz: 1 }, tuz: 1, yagli: 1 },
     guvec: { ad: 'Güveç', herhangi: 3, tuz: 1, yagli: 1 }
   };
-  const yemekAcik = id => { const y = YEMEK[id]; return y.herhangi ? acik('misir') : Object.keys(y.mal).every(acik) && (!y.tuz || bolumNo() >= 10) && (!y.seker || bolumNo() >= 30); };
+  const yemekAcik = id => { const y = YEMEK[id]; return y.herhangi ? acik('misir') : Object.keys(y.mal).every(acik) && (!y.tuz || bolumNo() >= 14) && (!y.seker || bolumNo() >= 41); };
   function yemekHesap(id, e) {
     const y = YEMEK[id], sb = e.sebze || {}; let mal = y.mal;
     if (y.herhangi) { mal = {}; let n = y.herhangi; Object.keys(sb).filter(k => sb[k] > 0 && TOHUM[k]).sort((a, b) => TOHUM[b].tok - TOHUM[a].tok).forEach(k => { const al = Math.min(n, sb[k]); if (al > 0) { mal[k] = al; n -= al; } }); if (n > 0) mal = null; }
-    const yag = !!(y.yagli && bolumNo() >= 18 && (e.yag || 0) >= 1), katki = (y.tuz ? 1 : 0) + (y.seker ? 1 : 0) + (yag ? 1 : 0), ad = o => Object.entries(o || {}).map(([k, n]) => TOHUM[k].sebze + (n > 1 ? ' ×' + n : '')).join(' + ');
+    const yag = !!(y.yagli && bolumNo() >= 20 && (e.yag || 0) >= 1), katki = (y.tuz ? 1 : 0) + (y.seker ? 1 : 0) + (yag ? 1 : 0), ad = o => Object.entries(o || {}).map(([k, n]) => TOHUM[k].sebze + (n > 1 ? ' ×' + n : '')).join(' + ');
     const tamam = !!mal && Object.entries(mal).every(([k, n]) => (sb[k] || 0) >= n) && (!y.tuz || (e.tuz || 0) >= 1) && (!y.seker || (e.seker || 0) >= 1);
     const tok = Math.round(Object.entries(mal || y.mal || {}).reduce((a, [k, n]) => a + TOHUM[k].tok * n, 0) * (1 + .25 * katki)) || Math.round(3 * 25 * (1 + .25 * katki));
     return { tamam, mal, tok, y, yag, etiket: (y.herhangi ? '3 sebze' : ad(y.mal)) + (y.tuz ? ' + Tuz' : '') + (y.seker ? ' + Şeker' : '') + (yag ? ' + Yağ' : '') };

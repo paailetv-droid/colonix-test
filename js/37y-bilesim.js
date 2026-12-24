@@ -1,6 +1,6 @@
 /* ColoniX — Bileşim tezgâhı: dolaptaki tüpler (H, C, O, N, P, K; bölüm 10'da Na, Cl), 2 yuvalı karışım ([A] + [B]); bölüm 15'te 3. yuva.
-   Sebze tohumları: C+O Havuç | H+N Marul | K+N Domates (b13) | C+N Mısır (b12) | O+P Patates (b20) | H+P Kabak (b30).
-   Diğer: C+H Gaz +%5 (asıl gaz metan dalışından) | C+K Yedek kalkan +1 | P+K Enerji içeceği (günde 1) | Na+Cl Tuz ×3 (b10) | C+H+O Şeker ×2 (b30, kabakla birlikte).
+   Sebze tohumları: 16 sebze, elementleri ve açılış bölümleri js/37u TOHUM.
+   Diğer: C+H Gaz +%5 (asıl gaz metan dalışından) | C+K Yedek kalkan +1 | P+K Enerji içeceği (günde 1) | Na+Cl Tuz ×3 (b14) | C+H+O Şeker ×2 (b41, kabakla birlikte).
    Tepkimesiz çift harcanmaz. Maliyet: her elementten 2 (içecek 1). */
 (function () {
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
@@ -13,20 +13,21 @@
     'C+N': { tohum: 'misir', yer: ['Deneme kutusu', 'Seed box'] }, 'O+P': { tohum: 'patates', yer: ['Deneme kutusu', 'Seed box'] }, 'H+P': { tohum: 'kabak', yer: ['Deneme kutusu', 'Seed box'] },
     'C+P': { tohum: 'turp', yer: ['Deneme kutusu', 'Seed box'] }, 'H+K': { tohum: 'salatalik', yer: ['Deneme kutusu', 'Seed box'] }, 'N+P': { tohum: 'fasulye', yer: ['Deneme kutusu', 'Seed box'] }, 'N+O': { tohum: 'ispanak', yer: ['Deneme kutusu', 'Seed box'] },
     'N+Na': { tohum: 'patlican', yer: ['Deneme kutusu', 'Seed box'] }, 'K+Na': { tohum: 'sogan', yer: ['Deneme kutusu', 'Seed box'] }, 'Cl+K': { tohum: 'acibiber', yer: ['Deneme kutusu', 'Seed box'] }, 'Cl+H': { tohum: 'brokoli', yer: ['Deneme kutusu', 'Seed box'] },
+    'K+O': { tohum: 'pancar', yer: ['Deneme kutusu', 'Seed box'] }, 'C+Na': { tohum: 'bezelye', yer: ['Deneme kutusu', 'Seed box'] },
     'H+O': { ad: ['Su Deposu', 'Water Tank'], yer: ['Duş • Sera', 'Shower • Greenhouse'], b: 11, f: () => { const e = E(), cap = window.evSuCap ? evSuCap() : 100; if ((e.su | 0) >= cap) return 'dolu'; e.su = Math.min(cap, (e.su | 0) + 20); } },
     'C+H': { ad: ['Ev gazı +%5', 'House gas +5%'], yer: ['Ocak • Lamba', 'Stove • Lamp'], f: () => { const g = IC().gaz(); if (g.depo >= 99) return 'dolu'; g.depo = Math.min(100, g.depo + 5); } },
     'C+K': { ad: ['Yedek kalkan +1', 'Spare shield +1'], yer: ['Madende kullanılır', 'Used in the mine'], sende: () => `${Math.min(YEDEK, (v3.ek && v3.ek.kalkan) || 0)}/${YEDEK}`, f: () => { v3.ek = v3.ek || {}; if ((v3.ek.kalkan || 0) >= YEDEK) return 'kalkan'; v3.ek.kalkan = (v3.ek.kalkan || 0) + 1; } },
     'K+P': { ad: ['Enerji içeceği', 'Energy drink'], yer: ['Enerji', 'Energy'], mal: 1, f: () => { const e = E(); if (e.icecek === gunNo()) return 'bugun'; if (e.enerji >= 99) return 'dolu'; e.enerji = 100; e.icecek = gunNo(); } },
-    'Cl+Na': { ad: ['Tuz', 'Salt'], yer: ['Mutfak', 'Kitchen'], b: 10, f: () => { const e = E(); e.tuz = (e.tuz || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
-    'C+H+P': { ad: ['Yağ', 'Oil'], yer: ['Mutfak', 'Kitchen'], b: 18, f: () => { const e = E(); e.yag = (e.yag || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
+    'Cl+Na': { ad: ['Tuz', 'Salt'], yer: ['Mutfak', 'Kitchen'], b: 14, f: () => { const e = E(); e.tuz = (e.tuz || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
+    'C+H+P': { ad: ['Yağ', 'Oil'], yer: ['Mutfak', 'Kitchen'], b: 20, f: () => { const e = E(); e.yag = (e.yag || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
     'H+N+O': { ad: ['Roket yakıtı', 'Rocket fuel'], yer: ['Öncü-1', 'Pioneer-1'], b: 50, f: () => window.hkYakitEkle ? hkYakitEkle(10) : 'dolu' },
-    'C+H+O': { ad: ['Şeker', 'Sugar'], yer: ['Mutfak', 'Kitchen'], b: 30, f: () => { const e = E(); e.seker = (e.seker || 0) + (window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2); } }
+    'C+H+O': { ad: ['Şeker', 'Sugar'], yer: ['Mutfak', 'Kitchen'], b: 41, f: () => { const e = E(); e.seker = (e.seker || 0) + (window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2); } }
   };
   const seraVar = () => { try { const K = window.__kolIc; return K.GZ(K.S().cur).plots.some(p => p && p.t === 'sera' && p.born); } catch (e) { return false; } };
   const seraOz = T => !!(T.tohum && window.__seraOzel && __seraOzel(T.tohum));
   const yerOf = T => seraOz(T) ? (EN() ? 'Greenhouse' : 'Sera') : T.tohum && seraVar() ? (EN() ? 'Seed box • Greenhouse' : 'Deneme kutusu • Sera') : T.yer[EN() ? 1 : 0];
   const ad = T => T.tohum ? tohumAd(T.tohum) : T.ad[EN() ? 1 : 0], L = () => EN() ? 1 : 0;
-  const anahtar = l => l.slice().sort().join('+'), yuva = () => bolum() >= 18 ? 3 : 2;
+  const anahtar = l => l.slice().sort().join('+'), yuva = () => bolum() >= 20 ? 3 : 2;
   const tupler = () => ['H', 'C', 'O', 'N', 'P', 'K'].concat(bolum() >= 10 ? ['Na', 'Cl'] : []);
   const kilit = T => T.tohum ? IC().TOHUM[T.tohum].bolum : (T.b || 1);
   const sheet = h => { const el = document.getElementById('evSheet'); if (el) el.innerHTML = h; };
@@ -90,8 +91,11 @@
       const var_ = !!bolumEl[b], e = _b(b);
       if (var_ || e._ak) return e; e._ak = 1;
       try {
-        if (window.__duel || b < 4 || b % 4 === 0) return e;
-        const d = E().dolap, adaylar = [];
+        if (window.__duel || b < 4) return e;
+        const d = E().dolap, adaylar = [], rec = E().rec || {};
+        /* yeni sebze: açıldığı bölümde kendi elementleri çıkar; hiç üretilmemiş ve elementi eksik sebze de öncelikli */
+        const ys = Object.entries(TARIF).filter(([k, T]) => T.tohum && b >= kilit(T) && (b === kilit(T) || (!rec[T.tohum] && k.split('+').some(s => !(d[s] > 0))))).sort((a, c) => kilit(c[1]) - kilit(a[1]))[0];
+        if (ys) { adaylar.push({ el: ys[0].split('+'), T: ys[1], az: -1 }); e._yeni = b === kilit(ys[1]) ? 1 : 0; } else if (b % 4 === 0) return e;
         Object.entries(TARIF).forEach(([k, T]) => { const el = k.split('+'); if (el.length === 2 && (T.tohum || k === 'Cl+Na') && b >= kilit(T)) adaylar.push({ el, T, az: Math.min(d[el[0]] || 0, d[el[1]] || 0) }); });
         const az2 = el => Math.min(...el.map(x => d[x] || 0));
         try { (window.kolonElIhtiyac ? kolonElIhtiyac() : []).forEach(el => adaylar.push({ el, T: { tohum: 'yapi' }, az: az2(el) })); } catch (x) { hataKaydi(x, 'ak-yapi'); }   // yükseltme için gereken çift
@@ -107,7 +111,7 @@
     };
     baslatKanca('akilli-hedef-ipucu', _ob => function () {
       const r = _ob.apply(this, arguments);
-      try { const s = bolumElSec(oyunDurumu.bolumNo); if (s._tohum && !window.__duel) setTimeout(() => { try { const c = s.cift.join('+'); const EK = { tuz: ['🧂 Tuz', '🧂 salt'], yapi: ['🏗️ Yükseltme', '🏗️ upgrade'], su: ['💧 Su', '💧 water'], seker: ['🍬 Şeker', '🍬 sugar'], yag: ['🫒 Yağ', '🫒 oil'] }[s._tohum]; const ms = (EK ? t(EK[0] + ' için ' + c + ' topla', 'Collect ' + c + ' for ' + EK[1]) : t('🌱 ' + tohumAd(s._tohum) + ' için ' + c + ' topla', '🌱 Collect ' + c + ' for ' + tohumAd(s._tohum))).replace(/^[^\wÇĞİÖŞÜçğıöşü]+/, ''); window.pinBildir ? pinBildir(ms, 'hedef-' + c, 90000) : toastGoster(ms, 'emerald'); } catch (x) { } }, 1200); } catch (x) { }
+      try { const s = bolumElSec(oyunDurumu.bolumNo); if (s._tohum && !window.__duel) setTimeout(() => { try { const c = s.cift.join('+'); const EK = { yakit: ['🚀 Roket yakıtı', '🚀 rocket fuel'], tuz: ['🧂 Tuz', '🧂 salt'], yapi: ['🏗️ Yükseltme', '🏗️ upgrade'], su: ['💧 Su', '💧 water'], seker: ['🍬 Şeker', '🍬 sugar'], yag: ['🫒 Yağ', '🫒 oil'] }[s._tohum]; const ms = (EK ? t(EK[0] + ' için ' + c + ' topla', 'Collect ' + c + ' for ' + EK[1]) : s._yeni ? t('🌱 Yeni sebze: ' + tohumAd(s._tohum) + '. ' + c + ' topla', '🌱 New vegetable: ' + tohumAd(s._tohum) + '. Collect ' + c) : t('🌱 ' + tohumAd(s._tohum) + ' için ' + c + ' topla', '🌱 Collect ' + c + ' for ' + tohumAd(s._tohum))).replace(/^[^\wÇĞİÖŞÜçğıöşü]+/, ''); window.pinBildir ? pinBildir(ms, 'hedef-' + c, 90000) : toastGoster(ms, 'emerald'); } catch (x) { } }, 1200); } catch (x) { }
       return r;
     });
   })();
