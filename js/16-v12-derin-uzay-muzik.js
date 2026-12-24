@@ -249,73 +249,87 @@
     if (idx === 7 && !menu) riser(g, t0 + barLen * 0.5, barLen * 0.5, 0.03);
   }
 
-  /* OLAY UFKU (mağaza, js/13 GOR): kendi bestesi, akustik oda topluluğu, sol minör (hicaz renkli), 32 ölçü (~62 sn).
-     Kullanıcının örneğinden yalnız genel hava ölçülüp alındı (~123 vuruş/dk, sakin giriş → ritimli bölüm → nefes → ikinci doruk); ezgi, akor ve sesler özgündür, örnekten ses ya da nota kopyalanmadı.
-     Çalgılar: ud (tel fiziği), kontrbas (tel), ney (üfleme), çello (yay), bendir + parmak zili.
-     0-7 ud ve ney → 8-19 bendir girer → 20-23 nefes → 24-30 doruk → 31 kapanış. */
-  const UF = { // [bas, ud akoru, ezgi: [başlangıç(16'lık), uzunluk, nota]]
-    A: [[31, [55, 62, 67, 70], [[0, 6, 74], [6, 2, 75], [8, 4, 74], [12, 4, 72]]], [31, [55, 62, 67, 70], [[0, 10, 70], [10, 2, 69], [12, 4, 67]]], [27, [55, 58, 63, 67], [[0, 6, 70], [6, 2, 72], [8, 8, 75]]], [26, [54, 57, 62, 66], [[0, 4, 74], [4, 2, 72], [6, 2, 70], [8, 8, 69]]],
-      [31, [55, 62, 67, 70], [[0, 6, 74], [6, 2, 77], [8, 8, 79]]], [24, [55, 60, 63, 67], [[0, 8, 75], [8, 4, 74], [12, 4, 72]]], [26, [54, 57, 62, 66], [[0, 3, 70], [3, 3, 69], [6, 2, 66], [8, 8, 69]]], [31, [55, 62, 67, 70], [[0, 12, 67]]]],
-    B: [[24, [55, 60, 63, 67], [[0, 6, 79], [6, 2, 77], [8, 4, 75], [12, 4, 79]]], [31, [55, 62, 67, 70], [[0, 12, 82], [12, 4, 79]]], [27, [55, 58, 63, 67], [[0, 6, 79], [6, 2, 75], [8, 8, 74]]], [34, [58, 62, 65, 70], [[0, 8, 77], [8, 8, 74]]],
-      [24, [55, 60, 63, 67], [[0, 6, 75], [6, 2, 77], [8, 8, 79]]], [27, [55, 58, 63, 70], [[0, 6, 82], [6, 2, 81], [8, 4, 79], [12, 4, 75]]], [26, [54, 57, 62, 66], [[0, 6, 74], [6, 2, 78], [8, 8, 81]]], [26, [54, 60, 62, 66], [[0, 4, 78], [4, 4, 75], [8, 8, 74]]]]
-  };
-  const UFV = [0, 3, 6, 8, 11, 14], UFS = [0, 2, 1, 3, 2, 1]; // ud vuruşları 3+3+2, akor telleri
-  function tel(g, note, sn, yum) { // gerilmiş tel (Karplus-Strong): bir kez hesaplanır, sonra hazır ses çalınır
-    const ctx = KM.ctx, k = note + '|' + yum; g.teller = g.teller || {}; if (g.teller[k]) return g.teller[k];
-    const sr = ctx.sampleRate, f0 = midiHz(note), P = sr / f0 - .5, N = Math.floor(P), fr = P - N, n = Math.floor(sr * sn), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0), h = new Float32Array(N + 1);
-    let lp = 0; for (let i = 0; i <= N; i++) { lp += (Math.random() * 2 - 1 - lp) * yum; h[i] = lp; }
-    const v = Math.max(1, Math.floor(N * .22)), h0 = h.slice(); let o = 0; for (let i = 0; i <= N; i++) { h[i] = h0[i] - h0[(i + N + 1 - v) % (N + 1)]; o += h[i]; } o /= N + 1; for (let i = 0; i <= N; i++) h[i] -= o; // mızrap yeri
-    const son = Math.pow(.001, 1 / (f0 * sn * .95)); let w = 0, on = 0, tepe = 0;
-    for (let i = 0; i < n; i++) { const a = h[w], c = h[(w + 1) % (N + 1)], y = a + (c - a) * (1 - fr); d[i] = a; h[w] = son * (.5 * y + .5 * on); on = y; w = (w + 1) % (N + 1); const m = Math.abs(d[i]); if (m > tepe) tepe = m; }
-    for (let i = 0; i < n; i++) d[i] *= (i > n - 800 ? (n - i) / 800 : 1) / (tepe || 1);
-    return (g.teller[k] = b);
+  /* OLAY UFKU (mağaza, js/13 GOR): kendi bestesi, derin/"deep" elektronik, sol minör, 32 ölçü (~66 sn). Hiçbir parçadan ses ya da ezgi alınmadı.
+     Katmanlar: geniş sıcak ped (kapalı süzgeç, yavaş nefes) · alt bas (telefonda da duyulsun diye hafif doygun) · yankılı akor vuruşu · keçe piyano · derin yumuşak davul · uzay havası.
+     0-7 boşluk → 8-15 bas ve davul girer → 16-23 piyanoyla tam → 24-27 nefes → 28-31 yeniden açılış. */
+  const UF = [ // iki ölçüde bir akor: [bas, ped sesleri, vuruş sesleri]
+    [31, [50, 58, 65, 69], [62, 65, 69, 70]],  // Gm9
+    [27, [51, 58, 62, 65], [62, 65, 67, 70]],  // Ebmaj9
+    [24, [51, 55, 62, 70], [60, 63, 67, 70]],  // Cm9
+    [26, [50, 57, 60, 65], [60, 62, 65, 69]]   // Dm7
+  ];
+  const UFP = [ // piyano: 8 ölçülük seyrek cümle [ölçü, 16'lık, uzunluk, nota]
+    [[0, 4, 8, 74], [0, 14, 6, 77], [1, 6, 10, 69], [2, 4, 8, 70], [2, 14, 10, 74], [4, 4, 8, 75], [4, 14, 6, 74], [5, 6, 10, 67], [6, 4, 12, 69], [7, 2, 10, 65]],
+    [[0, 4, 6, 81], [0, 12, 8, 77], [1, 6, 10, 74], [2, 4, 6, 79], [2, 12, 12, 74], [4, 4, 6, 75], [4, 12, 8, 79], [5, 8, 8, 74], [6, 4, 6, 72], [6, 12, 12, 69]]
+  ];
+  function salon(g) { // karanlık, geniş, uzun yankı + bas doygunluğu: ilk çalışta bir kez
+    if (g.ufk) return g.ufk; const ctx = KM.ctx, sr = ctx.sampleRate, n = Math.floor(sr * 3.6), b = ctx.createBuffer(2, n, sr), on = Math.floor(sr * .028);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y1 = 0, y2 = 0; for (let i = on; i < n; i++) { const q = i / n, k = .42 * Math.pow(1 - q, 2.2) + .035; y1 += ((Math.random() * 2 - 1) - y1) * k; y2 += (y1 - y2) * Math.min(1, k * 1.6); d[i] = y2 * Math.exp(-5.2 * q) * Math.min(1, (i - on) / (sr * .012)) * (1 + 1.6 * q); } } // tizler önce söner: gerçek salon gibi
+    const gir = ctx.createGain(), hp = ctx.createBiquadFilter(), cv = ctx.createConvolver(), cik = ctx.createGain(); hp.type = 'highpass'; hp.frequency.value = 170; cv.buffer = b; cik.gain.value = 1.5; gir.connect(hp); hp.connect(cv); cv.connect(cik); cik.connect(g.tone);
+    const doy = ctx.createWaveShaper(), eg = new Float32Array(513); for (let i = 0; i < 513; i++) { const x = i / 256 - 1; eg[i] = Math.tanh(2.1 * x) / Math.tanh(2.1); } doy.curve = eg; const bl = ctx.createBiquadFilter(); bl.type = 'lowpass'; bl.frequency.value = 520; bl.Q.value = .5; doy.connect(bl); bl.connect(g.duck);
+    // kendi yankı tekrarı (tek salon: motorun ikinci yankısı boşta kalır, telefon yorulmaz) ve ortak sağ-sol yolları
+    const ek = ctx.createGain(), dl = ctx.createDelay(2), dlp = ctx.createBiquadFilter(), fb = ctx.createGain(), dc = ctx.createGain(); dlp.type = 'lowpass'; dlp.frequency.value = 2600; fb.gain.value = .46; dc.gain.value = .5; dl.delayTime.value = .388;
+    ek.connect(dl); dl.connect(dlp); dlp.connect(fb); fb.connect(dl); dlp.connect(dc); dc.connect(g.duck); dc.connect(gir);
+    const yol = p => { const a = ctx.createGain(); yana(a, p).connect(g.drums); return a; };
+    return (g.ufk = { gir, doy, dl, ek, sag: yol(.18), sol: yol(-.3) });
   }
-  function oda(g) { // çalgı gövdesi (ahşap tınısı) ve sıcak, kısa oda yankısı: ilk çalışta bir kez
-    if (g.ufk) return g.ufk; const ctx = KM.ctx, B = (f, q, a) => { const x = ctx.createBiquadFilter(); x.type = 'peaking'; x.frequency.value = f; x.Q.value = q; x.gain.value = a; return x; };
-    const gir = ctx.createGain(), a = B(118, 1.4, 4), b = B(235, 1.6, 4.5), c = B(480, 1.2, 2), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200; lp.Q.value = .3; gir.connect(a); a.connect(b); b.connect(c); c.connect(lp); lp.connect(g.duck);
-    const yan = ctx.createConvolver(), yl = ctx.createBiquadFilter(), yc = ctx.createGain(); yan.buffer = impulse(ctx, 1.9, 3.2); yl.type = 'lowpass'; yl.frequency.value = 3400; yc.gain.value = .6; yan.connect(yl); yl.connect(yc); yc.connect(g.tone);
-    const yg = ctx.createGain(); yg.gain.value = .3; lp.connect(yg); yg.connect(yan); return (g.ufk = { govde: gir, yan });
+  const yana = (x, p) => { const c = KM.ctx; if (!c.createStereoPanner) return x; const s = c.createStereoPanner(); s.pan.value = p; x.connect(s); return s; };
+  function ped(g, t, notlar, len, v, ac) { // her ses üç ince kaymış testere; sol ve sağ grup ayrı süzgeçten geçer
+    const ctx = KM.ctx, o = salon(g), giris = Math.min(2.2, len * .45), cikis = 2.4;
+    [-1, 1].forEach(yon => {
+      const f = ctx.createBiquadFilter(), a = ctx.createGain(); f.type = 'lowpass'; f.Q.value = .9; const alt = 260 + 160 * ac, ust = 620 + 1500 * ac;
+      f.frequency.setValueAtTime(alt, t); f.frequency.linearRampToValueAtTime(ust * (yon > 0 ? 1 : .86), t + len * .62); f.frequency.linearRampToValueAtTime(alt, t + len + cikis);
+      a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + giris); a.gain.setValueAtTime(v, t + len - .05); a.gain.linearRampToValueAtTime(.0001, t + len + cikis);
+      notlar.forEach((n, i) => [i % 2 ? 6 : -7].forEach((c, q) => { const s = ctx.createOscillator(); s.type = 'sawtooth'; s.frequency.value = midiHz(n); s.detune.value = c * yon + (i - 1.5) * 1.3 + q * yon; s.connect(f); s.start(t); s.stop(t + len + cikis + .05); }));
+      f.connect(a); const p = yana(a, .72 * yon); p.connect(g.duck); const y = ctx.createGain(); y.gain.value = .55; p.connect(y); y.connect(o.gir);
+    });
   }
-  function ud(g, t, note, v, bas) {
-    const ctx = KM.ctx, o = oda(g), s = ctx.createBufferSource(), a = ctx.createGain(); s.buffer = tel(g, note, bas ? 1.5 : 1.8, bas ? .22 : .5); s.playbackRate.value = 1 + (Math.random() - .5) * .002; // insan eli: çok küçük fark
-    a.gain.value = v * (.94 + Math.random() * .12); s.connect(a); a.connect(o.govde); s.start(Math.max(ctx.currentTime, t + (Math.random() - .5) * .008));
+  function altBas(g, t, nota, len, v) {
+    const ctx = KM.ctx, o = salon(g), a = ctx.createGain(), f0 = midiHz(nota);
+    a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + .018); a.gain.setTargetAtTime(v * .72, t + .03, .12); a.gain.setTargetAtTime(.0001, t + len, .05);
+    [['sine', 1, 1], ['triangle', 2, .16]].forEach(([ty, m, q]) => { const s = ctx.createOscillator(), sg = ctx.createGain(); s.type = ty; s.frequency.value = f0 * m; sg.gain.value = q; s.connect(sg); sg.connect(a); s.start(t); s.stop(t + len + .4); }); a.connect(o.doy);
   }
-  function ney(g, t, note, len, v) {
-    const ctx = KM.ctx, o = oda(g), f0 = midiHz(note), a = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain(), son = t + len;
-    a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + Math.min(.11, len * .4)); a.gain.linearRampToValueAtTime(v * .8, son); a.gain.linearRampToValueAtTime(.0001, son + .16);
-    lfo.frequency.value = 5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(len > .5 ? 11 : 3, t + Math.min(.7, len)); lfo.connect(lg); lfo.start(t); lfo.stop(son + .2);
-    [[1, 1], [2, .26], [3, .13], [4, .03]].forEach(([m, q]) => { const s = ctx.createOscillator(), sg = ctx.createGain(); s.frequency.value = f0 * m; s.detune.setValueAtTime(-28, t); s.detune.linearRampToValueAtTime(0, t + .09); lg.connect(s.detune); sg.gain.value = q; s.connect(sg); sg.connect(a); s.start(t); s.stop(son + .2); });
-    const n = ctx.createBufferSource(), nf = ctx.createBiquadFilter(), ng = ctx.createGain(); n.buffer = g.noise; n.loop = true; nf.type = 'bandpass'; nf.frequency.value = f0 * 2; nf.Q.value = 1.6; ng.gain.value = .13; n.connect(nf); nf.connect(ng); ng.connect(a); n.start(t, Math.random()); n.stop(son + .2); // nefes
-    a.connect(g.lead); const y = ctx.createGain(); y.gain.value = .55; a.connect(y); y.connect(o.yan);
+  function vurus(g, t, notlar, v, par) { // dub akoru: kısa, boğuk; asıl güzelliği yankısında
+    const ctx = KM.ctx, o = salon(g), f = ctx.createBiquadFilter(), a = ctx.createGain(); f.type = 'lowpass'; f.Q.value = 2.4; f.frequency.setValueAtTime(par, t); f.frequency.exponentialRampToValueAtTime(260, t + .34);
+    a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + .006); a.gain.exponentialRampToValueAtTime(.0006, t + .42);
+    notlar.forEach((n, i) => { const s = ctx.createOscillator(); s.type = 'sawtooth'; s.frequency.value = midiHz(n); s.detune.value = (i % 2 ? 6 : -6); s.connect(f); s.start(t); s.stop(t + .45); });
+    f.connect(a); a.connect(g.duck); const y = ctx.createGain(); y.gain.value = .8; a.connect(y); y.connect(o.gir); const d = ctx.createGain(); d.gain.value = .8; a.connect(d); d.connect(o.ek);
   }
-  function cello(g, t, note, len, v) {
-    const ctx = KM.ctx, o = oda(g), a = ctx.createGain(), fl = ctx.createBiquadFilter(), lfo = ctx.createOscillator(), lg = ctx.createGain(), A = Math.min(.6, len * .35); fl.type = 'lowpass'; fl.Q.value = .4; fl.frequency.setValueAtTime(420, t); fl.frequency.linearRampToValueAtTime(1100, t + len * .6); fl.frequency.linearRampToValueAtTime(500, t + len);
-    a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + A); a.gain.setValueAtTime(v, t + Math.max(A, len - .1)); a.gain.linearRampToValueAtTime(.0001, t + len + .4); lfo.frequency.value = 4.6; lg.gain.value = 6; lfo.connect(lg); lfo.start(t); lfo.stop(t + len + .5);
-    [-3, 4].forEach(d => { const s = ctx.createOscillator(); s.type = 'sawtooth'; s.frequency.value = midiHz(note); s.detune.value = d; lg.connect(s.detune); s.connect(fl); s.start(t); s.stop(t + len + .5); }); fl.connect(a); a.connect(o.govde);
+  function piyano(g, t, nota, len, v) { // keçe piyano: üst sesler hızlı söner, tokmak sesi çok hafif
+    const ctx = KM.ctx, o = salon(g), f0 = midiHz(nota), f = ctx.createBiquadFilter(), a = ctx.createGain(); f.type = 'lowpass'; f.Q.value = .3; f.frequency.setValueAtTime(2300, t); f.frequency.exponentialRampToValueAtTime(700, t + 1.1); a.gain.value = v;
+    [[1, 1, 2.6], [1.0012, .55, 3], [2.002, .34, 1.5], [3.008, .15, .8], [4.02, .07, .5], [5.04, .03, .3]].forEach(([m, q, s]) => { const x = ctx.createOscillator(), xg = ctx.createGain(), D = Math.min(s, .7 + len * 1.4); x.frequency.value = f0 * m; xg.gain.setValueAtTime(.0001, t); xg.gain.linearRampToValueAtTime(q, t + .007); xg.gain.exponentialRampToValueAtTime(.0005, t + D); x.connect(xg); xg.connect(f); x.start(t); x.stop(t + D + .03); });
+    const n = ctx.createBufferSource(), nf = ctx.createBiquadFilter(), ng = ctx.createGain(); n.buffer = g.noise; nf.type = 'lowpass'; nf.frequency.value = 480; ng.gain.setValueAtTime(.16, t); ng.gain.exponentialRampToValueAtTime(.001, t + .05); n.connect(nf); nf.connect(ng); ng.connect(f); n.start(t, Math.random()); n.stop(t + .06);
+    f.connect(a); const p = yana(a, (nota - 73) * .035); p.connect(g.lead); const y = ctx.createGain(); y.gain.value = 1.1; p.connect(y); y.connect(o.gir); const d = ctx.createGain(); d.gain.value = .3; p.connect(d); d.connect(o.ek);
   }
-  function bendir(g, t, v, tek) { // düm: derinin ortası, tek: kenarı
-    const ctx = KM.ctx, o = oda(g), s = ctx.createOscillator(), a = ctx.createGain(), n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), na = ctx.createGain(), cik = ctx.createGain(), D = tek ? .11 : .42;
-    s.frequency.setValueAtTime(tek ? 330 : 112, t); s.frequency.exponentialRampToValueAtTime(tek ? 270 : 74, t + .07); a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v * (tek ? .4 : 1), t + .003); a.gain.exponentialRampToValueAtTime(.001, t + D);
-    n.buffer = g.noise; f.type = tek ? 'bandpass' : 'lowpass'; f.frequency.value = tek ? 2300 : 700; f.Q.value = tek ? .9 : .5; na.gain.setValueAtTime(v * (tek ? .7 : .35), t); na.gain.exponentialRampToValueAtTime(.001, t + (tek ? .07 : .05));
-    s.connect(a); a.connect(cik); n.connect(f); f.connect(na); na.connect(cik); cik.connect(g.drums); const y = ctx.createGain(); y.gain.value = .28; cik.connect(y); y.connect(o.yan); s.start(t); s.stop(t + D + .02); n.start(t, Math.random()); n.stop(t + .1);
+  function derinVurus(g, t, v) { // davul: yuvarlak ve pes, tıkırtısız; ped ve bas altında hafifçe çekilir
+    const ctx = KM.ctx, s = ctx.createOscillator(), a = ctx.createGain(); s.frequency.setValueAtTime(128, t); s.frequency.exponentialRampToValueAtTime(49, t + .075); s.frequency.linearRampToValueAtTime(44, t + .3);
+    a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + .003); a.gain.setTargetAtTime(v * .55, t + .03, .05); a.gain.setTargetAtTime(.0001, t + .15, .055); s.connect(a); a.connect(g.drums); s.start(t); s.stop(t + .5);
+    const d = g.duck.gain; d.cancelScheduledValues(t); d.setValueAtTime(1, t); d.linearRampToValueAtTime(.5, t + .015); d.linearRampToValueAtTime(1, t + .3);
+  }
+  function hisir(g, t, v, f0, sn, pan) { // yumuşak zil / çalkalama
+    const ctx = KM.ctx, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), a = ctx.createGain(); s.buffer = g.noise; f.type = 'bandpass'; f.frequency.value = f0; f.Q.value = .8; a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + .006); a.gain.exponentialRampToValueAtTime(.0004, t + sn);
+    s.connect(f); f.connect(a); a.connect(pan > 0 ? salon(g).sag : salon(g).sol); s.start(t, Math.random()); s.stop(t + sn + .02);
+  }
+  function hava(g, t, len, v) { // uzay havası: çok yavaş gezinen rüzgâr
+    const ctx = KM.ctx, o = salon(g), s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), a = ctx.createGain(); s.buffer = g.noise; s.loop = true; f.type = 'bandpass'; f.Q.value = 1.1; f.frequency.setValueAtTime(330, t); f.frequency.linearRampToValueAtTime(980, t + len * .5); f.frequency.linearRampToValueAtTime(330, t + len);
+    a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + len * .5); a.gain.linearRampToValueAtTime(.0001, t + len); s.connect(f); f.connect(a); a.connect(o.gir); s.start(t); s.stop(t + len + .05);
   }
   function scheduleUfuk(g, bar, t0, sd, mode, danger) {
-    const i = bar % 32, menu = mode === 'menu', L = sd * 16, bol = i < 8 ? 0 : i < 20 ? 1 : i < 24 ? 2 : 3, q = i < 16 ? UF[i < 8 ? 'A' : 'B'][i % 8] : i < 20 ? UF.A[i - 16] : i < 24 ? UF.B[i - 16] : UF.A[i - 24], [bas, akor, ezgi] = q, kap = i === 31;
-    const k = [1.05, .95, .85, 1.1][bol] * (menu ? 1.05 : 1);
-    /* ud: 3+3+2 akan eşlik; kapanış ölçüsünde tek akor */
-    if (kap) akor.forEach((n, m) => ud(g, t0 + m * .035, n, .2 * k)); else UFV.forEach((s, m) => ud(g, t0 + s * sd, akor[UFS[m]], (m === 0 || m === 3 ? .27 : .19) * k));
-    if (!kap && bol % 2 && !menu) [5, 10, 13].forEach(s => ud(g, t0 + s * sd, akor[3] + (s === 10 ? 0 : 12), .085 * k));
-    if (i > 1) { ud(g, t0, bas + 12, .34 * k, true); if (bol % 2 && !kap) { ud(g, t0 + 6 * sd, bas + 12, .22 * k, true); ud(g, t0 + 11 * sd, bas + 19, .18 * k, true); } }
-    if (i >= 4) cello(g, t0, bas + 24, L, (bol === 3 ? .034 : .026) * k); if (bol === 3) cello(g, t0, akor[2], L, .02 * k);
-    /* ezgi: girişte ud fısıldar, sonra ney; dorukta ikisi birlikte */
-    if (i >= 2 && !(bol === 1 && i >= 16 && menu)) ezgi.forEach(([b, n, nota]) => { if (bol !== 0 || i >= 4) ney(g, t0 + b * sd, nota, n * sd * .94, (bol === 3 ? .082 : .068) * k); if (bol === 0 || bol === 3) ud(g, t0 + b * sd, nota, (bol === 3 ? .15 : .2) * k); });
-    if (menu) { if (bol % 2 && !kap) { bendir(g, t0, .16); bendir(g, t0 + 8 * sd, .1); } return; }
-    if (bol % 2 && !kap) {
-      [[0, .5], [6, .36], [8, .42]].forEach(([s, v]) => bendir(g, t0 + s * sd, v * k)); [[3, .2], [4, .3], [11, .2], [12, .34], [14, .16]].forEach(([s, v]) => bendir(g, t0 + s * sd, v * k, true));
-      if (bol === 3) for (let s = 1; s < 16; s += 2) bendir(g, t0 + s * sd, .06, true); if (i % 4 === 3) [13, 15].forEach(s => bendir(g, t0 + s * sd, .24 * k, true));
-      for (let s = 2; s < 16; s += 4) hat(g, t0 + s * sd, .016, true);
-    } else if (i === 7 || i === 23) [8, 10, 12, 13, 14, 15].forEach((s, m) => bendir(g, t0 + s * sd, .1 + m * .045, m % 2)); else if (kap) bendir(g, t0, .5); else if (i >= 4) bendir(g, t0, .2);
-    if (danger) for (let s = 0; s < 16; s += 4) bendir(g, t0 + s * sd, .3); // tehlike: bendir her vuruşta
+    const i = bar % 32, menu = mode === 'menu', L = sd * 16, c = (i % 8) >> 1, cift = i % 2 === 0, [bas, pd, vr] = UF[c], bol = i < 8 ? 0 : i < 16 ? 1 : i < 24 ? 2 : i < 28 ? 3 : 4;
+    const ac = [.35 + (i % 8) * .04, .5, .8, .45, .5 + (i - 28) * .16][bol], ritim = !menu && (bol === 1 || bol === 2 || bol === 4), sal = sd * .12; // sal: hafif geç kalan ara vuruşlar
+    if (cift) salon(g).dl.delayTime.setValueAtTime(sd * 3, t0);
+    if (cift) ped(g, t0, pd, L * 2, [.042, .037, .04, .048, .041][bol] * (menu ? .9 : 1), ac);
+    if (i % 4 === 0) hava(g, t0, L * 4, .1);
+    if (ritim) [[0, 2.6, 0], [3, 1.6, 0], [6, 3.2, 0], [11, 1.6, 12], [14, 1.7, c === 3 ? 3 : 0]].forEach(([s, n, y]) => { if (cift || s !== 11) altBas(g, t0 + s * sd + (s % 2 ? sal : 0), bas + 12 + y, n * sd, .15 * (s ? .85 : 1)); }); // yuvarlanan bas
+    else if (cift) altBas(g, t0, bas + 12, L * 1.8, menu ? .085 : .11);
+    (cift ? [3, 10] : [6]).forEach((s, m) => { if (menu && m) return; vurus(g, t0 + s * sd + sal * (s % 2), vr, (bol === 2 ? .05 : .042) * (menu ? .7 : 1), 700 + 1500 * ac); });
+    if (bol === 2 || bol === 3 || (menu && bol === 0) || (bol === 0 && i >= 4)) UFP[bol === 2 ? 1 : 0].forEach(([b, s, n, nota]) => { if (b === i % 8) piyano(g, t0 + s * sd, nota, n * sd, .085 * (menu ? .8 : 1)); });
+    if (ritim) {
+      for (let b = 0; b < 4; b++) { derinVurus(g, t0 + b * 4 * sd, bol === 2 ? .36 : .32); hisir(g, t0 + (b * 4 + 2) * sd, bol === 2 ? .2 : .15, 7600, .11, .18); }
+      if (bol !== 1 || i >= 12) for (let s = 1; s < 16; s += 2) hisir(g, t0 + s * sd + (s % 2 ? sal : 0), s % 4 === 3 ? .075 : .055, 5200, .045, -.3);
+      if (bol === 2 || i >= 12) [4, 12].forEach(s => hisir(g, t0 + s * sd, .2, 1650, .13, -.06));
+    } else if (!menu) derinVurus(g, t0, bol === 3 ? .2 : .24);
+    if (danger && !menu) for (let s = 0; s < 16; s += 4) altBas(g, t0 + (s + 2) * sd, bas + 12, sd * .9, .1); // tehlike: bas nabzı sıklaşır
   }
   KM.yaBar = scheduleBar8;
   KM.track = 'yildiz';
@@ -323,7 +337,7 @@
   try { const sv = localStorage.getItem('cosmos_track'); if (sv === 'cosmos') KM.track = 'cosmos'; /* eski kayıtlı diğer parçalar → Yıldızlar Arası */ } catch (e) { hataKaydi(e); }
 
   /* ---- Zamanlayıcı ---- */
-  function bpmNow() { if (KM.pack === 'ufuk') return (KM.mode === 'menu' ? 104 : 123) * (KM.danger && KM.mode !== 'menu' ? 1.08 : 1); if (KM.track === 'yildiz') return (KM.mode === 'menu' ? 66 : 88) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); return 112.35; }
+  function bpmNow() { if (KM.pack === 'ufuk') return (KM.mode === 'menu' ? 96 : 116) * (KM.danger && KM.mode !== 'menu' ? 1.05 : 1); if (KM.track === 'yildiz') return (KM.mode === 'menu' ? 66 : 88) * (KM.danger && KM.mode !== 'menu' ? 1.1 : 1); return 112.35; }
   function pump() {
     const ctx = KM.ctx; if (!ctx || !KM.started) return;
     while (KM.nextBarTime < ctx.currentTime + 0.45) {
@@ -381,10 +395,10 @@
   KM.stinger = function (k) {
     if (!KM.ctx || !KM.started || KM.mode === 'menu' || KM.muted) return;
     const g = KM.bus, t = KM.ctx.currentTime + 0.02, sd = KM.stepDur, sc = KM.track === 'cosmos' ? [70, 73, 75, 77, 80, 82, 85] : KM.track === 'ref' ? [74, 76, 78, 81, 83, 86, 88] : KM.track === 'hiper' ? [74, 77, 79, 81, 84, 86, 89] : KM.track === 'pulsar' ? [81, 84, 86, 88, 91, 93, 96] : [76, 79, 83, 86, 88, 91, 95], n = Math.min(7, 2 + k);
-    const uf = KM.pack === 'ufuk' && [74, 77, 79, 82, 84, 86, 89]; // Olay Ufku sol minör, ud telinden
-    for (let i = 0; i < n; i++) uf ? ud(g, t + i * sd, uf[i], .26) : pluck(g, t + i * sd * 0.75, sc[i], sd * 3, 0.1, 6000);
+    const uf = KM.pack === 'ufuk' && [74, 77, 79, 82, 84, 86, 89]; // Olay Ufku sol minör, keçe piyano
+    for (let i = 0; i < n; i++) uf ? piyano(g, t + i * sd, uf[i], sd * 4, .12) : pluck(g, t + i * sd * 0.75, sc[i], sd * 3, 0.1, 6000);
     KM.comboEnergy = 2;
   };
   window.KM = KM;
-  KM._internals = { buildGraph, scheduleBar6, scheduleBar8, scheduleUfuk, tel };
+  KM._internals = { buildGraph, scheduleBar6, scheduleBar8, scheduleUfuk };
 })();
