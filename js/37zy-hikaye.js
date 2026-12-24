@@ -52,7 +52,11 @@
   const ESKI = [['Dr. Leyla', 'Quasar-6'], ['Bora Tek', 'Zephyr-1'], ['Tano-9', 'Rigel-9'], ['Tano', 'Rigel-9'], ['Mira', 'Boreas-2'], ['Yuna', 'Flora-4'], ['Sefa', 'Triton-5'], ['Aren', 'Halo-7']]; // eski kayıtlardaki adlar
   const yeniAd = m => ESKI.reduce((a, [x, y]) => a.split(x).join(y), String(m || ''));
   const kimAd = k => t(KIM[k][0], KIM[k][1]);
-  const push = (kim, tr, en) => { const h = HK(); h.log.push({ kim, tr, en }); if (h.log.length > 60) h.log.shift(); };
+  /* Karşılık hemen çıkmaz: oyuncu yazdıktan sonra gelen mesaj 'g' (gizli) işaretiyle kaydedilir, panelde önce üç nokta görünür, 10–15 sn sonra açılır.
+     Ödül ve ilerleme beklemeden kaydedilir; panel kapanırsa süre işlemeye devam eder. */
+  let canli = false; const BEKLE = () => 10000 + Math.random() * 5000;
+  const gizli = () => { const h = HK(), m = h.log.find(x => x.g); if (!m) return null; const n = Date.now(); if (!m.ac || m.ac - n > 15000) { m.ac = n + BEKLE(); v3Yaz(); } if (n < m.ac) return m; delete m.g; delete m.ac; v3Yaz(); return gizli(); };
+  const push = (kim, tr, en) => { const h = HK(), m = { kim, tr, en }; if (canli && kim !== 'ben' && kim !== 'sis') m.g = 1; h.log.push(m); if (h.log.length > 60) h.log.shift(); };
   const ode = o => { if (!o) return; if (o.altin) oyunDurumu.altin += o.altin; if (o.el) { try { const d = window.__evIc.E().dolap; Object.keys(o.el).forEach(k => { d[k] = (d[k] || 0) + o.el[k]; }); } catch (e) { hataKaydi(e, 'hk-ode'); } } try { hudYenile(); } catch (e) { } };
   function ilerle() {
     const h = HK(); if (h.bek) return;
@@ -67,12 +71,14 @@
   window.hkGorev = () => { try { return !!bek(); } catch (e) { return false; } }; // panelde yapılacak iş (çağrı/cevap) bitene kadar doğru
   window.hkBekle = () => { try { const c = bek(); return !!c && HK().oku !== c.id; } catch (e) { return false; } }; // uyarı: mesaj var ve henüz okunmadı (panel açılınca okundu sayılır)
   window.hkSec = k => {
-    const h = HK(), c = bek(); if (!c) return;
+    const h = HK(), c = bek(); if (!c) return; h.log.forEach(m => { delete m.g; delete m.ac; }); canli = true;
     if (c.cagri) { push('ben', c.tr, c.en); h.cagri = 1; push('sis', 'Sinyal gönderildi. Cevap bekleniyor…', 'Signal sent. Waiting for a reply…'); h.bek = null; h.i++; }
     else { const s = c.sec[k]; if (!s) return; push('ben', s.tr, s.en); if (s.yt) push(c.kim, s.yt.tr, s.yt.en); ode(s.ode); h.bek = null; h.i++; }
     v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (e) { }
-    ilerle(); v3Yaz(); if (window.rkTelsiz) rkTelsiz();
+    ilerle(); canli = false; v3Yaz(); if (window.rkTelsiz) rkTelsiz();
   };
+  let onceGizli = null;
+  setInterval(() => { const a = document.getElementById('hkAkis'); if (!a || !a.offsetParent) { onceGizli = null; return; } const g = gizli(); if (onceGizli && g !== onceGizli) { try { muzikMotoru.efektCal('saf'); } catch (e) { } if (window.rkTelsiz) rkTelsiz(); } onceGizli = g; }, 400);
   /* Cevap ekrana harf harf yazılır, sonra gönderilir (ses yok) */
   let yaziyor = false;
   window.hkYaz = k => {
@@ -151,15 +157,16 @@
   }
   window.hkKalkisAnim = kalkisAnim;
   window.hkHtml = function () {
-    const h = HK(), c = bek(), log = h.log.slice(-6); if (c && h.oku !== c.id) { h.oku = c.id; v3Yaz(); }
-    const bub = log.map(m => m.kim === 'sis' ? `<div style="text-align:center;color:#94a3b8;font-size:12px;margin:6px 0">${t(m.tr, m.en)}</div>` : `<div style="margin:6px 0;text-align:${m.kim === 'ben' ? 'right' : 'left'}"><div style="font-size:11px;color:${KIM[m.kim][2]};font-weight:800">${kimAd(m.kim)}</div><div style="display:inline-block;max-width:88%;padding:7px 10px;border-radius:12px;background:${m.kim === 'ben' ? 'rgba(45,212,191,.2)' : 'rgba(255,255,255,.1)'};font-size:14px;line-height:1.35;text-align:left">${yeniAd(t(m.tr, m.en))}</div></div>`).join('');
+    const h = HK(), c = bek(), gz = gizli(), log = (gz ? h.log.slice(0, h.log.indexOf(gz)) : h.log).slice(-6); onceGizli = gz; if (c && !gz && h.oku !== c.id) { h.oku = c.id; v3Yaz(); }
+    const bub = log.map(m => m.kim === 'sis' ? `<div style="text-align:center;color:#94a3b8;font-size:12px;margin:6px 0">${t(m.tr, m.en)}</div>` : `<div style="margin:6px 0;text-align:${m.kim === 'ben' ? 'right' : 'left'}"><div style="font-size:11px;color:${KIM[m.kim][2]};font-weight:800">${kimAd(m.kim)}</div><div style="display:inline-block;max-width:88%;padding:7px 10px;border-radius:12px;background:${m.kim === 'ben' ? 'rgba(45,212,191,.2)' : 'rgba(255,255,255,.1)'};font-size:14px;line-height:1.35;text-align:left">${yeniAd(t(m.tr, m.en))}</div></div>`).join('') + (gz ? `<div id="hkNokta" style="margin:6px 0"><div style="font-size:11px;color:${KIM[gz.kim][2]};font-weight:800">${kimAd(gz.kim)}</div><div style="display:inline-flex;gap:5px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.1)">${[0, 1, 2].map(i => `<i style="width:7px;height:7px;border-radius:50%;background:#e2fff9;animation:hkNk 1.2s ${i * .2}s infinite both"></i>`).join('')}</div></div><style>@keyframes hkNk{0%,70%,100%{opacity:.25}35%{opacity:1}}</style>` : '');
     let alt = '';
-    if (c && c.cagri) alt = `<button class="rkB" style="width:100%" onclick="hkYaz(0)">${t('Çağrıyı yaz', 'Write the call')}</button>`;
+    if (gz) alt = `<div role="status" style="color:#94a3b8;font-size:13px">${kimAd(gz.kim)} ${t('yazıyor…', 'is typing…')}</div>`;
+    else if (c && c.cagri) alt = `<button class="rkB" style="width:100%" onclick="hkYaz(0)">${t('Çağrıyı yaz', 'Write the call')}</button>`;
     else if (c) alt = c.sec.map((s, i) => `<button class="rkB" style="width:100%;margin-top:6px" onclick="hkYaz(${i})">${t(s.tr, s.en)}</button>`).join('');
     else if (Z() >= 50 && !h.bit) alt = `<div style="color:#fbbf24;font-size:13px">${t('Yakıt', 'Fuel')} %${h.yakit}${h.yakit >= 100 ? '' : t(' • Tezgâhta H+N+O birleştir', ' • Combine H+N+O at the lab')}</div>` + (h.yakit >= 100 && Z() >= 60 ? `<button class="rkB" style="width:100%;margin-top:8px" onclick="hkKalkis()">🚀 ${t('Kalkış', 'Launch')}</button>` : '');
     else if (!log.length) alt = `<div style="color:#94a3b8;font-size:13px">${t('Bölüm 5’ten sonra çağrı yapabilirsin.', 'After level 5 you can make a call.')}</div>`;
     else if (!h.bit) alt = `<div style="color:#94a3b8;font-size:13px">${t('Yeni mesaj için bölüm oyna.', 'Play a level for new messages.')}</div>`;
-    if (c) alt = `<div id="hkYazi" aria-live="polite" style="min-height:44px;margin:8px 0;padding:10px 12px;border:1px solid rgba(94,234,212,.45);border-radius:12px;background:#04090f;color:#64748b;font:600 14px/1.4 Figtree,system-ui">${c.cagri ? t('Ekran hazır.', 'Screen ready.') : t('Cevabını seç.', 'Pick your reply.')}</div><div id="hkSecler">${alt}</div>`;
+    if (c && !gz) alt = `<div id="hkYazi" aria-live="polite" style="min-height:44px;margin:8px 0;padding:10px 12px;border:1px solid rgba(94,234,212,.45);border-radius:12px;background:#04090f;color:#64748b;font:600 14px/1.4 Figtree,system-ui">${c.cagri ? t('Ekran hazır.', 'Screen ready.') : t('Cevabını seç.', 'Pick your reply.')}</div><div id="hkSecler">${alt}</div>`;
     return `<h3>${t('İletişim Paneli', 'Comms Panel')}</h3><div id="hkAkis" style="max-height:46vh;overflow:auto">${bub}</div>${alt}<button class="rkB" style="width:100%;margin-top:10px" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`;
   };
   /* Koloniye girince bildirim */

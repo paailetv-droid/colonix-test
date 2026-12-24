@@ -322,7 +322,7 @@
     } else if (k === 'tara') {
       const bitti = R.tarGun === gunNo();
       md(`<h3>${t('Yörüngeyi Tara', 'Scan Orbit')}</h3><p>${bitti ? t('Bugünkü tarama tamam. Yarın yeniden dene.', 'Today’s scan is done. Try again tomorrow.') : t('Tarama 3 saniye sürer ve element toplar.', 'The scan takes 3 seconds and finds elements.')}</p><button class="rkB" style="width:100%;margin-bottom:8px" ${bitti ? 'disabled style="opacity:.4;width:100%;margin-bottom:8px"' : ''} onclick="rkTaraBasla()">${t('Taramayı başlat', 'Start scan')}</button>${window.bilEtiket ? bilEtiket('O+K') : ''}<button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
-    } else if (k === 'telsiz') { md(window.hkHtml ? hkHtml() : '');
+    } else if (k === 'telsiz') { md(window.hkHtml ? hkHtml() : ''); const ak = G('hkAkis'); if (ak) ak.scrollTop = 1e6; // son mesaj görünsün
     } else if (k === 'iletisim') { radyoAc();
     } else if (k === 'donus') { A.src = A.src || 'H'; A.hdf = A.hdf || 'O'; donusPanel(); }
   }
