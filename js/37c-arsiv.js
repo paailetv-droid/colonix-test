@@ -228,7 +228,7 @@
     const al = (e) => { const r2 = cv.getBoundingClientRect(); return [(e.clientX - r2.left) / r2.width, (e.clientY - r2.top) / r2.height]; };
     cv.addEventListener('pointermove', e => { const [x, y] = al(e); D.im = { x, y }; });
     cv.addEventListener('pointerleave', () => { if (!D.tut) D.im = null; });
-    cv.addEventListener('pointerdown', e => { if (D.bitti || D.bul) return; cv.setPointerCapture(e.pointerId); const [x, y] = al(e); D.im = { x, y }; let en = null, ed = .12; D.nok.forEach(n => { if (n.acik) return; const d = Math.hypot((n.x - x) * (cv.width / cv.height), n.y - y) * 1; const dd = Math.hypot(n.x - x, (n.y - y) * (cv.height / cv.width)); if (dd < ed) { ed = dd; en = n; } }); D.tut = en; if (!en) kanTikla(D, x, y, cv.clientWidth, cv.clientHeight); });
+    cv.addEventListener('pointerdown', e => { if (D.bitti || D.bul) return; cv.setPointerCapture(e.pointerId); const [x, y] = al(e); D.im = { x, y }; let en = null, ed = .12; D.nok.forEach(n => { if (n.acik) return; const d = Math.hypot((n.x - x) * (cv.width / cv.height), n.y - y) * 1; const dd = Math.hypot(n.x - x, (n.y - y) * (cv.height / cv.width)); if (dd < ed) { ed = dd; en = n; } }); D.tut = en; kanTikla(D, x, y, cv.clientWidth, cv.clientHeight); });
     const birak = () => { D.tut = null; }; cv.addEventListener('pointerup', birak); cv.addEventListener('pointercancel', birak);
     E.raf = requestAnimationFrame(function f(now) { if (!E || !E.D || E.D !== D) return; E.raf = requestAnimationFrame(f); dalisCiz(cv, D, now, g); });
   }

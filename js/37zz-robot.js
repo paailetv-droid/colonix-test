@@ -12,6 +12,7 @@
   const turbin = () => { try { const K = window.__kolIc; let lv = 0, hs = false; K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'bahce' && p.born) { lv = Math.max(lv, K.lvOf(p)); if (p.hasar) hs = true; } }); return { lv, hs }; } catch (e) { return { lv: 0, hs: false }; } };
   const sarjHiz = () => 8 + 2 * turbin().lv;                              // dakikada % (türbin seviyesiyle artar)
   function pilGuncelle() {
+    if (!KA('yapi_bahce')) { const q = R(); q.pil = 100; q.pilT = Date.now(); q.sarj = 0; return 100; } // pil, türbinle birlikte başlar
     const r = R(), n = Date.now(); if (r.pil == null) r.pil = 100; const dk = Math.max(0, (n - (r.pilT || n)) / 60000); r.pilT = n;
     if (r.sarj) { const T0 = turbin(); if (T0.lv < 1 || T0.hs) { r.sarj = 0; try { pinBildir(T0.hs ? t('Türbin hasarlı: Pin şarjı durdu.', 'Turbine damaged: Pin charging stopped.') : t('Türbin yok: şarj durdu.', 'No turbine: charging stopped.'), 'sarjdur', 120000); } catch (e) { } } else { r.pil = Math.min(100, r.pil + dk * sarjHiz()); if (r.pil >= 100) { r.sarj = 0; r.pil = 100; try { pinBildir(t('Pin şarj oldu.', 'Pin is charged.'), 'sarjbit', 60000); } catch (e) { } v3Yaz(); } } }
     else r.pil = Math.max(0, r.pil - dk * PIL_AZ);
@@ -123,7 +124,7 @@
     try { navigator.vibrate && navigator.vibrate(15); } catch (e) { }
     const r = R(); pilGuncelle();
     if (r.sarj) { pinMenu(); return true; }
-    if (!r.hd && r.pil >= 20) { r.hd = 1; oyunDurumu.altin += 5; try { hudYenile(); } catch (e) { } v3Yaz(); soyle('+5 ' + t('altın', 'gold'), 2600); try { toastGoster('Pin: ' + t('Hediye', 'Gift') + ' +5 ' + t('altın', 'gold'), 'emerald'); } catch (e) { } }
+    if (!r.hd && r.pil >= 20 && KA('gorev')) { r.hd = 1; oyunDurumu.altin += 5; try { hudYenile(); } catch (e) { } v3Yaz(); soyle('+5 ' + t('altın', 'gold'), 2600); try { toastGoster('Pin: ' + t('Hediye', 'Gift') + ' +5 ' + t('altın', 'gold'), 'emerald'); } catch (e) { } }
     else pinMenu();
     return true;
   };
@@ -147,12 +148,12 @@
     const hareket = Math.abs(dx) > 5 || Math.abs(hy - rb.y) > 5; rb.ph = hareket ? rb.ph + dt * .9 : 0;
     const s = rb.s = sc(rb.y) * 1.3, now = performance.now();
     if (!rb.sozT || now > rb.sozT) { if (now - rb.sonKonus > 28000) { rb.sonKonus = now; soyle(soz(), 3400); } }
-    const rr = R(), hd = !rr.hd && rr.pil >= 20, konus = now < rb.sozT, sarjda = !!rr.sarj, dusuk = rr.pil < 20;
+    const rr = R(), hd = !rr.hd && rr.pil >= 20 && KA('gorev'), konus = now < rb.sozT, sarjda = !!rr.sarj, dusuk = rr.pil < 20;
     if (rb.isaret && now < rb.isaret.bit) { const I = rb.isaret; N.push({ y: I.y + 1, c: () => { const p = (now % 1200) / 1200, sk = sc(I.y); x.save(); x.strokeStyle = `rgba(94,234,212,${1 - p})`; x.lineWidth = 2.5; x.beginPath(); x.ellipse(I.x, I.y, (14 + 30 * p) * sk, (6 + 13 * p) * sk, 0, 0, 7); x.stroke(); x.fillStyle = '#5eead4'; const by = I.y - 70 * sk - 7 * Math.abs(Math.sin(now / 260)); x.beginPath(); x.moveTo(I.x - 9, by); x.lineTo(I.x + 9, by); x.lineTo(I.x, by + 14); x.closePath(); x.fill(); x.restore(); } }); }
     N.push({ y: rb.y + 2, c: () => {
       if (sarjda) { x.save(); x.font = '800 11px Figtree,sans-serif'; x.textAlign = 'center'; const tx = rb.x0 != null ? rb.x0 : rb.x, ty = (rb.y0 != null ? rb.y0 : rb.y) - 30 * s, mm = '⚡ ' + t('Pin şarjda', 'Pin charging') + ' %' + Math.round(rr.pil), w = x.measureText(mm).width + 14; x.fillStyle = 'rgba(8,14,30,.88)'; x.strokeStyle = '#34d399'; x.lineWidth = 1.2; x.beginPath(); x.roundRect ? x.roundRect(tx - w / 2, ty - 14, w, 20, 8) : x.rect(tx - w / 2, ty - 14, w, 20); x.fill(); x.stroke(); x.fillStyle = '#d1fae5'; x.fillText(mm, tx, ty); x.restore(); }
       else pinCiz(x, rb.x, rb.y, s, ts, { yur: rb.ph, yon: rb.yon > 0 ? -1 : 1, konus, ac: dusuk ? .55 : 1, led: dusuk ? .35 : 1 });
-      if (!sarjda) { // pil yüzdesi hep başının üstünde
+      if (!sarjda && KA('yapi_bahce')) { // pil yüzdesi hep başının üstünde
         const yz = Math.round(rr.pil), rk = yz < 20 ? '#f87171' : yz < 50 ? '#fbbf24' : '#5eead4', my = rb.y - 46 * s - 9; x.save(); x.font = '800 10.5px Figtree,sans-serif'; x.textAlign = 'left'; const mw = x.measureText('%' + yz).width, gw = mw + 27, bx0 = rb.x - gw / 2;
         x.fillStyle = 'rgba(8,14,30,.86)'; x.strokeStyle = rk; x.lineWidth = 1; x.beginPath(); x.roundRect ? x.roundRect(bx0, my - 8, gw, 16, 8) : x.rect(bx0, my - 8, gw, 16); x.fill(); x.stroke();
         x.strokeRect(bx0 + 6, my - 3.5, 11, 7); x.fillStyle = rk; x.fillRect(bx0 + 17.6, my - 1.6, 1.6, 3.2); x.fillRect(bx0 + 7.4, my - 2.1, 8.2 * Math.max(.06, yz / 100), 4.2); x.fillStyle = '#e2fff9'; x.fillText('%' + yz, bx0 + 22, my + 3.8); x.restore(); }
@@ -187,7 +188,7 @@
     if (G('pinMenu')) return; const r = R(); pilGuncelle(); const pil = Math.round(r.pil), d = document.createElement('div'); d.id = 'pinMenu'; d.setAttribute('role', 'dialog');
     d.style.cssText = 'position:fixed;inset:0;z-index:99940;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 170px);background:rgba(0,0,0,.25)';
     const bt = 'flex:1;height:44px;border-radius:12px;font:800 14px Figtree,system-ui;border:1px solid rgba(94,234,212,.6);';
-    d.innerHTML = `<div style="width:min(86vw,320px);background:#0b1626;border:1px solid #2dd4bf;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)"><div style="display:flex;justify-content:space-between;align-items:center;color:#99f6e4;font:800 15px Figtree,system-ui"><span>Pin</span><span style="font-size:12px;color:#cbd5e1">${t('Pil', 'Battery')} %${pil}${r.sarj ? ' ⚡' : ''}</span></div><div style="height:7px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;margin:7px 0 10px"><div style="width:${pil}%;height:100%;background:${pil < 20 ? '#f87171' : '#34d399'}"></div></div><div style="display:flex;gap:8px"><button type="button" id="pmSor" style="${bt}background:#14b8a6;color:#04201c">${t('Soru sor', 'Ask')}</button><button type="button" id="pmSarj" style="${bt}background:rgba(94,234,212,.1);color:#99f6e4">${r.sarj ? t('Şarjı bitir', 'Stop charge') : t('Şarj et', 'Charge')}</button></div><button type="button" id="pmTak" style="${bt}width:100%;margin-top:8px;background:${r.tk ? 'rgba(251,191,36,.16)' : 'rgba(94,234,212,.1)'};color:${r.tk ? '#fde68a' : '#99f6e4'}">${r.tk ? t('Takibi bırak', 'Stop following') : t('Takip et', 'Follow me')}</button></div>`;
+    d.innerHTML = `<div style="width:min(86vw,320px);background:#0b1626;border:1px solid #2dd4bf;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)"><div style="display:flex;justify-content:space-between;align-items:center;color:#99f6e4;font:800 15px Figtree,system-ui"><span>Pin</span>${KA('yapi_bahce') ? `<span style="font-size:12px;color:#cbd5e1">${t('Pil', 'Battery')} %${pil}${r.sarj ? ' ⚡' : ''}</span>` : ''}</div><div style="${KA('yapi_bahce') ? '' : 'visibility:hidden;'}height:7px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;margin:7px 0 10px"><div style="width:${pil}%;height:100%;background:${pil < 20 ? '#f87171' : '#34d399'}"></div></div><div style="display:flex;gap:8px"><button type="button" id="pmSor" style="${bt}background:#14b8a6;color:#04201c">${t('Soru sor', 'Ask')}</button><button type="button" id="pmSarj" style="${KA('yapi_bahce') ? '' : 'display:none;'}${bt}background:rgba(94,234,212,.1);color:#99f6e4">${r.sarj ? t('Şarjı bitir', 'Stop charge') : t('Şarj et', 'Charge')}</button></div><button type="button" id="pmTak" style="${bt}width:100%;margin-top:8px;background:${r.tk ? 'rgba(251,191,36,.16)' : 'rgba(94,234,212,.1)'};color:${r.tk ? '#fde68a' : '#99f6e4'}">${r.tk ? t('Takibi bırak', 'Stop following') : t('Takip et', 'Follow me')}</button></div>`;
     document.body.appendChild(d); const k = () => d.remove(); d.addEventListener('pointerdown', e => { if (e.target === d) k(); });
     G('pmSor').onclick = () => { k(); window.pinSorAc && pinSorAc(); };
     G('pmSarj').onclick = () => { k(); R().sarj ? pinSarjBit() : pinSarj(); };
@@ -209,27 +210,24 @@
   window.rbCiz = ciz;
 
   /* ---------- Pin bildirimleri: görev hatırlatmaları (koloni + Tetris) Pin'in ağzından, tek satır, kısa ---------- */
-  const bq = []; let bSon = 0, bSure = 0; const bKey = {};
+  let bBek = 0; const bq = [], ekr = () => { const k = G('kzKart'); return k && !k.classList.contains('kapali') ? 'kart' : oyunDurumu.aktifEkran; }; window.pinSus = () => { const c = G('pinBild'); if (c && c.style.opacity === '1') { clearTimeout(bSure); c.style.opacity = 0; const m = c.querySelector('span').textContent; if (m) bq.unshift({ m, e: ekr() }); clearTimeout(bBek); bBek = setTimeout(bSira, 2600); } }; let bSon = 0, bSure = 0; const bKey = {};
   function bGoster(m) {
     let c = G('pinBild'); if (!c) { c = document.createElement('div'); c.id = 'pinBild'; c.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);transform:translate(-50%,10px);z-index:99950;width:max-content;max-width:92vw;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:14px;background:rgba(8,14,30,.94);border:1px solid #5eead4;box-shadow:0 6px 20px rgba(0,0,0,.45);color:#e2fff9;font:700 13px Figtree,system-ui;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none'; c.innerHTML = '<canvas width="40" height="40" style="width:26px;height:26px;flex:none"></canvas><span></span>'; document.body.appendChild(c); }
     try { const x = c.querySelector('canvas').getContext('2d'); x.clearRect(0, 0, 40, 40); pinCiz(x, 20, 37, .9, performance.now(), { ac: 1 }); } catch (e) { }
     c.style.top = ''; c.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + 210px)'; { const m = oyunDurumu && oyunDurumu.aktifEkran === 'game', k = c.querySelector('canvas'); c.style.padding = m ? '1px 12px 1px 6px' : '6px 12px 6px 8px'; k.style.width = k.style.height = m ? '20px' : '26px'; } if (window.madenMesajYeri) madenMesajYeri(c); c.style.background = 'rgba(8,14,30,.88)'; c.querySelector('span').textContent = m; c.style.opacity = 1; c.style.transform = 'translate(-50%,0)'; clearTimeout(bSure); bSure = setTimeout(() => { c.style.opacity = 0; c.style.transform = 'translate(-50%,10px)'; setTimeout(bSira, 400); }, Math.max(4200, 2400 + m.length * 75));
   }
-  function bSira() { if (!bq.length || (G('pinBild') && G('pinBild').style.opacity === '1')) return; const m = bq.shift(); bGoster(m); }
+  function bSira() { if (!bq.length || (G('pinBild') && G('pinBild').style.opacity === '1')) return; { const k = G('toastKutusu'); if (k && +k.style.opacity > 0) { clearTimeout(bBek); bBek = setTimeout(bSira, 700); return; } } /* aynı anda tek bildirim */ const q = bq.shift(); if (q.e !== ekr()) return bSira(); /* ekran değişti: söz eskidi */ bGoster(q.m); }
   DURUM.cikis('pin-bildirim', () => { bq.length = 0; const c = G('pinBild'); if (c) c.style.opacity = 0; });
   window.pinBildir = function (m, key, bekle) { // key: aynı hatırlatma 'bekle' ms içinde tekrarlanmaz
     if (!m) return; const n = Date.now(), kk = key || m; if (bKey[kk] && n - bKey[kk] < (bekle || 480000)) return; bKey[kk] = n;
-    if (bq.length > 1) bq.shift(); bq.push(m); bSira(); try { if (rb.var) soyle(m, 3600); } catch (e) { }
+    if (bq.length > 1) bq.shift(); bq.push({ m, e: ekr() }); bSira();
   };
-  function engel() { return !!(G('pinSinema') || G('pinSor') || G('hkKart') || G('tlsEkran') || G('avSec') || document.hidden || window.__duel); }
+  function engel() { return !!(G('pinSinema') || G('pinSor') || G('tlsEkran') || G('avSec') || document.hidden || window.__duel); }
   function hatirla() { // 30 sn'de bir: en önemli tek iş
     if (navigator.webdriver && !window.__pinBildirZorla) return; if (engel() || !KA('robot')) return; const n = Date.now(); if (n - bSon < 40000) return;
     const oyunda = oyunDurumu && oyunDurumu.aktifEkran === 'game', kol = G('kolEkran') && G('kolEkran').style.display !== 'none', e = (() => { try { return window.__evIc ? __evIc.E() : null; } catch (x) { return null; } })();
     if (!oyunda && !kol) return; let m = null, key = '';
-    if (kol && !oyunda) {
-      if (hasarVar()) { m = t('Bir yapı hasarlı: Onar.', 'A structure is damaged: Repair.'); key = 'hasar'; }
-      else if (window.hkBekle && hkBekle()) { m = t('Yeni mesaj var: Öncü-1’e gir.', 'New message: board Pioneer-1.'); key = 'telsiz'; }
-    }
+    /* hasar ve yeni mesaj zaten kolonideki Pin satırında sürekli yazar (js/37zz5) */
     try { const r0 = R(); pilGuncelle(); v3Yaz(); if (!m && kol && !oyunda && !r0.sarj && r0.pil < 20) { m = t('Pin’in pili düşük: dokun, Şarj et.', 'Pin battery low: tap, Charge.'); key = 'pil'; } } catch (x) { }
     if (!m && e) { // kolonide açlık/yorgunluk alarmı js/25b'de
       if (kol && !oyunda && ((e.enerji || 0) < 20 || (e.tokluk || 0) < 20)) return;

@@ -75,7 +75,7 @@
   const gorunur = id => { const o = document.getElementById(id); return !!(o && getComputedStyle(o).display !== 'none'); };
   let once = '', son = 0;
   function acAlarm() {
-    const d = dusuk(), kol = gorunur('kolEkran') || gorunur('evIc'), mesgul = document.hidden || window.__duel || document.getElementById('pinSinema') || document.getElementById('hkKart') || document.getElementById('avSec') || (window.__uykuBilgi && __uykuBilgi());
+    const d = dusuk(), kol = gorunur('kolEkran') || gorunur('evIc'), mesgul = document.hidden || window.__duel || document.getElementById('pinSinema') || document.getElementById('avSec') || (window.__uykuBilgi && __uykuBilgi());
     const s = kol && !mesgul ? (d.tk ? 'a' : '') + (d.en ? 'y' : '') : ''; let o = document.getElementById('acAlarm');
     if (!s) { if (o) o.remove(); once = ''; return; }
     if (!o) { o = document.createElement('div'); o.id = 'acAlarm'; document.body.appendChild(o); }

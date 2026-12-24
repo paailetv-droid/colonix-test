@@ -241,7 +241,9 @@
     return a * (window.__kolayK ? window.__kolayK() : 1) * (0.85 + Math.random() * 0.3);
   }
   function ilkBekleme(b) { const M = ZORLUK.meteor; return M.ilkBekle[b] || aralik(b) * 0.85; }
-  const meteorAcik = () => kademeAcik('meteor', oyunDurumu.bolumNo);
+  /* Önce çözüm, sonra tehlike: ilk kalkanını üretmemiş oyuncuya meteor gelmez; ZORLUK.meteor.zorunlu bölümünden sonra yine gelir */
+  const kalkanBilir = () => { if (window.__kademeHepsi || (v3.ek && v3.ek.kalkan > 0) || (v3.mek && v3.mek.meteor)) return true; try { return !!(__evIc.E().yap || {})['C+K']; } catch (e) { return false; } };
+  const meteorAcik = () => kademeAcik('meteor', oyunDurumu.bolumNo) && (kalkanBilir() || (oyunDurumu.bolumNo || 1) >= ZORLUK.meteor.zorunlu);
   const kalanHak = d => { const M = ZORLUK.meteor; return (d.bolumNo || 1) <= M.tekBolum ? 1 : 99; };
 
   function bannerGuncelle() {
@@ -251,7 +253,7 @@
     bn.style.padding = '8px 10px'; bn.style.top = '4px';
     const bs = G('mtBaslik'), al = G('mtAlt');
     if (bs) { bs.textContent = 'METEOR! ' + (mw.sutun + 1) + '. SÜTUN'; bs.style.fontSize = 'clamp(16px,5.4vw,24px)'; bs.style.lineHeight = '1.05'; }
-    if (al && (typeof v3 !== 'undefined' && v3.uyd && v3.uyd.meteor >= 1)) { al.textContent = ''; al.style.display = 'none'; } else if (al) { al.style.display = ''; al.textContent = d.kalkanAktif ? 'Kalkan hazır' : ok ? 'Sütun alçak: güvenli' : 'Alçalt, Kalkan ya da Kara Delik!'; al.style.fontSize = 'clamp(11px,3.7vw,16px)'; al.style.fontWeight = '900'; al.style.lineHeight = '1.15'; }
+    if (al && (typeof v3 !== 'undefined' && v3.uyd && v3.uyd.meteor >= 1)) { al.textContent = ''; al.style.display = 'none'; } else if (al) { al.style.display = ''; al.textContent = d.kalkanAktif ? 'Kalkan hazır' : ok ? 'Sütun alçak: güvenli' : (kademeAcik('karaDelik') ? 'Alçalt, Kalkan ya da Kara Delik!' : 'Kalkana dokun!'); al.style.fontSize = 'clamp(11px,3.7vw,16px)'; al.style.fontWeight = '900'; al.style.lineHeight = '1.15'; }
     mw.guvenli = ok;
   }
 

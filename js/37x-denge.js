@@ -27,7 +27,7 @@
     } catch (e) { hataKaydi(e, 'denge-kap'); }
   });
   /* Dönem atlama: tek kısa mesaj. */
-  const donemKontrol = () => { const d = DG(), a = asama(); if (d.asama == null) { d.asama = a.id; return; } if (d.asama !== a.id) { d.asama = a.id; try { v3Yaz(); toastGoster(t(`Yeni dönem: ${a.ad[0]}. ${a.odul[0]}`, `New era: ${a.ad[1]}. ${a.odul[1]}`), 'emerald'); } catch (e) { } } };
+  const donemKontrol = () => { const d = DG(), a = asama(); if (d.asama == null) { d.asama = a.id; return; } if (d.asama !== a.id) { d.asama = a.id; try { v3Yaz(); if (kilitAcik('metan')) toastGoster(t(`Yeni dönem: ${a.ad[0]}. ${a.odul[0]}`, `New era: ${a.ad[1]}. ${a.odul[1]}`), 'emerald'); } catch (e) { } } };
 
   /* Denge durumu: taraf 'koloni' (koloni bir şey bekliyor: turkuaz) | 'tetris' (Tetris gerekli: amber) | null */
   function dengeDurum() {
@@ -35,7 +35,7 @@
       const e = ev(); if (!e) return { taraf: null, metin: '' };
       if (window.hkBekle && hkBekle()) return { taraf: 'koloni', metin: t('📡 Yeni mesaj: Öncü-1’e gir.', '📡 New message: board Pioneer-1.') };
       const g = window.gazDurum ? gazDurum() : { pct: 100, seviye: 'normal' };
-      if (g.seviye !== 'normal') return { taraf: 'koloni', metin: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`) };
+      if (g.seviye !== 'normal' && kilitAcik('metan')) return { taraf: 'koloni', metin: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`) };
       if ((e.enerji || 0) < 25 && (e.icS | 0) > 0) return { taraf: 'koloni', metin: t('Enerji düşük: minibardan iç.', 'Low energy: drink from the minibar.') };
       if ((e.enerji || 0) < 25 && !(e.icecek === gunNo())) return { taraf: 'koloni', metin: t('Enerji düşük: dolapta içecek hazırla.', 'Low energy: brew a drink in the lab.') };
       if (verim() < 1) return { taraf: 'tetris', metin: t(`Maden bekliyor: bugün ${DG().satir}/${HEDEF} satır.`, `Elements needed: ${DG().satir}/${HEDEF} lines today.`) };
@@ -44,9 +44,6 @@
   }
   const css = document.createElement('style'); css.id = 'dgStil';
   css.textContent = `#kolModal .kol-yapi button[onclick^="kolonYukselt"],#kolModal .kol-yapi button[onclick^="kolonOnar"]{width:100%!important;max-width:none!important}
-#kolBant[data-dg]::before{content:'';position:absolute;left:8px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%}
-#kolBant[data-dg=tetris]::before{background:#fbbf24;box-shadow:0 0 8px #fbbf24}#kolBant[data-dg=koloni]::before{background:#2dd4bf;box-shadow:0 0 8px #2dd4bf}
-#kolBant[data-dg] #kolIp{padding-left:14px}
 #kolKart[data-dg=tetris] .kk-nokta{background:#fbbf24!important;box-shadow:0 0 0 3px rgba(18,13,51,.8),0 0 12px #fbbf24!important}
 #kolKart[data-dg=koloni] .kk-nokta{background:#2dd4bf!important;box-shadow:0 0 0 3px rgba(18,13,51,.8),0 0 12px #2dd4bf!important}
 @keyframes dgNefes{0%,100%{box-shadow:0 0 0 rgba(255,214,120,0)}50%{box-shadow:0 0 26px rgba(255,214,120,.55)}}
@@ -54,12 +51,9 @@
   document.head.appendChild(css);
   const tazele = () => {
     try {
-      donemKontrol(); const d = dengeDurum(), b = document.getElementById('kolBant'), ip = document.getElementById('kolIp'), k = document.getElementById('kolKart');
+      donemKontrol(); const d = dengeDurum(), b = document.getElementById('kolBant'), k = document.getElementById('kolKart');
       if (b) { if (d.taraf) b.dataset.dg = d.taraf; else delete b.dataset.dg; }
-      if (ip) { const bayat = ip.dataset.dgM && ip.textContent === ip.dataset.dgM;
-        if (d.metin && (bayat || /^(Koloni madenle yaşar|Madene in: koloni|Yapı kurabilirsin|Kaynak yeterli|Sıradaki|Arsalar dolu|Sıradaki yapı|Tüm arsalar dolu|Koloni güçlendi)/.test(ip.textContent))) { ip.textContent = d.metin; ip.dataset.dgM = d.metin; }
-        else if (!d.metin && bayat) { ip.textContent = t('Koloni madenle yaşar.', 'The colony lives on the mine.'); delete ip.dataset.dgM; } }
-      if (k) { if (d.taraf) { k.dataset.dg = d.taraf; if (!k.querySelector('.kk-nokta')) k.insertAdjacentHTML('beforeend', '<i class="kk-nokta"></i>'); const al = k.querySelector('.kk-alt'); if (al && d.metin && /^(Koloni madenle yaşar|Bir ziyaretçi|Koloni element bekliyor|)$/.test(al.textContent.trim()) ) al.textContent = d.metin; } else delete k.dataset.dg; }
+      if (k) { if (d.taraf) k.dataset.dg = d.taraf; else delete k.dataset.dg; } // metni ve tek parlak düğmeyi js/37zz5-sirada.js yazar
     } catch (e) { hataKaydi(e, 'denge-tazele'); }
   };
   setInterval(tazele, 700);
@@ -88,9 +82,9 @@
     const e = ev() || {}, g = window.gazDurum ? gazDurum() : { seviye: 'normal', pct: 100 }, gn = gunNo();
     if ((e.enerji || 0) <= 0) return { m: t('Enerji bitti. Maden açık; içecek hazırla.', 'Out of energy. The mine stays open; brew a drink.'), r: '#f87171', ad: 'acilReaktor' };
     if (window.hkBekle && hkBekle()) return { m: t('📡 Yeni mesaj: Öncü-1’e gir.', '📡 New message: board Pioneer-1.'), r: '#5eead4' };
-    if (g.seviye !== 'normal') return { m: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`), r: '#2dd4bf' };
-    if ((v3.rk || {}).tarGun !== gn) return { m: t('Öncü-1: yörüngeyi tara.', 'Pioneer-1: scan the orbit.'), r: '#2dd4bf' };
-    if ((v3.su || {}).sandik !== gn) return { m: t('Derin sandığı aç.', 'Open the deep chest.'), r: '#2dd4bf' };
+    if (g.seviye !== 'normal' && kilitAcik('metan')) return { m: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`), r: '#2dd4bf' };
+    if (kilitAcik('iletisim') && (v3.rk || {}).tarGun !== gn) return { m: t('Öncü-1: yörüngeyi tara.', 'Pioneer-1: scan the orbit.'), r: '#2dd4bf' };
+    if (kilitAcik('metan') && (v3.su || {}).sandik !== gn) return { m: t('Derin sandığı aç.', 'Open the deep chest.'), r: '#2dd4bf' };
     return { m: t('Yan hedef tamam.', 'Side goal done.'), r: '#86efac', ok: 1 };
   }
   const hdf = () => { try { const h = __kolIc.altinHedef(); if (!h) return ''; const a = oyunDurumu.altin, en = EN(), ad = (en ? (DIL_EN.tam[h.ad] || h.ad) : h.ad).replace(/^[^\wÇĞİÖŞÜçğıöşü]+/, ''); return `<div class="s" data-hedef="1"><i style="background:#fde047"></i><span>${t('Hedef', 'Goal')}: ${ad} • ${Math.min(a, h.uc)}/${h.uc} ${t('altın', 'gold')}</span></div><div class="b"><b style="width:${Math.round(Math.min(1, a / h.uc) * 100)}%"></b></div>`; } catch (e) { return ''; } }; // birikecek altın hedefi

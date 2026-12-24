@@ -128,7 +128,8 @@
   const NAV = [['gezegen', 'planet', 'Galaksi'], ['gorev', 'quest', 'Görevler'], ['ana', 'home', 'Ana sayfa'], ['element', 'flask', 'Elementler'], ['magaza', 'bag', 'Mağaza']];
   window.navCiz = function (aktif) {
     const nav = document.getElementById('altNav'); if (!nav) return;
-    nav.innerHTML = NAV.map(([k, i, y]) => `<button id="nav_${k}" class="${k === aktif ? 'on' : ''}" onclick="navGit('${k}')">${ik(i, 24)}<span>${y}</span>${k === 'gorev' && window.v11Rozet && v11Rozet() ? '<i class="dot"></i>' : ''}</button>`).join('');
+    const L = NAV.filter(([k]) => k === 'ana' || kilitAcik({ gezegen: 'galaksi', gorev: 'gorev', element: 'element', magaza: 'magaza' }[k])); nav.classList.toggle('navBos', L.length < 2); // sekme sırası gelince belirir; tek sekmeyken çubuk yok
+    nav.innerHTML = L.map(([k, i, y]) => `<button id="nav_${k}" class="${k === aktif ? 'on' : ''}" onclick="navGit('${k}')">${ik(i, 24)}<span>${y}</span>${k === 'gorev' && window.v11Rozet && v11Rozet() ? '<i class="dot"></i>' : ''}</button>`).join('');
   };
   navCiz('ana');
 

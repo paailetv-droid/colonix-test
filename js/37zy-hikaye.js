@@ -9,12 +9,12 @@
   const KIM = { ben: ['Sen', 'You', '#5eead4'], aren: ['Halo-7', 'Halo-7', '#f0abfc'], mira: ['Boreas-2', 'Boreas-2', '#8fd0ff'], tano: ['Rigel-9', 'Rigel-9', '#c4b5fd'], yuna: ['Flora-4', 'Flora-4', '#86efac'], sefa: ['Triton-5', 'Triton-5', '#fbbf24'], bora: ['Zephyr-1', 'Zephyr-1', '#fb923c'], leyla: ['Quasar-6', 'Quasar-6', '#67e8f9'] };
   /* b: bu bölüm bitince gelir. sec: seçenekler {tr,en, ode:{altin,el}, yt:{tr,en} anında gelen karşılık} */
   const CH = [
-    { id: 'c0', b: 5, kim: 'ben', cagri: 1, tr: 'Öncü-1’den arıyorum. Kızıl Vadi’deyim, tek başımayım. Beni duyan var mı?', en: 'Calling from Pioneer-1. I am in Red Valley, alone. Can anyone hear me?' },
-    { id: 'c1', b: 9, kim: 'aren', tr: 'Sinyalin ulaştı! Ben Halo-7, Soluk Ay kolonisinden. Kelen’e gidiyordum, yolda düştüm.', en: 'Your signal reached me! I am Halo-7, from Pale Moon colony. I was headed to Kelen and went down on the way.',
+    { id: 'c0', b: 9, kim: 'ben', cagri: 1, tr: 'Öncü-1’den arıyorum. Kızıl Vadi’deyim, tek başımayım. Beni duyan var mı?', en: 'Calling from Pioneer-1. I am in Red Valley, alone. Can anyone hear me?' },
+    { id: 'c1', b: 10, kim: 'aren', tr: 'Sinyalin ulaştı! Ben Halo-7, Soluk Ay kolonisinden. Kelen’e gidiyordum, yolda düştüm.', en: 'Your signal reached me! I am Halo-7, from Pale Moon colony. I was headed to Kelen and went down on the way.',
       sec: [{ tr: 'Neredesin?', en: 'Where are you?', ode: { altin: 80 }, yt: { tr: 'Kelen’in ikinci uydusunda. Halkalı gezegenin arkası. Tam konumu sonra veririm.', en: 'On Kelen’s second moon. Behind the ringed planet. I will send the exact spot later.' } },
             { tr: 'Görevin neydi?', en: 'What was your mission?', ode: { altin: 80 }, yt: { tr: 'Kelen’e röle bırakacaktım. Başaramadım. Gemim yarım.', en: 'I was to leave a relay on Kelen. I failed. My ship is broken.' } }] },
-    { id: 'c1b', b: 10, kim: 'aren', tr: 'Vericim zayıf. Sinyalini diğer kolonilere ilettim. Kanalı açık tut.', en: 'My transmitter is weak. I passed your signal to the other colonies. Keep the channel open.' },
-    { id: 'c2', b: 11, kim: 'tano', tr: 'Ben Rigel-9, Pembe Ova’nın onarım robotu. Onarım verimi gönderebilirim.', en: 'I am Rigel-9, repair robot of Pink Plain. I can send repair data.',
+    { id: 'c1b', b: 11, kim: 'aren', tr: 'Vericim zayıf. Sinyalini diğer kolonilere ilettim. Kanalı açık tut.', en: 'My transmitter is weak. I passed your signal to the other colonies. Keep the channel open.' },
+    { id: 'c2', b: 12, kim: 'tano', tr: 'Ben Rigel-9, Pembe Ova’nın onarım robotu. Onarım verimi gönderebilirim.', en: 'I am Rigel-9, repair robot of Pink Plain. I can send repair data.',
       sec: [{ tr: 'Gönder.', en: 'Send it.', ode: { altin: 100 }, yt: { tr: 'Paket gönderildi. Bip.', en: 'Packet sent. Beep.' } },
             { tr: 'Kendim öğrenirim.', en: 'I will learn myself.', ode: { el: { K: 3 } }, yt: { tr: 'Anlaşıldı. Yine de bir kutu K gönderdim.', en: 'Understood. I still sent a box of K.' } }] },
     { id: 'c3', b: 15, kim: 'yuna', tr: 'Ben Flora-4, Kök Şehir’den. Tohum paylaşmak isterim. Hangisi?', en: 'I am Flora-4, from Root City. I want to share seeds. Which one?',
@@ -69,6 +69,7 @@
   }
   const bek = () => { ilerle(); const h = HK(); return h.bek ? CH.find(c => c.id === h.bek) : null; };
   window.hkGorev = () => { try { return !!bek(); } catch (e) { return false; } }; // panelde yapılacak iş (çağrı/cevap) bitene kadar doğru
+  window.hkCagriMi = () => { try { const c = bek(); return !!(c && c.cagri); } catch (e) { return false; } };
   window.hkBekle = () => { try { const c = bek(); return !!c && HK().oku !== c.id; } catch (e) { return false; } }; // uyarı: mesaj var ve henüz okunmadı (panel açılınca okundu sayılır)
   window.hkSec = k => {
     const h = HK(), c = bek(); if (!c) return; h.log.forEach(m => { delete m.g; delete m.ac; }); canli = true;
@@ -164,25 +165,14 @@
     else if (c && c.cagri) alt = `<button class="rkB" style="width:100%" onclick="hkYaz(0)">${t('Çağrıyı yaz', 'Write the call')}</button>`;
     else if (c) alt = c.sec.map((s, i) => `<button class="rkB" style="width:100%;margin-top:6px" onclick="hkYaz(${i})">${t(s.tr, s.en)}</button>`).join('');
     else if (Z() >= 50 && !h.bit) alt = `<div style="color:#fbbf24;font-size:13px">${t('Yakıt', 'Fuel')} %${h.yakit}${h.yakit >= 100 ? '' : t(' • Tezgâhta H+N+O birleştir', ' • Combine H+N+O at the lab')}</div>` + (h.yakit >= 100 && Z() >= 60 ? `<button class="rkB" style="width:100%;margin-top:8px" onclick="hkKalkis()">🚀 ${t('Kalkış', 'Launch')}</button>` : '');
-    else if (!log.length) alt = `<div style="color:#94a3b8;font-size:13px">${t('Bölüm 5’ten sonra çağrı yapabilirsin.', 'After level 5 you can make a call.')}</div>`;
+    else if (!log.length) alt = `<div style="color:#94a3b8;font-size:13px">${t('Bölüm 9’dan sonra çağrı yapabilirsin.', 'After level 9 you can make a call.')}</div>`;
     else if (!h.bit) alt = `<div style="color:#94a3b8;font-size:13px">${t('Yeni mesaj için bölüm oyna.', 'Play a level for new messages.')}</div>`;
     if (c && !gz) alt = `<div id="hkYazi" aria-live="polite" style="min-height:44px;margin:8px 0;padding:10px 12px;border:1px solid rgba(94,234,212,.45);border-radius:12px;background:#04090f;color:#64748b;font:600 14px/1.4 Figtree,system-ui">${c.cagri ? t('Ekran hazır.', 'Screen ready.') : t('Cevabını seç.', 'Pick your reply.')}</div><div id="hkSecler">${alt}</div>`;
     return `<h3>${t('İletişim Paneli', 'Comms Panel')}</h3><div id="hkAkis" style="max-height:46vh;overflow:auto">${bub}</div>${alt}<button class="rkB" style="width:100%;margin-top:10px" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`;
   };
-  /* Koloniye girince bildirim */
+  /* Koloniye ilk giriş: Pin tanışması */
   (function () {
     const _ka = window.kolonAc; if (typeof _ka !== 'function') return;
-    /* Yönlendirme kartı: kısa metin, tek net düğme */
-    function kart(bas, met, btn, fn) {
-      if (document.getElementById('hkKart')) return; const d = document.createElement('div'); d.id = 'hkKart'; d.setAttribute('role', 'dialog');
-      d.style.cssText = 'position:fixed;inset:0;z-index:420;background:rgba(3,6,20,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Figtree,system-ui,sans-serif';
-      d.innerHTML = `<div style="max-width:340px;width:100%;background:#0b1626;border:1px solid #2dd4bf;border-radius:18px;padding:18px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)"><div style="font-size:30px">📡</div><div style="font:800 19px Figtree,system-ui;color:#99f6e4;margin:4px 0 6px">${bas}</div><div style="color:#dbeafe;font-size:15px;line-height:1.4;margin-bottom:14px">${met}</div><button id="hkKartTm" style="width:100%;padding:12px;border-radius:12px;border:0;background:linear-gradient(#5eead4,#14b8a6);color:#04211d;font:800 15px Figtree,system-ui;margin-bottom:8px">${btn}</button>${fn ? `<button id="hkKartSn" style="width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#cbd5e1;font:700 13px Figtree,system-ui">${t('Sonra', 'Later')}</button>` : ''}</div>`;
-      document.body.appendChild(d); const kapat = () => d.remove();
-      d.querySelector('#hkKartTm').onclick = () => { kapat(); if (fn) { try { fn(); } catch (e) { hataKaydi(e, 'hk-kart'); } } };
-      const sn = d.querySelector('#hkKartSn'); if (sn) sn.onclick = kapat;
-    }
-    window.__hkKart = kart;
-    setInterval(() => { try { const k = document.getElementById('hkKart'); const rk = document.getElementById('rkIc'); if (k && (document.getElementById('tlsEkran') || (rk && getComputedStyle(rk).display !== 'none'))) k.remove(); } catch (e) { } }, 400); // sohbet açılırsa kart kalkar
     const icerdeMi = () => ['evIc', 'seraIc', 'suEkran', 'rkIc', 'kolModal'].some(id => { const q = document.getElementById(id); return !!q && getComputedStyle(q).display !== 'none'; });
     const kolAcikMi = () => { const e = document.getElementById('kolEkran'); return !!e && e.style.display !== 'none' && !document.getElementById('avSec') && !icerdeMi(); };
     window.kolonAc = function () {
@@ -190,9 +180,8 @@
       try {
         const h = HK(), c = bek();
         setTimeout(() => { try {
-          if (!kolAcikMi() || document.getElementById('hkKart') || document.getElementById('tlsEkran')) return;
-          if (!h.giris && Z() < 5 && !c) { h.giris = 1; v3Yaz(); if (window.pinGiris && (!navigator.webdriver || window.__pinSinemaZorla)) { pinGiris(); return; } if (window.pinGiris) return; kart(t('Yalnız kaldık', 'Stranded alone'), t('Uzayda yalnızız. 5. bölümde İletişim Paneli’nden yardım çağır.', 'We are alone in space. At level 5, call for help on the Comms Panel.'), t('Tamam', 'OK')); return; }
-          if (c && h.bild !== c.id) { h.bild = c.id; v3Yaz(); kart(c.cagri ? t('Çağrı vakti', 'Time to call') : t('Yeni mesaj var', 'New message'), c.cagri ? t('Öncü-1’e gir, İletişim Paneli’nden yardım çağır.', 'Board Pioneer-1 and call for help.') : t('Biri cevap verdi. Öncü-1’e gir, oku.', 'Someone replied. Board Pioneer-1 and read it.'), t('Öncü-1’e git', 'Go to Pioneer-1'), () => { if (window.rkGir) rkGir(); }); }
+          if (!kolAcikMi() || document.getElementById('tlsEkran')) return;
+          if (!h.giris && Z() < 9 && !c) { h.giris = 1; v3Yaz(); if (window.pinGiris && (!navigator.webdriver || window.__pinSinemaZorla)) pinGiris(); } // mesaj/çağrı hatırlatması: js/37zz5 siradakiIs
         } catch (e) { hataKaydi(e, 'hk-kart2'); } }, 1500);
       } catch (e) { hataKaydi(e, 'hk-bildir'); }
       return r;

@@ -19,7 +19,7 @@
     const a = IA(), d = durum(); let yeni = [];
     d.forEach((v, i) => { if (v && kilitAcik(AC[i]) && !a.a[i]) { a.a[i] = 1; oyunDurumu.altin += ODUL[i]; yeni.push(i); } });
     if (!a.bitti && a.a.every(Boolean)) { a.bitti = 1; oyunDurumu.altin += BITIS; yeni.push(3); }
-    if (yeni.length) { try { v3Yaz(); } catch (e) { hataKaydi(e, 'ia-yaz'); } try { toastGoster(yeni.includes(3) ? t(`İlk Adımlar tamam: Kaşif rozeti + ${BITIS} altın!`, `First Steps done: Explorer badge + ${BITIS} gold!`) : t(`Adım tamam: +${ODUL[yeni[0]]} altın`, `Step done: +${ODUL[yeni[0]]} gold`), 'amber'); } catch (e) { hataKaydi(e, 'ia-toast'); } }
+    if (yeni.length) { try { v3Yaz(); } catch (e) { hataKaydi(e, 'ia-yaz'); } try { if (yeni.includes(3)) toastGoster(t(`İlk Adımlar tamam: Kaşif rozeti + ${BITIS} altın!`, `First Steps done: Explorer badge + ${BITIS} gold!`), 'amber'); /* tek adımda altının uçması yeter */ } catch (e) { hataKaydi(e, 'ia-toast'); } }
     return a;
   }
   window.iaAsama = () => IA().a.filter(Boolean).length;

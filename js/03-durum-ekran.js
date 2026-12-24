@@ -98,7 +98,7 @@
           yazi.className = `inline-block px-3 py-1 rounded-full text-xs font-black bg-[#0c081d]/95 border shadow-lg ${tonSiniflari[ton] || tonSiniflari.amber}`;
           const kart = document.getElementById('kzKart'), kartVar = kart && !kart.classList.contains('kapali'); // bölüm sonu kartının düğmelerini örtmez
           kutu.style.top = kartVar ? '44px' : 'auto'; kutu.style.bottom = kartVar ? 'auto' : '112px'; if (window.madenMesajYeri) madenMesajYeri(kutu); // madende blokların üstünü kapatmaz (js/06)
-          kutu.style.opacity = '1';
+          kutu.style.opacity = '1'; if (window.pinSus) pinSus(); // aynı anda tek bildirim
           clearTimeout(kutu._zamanlayici);
           kutu._zamanlayici = setTimeout(() => {
             kutu.style.opacity = '0';

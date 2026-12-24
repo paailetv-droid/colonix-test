@@ -16,8 +16,8 @@ const ZORLUK_VARSAYILAN = {
     ust: 260, altIlk3: 150, alt: 100                    //   sınırlar (K ile çarpılır); altIlk3: bölüm ≤3 için alt sınır
   },
   dusme: { ilk2: 680, sonra: 560, dusus: 8, taban: 210, rahatCarpan: 1.3 }, // 12×16 için: 9×14'e göre ×0,875 (14/16) → parçanın dibe inme süresi aynı kalır // ms/satır: max(taban, (b≤2 ? ilk2 : sonra) - dusus·(b-1)); rahat kip ×rahatCarpan
-  yabanci: [[4, 0, 0], [6, 8, 1], [9, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-4. bölümde yabancı YOK (kademeli tanıtım)
-  kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 1, karaDelik: 11, ruzgar: 15, soguk: 16, erit: 19, sis: 20, zaman: 22, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
+  yabanci: [[6, 0, 0], [8, 8, 1], [10, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-6. bölümde yabancı YOK (kademeli tanıtım)
+  kademe: { meteor: 5, kalkan: 5, yabanci: 7, sera: 7, koloni: 1, karaDelik: 11, ruzgar: 15, soguk: 16, erit: 19, sis: 20, zaman: 22, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
   ciftlik: { // yetiştirme (ev deneme kutusu + sera): gerçek zamanlı büyüme + bölüm/uyku/sulama hızlandırması. tasarim/ekonomi.md "çiftlik"
     bolumKesinti: 0.08, seraKesinti: 0.04,        // her biten bölüm: tüm bitkilerin süresinin %8'i (+ sera varsa %4) kadar kısalır
     uykuDk: 0.5, uykuEsik: 75, uykuDkSaat: 4, uykuAclik: [[30, .5], [50, .8]], uykuGunduz: .6, uykuReklamDk: 15,                    // uyku: geri gelen her enerji puanı için 0,5 dk atlatır; enerji ≥90 iken uyunmaz
@@ -50,12 +50,15 @@ const ZORLUK_VARSAYILAN = {
      Bölümler yeni sebze bölümleriyle (js/37u TOHUM.bolum) çakışmamalı: tests/yukselt_element.js */
   yukselt: {
     adet: [4, 6, 8, 10],
-    ev: { el: ['C', 'H'], b: [4, 13, 26, 40] }, bahce: { el: ['Na', 'Cl'], b: [12, 19, 31, 43] }, panel: { el: ['K', 'P'], b: [16, 24, 35, 46] },
+    ev: { el: ['C', 'H'], b: [7, 13, 26, 40] }, bahce: { el: ['Na', 'Cl'], b: [12, 19, 31, 43] }, panel: { el: ['K', 'P'], b: [24, 27, 35, 46] },
     kule: { el: ['H', 'O'], b: [22, 30, 38, 47] }, sera: { el: ['N', 'O'], b: [28, 34, 42, 48] }
   },
   sonBolum: 60, // ilk sürüm: 1 galaksi (6 gezegen × 10 bölüm). Oyuncu gelirse artırılır (harita NG'si de).
-  kilit: { koloni: 1, yapi_ev: 1, yapi_bahce: 3, robot: 1, iletisim: 5, yapi_panel: 10, dus: 10, yapi_kule: 18, yapi_sera: 25, sir: 20, kolonim: 30, stil: 36, uzayli: 30, arsiv: 44, etkinlik: 52, teleskop: 1 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
-  meteor: { ilk: 4, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 3, ilkBekle: [0, 0, 0, 0, 40, 50], tekBolum: 6 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum bölümde en çok 1 meteor
+  /* SIRA (kullanıcı kararı, "Topla → Üret → Kullan"): bölüm başına en çok BİR yenilik; zamanı gelmeyen şey ekranda görünmez. Bu bölümü BİTİRİNCE (v3.zirve) açılır.
+     Madendeki yenilikler ZORLUK.kademe'de. Bir bölüme iki şey koyma: tests/sira.js denetler. pencere ilk tohumla birlikte de açılır. */
+  kilit: { koloni: 1, yapi_ev: 1, robot: 1, pencere: 2, ocak: 3, yapi_bahce: 6, gorev: 8, iletisim: 9, magaza: 10, duello: 10, galaksi: 12, hatira: 13, metan: 14, yapi_panel: 17, yapi_kule: 18, dus: 21, element: 23, yapi_sera: 24, teleskop: 26, sir: 27, kolonim: 28, tabela: 29, uzayli: 30, sefer: 31, profil: 32, stil: 36, arsiv: 44, etkinlik: 52 },
+  ilkHedef: { 1: ['H', 'N'], 2: ['C', 'H'], 3: ['H', 'N'] }, // 1: marul tohumu · 2: ocak gazı ve ev yükseltmesi · 3: marul (4: kalkan, ZORLUK.malzeme)
+  meteor: { ilk: 5, zorunlu: 8, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 3, ilkBekle: [0, 0, 0, 0, 0, 40, 50], tekBolum: 6 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; zorunlu: hiç kalkan üretmeyene meteor bu bölümden sonra gelir; b≤tekBolum bölümde en çok 1 meteor
   duello: { // düello (js/22): altın yok, yalnız puan: süre sınırı yok, zorluk geçen süreyle artar
     asama: [[0, 2, 1, 8], [2.5, 2, 2, 12], [5, 3, 2, 14], [6, 3, 3, 17], [9, 4, 3, 20], [10, 4, 4, 23], [12, 4, 5, 27], [15, 4, 6, 32]], // [dakika, hedef element sayısı, yabancı tür sayısı, yabancı payı %]
     hiz: [[0, 490], [5, 490], [10, 370], [15, 250], [20, 180]], // [dakika, ms/satır]: aradaki dakikalarda doğrusal; son değer taban
@@ -63,7 +66,7 @@ const ZORLUK_VARSAYILAN = {
     puan: { satir: 100, element: 10, kombo: 75 }  // temizlenen satır/sütun; içindeki her hedef element; üst üste patlatmada satır başına ek
   },
   /* Maden malzemeleri (js/28b): yalnız element dolabında üretilir; bölüm, mağaza, sandık vermez. b: iki elementin kesin hedef olduğu ve tarifin açıldığı bölüm; düğme sonraki bölümde görünür (kademe). */
-  malzeme: { kalkan: { el: ['C', 'K'], b: 3 }, kara: { el: ['P', 'Cl'], b: 10 }, soguk: { el: ['H', 'Na'], b: 15, sn: 15, kat: 2.2 }, erit: { el: ['C', 'Cl'], b: 18 }, zaman: { el: ['O', 'Cl'], b: 21, sn: 15 } },
+  malzeme: { kalkan: { el: ['C', 'K'], b: 4 }, kara: { el: ['P', 'Cl'], b: 10 }, soguk: { el: ['H', 'Na'], b: 15, sn: 15, kat: 2.2 }, erit: { el: ['C', 'Cl'], b: 18 }, zaman: { el: ['O', 'Cl'], b: 21, sn: 15 } },
   sera: { yabanciBasina: 3 },                           // yabancı element patlayınca sera +yabanciBasina (hücre başına)
   ozel: { ilk: 15, periyot: 5, ruzgarAralik: [7, 10], ruzgarSikAralik: [4.5, 7], ruzgarSikK: 5, ruzgarUyariSn: 1.1 }, // özel bölüm: her `periyot`. bölüm (rüzgâr/sis); k ≥ ruzgarSikK'da rüzgâr sık
   tas: { ilkBolum: 25, periyot: 5, taban: 3, artisPeriyot: 5, ust: 7, altSatirMax: 5, odulAltin: 5, odulSn: 3 } // taş bölümleri: ilkBolum, sonra her `periyot`; sayı = min(ust, taban + ⌊(b-ilkBolum)/artisPeriyot⌋)
@@ -72,9 +75,12 @@ const ZORLUK = JSON.parse(JSON.stringify(ZORLUK_VARSAYILAN));
 /* Bulmacada kazanılan altın buradan geçer: düelloda altın KAZANILMAZ. Eklenen miktarı döndürür. */
 function oyunAltin(n) { if (window.__duel) return 0; oyunDurumu.altin += n; return n; }
 /* Özellik kilidi: bölüm 'kilit[ad]' bitirildi mi? (test bayrağı her şeyi açar) */
-function kilitAcik(ad) { if (window.__kademeHepsi) return true; const n = ZORLUK.kilit[ad]; return !n || (v3.zirve || 0) >= n; }
+/* Eski oyuncu: 24 Aralık sırasından önce açılmış olan hiçbir şey kapanmaz (v3.eskiZ = geçişteki en yüksek bölüm; yeni oyuncuda −1). Listede olmayanlar eskiden kilitsizdi (0). */
+const ESKI_KILIT = { koloni: 1, yapi_ev: 1, robot: 1, yapi_bahce: 3, iletisim: 5, yapi_panel: 10, dus: 10, teleskop: 1, yapi_kule: 18, yapi_sera: 25, sir: 20, kolonim: 30, stil: 36, uzayli: 30, arsiv: 44, etkinlik: 52 }, ESKI_YUK = { ev: [4], panel: [16, 24] }, ESKI_KADEME = { meteor: 4, kalkan: 4, yabanci: 5, sera: 5 };
+const eskiZ = () => (typeof v3 !== 'undefined' && v3.eskiZ > 0) ? v3.eskiZ : 0;
+function kilitAcik(ad) { if (window.__kademeHepsi) return true; const n = ZORLUK.kilit[ad]; return !n || (v3.zirve || 0) >= n || (eskiZ() > 0 && eskiZ() >= (ESKI_KILIT[ad] || 0)); }
 /* Kademeli açılış: mekanik 'ad' bu bölümde (ya da sonra) açık mı? Düello ve test bayrağı (window.__kademeHepsi) her şeyi açar. */
-function kademeAcik(ad, b) { if (window.__duel || window.__kademeHepsi) return true; b = b || (typeof oyunDurumu !== 'undefined' && oyunDurumu.bolumNo) || 1; return b >= (ZORLUK.kademe[ad] || 1); }
+function kademeAcik(ad, b) { if (window.__duel || window.__kademeHepsi) return true; b = b || (typeof oyunDurumu !== 'undefined' && oyunDurumu.bolumNo) || 1; const e = ESKI_KADEME[ad]; return b >= (ZORLUK.kademe[ad] || 1) || !!(e && b >= e && eskiZ() >= e - 1); }
 const ZORLUK_KEY = 'kozmos_zorluk';
 /* "a.b.c" yolundaki değeri okur/yazar */
 function zorlukOku(yol, kok = ZORLUK) { return yol.split('.').reduce((o, k) => (o == null ? o : o[k]), kok); }
