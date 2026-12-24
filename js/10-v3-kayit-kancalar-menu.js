@@ -97,37 +97,8 @@ const _sab = parcayiSabitle;
 parcayiSabitle = function () { _sab(); oyunDurumu.tutKilit = false; tutGuncelle(); };
 window.addEventListener('keydown', e => { if (e.code === 'KeyC' || e.code === 'ShiftLeft') tutma(); });
 
-/* 5) Puan → yörünge sırası + uzay videosu */
-const RAKIP = [['voidwalker_9', 9000], ['luna.07', 7400], ['kozmik34', 6000], ['NovaRider', 4700], ['nebula_k', 3500], ['pixelfox', 2400], ['uranyum92', 1500]];
-function siraListe(b, puan) {
-  const k = 0.5 + 0.12 * b;
-  return [...RAKIP.map(([ad, s]) => ({ ad, p: Math.round(s * k) })), { ad: 'Sen', p: puan, ben: true }].sort((a, c) => c.p - a.p);
-}
-const siraNo = (b, p) => siraListe(b, p).findIndex(x => x.ben) + 1;
-const carpanAl = () => { const s = siraNo(oyunDurumu.bolumNo, v3.puan); return s === 1 ? 3 : s <= 3 ? 2 : 1.5; };
 const _yasam = yasamBaslat;
 /* (v3.x: burada tanımlı eski yasamBaslat sarmalayıcısı, sonradan tamamen yeniden atandığı için ölü koddu; kaldırıldı) */
-/* (v3: bölüm sonu sıralama ekranı dalı — v17'nin tek dokunuşla geçişi sira.goster'i her seferinde kapattığı için ölüydü; kaldırıldı. siraAc() hâlâ menüden/yörünge ekranından çağrılabilir.) */
-function siraAc() {
-  const s = oyunDurumu.sira, b = oyunDurumu.bolumNo, ls = siraListe(b, v3.puan), lo = siraListe(b, v3.puan - s.kazanc);
-  const satir = (x, i) => `<div class="sr" data-ad="${x.ad}" style="top:${i * 44}px;${x.ben ? 'background:linear-gradient(90deg,#f59e0b,#fde68a);color:#1c1003' : ''}"><b>#${i + 1}</b> ${x.ad}<i>${x.p}</i></div>`;
-  const el = document.getElementById('siraEkran');
-  el.innerHTML = `<div class="yildiz"></div><div style="position:relative;z-index:2;width:100%;max-width:360px">
-  <div class="font-display" style="font-size:13px;color:#fcd34d;font-weight:800">BÖLÜM ${b} TAMAMLANDI • +${s.kazanc} PUAN</div>
-  <div class="font-display" style="font-size:26px;font-weight:900;margin:2px 0 2px">Yörünge Sıralaması</div>
-  <div style="font-size:12px;color:#fde68a;margin-bottom:8px">Rakipleri oyun yönetir.</div>
-  <div id="siraYol" style="position:relative;height:${ls.length * 44}px">${lo.map(satir).join('')}<div class="roket" id="siraRoket">${v3.kuf.roket || '🚀'}</div></div>
-  <div id="siraSonuc" class="font-display" style="font-size:22px;font-weight:900;margin:10px 0;color:#6ee7b7">#${s.eski} ➜ #${s.yeni} ${s.yeni < s.eski ? '▲' + (s.eski - s.yeni) : '•'}</div><div style="font-weight:800;color:#fcd34d;margin-bottom:6px">🪙 +${s.altin||0} altın • çarpan x${s.carpan||1}</div>
-  <button class="lingo-btn lingo-yesil w-full py-3 rounded-2xl font-display font-black" onclick="siraKapat()">SONRAKİ BÖLÜM ▶</button></div>`;
-  el.classList.remove('katman-kapali'); el.classList.add('katman-acik');
-  setTimeout(() => {
-    const yol = document.getElementById('siraYol'); if (!yol) return;
-    ls.forEach((x, i) => { const r = yol.querySelector(`[data-ad="${x.ad}"]`); if (r) { r.style.top = i * 44 + 'px'; r.querySelector('i').textContent = x.p; r.firstChild.textContent = '#' + (i + 1); } });
-    const ben = ls.findIndex(x => x.ben), ro = document.getElementById('siraRoket'); if (ro) ro.style.top = ben * 44 + 'px';
-  }, 1400);
-}
-function siraKapat() { const el = document.getElementById('siraEkran'); el.classList.remove('katman-acik'); el.classList.add('katman-kapali'); if (typeof _ileri === 'function') _ileri(); }
-
 /* 6) İnterstellar esintili müzik: menü = sakin pad+arpej, oyun = tik-tak nabzı + derin pad */
 const AKOR = [[110, 164.81, 220, 261.63, 329.63], [87.31, 130.81, 174.61, 220, 261.63], [130.81, 196, 261.63, 329.63, 392], [98, 146.83, 196, 246.94, 293.66]];
 SicakOrgMuzikMotoru.prototype.padCal = function (f, sure, vol) {
@@ -167,8 +138,7 @@ function menuKur() {
   kasaEl.insertAdjacentHTML('beforeend', `
   <div id="panelEkran" class="katman-kapali absolute inset-0 z-[44] flex-col p-4 pb-24 overflow-y-auto" style="background:rgba(7,5,18,.94)"></div>
   <nav id="altNav" class="absolute bottom-0 left-0 right-0 z-[46]" style="display:none;background:linear-gradient(180deg,#1e3a8a,#172554);border-top:3px solid #3b82f6">
-    ${[['turnuva', '🏆', 'TURNUVA'], ['lig', '🥇', 'LİGLER'], ['ana', '🛸', 'ANA SAYFA'], ['element', '🧊', 'ELEMENTLER'], ['magaza', '🛒', 'MAĞAZA']].map(([k, i, y]) => `<button id="nav_${k}" onclick="navGit('${k}')" style="flex:1;padding:6px 0 8px;font:800 10px Figtree;color:#dbeafe"><div style="font-size:24px">${i}</div>${y}</button>`).join('')}</nav>
-  <div id="siraEkran" class="katman-kapali absolute inset-0 z-[52] flex-col items-center justify-center p-5 text-center" style="background:#050310"></div>`);
+    ${[['ana', '🛸', 'ANA SAYFA'], ['element', '🧊', 'ELEMENTLER'], ['magaza', '🛒', 'MAĞAZA']].map(([k, i, y]) => `<button id="nav_${k}" onclick="navGit('${k}')" style="flex:1;padding:6px 0 8px;font:800 10px Figtree;color:#dbeafe"><div style="font-size:24px">${i}</div>${y}</button>`).join('')}</nav>`);
   const ps = document.querySelector('#siradakiTuval'); if (ps) ps.parentElement.insertAdjacentHTML('afterend', '<button id="btnTut" onclick="tutma()" class="lingo-btn lingo-altin" style="padding:4px 10px;border-radius:12px;font:900 12px Figtree;margin-top:4px">⇄ TUT</button>');
   const as = document.getElementById('ekranAyarlar'); if (as) as.querySelector('div').insertAdjacentHTML('beforeend', '<div style="padding:8px 14px;font:700 12px Figtree">🔊 Ses Seviyesi <input type="range" min="0" max="100" value="100" style="width:100%" oninput="muzikMotoru.ses=this.value/100;muzikMotoru.anaKazanc&&muzikMotoru.anaKazanc.gain.setTargetAtTime(.6*this.value/100,muzikMotoru.ctx.currentTime,.05)"></div>');
   menuYenile();
@@ -176,7 +146,6 @@ function menuKur() {
 function menuYenileCekirdek() {
   const set = (i, v) => { const e = document.getElementById(i); if (e) e.textContent = v; };
   set('mAltin', oyunDurumu.altin.toLocaleString('tr')); set('mEl', v3.kesif.length + '/' + TUM_EL.length); set('splashBolum', oyunDurumu.bolumNo);
-  set('mCarpan', 'x' + carpanAl()); set('mSira', '#' + siraNo(oyunDurumu.bolumNo, v3.puan));
 }
 /* ---- Ana sayfa/menü yenileme ----
    menuYenile(): menuYenileCekirdek (sayaçlar) → MENU_SONRA aşamaları (kayıt sırasıyla: v11 ana sayfa → avatar seçimi → koloni kartı).
@@ -191,16 +160,10 @@ function menuYenile() {
 const kart = (h) => `<div class="sicak-cam" style="border-radius:18px;padding:12px;margin-bottom:10px">${h}</div>`;
 function navCekirdek(k) {
   muzikMotoru.kilidiAcVeCal(); const p = document.getElementById('panelEkran'); menuYenile();
-  ['turnuva', 'lig', 'ana', 'element', 'magaza'].forEach(x => { const b = document.getElementById('nav_' + x); if (b) b.style.background = x === k ? '#2563eb' : 'transparent'; });
+  ['ana', 'element', 'magaza'].forEach(x => { const b = document.getElementById('nav_' + x); if (b) b.style.background = x === k ? '#2563eb' : 'transparent'; });
   if (k === 'ana') { p.classList.remove('katman-acik'); p.classList.add('katman-kapali'); return; }
   let h = '';
-  if (k === 'turnuva' || k === 'lig') {
-    const ls = siraListe(oyunDurumu.bolumNo, v3.puan), P = v3.puan, ligler = [['Bronz', 0], ['Gümüş', 5000], ['Altın', 20000], ['Elmas', 75000], ['Kozmik', 185000]] /* ≈ ortalama tempoda 4. / 12. / 30. / 60. bölüm */, li = ligler.filter(l => P >= l[1]).length - 1, sn = ligler[li + 1];
-    h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">${k === 'lig' ? '🥇 Ligler' : '🏆 Günlük Turnuva'}</h2>` + `<p style="text-align:center;font-size:12px;color:#fde68a">Rakipleri oyun yönetir.</p>` +
-      (k === 'lig' ? kart(`<b style="color:#fcd34d">${ligler[li][0]} Ligi</b> • ${P} puan${sn ? `<div style="height:8px;background:#0006;border-radius:9px;margin-top:6px"><div style="height:8px;width:${Math.min(100, (P - ligler[li][1]) / (sn[1] - ligler[li][1]) * 100)}%;background:#34d399;border-radius:9px"></div></div><small>${sn[0]} için ${sn[1] - P} puan</small>` : ''}`) : '') +
-      kart(ls.map((x, i) => `<div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:10px;font-weight:800;${x.ben ? 'background:#f59e0b;color:#1c1003' : ''}"><span>#${i + 1} ${x.ad}</span><span>${x.p}</span></div>`).join('')) +
-      `<button class="lingo-btn lingo-yesil w-full py-3 rounded-2xl font-display font-black" onclick="oynaBasla()">HEMEN OYNA</button>`;
-  } else if (k === 'element') {
+  if (k === 'element') {
     h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">🧊 Element Koleksiyonu ${v3.kesif.length}/${TUM_EL.length}</h2><p style="text-align:center;font-size:11px;color:#fde68a">Oynadıkça yeni elementler keşfedilir.</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px">${TUM_EL.map(s => { const a = v3.kesif.includes(s), e = ELEMENTLER[s]; return `<div title="${e.ad}" style="aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 14px Figtree;background:${a ? `linear-gradient(180deg,${e.ust},${e.orta})` : '#1f1b3a'};color:${a ? '#fff' : '#4b4675'}">${s}<small style="font-size:7px">${a ? e.ad.slice(0, 7) : '?'}</small></div>`; }).join('')}</div>`;
   } else {
     const it = [['🛡 Kalkan +1', 80, 'kalkan', 1], ['🕳 Kara Delik +1', 120, 'kara', 1], ['⏱ +30 sn', 60, 'sure', 30]];
@@ -211,7 +174,7 @@ function navCekirdek(k) {
 /* ---- Alt menü / panel gezinmesi ----
    navGit(k): __v11Panel = k → rota işleyicisi (NAV_ROTALARI[k], yoksa navCekirdek) → NAV_SONRA aşamaları (kayıt sırasıyla).
    Katmanlar navGit'i sarmaz: navRota(anahtar|[anahtarlar], f) ile rota ekler (aynı anahtara sonra kaydolan eskisinin yerine geçer),
-   navSonra(ad, f) ile her gezinmeden sonra çalışacak aşama ekler. navCekirdek: turnuva/lig/ana ve bilinmeyen anahtarların varsayılanı. */
+   navSonra(ad, f) ile her gezinmeden sonra çalışacak aşama ekler. navCekirdek: ana ve bilinmeyen anahtarların varsayılanı. */
 const NAV_ROTALARI = {}, NAV_SONRA = [];
 function navRota(anahtar, f) { [].concat(anahtar).forEach(k => { NAV_ROTALARI[k] = f; }); }
 function navSonra(ad, f) { NAV_SONRA.push([ad, f]); }
@@ -236,7 +199,6 @@ ekranKanca('alt-menu-paneli', _show => function (h) {
   _show(h); const nav = document.getElementById('altNav'), p = document.getElementById('panelEkran'), s = h === 'splash';
   if (nav) { nav.style.display = s ? 'flex' : 'none'; if (s) menuYenile(); }
   if (p && !s) { p.classList.remove('katman-acik'); p.classList.add('katman-kapali'); }
-  const sr = document.getElementById('siraEkran'); if (sr && h !== 'life') { sr.classList.remove('katman-acik'); sr.classList.add('katman-kapali'); }
 });
 const _gm = gifKuralMetniniGuncelle;
 gifKuralMetniniGuncelle = function () { _gm(); const c = document.getElementById('gifKuralKanvas'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = 'kuralGecis .7s ease'; };

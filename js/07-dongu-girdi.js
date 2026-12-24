@@ -10,9 +10,7 @@
 
         nebulaArkaPlaniCiz(sn);
 
-        if (oyunDurumu.aktifEkran === 'tournament') {
-          turnuvaSimulasyonuCiz(dt);
-        } else if (oyunDurumu.aktifEkran === 'orbit') {
+        if (oyunDurumu.aktifEkran === 'orbit') {
           yorungeTanitimiCiz(dt);
         } else if (oyunDurumu.aktifEkran === 'rules') {
           gifKuralSahnesiCiz(sn);
@@ -245,6 +243,8 @@
     }
 
     window.addEventListener('resize', tuvaliBoyutlandir);
+    // Üst bölüm sonradan kısalır/uzarsa (sera çubuğu, güç düğmeleri) tahta yeniden büyür
+    if (window.ResizeObserver) new ResizeObserver(() => { if (oyunDurumu.aktifEkran === 'game') requestAnimationFrame(tuvaliBoyutlandir); }).observe(document.getElementById('tahtaAlani'));
     window.addEventListener('DOMContentLoaded', () => {
       tuvaliBoyutlandir();
       ayarDugmeleriniGuncelle();

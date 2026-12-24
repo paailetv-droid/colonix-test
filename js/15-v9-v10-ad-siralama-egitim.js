@@ -1,11 +1,7 @@
-/* ColoniX — v9/v10: kullanıcı adı, sıralama, reklam akışı, kombo, istatistik
+/* ColoniX — v9/v10: kullanıcı adı, reklam akışı, kombo, istatistik
    Klasik betik: tüm js/*.js dosyaları index.html'deki sırayla TEK ortak kapsamda çalışır (modül değil). */
-/* ===== v9: KULLANICI ADI, GERÇEKÇİ SIRALAMA, REKLAM AKIŞI, UZAY ARAYÜZÜ ===== */
+/* ===== v9: KULLANICI ADI, REKLAM AKIŞI, UZAY ARAYÜZÜ ===== */
 (function () {
-
-  /* 1) Gerçekçi kullanıcı adlarıyla sıralama */
-  RAKIP.splice(0, RAKIP.length, ['voidwalker_9', 9400], ['luna.07', 8700], ['kozmik34', 7900], ['NovaRider', 7100], ['nebula_k', 6400], ['pixelfox', 5600], ['uranyum92', 4900], ['gece_kusu', 4200], ['astro.x', 3500], ['kuantum_', 2900], ['orbit1905', 2300], ['meteorcu', 1700], ['StarDrift', 1200], ['atom_karinca', 800]);
-  const _sl = siraListe; siraListe = function (b, p) { return _sl(b, p).map(x => x.ben ? Object.assign({}, x, { ad: v3.ad || 'Sen' }) : x); };
 
   /* 2) İlk açılışta kullanıcı adı */
   window.adKaydet = function () {
@@ -219,7 +215,7 @@
   window.odulIki = function () {
     const d = D(), s = d.sira; if (!s || d.iki) return;
     reklamGoster('ÖDÜLÜ 2× YAP', () => {
-      d.iki = true; const a = s.altin || 0; d.altin += a; // reklam yalnız ALTINI ikiye katlar; lig puanı/sıra reklamla satın alınmaz
+      d.iki = true; const a = s.altin || 0; d.altin += a; // reklam yalnız ALTINI ikiye katlar
       s.altin = a * 2; v3Yaz(); stY(); ayarlariYaz(muzikMotoru.ayarlar); hudYenile();
       toastGoster('🎁 Ödül ikiye katlandı!', 'emerald');
     }, 5);
@@ -245,7 +241,7 @@
   window.istatAc = function () {
     const f = (a, b) => `<div class="sicak-cam" style="border-radius:16px;padding:12px;text-align:center"><div style="font:900 24px 'Unbounded';color:#fcd34d">${b}</div><div style="font-size:11px;color:#bfdbfe;font-weight:700">${a}</div></div>`;
     const dk = s => s >= 3600 ? Math.floor(s / 3600) + ' sa ' + Math.floor(s % 3600 / 60) + ' dk' : Math.floor(s / 60) + ' dk ' + s % 60 + ' sn';
-    $('istatEkran').innerHTML = `<h2 class="font-display" style="font-size:26px;font-weight:900;text-align:center;margin-bottom:10px">📊 Rekorlar & İstatistik</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${f('🏆 Rekor puan', ST.rekPuan)}${f('🔥 En uzun kombo', 'x' + ST.rekKombo)}${f('🪐 En yüksek bölüm', ST.rekBolum)}${f('⚡ En hızlı bölüm', ST.enHizli ? ST.enHizli + ' sn' : '-')}${f('🎮 Oynanan oyun', ST.oyun)}${f('✅ Kazanma oranı', ST.oyun ? Math.round(ST.kazan / ST.oyun * 100) + '%' : '-')}${f('💥 Patlatılan hat', ST.satir)}${f('⏳ Toplam süre', dk(ST.sn))}${f('🧪 Elementler', v3.kesif.length + '/' + TUM_EL.length)}${f('🚀 Yörünge sırası', '#' + siraNo(D().bolumNo, v3.puan))}</div><button class="lingo-btn lingo-altin" style="margin-top:14px;padding:12px;border-radius:18px;font-weight:900" onclick="istatKapat();egitimAc()">❓ Eğitimi tekrar izle</button><button class="lingo-btn lingo-yesil" style="margin-top:10px;padding:14px;border-radius:18px;font:900 18px 'Unbounded'" onclick="istatKapat()">TAMAM</button>`;
+    $('istatEkran').innerHTML = `<h2 class="font-display" style="font-size:26px;font-weight:900;text-align:center;margin-bottom:10px">📊 Rekorlar & İstatistik</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${f('🏆 Rekor puan', ST.rekPuan)}${f('🔥 En uzun kombo', 'x' + ST.rekKombo)}${f('🪐 En yüksek bölüm', ST.rekBolum)}${f('⚡ En hızlı bölüm', ST.enHizli ? ST.enHizli + ' sn' : '-')}${f('🎮 Oynanan oyun', ST.oyun)}${f('✅ Kazanma oranı', ST.oyun ? Math.round(ST.kazan / ST.oyun * 100) + '%' : '-')}${f('💥 Patlatılan hat', ST.satir)}${f('⏳ Toplam süre', dk(ST.sn))}${f('🧪 Elementler', v3.kesif.length + '/' + TUM_EL.length)}</div><button class="lingo-btn lingo-altin" style="margin-top:14px;padding:12px;border-radius:18px;font-weight:900" onclick="istatKapat();egitimAc()">❓ Eğitimi tekrar izle</button><button class="lingo-btn lingo-yesil" style="margin-top:10px;padding:14px;border-radius:18px;font:900 18px 'Unbounded'" onclick="istatKapat()">TAMAM</button>`;
     $('istatEkran').classList.replace('katman-kapali', 'katman-acik');
   };
   window.istatKapat = () => $('istatEkran').classList.replace('katman-acik', 'katman-kapali');

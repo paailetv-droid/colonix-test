@@ -79,8 +79,8 @@ Object.assign(DIL_EN.tam, {
   'Kayıt': 'Log', 'Adı değiştir': 'Rename', 'Değiştir': 'Change', 'Cümle bırak': 'Leave a sentence', 'Not bırak': 'Leave a note', 'Kim hazırladı?': 'Who prepared it?', 'Evet, saydım.': 'Yes, I counted.',
   'Gece gökyüzü': 'Night sky', 'Kayıt defteri': 'Logbook', 'Bir cümle bırak': 'Leave a sentence', 'Alışıyor': 'Settling in', 'Bağ kuruyor': 'Bonding', 'Kaşif': 'Explorer', 'Bir ziyaretçi geldi': 'A visitor arrived', 'Kaydı oku': 'Read the log', 'Dışarı çık': 'Go outside', 'Eşya: ': 'Item: '
 });
-Object.assign(DIL_EN.tam, { '3 bölüm boyunca çarpan ×2': 'Multiplier ×2 for 3 levels', '🧑‍🚀 Hoş geldin,': '🧑‍🚀 Welcome,', 'Sezon basamağı açıldı:': 'Season tier unlocked:', 'Tüm arsalar dolu': 'All plots are full' });
-Object.assign(DIL_EN.tam, { '🚀 Sıralama': '🚀 Ranking', 'OYNA VE YÜKSEL': 'PLAY AND RISE', '📊 İstatistik': '📊 Stats', 'En üst seviye': 'Max level', 'Bak': 'Look',
+Object.assign(DIL_EN.tam, { '3 bölüm boyunca 2 kat element': 'Double elements for 3 levels', '⚡ Çift Element': '⚡ Double Element', 'Çift Element': 'Double Element', '🧑‍🚀 Hoş geldin,': '🧑‍🚀 Welcome,', 'Sezon basamağı açıldı:': 'Season tier unlocked:', 'Tüm arsalar dolu': 'All plots are full' });
+Object.assign(DIL_EN.tam, { '📊 İstatistik': '📊 Stats', 'En üst seviye': 'Max level', 'Bak': 'Look',
   'Kodu arkadaşına gönder. Aynı parçalarla oynayıp seni geçmeye çalışsın.': 'Send the code to your friend. They play with the same pieces and try to beat you.', 'Gece olunca takımyıldızlar belirir.': 'Constellations appear at night.',
   'Seranı dengede tut, koloniden onar': 'Keep your greenhouse balanced, repair from the colony', 'İtmeden kısa süre önce tahtanın üstünde bir <b>ok</b> belirir: parçanı ona göre konumlandır.': 'Shortly before a push, an <b>arrow</b> appears above the board: position your piece accordingly.',
   '03:00 süre doldu ve kara delik gezegenini yörüngeden çekti!': '03:00 time ran out and the black hole pulled your planet out of orbit!' });

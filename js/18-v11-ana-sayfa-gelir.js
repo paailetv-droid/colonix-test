@@ -46,7 +46,7 @@
   /* ---------- Sezon ---------- */
   const SZ_F = [30, 30, 40, 40, 60, 50, 50, 60, 60, 150];
   const SZ_P = [['kalkan', 1], ['kara', 1], ['sure', 30], ['radar', 1], ['boost', 1], ['kalkan', 2], ['kara', 2], ['sure', 60], ['boost', 2], ['altin', 400]];
-  const PAD = { kalkan: 'Kalkan', kara: 'Kara delik', sure: 'Süre', radar: 'Radar', boost: 'Boost', altin: 'Altın' };
+  const PAD = { kalkan: 'Kalkan', kara: 'Kara delik', sure: 'Süre', radar: 'Radar', boost: 'Çift element', altin: 'Altın' };
   const pAd = ([k, n]) => k === 'sure' ? `+${n} sn` : k === 'altin' ? `${n} altın` : `${PAD[k]} +${n}`;
   window.v11Xp = function (n) { const v = V(), eski = Math.floor(v.sz.xp / 100); v.sz.xp = Math.min(1000, v.sz.xp + n); if (Math.floor(v.sz.xp / 100) > eski) toastGoster('Sezon basamağı açıldı: ' + Math.floor(v.sz.xp / 100) + '. basamak', 'sky'); kay(); };
   window.sezonAl = function (i, prem) {
@@ -180,7 +180,7 @@
       </div>
       <div style="width:132px;display:flex;flex-direction:column;gap:10px;flex:none">
         <button class="card" style="margin:0;text-align:left;color:inherit;cursor:pointer;padding:12px" onclick="navGit('gorev')"><div class="sub">Günlük görevler</div><div class="h2" style="margin:4px 0 8px;font-size:18px">${bitenG}/3</div><div class="bar"><i style="width:${bitenG / 3 * 100}%"></i></div></button>
-        <button class="card" style="margin:0;text-align:left;color:inherit;cursor:pointer;padding:12px" onclick="navGit('yorunge')"><div class="sub">Lig</div><div class="h2" style="margin:4px 0 4px;font-size:18px">#<span id="mSira">8</span></div><div class="sub">Çarpan <b id="mCarpan" style="color:var(--sun)">x1.5</b></div></button>
+        <button class="card" style="margin:0;text-align:left;color:inherit;cursor:pointer;padding:12px" id="roketKart" onclick="navGit('gezegen')"><div class="sub">Yolculuk</div><div class="h2" style="margin:4px 0 8px;font-size:18px">${oyunDurumu.bolumNo}/${ZORLUK.sonBolum}</div><div class="bar"><i style="width:${Math.min(100, oyunDurumu.bolumNo / ZORLUK.sonBolum * 100)}%"></i></div></button>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px">
@@ -196,7 +196,6 @@
         <button class="btn-sec" style="width:100%;margin-top:8px" onclick="v11SeriKapat()">Kapat</button>
       </div>
     </div>`;
-    const s = $id('mSira'), c = $id('mCarpan'); if (s) s.textContent = siraNo(oyunDurumu.bolumNo, v3.puan); if (c) c.textContent = 'x' + carpanAl();
   }
   menuSonra('v11-ana-sayfa', function () { v11Menu(); navRozet(); });
 

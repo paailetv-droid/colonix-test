@@ -2,7 +2,7 @@
 window.DIL_EN = {
   tam: {
     'Rekorlar & İstatistik': 'Records & Stats', 'En yüksek bölüm': 'Highest level', 'En hızlı bölüm': 'Fastest level', 'Kazanma oranı': 'Win rate',
-    'Patlatılan hat': 'Lines cleared', 'Toplam süre': 'Total time', 'Yörünge sırası': 'Orbit rank', 'Eğitimi tekrar izle': 'Replay tutorial',
+    'Patlatılan hat': 'Lines cleared', 'Toplam süre': 'Total time', 'Eğitimi tekrar izle': 'Replay tutorial',
     'Karakterini seç': 'Choose your character', "Dünya'dan ayrılan koloni ekibinin lideri sensin. Seçtiğin karakter gezegenlerde seninle gelir.": 'You lead the colony crew that left Earth. Your chosen character comes with you to every planet.',
     'Komutan': 'Commander', '+4 sn her bölüm': '+4 s every level', 'Kaşif': 'Explorer', 'Seferler %15 kısa': 'Expeditions 15% shorter', 'Botanikçi': 'Botanist', 'Bölüm sonu altın +%20': 'End-of-level gold +20%',
     'Mühendis': 'Engineer', 'İnşaat %20 kısa': 'Construction 20% faster', 'Pilot': 'Pilot', 'Sefer kaynağı +%15': 'Expedition resources +15%', 'Robot KOZ': 'Robot KOZ', 'Yükseltme %10 ucuz': 'Upgrades 10% cheaper',
@@ -11,12 +11,12 @@ window.DIL_EN = {
     'Henüz keşfedilmedi': 'Not discovered yet', 'Atom numarası': 'Atomic number', 'Geçiş metali': 'Transition metal', 'Bu elementi oynarken bulduğunda kartı açılır.': 'Its card unlocks when you find this element while playing.',
     'Yeni element keşfettin': 'New element discovered', 'Alaşım': 'Alloy',
     'İstatistik': 'Stats', 'İstatistikler': 'Stats', 'Kurallar': 'Rules', 'Elementlerle gezegen kur': 'Build planets with elements',
-    'Hedef': 'Target', 'Günlük görevler': 'Daily missions', 'Lig': 'League', 'Rakipleri oyun yönetir.': 'Rivals are run by the game.', 'Çarpan': 'Multiplier',
+    'Hedef': 'Target', 'Günlük görevler': 'Daily missions', 
     'Kolonin': 'Your colony', 'Yeni! Gezegende koloni kur': 'New! Build a colony on the planet', 'Oyna': 'Play', 'Düello': 'Duel',
-    'Günlük ödülü al': 'Claim daily reward', 'Kapat': 'Close', 'Günlük Sıralama': 'Daily Ranking', 'Müzik': 'Music',
-    '1–8. Sıra Yörüngede Kalır': 'Ranks 1–8 Stay in Orbit', '9+ Sıra → Kara Delik': 'Rank 9+ → Black Hole',
-    'Güneş çevresinde yalnızca': 'Only', '8 yörünge': '8 orbits', 'bulunur. Günlük turnuvada ilk 8 sıradaki gezegenler yörünge çarpanı kazanır;': 'exist around the Sun. In the daily tournament the top 8 planets earn an orbit multiplier;',
-    '9. sıradan sonrası': 'Everything after rank 9', 'sıralamada gösterilmez ve kara deliğe düşer.': 'is hidden from the ranking and falls into the black hole.',
+    'Günlük ödülü al': 'Claim daily reward', 'Kapat': 'Close', 'Müzik': 'Music',
+    
+    
+    '9. sıradan sonrası': 'Everything after rank 9', 
     'Oyuna Geç': 'Go to Game', 'Devam Et →': 'Continue →', 'Geç →': 'Skip →', 'Görev Kuralları': 'Mission Rules',
     'Oynamadan önce kuralları canlı görsel sahnede incele:': 'Check the rules in a live visual scene before playing:', 'Sonraki ▶': 'Next ▶', 'SONRAKİ ▶': 'NEXT ▶',
     'Bir satır veya sütunda iki hedef varsa hangisi daha fazlaysa o sayı kadar hanesine eklenir.': 'If a row or column has two targets, the one with more tiles gets that many points.',

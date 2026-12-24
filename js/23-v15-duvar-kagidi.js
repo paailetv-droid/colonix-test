@@ -86,14 +86,11 @@
   setInterval(()=>{
     const k=document.getElementById('kutlama11'); if(!k) return;
     if(!k.__t){k.__t=Date.now();k.addEventListener('click',kapat);}
-    const sira=document.getElementById('siraEkran');
-    if(Date.now()-k.__t>3500||oyunDurumu.aktifEkran==='game'||(sira&&sira.classList.contains('katman-acik'))) kapat();
+    if(Date.now()-k.__t>3500||oyunDurumu.aktifEkran==='game') kapat();
   },300);
 })();
 
-/* v17: tek dokunuşla sonraki bölüm (sıralama ekranı araya girmez) */
+/* v17: tek dokunuşla sonraki bölüm */
 bolumGecisOnce('kutlama-temizligi', function () {
   const k = document.getElementById('kutlama11'); if (k) k.remove();
-  if (oyunDurumu.sira) oyunDurumu.sira.goster = false;
-  const s = document.getElementById('siraEkran'); if (s) { s.classList.remove('katman-acik'); s.classList.add('katman-kapali'); }
 });

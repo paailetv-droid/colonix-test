@@ -211,47 +211,6 @@
       }
     }
 
-    function turnuvaSimulasyonuCiz(dt) {
-      if (oyunDurumu.aktifEkran !== 'tournament') return;
-      oyunDurumu.turnuvaGecen = (oyunDurumu.turnuvaGecen || 0) + dt;
-      const t = oyunDurumu.turnuvaGecen;
-
-      const w = turnuvaTuval.width;
-      const h = turnuvaTuval.height;
-      turnuvaCtx.clearRect(0, 0, w, h);
-
-      const cx = w * 0.5;
-      const cy = h * 0.34;
-
-      const gunes = turnuvaCtx.createRadialGradient(cx, cy, 4, cx, cy, 42);
-      gunes.addColorStop(0, '#fef9c3');
-      gunes.addColorStop(0.45, '#f59e0b');
-      gunes.addColorStop(1, 'rgba(245, 158, 11, 0)');
-      turnuvaCtx.fillStyle = gunes;
-      turnuvaCtx.beginPath();
-      turnuvaCtx.arc(cx, cy, 42, 0, Math.PI * 2);
-      turnuvaCtx.fill();
-
-      TURNUVA_LISTE.forEach((item, idx) => {
-        const rx = 32 + idx * 16;
-        const ry = rx * 0.48;
-        turnuvaCtx.strokeStyle = item.ben ? 'rgba(251, 191, 36, 0.65)' : 'rgba(253, 230, 138, 0.16)';
-        turnuvaCtx.lineWidth = item.ben ? 1.6 : 1;
-        turnuvaCtx.beginPath();
-        turnuvaCtx.ellipse(cx, cy, rx, ry, -0.18, 0, Math.PI * 2);
-        turnuvaCtx.stroke();
-
-        const aci = t * (0.9 - idx * 0.06) + idx * 0.9;
-        const px = cx + Math.cos(aci) * rx * Math.cos(-0.18) - Math.sin(aci) * ry * Math.sin(-0.18);
-        const py = cy + Math.cos(aci) * rx * Math.sin(-0.18) + Math.sin(aci) * ry * Math.cos(-0.18);
-
-        turnuvaCtx.fillStyle = item.renk;
-        turnuvaCtx.beginPath();
-        turnuvaCtx.arc(px, py, item.ben ? 5.5 : 3.8, 0, Math.PI * 2);
-        turnuvaCtx.fill();
-      });
-    }
-
     function yorungeTanitimiCiz(dt) {
       if (oyunDurumu.aktifEkran !== 'orbit') return;
       oyunDurumu.orbitGecen += dt;

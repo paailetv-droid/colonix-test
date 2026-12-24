@@ -40,8 +40,6 @@
     const kasaEl = document.getElementById('kozmosKasa');
     const nebulaKanvas = document.getElementById('nebulaKanvas');
     const nebulaCtx = nebulaKanvas.getContext('2d');
-    const turnuvaTuval = document.getElementById('turnuvaTuval');
-    const turnuvaCtx = turnuvaTuval.getContext('2d');
     const yorungeTuval = document.getElementById('yorungeTuval');
     const yorungeCtx = yorungeTuval.getContext('2d');
     const gifKuralKanvas = document.getElementById('gifKuralKanvas');
@@ -123,7 +121,6 @@
         oyunDurumu.aktifEkran = hedefEkran;
         const harita = {
           splash: 'ekranSplash',
-          tournament: 'ekranTournament',
           orbit: 'ekranOrbit',
           rules: 'ekranRules',
           game: 'ekranGame',
@@ -143,9 +140,7 @@
           }
         });
 
-        if (hedefEkran === 'tournament') {
-          turnuvaListesiniDoldur();
-        } else if (hedefEkran === 'orbit') {
+        if (hedefEkran === 'orbit') {
           oyunDurumu.orbitGecen = 0;
           const { gezegen } = aktifGezegenVeHedefleriAl();
           const etiket = document.getElementById('orbitGezegenEtiket');
@@ -185,25 +180,6 @@
             ? 'lingo-btn py-2.5 px-3 rounded-2xl border-2 border-amber-300 bg-amber-500/25 text-left'
             : 'lingo-btn lingo-cam py-2.5 px-3 rounded-2xl text-left';
         }
-      } catch (e) { hataKaydi(e); }
-    }
-
-    function turnuvaListesiniDoldur() {
-      try {
-        const kutu = document.getElementById('turnuvaSiralamaKutusu');
-        if (!kutu) return;
-        kutu.innerHTML = TURNUVA_LISTE.map(satir => `
-          <div class="flex items-center justify-between px-2 py-1 rounded-xl border ${
-            satir.ben
-              ? 'bg-amber-500/20 border-amber-400/75 text-white font-black'
-              : 'bg-slate-950/75 border-amber-200/15 text-amber-50/90 font-bold'
-          }">
-            <span class="truncate">
-              <strong style="color:${satir.renk}">${satir.sira}.</strong> ${satir.ad} <span class="text-slate-400">(${satir.yorunge})</span>
-            </span>
-            <span class="font-black text-amber-300 ml-1">${satir.carpan}</span>
-          </div>
-        `).join('');
       } catch (e) { hataKaydi(e); }
     }
 

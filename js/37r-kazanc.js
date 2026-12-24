@@ -2,7 +2,7 @@
    (3) menülerde alınan her ödül için ekranın üstünde bildirim çubuğu. Altın değişimi izlenir; oyun mantığına dokunmaz. */
 (function () {
   const G = id => document.getElementById(id), T = s => (window.dilCevir ? window.dilCevir(s) : s), D = () => oyunDurumu;
-  const ADLAR = { kalkan: ['🛡', 'Kalkan'], kara: ['🕳', 'Kara delik'], sure: ['⏱', 'Süre'], radar: ['📡', 'Radar'], boost: ['⚡', 'Boost'] };
+  const ADLAR = { kalkan: ['🛡', 'Kalkan'], kara: ['🕳', 'Kara delik'], sure: ['⏱', 'Süre'], radar: ['📡', 'Radar'], boost: ['⚡', 'Çift element'] };
   let sonAltin = null, sonEk = null, kuyruk = null, bTimer = 0;
   const ekKopya = () => { const o = {}; Object.keys(ADLAR).forEach(k => o[k] = (v3.ek && v3.ek[k]) || 0); return o; };
 
@@ -38,16 +38,16 @@
   let kart, say = 0, ivme = 0;
   function kartOlustur() {
     const h = (typeof kasaEl !== 'undefined' && kasaEl) || G('ekranYasam'); if (!h || G('kzKart')) return;
-    h.insertAdjacentHTML('beforeend', `<div id="kzKart" class="kapali"><div class="kz"><div class="kzBas" id="kzBas"></div><div class="kzBuyuk">${typeof ik === 'function' ? ik('coin', 40) : '🪙'}<span id="kzTop">0</span></div><div class="kzAlt" id="kzAlt"></div><div id="kzSat"></div><div id="kzLig"></div>
+    h.insertAdjacentHTML('beforeend', `<div id="kzKart" class="kapali"><div class="kz"><div class="kzBas" id="kzBas"></div><div class="kzBuyuk">${typeof ik === 'function' ? ik('coin', 40) : '🪙'}<span id="kzTop">0</span></div><div class="kzAlt" id="kzAlt"></div><div id="kzSat"></div><div id="kzYol" data-noemoji="1"></div>
       <button class="kzIki" id="kzIki" type="button"></button><button class="kzDev" id="kzDev" type="button"></button></div></div>`);
     G('kzIki').onclick = () => { if (window.odulIki) odulIki(); };
     G('kzDev').onclick = () => { clearInterval(ivme); G('kzKart').classList.add('kapali'); };
   }
   function satirlar(s) {
     const d = D(), k = s.kalem || {}, iki = d.iki, f = iki ? 2 : 1, L = [];
-    L.push([T('Bölüm tamamlama'), k.tamam]); L.push([T('Kalan süre bonusu'), k.sureB]); L.push([T('Sıralama bonusu') + ' ×' + (s.carpan || 1), k.sirab]);
+    L.push([T('Bölüm tamamlama'), k.tamam]); L.push([T('Kalan süre bonusu'), k.sureB]);
     if (k.gunB) L.push([T('Günün ilk galibiyeti') + ' (' + T('günde bir') + ')', k.gunB]); L.push([T('Oyun içi: hedef, kombo, taş'), k.oyunIci]);
-    const kol = d.koloniAltin || 0, boss = d.bossAltin || 0; if (kol) L.push([T('Türbin ve sera'), kol]); if (boss) L.push([T('BOSS bölümü'), boss]);
+    const kol = d.koloniAltin || 0, boss = d.bossAltin || 0; if (kol) L.push([T('Türbin ve sera'), kol]); if (boss) L.push([T('BOSS bölümü'), boss]); if (d.ciftEl) L.push([T('Çift element'), '×2']);
     return { L, top: (s.altin || 0) + (k.oyunIci || 0) + kol + boss, iki };
   }
   function ciz() {
@@ -55,10 +55,10 @@
     { const sp = G('yasamKazanc'); if (sp) sp.textContent = `+${r.top} ${T('altın')}`; }
     G('kzBas').textContent = `${T('BÖLÜM')} ${kartB || d.bolumNo} ${T('TAMAMLANDI')}`;
     G('kzAlt').textContent = T('Kazandığın altın') + (r.iki ? ' • 2×' : '');
-    let h = ''; const f = r.iki ? 2 : 1; r.L.forEach(([ad, v], i) => { const val = i < 4 && r.iki ? v : v; h += `<div class="kzSat${v ? '' : ' yok'}"><span>${ad}</span><b>${typeof v === 'string' ? v : '+' + (v || 0)}</b></div>`; });
+    let h = ''; const f = r.iki ? 2 : 1; r.L.forEach(([ad, v], i) => { h += `<div class="kzSat${v ? '' : ' yok'}"><span>${ad}</span><b>${typeof v === 'string' ? v : '+' + (v || 0)}</b></div>`; });
     if (r.iki) h += `<div class="kzSat"><span>🎬 ${T('Reklam bonusu (2×)')}</span><b>+${s.altin / 2}</b></div>`;
     G('kzSat').innerHTML = h;
-    { const e = G('kzLig'); if (e && s.eski && s.yeni) { const ok = s.yeni < s.eski ? '▲' + (s.eski - s.yeni) : s.yeni > s.eski ? '▼' + (s.yeni - s.eski) : '•'; const im = [s.kazanc, s.eski, s.yeni, (v3.kuf || {}).roket, T('Sıra')].join(); if (e.dataset.im !== im || !e.firstChild) { e.dataset.im = im; e.innerHTML = `<span data-noemoji="1" style="display:inline-block;vertical-align:middle;margin-right:8px;animation:kzRoket 1.6s ease-out">${window.aracSvg ? aracSvg(null, 44) : ''}</span><b>${T('Lig puanı')} +${s.kazanc}</b> · ${T('Sıra')} #${s.eski} → #${s.yeni} ${ok}<br><span>${T('Hızlı bitirirsen sıran yükselir, altın çarpanın artar')}</span>`; } } }
+    { const e = G('kzYol'), b = kartB || d.bolumNo, im = b + ((v3.kuf || {}).roket || ''); if (e && (e.dataset.im !== im || !e.firstChild)) { e.dataset.im = im; const y = Math.min(1, b / ZORLUK.sonBolum) * 100; e.innerHTML = `<i><u style="width:${y}%"></u></i><span style="left:clamp(20px,${y}%,calc(100% - 20px))">${window.aracSvg ? aracSvg(null, 40) : ''}</span>`; } } // roket 60 bölümlük yolda ilerler
     const hedef = r.top; if (+el.dataset.h !== hedef) { el.dataset.h = hedef; clearInterval(ivme); const bas = +el.textContent || 0, t0 = performance.now(); ivme = setInterval(() => { const q = Math.min(1, (performance.now() - t0) / 900); el.textContent = Math.round(bas + (hedef - bas) * (1 - Math.pow(1 - q, 3))); if (q >= 1) clearInterval(ivme); }, 30); }
     const b = G('kzIki'); b.disabled = !!r.iki; b.textContent = r.iki ? '✓ ' + T('2× alındı') : `🎬 ${T('Reklam izle • 2×')} (+${s.altin})`;
     G('kzDev').textContent = T('Devam');

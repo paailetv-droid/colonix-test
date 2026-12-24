@@ -48,35 +48,23 @@ SicakOrgMuzikMotoru.prototype.donguyuBaslat = function () {
 muzikMotoru.donguyuDurdur(); muzikMotoru.donguyuBaslat();
 ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => muzikMotoru.kilidiAcVeCal(), { passive: true }));
 
-/* ===== v5: Menü uyarlaması (bize özel: Gezegenler, Yörünge/Sıra Çarpanı, Elementler, Mağaza, Günlük Görev) ===== */
-document.getElementById('altNav').innerHTML = [['gezegen', '🪐', 'GEZEGENLER'], ['yorunge', '🚀', 'SIRALAMA'], ['ana', '🛸', 'ANA SAYFA'], ['element', '🧪', 'ELEMENTLER'], ['magaza', '🛒', 'MAĞAZA']]
+/* ===== v5: Menü uyarlaması (bize özel: Gezegenler, Elementler, Mağaza, Günlük Görev) ===== */
+document.getElementById('altNav').innerHTML = [['gezegen', '🪐', 'GEZEGENLER'], ['ana', '🛸', 'ANA SAYFA'], ['element', '🧪', 'ELEMENTLER'], ['magaza', '🛒', 'MAĞAZA']]
   .map(([k, i, y]) => `<button id="nav_${k}" onclick="navGit('${k}')" style="flex:1;padding:6px 0 8px;font:800 10px Figtree;color:#dbeafe"><div style="font-size:24px">${i}</div>${y}</button>`).join('');
 const bugunStr = () => new Date().toISOString().slice(0, 10);
-navRota('yorunge', function (k) { // Sıralama (simüle) paneli
-  muzikMotoru.kilidiAcVeCal();
-  const p = document.getElementById('panelEkran'); menuYenile();
-  ['gezegen', 'yorunge', 'ana', 'element', 'magaza'].forEach(x => { const b = document.getElementById('nav_' + x); if (b) b.style.background = x === k ? '#2563eb' : 'transparent'; });
-  let h;
-    const ls = siraListe(oyunDurumu.bolumNo, v3.puan), sr = siraNo(oyunDurumu.bolumNo, v3.puan), cp = carpanAl();
-    h = `<h2 class="font-display" style="font-size:24px;font-weight:900;text-align:center">🚀 Sıralama</h2>` + `<p style="text-align:center;font-size:12px;color:#fde68a">Rakipleri oyun yönetir.</p>` +
-      kart(`<div style="text-align:center"><div style="font:900 44px 'Unbounded';color:#fcd34d">#${sr}</div><b>SIRA ÇARPANI x${cp}</b><br><small>Lig puanı: bölümü ne kadar hızlı bitirirsen o kadar artar. Sıran çarpanını belirler:<br>Bölüm sonunda kazandığın altın bu çarpanla artar.<br>🥇 1. sıra: x3 • 🥈🥉 2-3. sıra: x2 • diğerleri: x1.5</small></div>`) +
-      kart(ls.map((x, i) => `<div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:10px;font-weight:800;${x.ben ? 'background:#f59e0b;color:#1c1003' : ''}"><span>#${i + 1} ${x.ad}</span><span>${x.p}</span></div>`).join('')) +
-      `<button class="lingo-btn lingo-yesil w-full py-3 rounded-2xl font-display font-black" onclick="oynaBasla()">OYNA VE YÜKSEL</button>`;
-  p.innerHTML = h; p.classList.remove('katman-kapali'); p.classList.add('katman-acik');
-});
 yasamBaslat = function () {
   if (oyunDurumu.aktifEkran === 'life') return;
-  window.__ligBiten = true; try { yasamBaslat2(); } finally { window.__ligBiten = false; }
+  yasamBaslat2();
 };
-function yasamBaslat2() {
-  const d = oyunDurumu, esik = hedefEsigiHesapla(d.bolumNo), eski = siraNo(d.bolumNo, v3.puan), kazanc = Math.round(esik * ZORLUK.lig.esikK + Math.max(0, d.kalanSure) * ZORLUK.lig.sureK); // lig puanı: hedef zorluğu + kalan süre (hız)
-  v3.puan += kazanc; const yeni = siraNo(d.bolumNo, v3.puan); let cp = yeni === 1 ? 3 : yeni <= 3 ? 2 : 1.5; if (v3.ek.boost > 0) { cp *= 2; v3.ek.boost--; } let altin = Math.round(ZORLUK.ekonomi.bolumAltin * (cp - 1));
+function yasamBaslat2() { // bölüm sonu ödülü: tamamlama + kalan süre + günün ilk galibiyeti (sayılar ZORLUK.ekonomi)
+  const d = oyunDurumu, E = ZORLUK.ekonomi, oyunIci = Math.round(d.kazAltin || 0);
+  d.ciftEl = !window.__duel && v3.ek.boost > 0; if (d.ciftEl) v3.ek.boost--; // Çift Element: bu bölümün elementleri dolaba 2 kat girer (js/37u ev-dolap)
   if (!v3.gun || v3.gun.t !== bugunStr()) v3.gun = { t: bugunStr(), ok: 0 };
-  let gunB = 0; if (!v3.gun.ok) { v3.gun.ok = 1; gunB = ZORLUK.ekonomi.ilkGunAltin; }
-  const E = ZORLUK.ekonomi, tamam = Math.round(Math.min(E.tamam.ust, E.tamam.taban + E.tamam.artis * d.bolumNo)), sureB = Math.min(E.sureUst, Math.floor(Math.max(0, d.kalanSure) / E.sureBolu)), sirab = altin;
-  altin = tamam + sureB + sirab + gunB; /* devam (altın/reklam) ödülü DÜŞÜRMEZ: kullanıcı kararı */ const oyunIci = Math.round(d.kazAltin || 0);
-  d.altin += altin; d.sira = { eski, yeni, kazanc, altin, carpan: cp, goster: true, kalem: { tamam, sureB, sirab, gunB, oyunIci } }; v3Yaz(); _yasam();
-};
+  let gunB = 0; if (!v3.gun.ok) { v3.gun.ok = 1; gunB = E.ilkGunAltin; }
+  const tamam = Math.round(Math.min(E.tamam.ust, E.tamam.taban + E.tamam.artis * d.bolumNo)), sureB = Math.min(E.sureUst, Math.floor(Math.max(0, d.kalanSure) / E.sureBolu));
+  const altin = tamam + sureB + gunB; /* devam (altın/reklam) ödülü DÜŞÜRMEZ: kullanıcı kararı */
+  d.altin += altin; d.sira = { altin, kalem: { tamam, sureB, gunB, oyunIci } }; v3Yaz(); _yasam();
+}
 /* ===== v5: Birinci bölüme geçerken kurallar OTOMATİK, tıklamasız tam ekran ===== */
 let kuralGosterildi = false;
 baslatKanca('ilk-kural-ekrani', _ob => function () {

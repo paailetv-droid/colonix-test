@@ -1,14 +1,14 @@
 /* ColoniX — İngilizce sözlük: kazanç kartı / ödül çubuğu / harita */
 Object.assign(DIL_EN.tam, {
-  'altın': 'gold', 'Kalkan': 'Shield', 'Kara delik': 'Black hole', 'Süre': 'Time', 'Radar': 'Radar', 'Boost': 'Boost',
+  'altın': 'gold', 'Kalkan': 'Shield', 'Kara delik': 'Black hole', 'Süre': 'Time', 'Radar': 'Radar', 
   'BÖLÜM': 'LEVEL', 'TAMAMLANDI': 'COMPLETE', 'Kazandığın altın': 'Gold earned', 'Bölüm tamamlama': 'Level complete', 'Kalan süre bonusu': 'Time left bonus',
-  'Sıralama bonusu': 'Rank bonus', 'Türbin ve sera': 'Turbine and greenhouse', 'BOSS bölümü': 'BOSS level', 'Günün ilk galibiyeti': "Day's first win", 'Oyun içi: hedef, kombo, taş': 'In game: targets, combos, stones',
+  'Türbin ve sera': 'Turbine and greenhouse', 'BOSS bölümü': 'BOSS level', 'Günün ilk galibiyeti': "Day's first win", 'Oyun içi: hedef, kombo, taş': 'In game: targets, combos, stones',
   'Reklam bonusu (2×)': 'Ad bonus (2×)', '2× alındı': '2× claimed', 'Reklam izle • 2×': 'Watch ad • 2×', 'Devam': 'Continue',
   'Bulunduğun gezegen': 'Current planet', 'Bu gezegendeki kaşifler': 'Explorers on this planet', 'kaşif': 'explorers', '◎ Bulunduğum gezegene git': '◎ Go to my planet'
 });
 DIL_EN.kalip.push(
   
-  [/^Reklam izle • 2× \(\+(\d+)\)$/, 'Watch ad • 2× (+$1)'], [/^BÖLÜM (\d+) TAMAMLANDI$/, 'LEVEL $1 COMPLETE'], [/^Sıralama bonusu ×([\d.]+)$/, 'Rank bonus ×$1'], [/^Kazandığın altın • 2×$/, 'Gold earned • 2×']
+  [/^Reklam izle • 2× \(\+(\d+)\)$/, 'Watch ad • 2× (+$1)'], [/^BÖLÜM (\d+) TAMAMLANDI$/, 'LEVEL $1 COMPLETE'], [/^Kazandığın altın • 2×$/, 'Gold earned • 2×']
 );
 Object.assign(DIL_EN.tam, { 'Yarım kalan oyun': 'Unfinished game', 'Kaldığın yerden devam edebilirsin.': 'You can pick up where you left off.', 'KALDIĞIN YERDEN DEVAM ET': 'RESUME WHERE YOU LEFT OFF', 'YENİ BAŞLA': 'START OVER', 'az önce': 'just now', 'dk önce': 'min ago' });
 Object.assign(DIL_EN.tam, { 'Bu oyunda toplanan altın': 'Gold collected this game', 'Puan': 'Score' });

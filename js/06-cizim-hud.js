@@ -409,8 +409,6 @@
 
         nebulaKanvas.width = kw;
         nebulaKanvas.height = kh;
-        turnuvaTuval.width = kw;
-        turnuvaTuval.height = kh;
         yorungeTuval.width = kw;
         yorungeTuval.height = kh;
         karaDelikTuval.width = kw;
@@ -420,20 +418,15 @@
 
         const alan = document.getElementById('tahtaAlani');
         if (alan && alan.clientWidth > 0 && alan.clientHeight > 0) {
-          const maxGenislik = alan.clientWidth - 8;
-          const maxYukseklik = alan.clientHeight - 8;
-          const oran = SUTUN / SATIR;
-
-          let tahtaW = maxGenislik;
-          let tahtaH = tahtaW / oran;
-          if (tahtaH < maxYukseklik) tahtaH = Math.min(maxYukseklik, tahtaH * 1.2); // boş dikey alanı kullan: hücreler biraz uzar (en çok %20)
-          if (tahtaH > maxYukseklik) {
-            tahtaH = maxYukseklik;
-            tahtaW = Math.min(maxGenislik, tahtaH * oran);
-          }
+          // Tahta ekranın izin verdiği en büyük boyda: sera çubuğu yoksa üstte yalnız mesaj satırı kadar yer kalır.
+          const sb = document.querySelector('#ekranGame .sera-bar'), mesajPayi = sb && sb.getClientRects().length ? 4 : 22;
+          alan.style.paddingTop = mesajPayi + 'px';
+          const maxGenislik = alan.clientWidth - 4, maxYukseklik = alan.clientHeight - mesajPayi, oran = SUTUN / SATIR;
+          const tahtaW = Math.min(maxGenislik, maxYukseklik * oran * 1.14), tahtaH = Math.min(maxYukseklik, tahtaW / oran * 1.2); // hücre en çok %14 enine, %20 boyuna uzar
 
           tahtaCerceve.style.width = `${Math.floor(tahtaW)}px`;
           tahtaCerceve.style.height = `${Math.floor(tahtaH)}px`;
+          const kw2 = Math.max(160, Math.floor(tahtaW)), kh2 = Math.max(240, Math.floor(tahtaW / oran)); if (tahtaKanvas.width === kw2 && tahtaKanvas.height === kh2) return;
           tahtaKanvas.width = Math.max(160, Math.floor(tahtaW));
           tahtaKanvas.height = Math.max(240, Math.floor(tahtaW / oran)); // çizim kare hücreli kalır; ekranda dikey uzar (CSS)
         }

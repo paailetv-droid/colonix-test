@@ -18,7 +18,6 @@ const ZORLUK_VARSAYILAN = {
   dusme: { ilk2: 680, sonra: 560, dusus: 8, taban: 210, rahatCarpan: 1.3 }, // 12×16 için: 9×14'e göre ×0,875 (14/16) → parçanın dibe inme süresi aynı kalır // ms/satır: max(taban, (b≤2 ? ilk2 : sonra) - dusus·(b-1)); rahat kip ×rahatCarpan
   yabanci: [[4, 0, 0], [6, 8, 1], [9, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-4. bölümde yabancı YOK (kademeli tanıtım)
   kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 1, karaDelik: 7, ruzgar: 15, sis: 20, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
-  lig: { esikK: 50, sureK: 10, refSure: 90, hizK: 1.25, ligler: [0, 5000, 20000, 75000, 185000] }, // lig puanı/bölüm = hedef×50 + kalanSn×10; rakipler 'ortalama tempo'ya (kalan 90 sn) göre ölçeklenir
   ciftlik: { // yetiştirme (ev deneme kutusu + sera): gerçek zamanlı büyüme + bölüm/uyku/sulama hızlandırması. tasarim/ekonomi.md "çiftlik"
     bolumKesinti: 0.08, seraKesinti: 0.04,        // her biten bölüm: tüm bitkilerin süresinin %8'i (+ sera varsa %4) kadar kısalır
     uykuDk: 0.5, uykuEsik: 75, uykuDkSaat: 4, uykuAclik: [[30, .5], [50, .8]], uykuGunduz: .6, uykuReklamDk: 15,                    // uyku: geri gelen her enerji puanı için 0,5 dk atlatır; enerji ≥90 iken uyunmaz
@@ -35,8 +34,8 @@ const ZORLUK_VARSAYILAN = {
     insaatDk: [4, 8, 15, 30, 55, 90, 150, 240], // n. yapının inşaat süresi (dk)
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok
     bolumMin: 1, bolumK: 0.25, bolumMax: 4,      // bölüm sonu: her inşaattan clamp(1 + 0.25 × element, 1, 4) dk düşer
-    bolumAltin: 16, ilkGunAltin: 20,             // sıralama bonusu round(16 × (sıraÇarpanı − 1)); günün ilk galibiyeti +20
-    tamam: { taban: 24, artis: 0.5, ust: 50 }, sureBolu: 10, sureUst: 20, // bölüm tamamlama: min(50, 24 + bölüm/2); kalan süre: ⌊sn/10⌋ (≤20)
+    ilkGunAltin: 20,                             // günün ilk galibiyeti
+    tamam: { taban: 36, artis: 0.5, ust: 62 }, sureBolu: 8, sureUst: 25, // bölüm tamamlama: min(62, 36 + bölüm/2); kalan süre: ⌊sn/8⌋ (≤25)
     koloniAltin: 4,                              // türbin ve sera: seviye başına bölüm sonu altını
     yedekKalkan: 5,                              // element dolabında üretilen yedek kalkan en çok 5 birikir
     hak: { kalkan: 40, karadelik: 60 },          // bölüm içinde altınla hak (mağaza fiyatıyla aynı)

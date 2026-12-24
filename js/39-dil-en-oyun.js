@@ -28,7 +28,7 @@ Object.assign(DIL_EN.tam, {
   'SÜRE & BÖLÜMLER': 'TIME & LEVELS', 'Her bölümde hedef sayısı ve süre artar. Her bölüm yeni elementler getirir!': 'Each level raises the target count and time. Every level brings new elements!',
   'OYUNA BAŞLA ▶': 'START GAME ▶', 'DOKUN: DÖNDÜR ↻': 'TAP: ROTATE ↻', 'AŞAĞI ÇEK ▼': 'PULL DOWN ▼', 'Satırı say: 3 ve 2': 'Count the row: 3 and 2', '⚠ TEHLİKE!': '⚠ DANGER!', '🌱 Denge güvenli': '🌱 Balance is safe',
   'C: PARÇAYI SAKLA': 'C: HOLD PIECE', 'Bölüm 1': 'Level 1', 'Bölüm 5': 'Level 5', 'Bölüm 10': 'Level 10', 'Bölüm 20': 'Level 20', 'MAĞAZA': 'SHOP', '⭐ EN POPÜLER • %30 bonus': '⭐ MOST POPULAR • 30% bonus',
-  'Sonraki bölümde': 'Next level', '📡 Element Radarı': '📡 Element Radar', 'Hedef elementler daha sık düşer': 'Target elements fall more often', '⚡ Çarpan Boost': '⚡ Multiplier Boost', 'Kuyruklu Yıldız': 'Comet', '☄ Kuyruklu Yıldız': '☄ Comet',
+  'Sonraki bölümde': 'Next level', '📡 Element Radarı': '📡 Element Radar', 'Hedef elementler daha sık düşer': 'Target elements fall more often', 'Kuyruklu Yıldız': 'Comet', '☄ Kuyruklu Yıldız': '☄ Comet',
   '🎼 Olay Ufku Müziği': '🎼 Event Horizon Music', '🌌 Kozmik Geçiş aktif! +100 altın': '🌌 Cosmic Pass active! +100 gold', 'altın': 'gold', '(ilk alım x2!)': '(first purchase x2!)',
   'Bugünlük reklam hakkın bitti': "You're out of ads for today", 'Bugünün ödülünü aldın': "You've claimed today's reward", 'Tüm elementleri keşfettin! 🎉': "You've discovered every element! 🎉",
   'Özel teklifler': 'Special offers', '🪙 Altın Paketleri': '🪙 Gold Packs', '• İLK ALIM x2!': '• FIRST PURCHASE x2!', '🌌 Kozmik Geçiş': '🌌 Cosmic Pass', 'Reklamsız • günlük ve reklam ödülü x2 • +100 altın': 'Ad-free • daily and ad rewards x2 • +100 gold',
@@ -88,9 +88,9 @@ DIL_EN.kalip.push([/^Yeni hedef: (\S+)$/, 'New target: $1'], [/^(\d) hakkın var
 Object.assign(DIL_EN.tam, { 'Koloni nefes alamıyor. Hayatta kalmak için madene in.': 'The colony cannot breathe. Go mining to survive.', 'Koloni element bekliyor. Bölüm oyna.': 'The colony is waiting for elements. Play a level.', 'Koloni nefes aldı: hayat desteği %100': 'The colony breathes again: life support 100%', 'Koloni element bekliyor': 'Colony awaits elements' });
 DIL_EN.kalip.push([/^Koloni madenle yaşar\. Bölüm oyna\. Keşif: (\d+)\/5\.$/, 'The colony lives on the mine. Play a level. Scouting: $1/5.']);
 
-Object.assign(DIL_EN.tam, { 'GÖR': 'SEE', 'DİNLE': 'LISTEN', 'Sıralama, harita ve bölüm sonunda görünür': 'Shown in the ranking, map and level end', 'Bölümdeki 2 hakkın bitince kullanılır': 'Used after your 2 free ones in a level' });
+Object.assign(DIL_EN.tam, { 'GÖR': 'SEE', 'DİNLE': 'LISTEN', 'Ana ekran, harita ve bölüm sonunda görünür': 'Shown on home, map and level end', 'Yolculuk': 'Journey', 'Çift element': 'Double elements', 'Bölümdeki 2 hakkın bitince kullanılır': 'Used after your 2 free ones in a level' });
 Object.assign(DIL_EN.tam, { 'Neon Bloklar': 'Neon Blocks', 'Buz Bloklar': 'Ice Blocks', 'Kristal Bloklar': 'Crystal Blocks', 'UFO Roketi': 'UFO Rocket', 'Kuyruklu Yıldız': 'Comet', 'Olay Ufku Müziği': 'Event Horizon Music',
   'Satın alındı ve kullanımda:': 'Bought and in use:', 'Neon Bloklar. Bölümde görürsün.': 'Neon Blocks. You will see it in a level.', 'Buz Bloklar. Bölümde görürsün.': 'Ice Blocks. You will see it in a level.', 'Kristal Bloklar. Bölümde görürsün.': 'Crystal Blocks. You will see it in a level.',
-  'Lig puanı: bölümü ne kadar hızlı bitirirsen o kadar artar. Sıran çarpanını belirler:': 'League points: the faster you finish a level, the more you get. Your rank sets your multiplier:', 'Bölüm sonunda kazandığın altın bu çarpanla artar.': 'Gold you earn at level end grows by this multiplier.',
-  '1. sıra: x3 •': '1st: x3 •', '2-3. sıra: x2 • diğerleri: x1.5': '2nd-3rd: x2 • others: x1.5', 'OYNA VE YÜKSEL': 'PLAY AND CLIMB' });
+  
+  });
 DIL_EN.kalip.unshift([/^SIRA ÇARPANI x(.+)$/, 'RANK MULTIPLIER x$1'], [/^Satın alındı ve kullanımda: (.+)$/, 'Bought and in use: $1']);

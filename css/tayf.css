@@ -49,9 +49,6 @@ button.chip{cursor:pointer}
 
 /* Paneller */
 #panelEkran,#istatEkran{background:var(--ink)!important}
-#siraEkran{background:var(--ink)!important}
-#siraEkran .yildiz{opacity:.4}
-.sr{background:var(--panel)!important;border:1px solid var(--line);font-weight:700}
 
 /* Oyun tahtası */
 .tahta-cerceve{background:#0A0F1D!important;border-width:1px!important;border-radius:14px!important;transition:border-color .25s,box-shadow .25s}
@@ -140,7 +137,7 @@ body{font-weight:600}
 #altNav button.on{color:#FFD65C!important;background:linear-gradient(180deg,rgba(130,160,255,.35),rgba(130,160,255,0))!important}
 #altNav button.on::before{background:#FFD65C;height:3px;left:22%;right:22%}
 /* paneller şeffaf: duvar kağıdı görünsün */
-#panelEkran,#istatEkran,#siraEkran{background:rgba(10,10,48,.97)!important;backdrop-filter:blur(2px)}
+#panelEkran,#istatEkran{background:rgba(10,10,48,.97)!important;backdrop-filter:blur(2px)}
 .tahta-cerceve{background:#1f1848!important;border-width:3px!important;border-radius:18px!important}
 .cerceve-guvenli{border-color:#3A38A8!important}
 .bar{height:12px;border-radius:7px;border:1px solid rgba(255,255,255,.12)}
@@ -199,7 +196,6 @@ body{font-weight:600}
 #ekranGame footer{gap:6px!important}
 #ekranGame .ctl{height:46px;gap:0}
 #ekranGame .pw{height:38px}
-#tahtaAlani{padding-top:0!important;padding-bottom:0!important}
 
 /* ===== v24: ColoniX logosu (CX elementi, 119) ===== */
 .cxTile{position:relative;width:78px;height:78px;border-radius:18px;background:linear-gradient(150deg,#2DD4BF 0%,#4F46E5 62%,#7C3AED 100%);box-shadow:0 6px 0 rgba(0,0,0,.35),0 0 34px rgba(45,212,191,.35),inset 0 0 0 2px rgba(255,255,255,.35);color:#fff;display:flex;align-items:center;justify-content:center;font:700 34px Unbounded,sans-serif;letter-spacing:-.02em}
@@ -242,8 +238,9 @@ body{font-weight:600}
 
 /* altın zemin üzerindeki ikonlar zeminle aynı renkte kalmasın */
 .lingo-altin .ic,.btn-sec .ic{color:#4A2606!important}
-#kzLig{margin:8px 0 10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06);font:700 13px 'Figtree',sans-serif;color:#E8E6FF;text-align:center}
-#kzLig span{font:600 11px Figtree,sans-serif;color:#B9B4F5}
+#kzYol{position:relative;height:44px;margin:8px 4px 10px}
+#kzYol i{position:absolute;left:0;right:0;top:20px;height:5px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}#kzYol u{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7c5cff,#FFD25E)}
+#kzYol span{position:absolute;top:2px;transform:translateX(-50%);animation:kzRoket 1.6s ease-out}
 
 @keyframes kzRoket{0%{transform:translateY(26px) scale(.6);opacity:0}60%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:none}}
 #ekranGame .pw{padding:0 5px!important;gap:4px!important;min-width:0}#ekranGame .pw svg{width:16px;height:16px;flex:none}#ekranGame .pw span:last-child{font-size:12px;line-height:1.1;text-align:center;min-width:0}
@@ -260,3 +257,6 @@ body{font-weight:600}
 #yasamSonraki{width:100%;min-height:68px;border-radius:22px;border:3px solid #FFD36A!important;font:900 23px Figtree,system-ui!important;text-shadow:0 2px 0 rgba(0,80,25,.6);animation:ysNabiz 1.8s ease-in-out infinite}
 @keyframes ysNabiz{0%,100%{box-shadow:0 0 0 0 rgba(124,240,149,.55)}50%{box-shadow:0 0 26px 7px rgba(124,240,149,.5)}}
 .yasamAlt{display:flex;justify-content:center;gap:10px;margin-top:12px}.yasamAlt button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border-radius:14px;border:0;background:transparent;color:#d6d4ff;font:700 14px Figtree,system-ui}
+
+/* Maden tahtası: ekranın izin verdiği en büyük boy (js/06 tuvaliBoyutlandir) */
+#ekranGame{margin-bottom:-6px!important}#ekranGame footer{padding-top:4px}#tahtaAlani{margin:0 -8px!important;width:auto!important;min-width:0;padding-bottom:0!important;align-items:center!important}

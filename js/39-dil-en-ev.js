@@ -119,10 +119,10 @@ Object.assign(DIL_EN.tam, {
   'Bu konuya sık dönüyoruz. Demek ki önemli.': 'We keep returning to this. It must matter.',
   'Aynı yere üçüncü kez geliyoruz; belki cevap orada saklıdır.': 'Third time at the same place; maybe the answer hides there.',
   'En üst seviye': 'Max level', 'Özel teklifler': 'Special offers', 'Başlangıç paketi': 'Starter pack', 'Alındı • teşekkürler': 'Claimed • thanks',
-  'Sıralama': 'Ranking', 'OYNA VE YÜKSEL': 'PLAY AND RISE', 'İstatistik': 'Stats', 'AdMob TEST kimlikleri kullanılıyor': 'Using AdMob TEST ids',
+  'Sıralama': 'Ranking', 'İstatistik': 'Stats', 'AdMob TEST kimlikleri kullanılıyor': 'Using AdMob TEST ids',
   'Seranı dengede tut, koloniden onar': 'Keep your greenhouse balanced, repair from the colony', 'Bak': 'Look'
 });
-Object.assign(DIL_EN.parca, { '🚀 Sıralama': '🚀 Ranking', '📊 İstatistik': '📊 Stats', 'Gece olunca takımyıldızlar belirir.': 'Constellations appear at night.', 'Seranı dengede tut, koloniden onar': 'Keep your greenhouse balanced, repair from the colony', 'OYNA VE YÜKSEL': 'PLAY AND RISE', '✓ Kullanımda': '✓ In use', 'Özel teklifler': 'Special offers', 'Başlangıç paketi': 'Starter pack', 'Alındı • teşekkürler': 'Claimed • thanks', 'En üst seviye': 'Max level' });
+Object.assign(DIL_EN.parca, { '📊 İstatistik': '📊 Stats', 'Gece olunca takımyıldızlar belirir.': 'Constellations appear at night.', 'Seranı dengede tut, koloniden onar': 'Keep your greenhouse balanced, repair from the colony', '✓ Kullanımda': '✓ In use', 'Özel teklifler': 'Special offers', 'Başlangıç paketi': 'Starter pack', 'Alındı • teşekkürler': 'Claimed • thanks', 'En üst seviye': 'Max level' });
 // Minibar
 Object.assign(DIL_EN.tam, { 'Minibar': 'Minibar', 'Hasat ettiğin sebzeler burada durur.': 'Your harvest is kept here.', 'Çiğ ye': 'Eat raw', 'Yemek planı': 'Meal plan', 'Mutfağa git': 'Go to kitchen', 'Tokluk dolu.': 'Already full.', 'Yağ': 'Oil' });
 DIL_EN.kalip.push([/^Bölüm (\d+)'de açılır$/, 'Unlocks at level $1'], [/^Yağ: (\d+)$/, 'Oil: $1'], [/^(.+): \+(\d+) tokluk\. Yemekte daha çok doyurur\.$/, '$1: +$2 fullness. More filling cooked.'], [/^(.+) ×(\d+) → Minibar \((\d+)\) • \+tohum • \+(\d+) altın$/, '$1 ×$2 → Minibar ($3) • +seed • +$4 gold'], [/^Tokluk \+(\d+) \(çiğ \+(\d+)\)$/, 'Fullness +$1 (raw +$2)']);
