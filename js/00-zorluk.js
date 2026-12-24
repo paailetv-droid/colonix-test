@@ -38,6 +38,7 @@ const ZORLUK_VARSAYILAN = {
     bolumAltin: 16, ilkGunAltin: 20,             // sıralama bonusu round(16 × (sıraÇarpanı − 1)); günün ilk galibiyeti +20
     tamam: { taban: 24, artis: 0.5, ust: 50 }, sureBolu: 10, sureUst: 20, // bölüm tamamlama: min(50, 24 + bölüm/2); kalan süre: ⌊sn/10⌋ (≤20)
     koloniAltin: 4,                              // türbin ve sera: seviye başına bölüm sonu altını
+    yedekKalkan: 5,                              // element dolabında üretilen yedek kalkan en çok 5 birikir
     hak: { kalkan: 40, karadelik: 60 },          // bölüm içinde altınla hak (mağaza fiyatıyla aynı)
     meydan: { taban: 40, seri: 5 },              // Günün Meydan Okuması: taban + seri × min(gün, 7)
     haftaAltin: 200, sandikAltin: 30,

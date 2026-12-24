@@ -21,12 +21,12 @@
     const oyunda = d && d.aktifEkran === 'game' && !d.duraklatildi;
     let kalkan = null, kara = null;
     if (oyunda) {
-      if (!d.kalkanAktif && d.kalkanHak > 0) {
+      if (!d.kalkanAktif && gucHak('kalkan') > 0) {
         const mw = d.meteorUyari;
         if (mw && window.__ustSatir && SATIR - window.__ustSatir(mw.sutun) > 3) kalkan = 'meteor';
         else if ((d.sera || 0) >= 80) kalkan = 'sera';
       }
-      if (d.karaDelikHak > 0 && kademeAcik('karaDelik', d.bolumNo) && enYuksek(d) >= SATIR - 5) kara = 'tavan';
+      if (gucHak('karadelik') > 0 && kademeAcik('karaDelik', d.bolumNo) && enYuksek(d) >= SATIR - 5) kara = 'tavan';
     }
     return { kalkan, kara };
   }

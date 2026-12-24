@@ -338,11 +338,11 @@
         } else if (oyunDurumu.kalkanAktif) {
           kalkanYazi.textContent = 'Kalkan KURULU';
         } else {
-          kalkanYazi.textContent = oyunDurumu.kalkanHak > 0 ? `Kalkan (${oyunDurumu.kalkanHak})` : 'Kalkan (+Reklam)';
+          kalkanYazi.textContent = gucHak('kalkan') > 0 ? `Kalkan (${gucHak('kalkan')})` : 'Kalkan (+Reklam)';
         }
 
         const kdYazi = document.getElementById('txtKaraDelik');
-        kdYazi.textContent = oyunDurumu.karaDelikHak > 0 ? `Kara Delik (${oyunDurumu.karaDelikHak})` : 'Kara Delik (+Reklam)';
+        kdYazi.textContent = gucHak('karadelik') > 0 ? `Kara Delik (${gucHak('karadelik')})` : 'Kara Delik (+Reklam)';
 
         siradakiParcaCiz();
         ayarDugmeleriniGuncelle();

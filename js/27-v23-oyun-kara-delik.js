@@ -57,7 +57,7 @@
     muzikMotoru.kilidiAcVeCal();
     if (d.aktifEkran !== 'game' || d.duraklatildi) return;
     if (st) return;
-    if (d.karaDelikHak <= 0) { hakYenileAc('karadelik'); return; }
+    if (gucHak('karadelik') <= 0) { hakYenileAc('karadelik'); return; }
     kur(); if (!ov) return; boyut();
     st = { c0: Math.floor((SUTUN - BS) / 2), r0: Math.floor((SATIR - BS) / 2), fx: 0, fy: 0, dokundu: false, surukle: false, t0: performance.now(), anim: null };
     d.bdAim = true;
@@ -85,7 +85,7 @@
     for (let r = r0; r < r0 + BS; r++) for (let c = c0; c < c0 + BS; c++) { const el = d.izgara[r][c]; if (el && el !== TAS) yutulan.push({ r, c, el }); }
     const mt = window.__mtKarsila ? window.__mtKarsila(c0, r0) : false;
     if (!yutulan.length && !mt) { toastGoster('Boş alan: kara delik harcanmadı', 'amber'); return; }
-    d.karaDelikHak--;
+    gucHarca('karadelik');
     d.bdYut = d.bdYut || {};
     yutulan.forEach(h => { d.bdYut[h.el] = (d.bdYut[h.el] || 0) + 1; });
     st.anim = { t: 0, hucreler: yutulan, yapildi: false };

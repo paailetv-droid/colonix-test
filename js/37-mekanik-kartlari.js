@@ -40,7 +40,7 @@
     if (window.buyukUyari && ['yabanci', 'sera', 'ruzgar', 'sis', 'tas', 'karaDelik'].includes(id)) { nabiz(IP[id].btn); return window.buyukUyari(id); }
     kuyruk.push(id); sirada(); return true;
   }
-  window.ipucuGoster = id => { if (id === 'meteor') { if ((!(v3.uyd && v3.uyd.meteor >= 1) && !(oyunDurumu.kalkanHak > 0 && !oyunDurumu.kalkanAktif)) || !aktifMi() || !kademeAcik('meteor', oyunDurumu.bolumNo)) return; if (window.buyukUyari) { v3.mek = v3.mek || {}; v3.mek.meteor = 1; return window.buyukUyari('meteor'); } } return goster(id); };
+  window.ipucuGoster = id => { if (id === 'meteor') { if ((!(v3.uyd && v3.uyd.meteor >= 1) && !(gucHak('kalkan') > 0 && !oyunDurumu.kalkanAktif)) || !aktifMi() || !kademeAcik('meteor', oyunDurumu.bolumNo)) return; if (window.buyukUyari) { v3.mek = v3.mek || {}; v3.mek.meteor = 1; return window.buyukUyari('meteor'); } } return goster(id); };
   window.mekanikKartlariniSifirla = () => { v3.mek = {}; try { v3Yaz(); } catch (e) { hataKaydi(e); } };
   window.__ipucu = { goster, bekleyen: () => kuyruk.slice(), suanki: () => suanki, sifirla: () => { kuyruk = []; suanki = null; clearTimeout(zaman); const e = document.getElementById('ipucuSerit'); if (e) e.remove(); } };
 
@@ -98,7 +98,7 @@
     try { arayuz(); } catch (e) { hataKaydi(e, 'kademe-arayuz'); }
     if (d.aktifEkran === 'game' && aktifMi()) {
       ozelMek(b).forEach((m, i) => setTimeout(() => { if (oyunDurumu.aktifEkran === 'game' && oyunDurumu.bolumNo === b) goster(m); }, 1200 + i * 3600));
-      if (kademeAcik('karaDelik') && gorulmedi('karaDelik')) setTimeout(() => { if (oyunDurumu.aktifEkran === 'game' && oyunDurumu.bolumNo === b && oyunDurumu.karaDelikHak > 0) goster('karaDelik'); }, 12000);
+      if (kademeAcik('karaDelik') && gorulmedi('karaDelik')) setTimeout(() => { if (oyunDurumu.aktifEkran === 'game' && oyunDurumu.bolumNo === b && gucHak('karadelik') > 0) goster('karaDelik'); }, 12000);
     }
     return r;
   });

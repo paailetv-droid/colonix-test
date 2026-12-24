@@ -72,7 +72,7 @@ baslatKanca('ek-esyalar-ve-kesif', _basla => function () {
   _basla();
   const d = oyunDurumu;
   d.tutulan = null; d.tutKilit = false; tutGuncelle();
-  d.kalanSure += v3.ek.sure; // Kalkan/Kara Delik envanteri artık bölüm başında eklenmez (sabit başlangıç); biten hakkın yerine envanterden kullanılır
+  d.kalanSure += v3.ek.sure; // Kalkan/Kara Delik envanteri artık bölüm başında eklenmez (sabit başlangıç); düğmede yedek olarak sayılır, ücretsiz hak bitince harcanır (js/04 gucHak/gucHarca)
   v3.ek.sure = 0;
   aktifGezegenVeHedefleriAl().gezegen.hedefCifti.forEach(e => { if (!window.__duel && !v3.kesif.includes(e)) v3.kesif.push(e); });
   v3Yaz(); hudYenile();

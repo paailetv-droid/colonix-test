@@ -17,7 +17,7 @@
         kasaEl.classList.remove('kirmizi-alarm-ekran');
 
         oyunDurumu.kalanSure = gezegen.sure;
-        oyunDurumu.kalkanHak = ZORLUK.baslangic.kalkan; // her bölüme sabit başlangıç hakkı (js/00-zorluk.js); fazlası envanterden / altınla / reklamla
+        oyunDurumu.kalkanHak = ZORLUK.baslangic.kalkan; // her bölüme sabit başlangıç hakkı (js/00-zorluk.js); üstüne yedekler (gucHak); bitince altın / reklam
         oyunDurumu.kalkanAktif = false;
         oyunDurumu.karaDelikHak = ZORLUK.baslangic.kara;
         oyunDurumu.meteorUyari = null;
@@ -426,6 +426,12 @@
       hudYenile();
     }
 
+    /* Kalkan / Kara Delik sayısı = bölümün ücretsiz hakkı + yedekler (v3.ek: element dolabında üretilen, sandık, mağaza).
+       Önce ücretsiz hak, sonra yedek harcanır; ikisi de bitince reklam/altın penceresi açılır. Düelloda yedek kullanılmaz. */
+    const EK_AD = { kalkan: ['kalkanHak', 'kalkan'], karadelik: ['karaDelikHak', 'kara'] };
+    function gucHak(tur) { const [h, e] = EK_AD[tur]; return Math.max(0, oyunDurumu[h] || 0) + (window.__duel ? 0 : (v3.ek && v3.ek[e]) || 0); }
+    function gucHarca(tur) { const [h, e] = EK_AD[tur]; if (oyunDurumu[h] > 0) oyunDurumu[h]--; else if (!window.__duel && v3.ek[e] > 0) { v3.ek[e]--; v3Yaz(); } }
+
     function kalkanEtkinlestir() {
       muzikMotoru.kilidiAcVeCal();
       if (oyunDurumu.aktifEkran !== 'game' || oyunDurumu.duraklatildi) return;
@@ -433,11 +439,11 @@
         toastGoster('Kalkan zaten kurulu!', 'emerald');
         return;
       }
-      if (oyunDurumu.kalkanHak <= 0) {
+      if (gucHak('kalkan') <= 0) {
         hakYenileAc('kalkan');
         return;
       }
-      oyunDurumu.kalkanHak--;
+      gucHarca('kalkan');
       oyunDurumu.kalkanAktif = true;
       muzikMotoru.efektCal('kalkan');
       toastGoster('🛡️ Kalkan Devreye Alındı!', 'emerald');
@@ -447,11 +453,11 @@
     function karaDelikSatirSil() {
       muzikMotoru.kilidiAcVeCal();
       if (oyunDurumu.aktifEkran !== 'game' || oyunDurumu.duraklatildi) return;
-      if (oyunDurumu.karaDelikHak <= 0) {
+      if (gucHak('karadelik') <= 0) {
         hakYenileAc('karadelik');
         return;
       }
-      oyunDurumu.karaDelikHak--;
+      gucHarca('karadelik');
       oyunDurumu.izgara.splice(SATIR - 3, 3);
       for (let i = 0; i < 3; i++) oyunDurumu.izgara.unshift(Array(SUTUN).fill(null));
       parcacikUret(tahtaKanvas.width / 2, tahtaKanvas.height * 0.85, '#c084fc', 28);
@@ -476,7 +482,6 @@
       rekKutusu.classList.remove('katman-acik');
       rekKutusu.classList.add('katman-kapali');
 
-      const env = document.getElementById('btnEnvanterHak'), ek = v3.ek[tur === 'kalkan' ? 'kalkan' : 'kara'] || 0; if (env) { env.style.display = ek > 0 ? '' : 'none'; env.textContent = '🎒 Envanterden kullan (' + ek + ')'; }
       const pencere = document.getElementById('hakYenilePencere');
       pencere.classList.remove('katman-kapali');
       pencere.classList.add('katman-acik');
@@ -508,13 +513,6 @@
           toastGoster('+1 Yeni Hak Eklendi!', 'emerald');
         }
       }, 220);
-    }
-
-    function envanterdenHakAl() {
-      const k = oyunDurumu.yenilemeTuru === 'karadelik' ? 'kara' : 'kalkan';
-      if (!(v3.ek[k] > 0)) return;
-      v3.ek[k]--; if (k === 'kalkan') oyunDurumu.kalkanHak += 1; else oyunDurumu.karaDelikHak += 1;
-      v3Yaz(); hakYenileKapat(); hudYenile(); toastGoster('🎒 Envanterden +1 hak', 'emerald');
     }
 
     function altinlaHakAl() {

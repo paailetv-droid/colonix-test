@@ -48,8 +48,8 @@
     s('suregucu', 'Mağazadan +30 sn al (60 altın), sonraki bölüme eklenir. Enerji ve tokluk 40 üstündeyse her biri +8 sn verir.', 'Buy +30 s in the shop (60 gold); it is added to the next level. Energy and fullness above 40 give +8 s each.', 'magaza|enerji|sure', 'Ek süre', 'Extra time'),
     s('kesifkutu', 'Element Keşif Kutusu 150 altın: koleksiyonundaki kilitli elementlerden birini açar. Hepsinin şansı eşit.', 'The Element Discovery Box costs 150 gold: it unlocks one locked element of your collection, all with equal chance.', 'koleksiyon|magaza', 'Keşif Kutusu', 'Discovery Box'),
     s('tema_blok', 'Mağaza, Görünümler: Neon ve Buz 1200, Kristal 2000 altın. Bloklarla birlikte tahta ve arka plan da değişir.', 'Shop, Looks: Neon and Ice cost 1200, Crystal 2000 gold. The board and background change with the blocks.', 'magaza|stil_b', 'Blok temaları', 'Block themes'),
-    s('yedek_kalkan', 'Yedek kalkanı element dolabında C+K ile yaparsın. Madende bölümdeki 2 kalkan hakkın bitince bu kullanılır, meteoru durdurur.', 'You make a spare shield at the element locker from C+K. In the mine it is used after your 2 free shields and stops a meteor.', 'kalkan|dolap', 'Yedek kalkan', 'Spare shield'),
-    s('sinyal_guc', 'Sinyal güçlendirici K+O ile yapılır. Öncü-1’deki Frekans Tarayıcı’da o gün sinyali bulmak iki kat kolaylaşır.', 'The signal booster is made from K+O. For that day the signal is twice as easy to find in Pioneer-1’s Frequency Scanner.', 'roket|dolap', 'Sinyal güçlendirici', 'Signal booster'),
+    s('yedek_kalkan', 'Yedek kalkanı element dolabında C+K ile yaparsın. Madendeki Kalkan sayısına eklenir: önce 2 ücretsiz hak, sonra yedekler gider. En çok 5 birikir.', 'You make a spare shield at the element locker from C+K. It adds to your Shield count in the mine: 2 free ones go first, then spares. Up to 5 are kept.', 'kalkan|dolap', 'Yedek kalkan', 'Spare shield'),
+    s('frekans', 'Frekans Tarayıcı Öncü-1’dedir. Çubuğu kaydır, uzaktan gelen sinyali bul; ses kaydı Hatıralar’a eklenir. Zorunlu değil, ödülü yok.', 'The Frequency Scanner is in Pioneer-1. Slide to find a distant signal; the recording goes to Memories. It is optional and gives no reward.', 'roket|telsiz', 'Frekans Tarayıcı', 'Frequency Scanner'),
     s('arac_b', 'UFO ve Kuyruklu Yıldız, roketinin görünüşünü değiştirir. Sıralama’da, ana ekrandaki Lig’de, Galaksi haritasında ve bölüm sonunda görürsün.', 'UFO and Comet change how your rocket looks. You see it in the Ranking, the League card, the Galaxy map and at the end of a level.', 'magaza|lig', 'UFO ve Kuyruklu Yıldız', 'UFO and Comet'),
     s('muzik_b', 'Olay Ufku ağır ve derin bir müziktir, 1000 altın. Mağazada DİNLE’ye basıp önce dene. Alınca menüde ve madende o çalar.', 'Event Horizon is slow, deep music for 1000 gold. Press LISTEN in the shop to try it first. Once bought it plays in the menu and the mine.', 'magaza|ayar', 'Olay Ufku müziği', 'Event Horizon music'),
     s('stil_b', () => `Stil, kolonide ${KL.stil}. bölümden sonra açılır: koloni renkleri 400–600, uzaylı gemisi 300, kask 250 altın. Yalnız görünüm değişir.`, () => `Style opens in the colony after level ${KL.stil}: colony colors 400–600, alien ship 300, helmets 250 gold. Looks only.`, 'tema_blok|paso|karakter', 'Stil', 'Style'),
@@ -258,9 +258,9 @@ takip|izleme/takip & birak/kes/dur
 sarj|sarj/dolsun/fis/priz & seni/tak/pin/nere
 karakter|karakter/kahraman & hangi/karli/iyi/avantaj
 yedek_kalkan|kalkan izi/yedek kalkan
+yedek_kalkan|kalkan & uret & nere/gidiyor/ne 
 yedek_kalkan|c+k/c k /ck & ne/yap
-sinyal_guc|frekans band/sinyal guclendir/frekans
-sinyal_guc|k+o/o+k/k o & ne/yap
+frekans|frekans
 arac_b|ufo/kuyruklu yildiz & roket/aldim/al /gorun/ise/ne /nerede & aldim/roket/gorun/altin/ise yara
 muzik_b|olay ufku & muzik/muzig/beste
 dalis_nasil|gol/golet/golden & gaz/metan & al/nasil/ne yap/topla/icin
@@ -304,7 +304,7 @@ hediye|hediye & pin/ver/al/nere/nasil
   const kok = (w, k) => w === k || (w.startsWith(k) && (!KISA.has(k) || EKLER.test(w.slice(k.length))));
   const DISI = /(gercek kara|dunya|mars|jupiter|saturn|venus|merkur|neptun|uranus|pluton|samanyolu|evren|gunes sistem|astronot|uzayda|atom|proton|gok |gokyuzu|kizil gezegen)/; // gerçek uzay/bilim sorusu: kural karışmaz
   /* konu → bu kelimeler geçerse o kural uygulanmaz (başka bir şey soruluyordur) */
-  const DEGIL = { tut: /tutul/, yemek_ye: /tabaka/, koleksiyon: /ailem/, kalkan: /kac altin|kalkan izi|yedek kalkan/, tara: /yorunge (ne demek|nedir)/, panel: /iletisim/, geri: /ozle|yil|delig|bolum|donebil|gidelim|ne zaman|kurtul/, tokluk: /olur mu|oluyor mu|olum|olmek/, arazi: /gece|yildiz/, gezegen: /isim|ismi|adi |neresi/, mekik: /zarar|tehlike|dil/, sera_denge: /hasar var|hasarli/, notlar: / kim|bir not ne/, su: /^su an|dus almak|iceme|icilir|gezegen/, el_nerede: /hangi element|oksijeni nereden al/, kutu: /kutu gibi/, tup: /gercek/, uyku: /uyuyor musun|uyur musun|sen /, harca: /kac altin/, hediye: /sana/, roket: /nereye|neden adi|bozuk|tamir/, sarj: /kapat/, magaza: /iade/, ev: /kim/ };
+  const DEGIL = { tut: /tutul/, yemek_ye: /tabaka/, koleksiyon: /ailem/, kalkan: /kac altin|kalkan izi|yedek kalkan|uret/, tara: /yorunge (ne demek|nedir)/, panel: /iletisim/, geri: /ozle|yil|delig|bolum|donebil|gidelim|ne zaman|kurtul/, tokluk: /olur mu|oluyor mu|olum|olmek/, arazi: /gece|yildiz/, gezegen: /isim|ismi|adi |neresi/, mekik: /zarar|tehlike|dil/, sera_denge: /hasar var|hasarli/, notlar: / kim|bir not ne/, su: /^su an|dus almak|iceme|icilir|gezegen/, el_nerede: /hangi element|oksijeni nereden al/, kutu: /kutu gibi/, tup: /gercek/, uyku: /uyuyor musun|uyur musun|sen /, harca: /kac altin/, hediye: /sana/, roket: /nereye|neden adi|bozuk|tamir/, sarj: /kapat/, magaza: /iade/, ev: /kim/ };
   /* q (normalize) → konu | null */
   function bul(q) {
     const pad = ' ' + q + ' '; if (DISI.test(q)) return null; let en = null;
