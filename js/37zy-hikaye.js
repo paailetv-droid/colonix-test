@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (a, b) => EN() ? b : a;
-  const HK = () => (v3.hk = v3.hk || { log: [], i: 0, bek: null, cagri: 0, yakit: 0, bit: 0, bild: null }), Z = () => v3.zirve || 0;
+  const HK = () => (v3.hk = v3.hk || { log: [], i: 0, bek: null, cagri: 0, yakit: 0, bit: 0, bild: null }), Z = () => Math.max(v3.zirve || 0, zEk); let zEk = 0;
   /* Kod adları (takma ad): gerçek insan adı kullanılmaz. Anahtarlar kayıt uyumu için aynı kaldı. */
   const KIM = { ben: ['Sen', 'You', '#5eead4'], aren: ['Halo-7', 'Halo-7', '#f0abfc'], mira: ['Boreas-2', 'Boreas-2', '#8fd0ff'], tano: ['Rigel-9', 'Rigel-9', '#c4b5fd'], yuna: ['Flora-4', 'Flora-4', '#86efac'], sefa: ['Triton-5', 'Triton-5', '#fbbf24'], bora: ['Zephyr-1', 'Zephyr-1', '#fb923c'], leyla: ['Quasar-6', 'Quasar-6', '#67e8f9'] };
   /* b: bu bölüm bitince gelir. sec: seçenekler {tr,en, ode:{altin,el}, yt:{tr,en} anında gelen karşılık} */
@@ -70,6 +70,9 @@
   const bek = () => { ilerle(); const h = HK(); return h.bek ? CH.find(c => c.id === h.bek) : null; };
   window.hkGorev = () => { try { return !!bek(); } catch (e) { return false; } }; // panelde yapılacak iş (çağrı/cevap) bitene kadar doğru
   window.hkBekle = () => { try { const c = bek(); return !!c && HK().oku !== c.id; } catch (e) { return false; } }; // uyarı: mesaj var ve henüz okunmadı (panel açılınca okundu sayılır)
+  /* Bölüm sonu kartı (js/25 sonucKarti): bu bölümle gelen, henüz okunmamış mesaj. v3.zirve karttan sonra yazıldığı için bölüm dışarıdan verilir. */
+  window.hkGelen = zr => { zEk = zr; try { const c = bek(); return c && HK().oku !== c.id ? { id: c.id, cagri: !!c.cagri } : null; } catch (e) { hataKaydi(e, 'hk-gelen'); return null; } finally { zEk = 0; } };
+  window.hkGit = () => { const c = bek(); if (c) { HK().bild = c.id; v3Yaz(); } /* kolonideki "Yeni mesaj var" kartı ikinci kez çıkmasın */ kolonAc(); let n = 0; const z = setInterval(() => { const k = document.getElementById('kolEkran'); if (++n > 25) return clearInterval(z); if (k && getComputedStyle(k).display !== 'none' && n > 3) { clearInterval(z); if (window.rkGir) rkGir(); } }, 200); };
   window.hkSec = k => {
     const h = HK(), c = bek(); if (!c) return; h.log.forEach(m => { delete m.g; delete m.ac; }); canli = true;
     if (c.cagri) { push('ben', c.tr, c.en); h.cagri = 1; push('sis', 'Sinyal gönderildi. Cevap bekleniyor…', 'Signal sent. Waiting for a reply…'); h.bek = null; h.i++; }

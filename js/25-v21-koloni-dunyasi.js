@@ -753,11 +753,17 @@
     d.koloniAltin = alt; // kazanç kartında ve üstteki toplamda gösterilir (js/37r)
     const giris = !!(v3.hk && v3.hk.giris), kart = sonucKarti(d, giris);
     b.innerHTML = `<div class="sk-bas"${kart.yapi ? ` data-yapi="${kart.yapi}"` : ''}${kart.meteor ? ' data-meteor="1"' : ''}>${kart.bas}</div><div class="sk-satir"><div class="sk-ic">${kart.ic}</div><button type="button" class="sk-dg" onclick="${kart.is}">${kart.dg}</button></div>`;
-    { const q = G('yasamSonraki'), en = window.dilAl && dilAl() === 'en'; b.classList.toggle('skMeteor', !!kart.meteor); if (q) { if (kart.meteor) q.textContent = en ? 'Continue without a shield' : 'Kalkansız devam et'; q.classList.toggle('kalkansiz', !!kart.meteor); } }
+    { const q = G('yasamSonraki'), en = window.dilAl && dilAl() === 'en'; b.classList.toggle('skMeteor', !!kart.meteor); b.classList.toggle('skYeni', !!kart.yeni); if (q) { if (kart.meteor) q.textContent = en ? 'Continue without a shield' : 'Kalkansız devam et'; q.classList.toggle('kalkansiz', !!kart.meteor); } }
     { const cp = G('yasamIlerlemeCubuk'), ku = cp && cp.closest('.sicak-cam'); if (ku) ku.style.visibility = 'hidden'; } // canlılık kutusu kartın altında kalmasın
     b.style.display = 'block';
   });
-  /* Bölüm sonu kartı. Öncelik: 1) kurulacak yeni yapı (ilk açılışta; kurulmadıysa her 3 bölümde bir) 2) elementi tamamlanan yükseltme 3) dolaba giren elementler + merak satırı (js/37y bilSonuc) */
+  /* Bölüm sonu kartı: oyuncuyu koloniye YENİ olan şeyle çağırır. Öncelik: 0) meteor 1) ilk kez açılan yapı 2) okunmamış mesaj (Öncü-1) 3) yeni açılan özellik ya da sebze (her biri bir kez)
+     4) hazır yükseltme 5) maden malzemesi 6) kurulmamış yapı hatırlatması 7) yeni bir şey yok: sade "Koloniye git". Element sayan dolgu yazısı YOK. */
+  const YENI = { // ZORLUK.kilit anahtarı: [[ad, EN], [ne işe yarar, EN]]
+    dus: [['Duşakabin', 'Shower'], ['Duş al, enerjin artsın.', 'Take a shower, gain energy.']], sir: [['Bugünün Sırrı', 'Today’s Secret'], ['Arazide parlayan nesneyi bul.', 'Find the glowing object outside.']],
+    kolonim: [['Bayrak ve fotoğraf', 'Flag and photo'], ['Bayrağını seç, fotoğraf çek.', 'Pick your flag, take a photo.']], uzayli: [['Uzaylı ziyaretçiler', 'Alien visitors'], ['Artık kolonine uğrayabilirler.', 'They may now visit your colony.']],
+    stil: [['Stil', 'Style'], ['Görünüşünü değiştir.', 'Change your look.']], arsiv: [['Su altı arşivi', 'Undersea archive'], ['Gölete dal, kayıtları bul.', 'Dive in the pond, find records.']], etkinlik: [['Gökyüzü etkinliği', 'Sky events'], ['Düşen parıltılara dokun, altın topla.', 'Tap falling sparkles for gold.']]
+  };
   const YAPI_VAAT = { ev: ['Kolonin burada başlıyor.', 'Your colony starts here.'], bahce: ['Evine elektrik gelsin.', 'Bring power to your home.'], panel: ['Evine sıcak su gelsin.', 'Bring hot water to your home.'], sera: ['Daha çok yatak, daha çok sebze.', 'More beds, more vegetables.'], kule: ['Suyun biriksin, seran susuz kalmasın.', 'Store water, keep the greenhouse alive.'] };
   const YUK_BAS = { ev: ['Evi yükselt', 'Upgrade your house'], bahce: ['Türbini yükselt', 'Upgrade the turbine'], panel: ['Güneş panelini yükselt', 'Upgrade the solar panel'], sera: ['Serayı yükselt', 'Upgrade the greenhouse'], kule: ['Su deposunu yükselt', 'Upgrade the water tank'] };
   function sonucKarti(d, giris) {
@@ -767,13 +773,26 @@
       const el = ZORLUK.malzeme.kalkan.el, dl = elDolap(), kat = d.ciftEl ? 2 : 1;
       if (el.every(s => (dl[s] || 0) + kat * ((d.ilerleme || {})[s] || 0) >= 1)) return { meteor: 1, bas: zr === ZORLUK.kademe.meteor - 1 ? t('Sonraki bölümde meteor var', 'Meteor in the next level') : t('Meteor yaklaşıyor', 'A meteor is coming'), ic: `<div class="skF">${el.map(s => `<i class="skEl" style="${blokStil(s)}"></i>`).join('<em>+</em>')}</div><b>${t('Kalkan üret, durdur.', 'Make a shield, stop it.')}</b>`, dg: t('Kalkan üret', 'Make a shield'), is: giris ? `bilDolabaGit('${el.slice().sort().join('+')}')` : git[1] };
     }
+    v3.yb = v3.yb || {}; const yapiKart = hatirlat => {
     const y = slotMu() && giris ? SIRA.find(q => zr >= (ZORLUK.kilit['yapi_' + q] || 0) && !g.some(p => p && p.t === q)) : null;
     if (y) {
-      v3.yb = v3.yb || {}; const uc = ucretKur(y, sayi(y)), ek = uc - oyunDurumu.altin, ilk = !v3.yb[y];
-      if (ilk || (ek <= 0 && (d.bolumNo || 1) % 3 === 0)) {
+      const uc = ucretKur(y, sayi(y)), ek = uc - oyunDurumu.altin, ilk = !v3.yb[y];
+      if (hatirlat ? !ilk && ek <= 0 && (d.bolumNo || 1) % 3 === 0 : ilk) {
         v3.yb[y] = 1; v3Yaz();
-        return { yapi: y, bas: `${t('Yeni yapı', 'New structure')}: ${en ? (DIL_EN.tam[YAPI[y].ad] || YAPI[y].ad) : YAPI[y].ad}`, ic: `<span>${YAPI_VAAT[y][en ? 1 : 0]}</span><b>${ek > 0 ? t(`${ek} altın eksik`, `${ek} gold short`) : uc + t(' altın', ' gold')}</b>`, dg: ek > 0 ? git[0] : t('Yapıyı kur', 'Build it'), is: ek > 0 ? git[1] : `yapiKurGit('${y}')` };
+        return { yeni: ilk, yapi: y, bas: `${t('Yeni yapı', 'New structure')}: ${en ? (DIL_EN.tam[YAPI[y].ad] || YAPI[y].ad) : YAPI[y].ad}`, ic: `<span>${YAPI_VAAT[y][en ? 1 : 0]}</span><b>${ek > 0 ? t(`${ek} altın eksik`, `${ek} gold short`) : uc + t(' altın', ' gold')}</b>`, dg: ek > 0 ? git[0] : t('Yapıyı kur', 'Build it'), is: ek > 0 ? git[1] : `yapiKurGit('${y}')` };
       }
+    }
+    return null; };
+    const yk = yapiKart(false); if (yk) return yk;
+    const gor = v3.yeniG = v3.yeniG || {}, m1 = giris && window.hkGelen ? hkGelen(zr) : null;
+    if (m1 && (gor['m_' + m1.id] || 0) < 3) {
+      gor['m_' + m1.id] = (gor['m_' + m1.id] || 0) + 1; v3Yaz();
+      return { yeni: 1, bas: m1.cagri ? t('Çağrı vakti', 'Time to call') : t('Yeni çağrı var', 'New call'), ic: `<span>${m1.cagri ? t('Öncü-1’den yardım çağır.', 'Call for help from Pioneer-1.') : t('Biri sana ulaştı.', 'Someone reached you.')}</span>`, dg: t('Öncü-1’e git', 'Go to Pioneer-1'), is: 'hkGit()' };
+    }
+    if (giris) { // özellik ve sebzeden önce açılan önce gösterilir
+      const oz = Object.keys(YENI).filter(k => { const b = ZORLUK.kilit[k]; return b && b <= zr && b > zr - 4 && !gor[k]; }).sort((a, b) => ZORLUK.kilit[a] - ZORLUK.kilit[b])[0], sb = window.bilYeniSebze ? bilYeniSebze(d, zr, gor) : null;
+      if (oz && (!sb || ZORLUK.kilit[oz] <= sb.b)) { gor[oz] = 1; v3Yaz(); const q = YENI[oz], e = en ? 1 : 0; return { yeni: 1, bas: `${t('Yeni', 'New')}: ${q[0][e]}`, ic: `<span>${q[1][e]}</span>`, dg: git[0], is: git[1] }; }
+      if (sb) { gor['s_' + sb.id] = 1; v3Yaz(); return { yeni: 1, bas: `${t('Yeni sebze', 'New vegetable')}: ${sb.ad}`, ic: `<div class="skF">${sb.el.map(s => `<i class="skEl" style="${blokStil(s)}"></i>`).join('<em>+</em>')}</div><b>${t('Tohumu üret, ek.', 'Make the seed, plant it.')}</b>`, dg: sb.sera ? git[0] : t('Tohumu üret', 'Make the seed'), is: !sb.sera ? `bilDolabaGit('${sb.k}')` : git[1] }; }
     }
     /* yükseltmenin elementleri tamamlandı: aynı yükseltme en çok 3 bölüm sonunda hatırlatılır */
     if (giris) {
@@ -790,9 +809,7 @@
       const m = MLZ.TUR.find(k => zr >= ZORLUK.malzeme[k].b && !MLZ.stok(k) && (v3.mk[k] || 0) < 2 && ZORLUK.malzeme[k].el.every(s => (dl[s] || 0) + kat * ((d.ilerleme || {})[s] || 0) >= 1));
       if (m) { const el = ZORLUK.malzeme[m].el; v3.mk[m] = (v3.mk[m] || 0) + 1; v3Yaz(); return { bas: `${MLZ.ad(m)}: ${MLZ.is(m)}`, ic: `<div class="skF">${el.map(s => `<i class="skEl" style="${blokStil(s)}"></i>`).join('<em>+</em>')}</div><b>${t('Element dolabında üret', 'Make it at the element locker')}</b>`, dg: t('Üret', 'Make it'), is: `bilDolabaGit('${el.slice().sort().join('+')}')` }; }
     }
-    const r = window.bilSonuc ? bilSonuc(d) : null;
-    if (!r) return { bas: t('Kolonin seni bekliyor', 'Your colony awaits'), ic: '', dg: git[0], is: git[1] };
-    return { bas: r.bas, ic: r.ic, dg: giris ? t('Dolabı aç', 'Open the locker') : git[0], is: giris ? `bilDolabaGit('${r.k || ''}')` : git[1] };
+    return yapiKart(true) || { bas: t('Kolonin seni bekliyor', 'Your colony awaits'), ic: '', dg: git[0], is: git[1] };
   }
   window.yapiKurGit = q => { kolonAc(); setTimeout(() => { try { const i = SLOT_T.indexOf(q); if (kolAcik() && !GZ(S().cur).plots[i]) plotAc(i); } catch (e) { hataKaydi(e, 'yapi-kur-git'); } }, 600); };
   window.yapiYukGit = i => { kolonAc(); setTimeout(() => { try { if (kolAcik() && GZ(S().cur).plots[i]) yapiAc(i); } catch (e) { hataKaydi(e, 'yapi-yuk-git'); } }, 600); };
