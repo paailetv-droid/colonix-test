@@ -58,6 +58,7 @@
 
   /* ---------- Koleksiyon bonusları ---------- */
   const SETS = [['Soy gazlar', ['He', 'Ne', 'Ar', 'Kr', 'Xe', 'Rn'], 200], ['Alkali metaller', ['Li', 'Na', 'K', 'Rb', 'Cs'], 150], ['Halojenler', ['F', 'Cl', 'Br', 'I'], 150], ['Toprak alkaliler', ['Be', 'Mg', 'Ca', 'Sr', 'Ba'], 150]];
+  window.setEksik = () => SETS.flatMap((s, i) => V().sets.includes(i) ? [] : s[1].filter(e => !v3.kesif.includes(e)));
   window.setAl = function (i) { const v = V(), s = SETS[i]; if (v.sets.includes(i)) return toastGoster('Bu koleksiyon ödülünü zaten aldın', 'amber'); if (!s[1].every(e => v3.kesif.includes(e))) return toastGoster(`Önce ${s[1].filter(e => !v3.kesif.includes(e)).length} elementi daha keşfet`, 'amber'); v.sets.push(i); oyunDurumu.altin += s[2]; v11Xp(40); toastGoster(s[0] + ' tamamlandı: +' + s[2] + ' altın'); kay(); gorevYenile(); };
 
   /* ---------- Görev / sandık ödülleri ---------- */
@@ -223,7 +224,7 @@
     if (k !== 'magaza') return;
     const p = $id('panelEkran');
       let html = p.innerHTML; const v = V();
-      html = html.replace('Kilitli bir elementi açar', 'Kilitli elementlerden birini eşit şansla açar');
+      html = html.replace('Kilitli bir elementi açar', setEksik().length ? 'Ödüllü setlerden eksik bir element açar (eşit şans)' : 'Kilitli elementlerden birini eşit şansla açar');
       const ekstra = `<div class="h2">Özel teklifler</div>` +
         (v.sb ? `<div class="card" style="border-color:rgba(125,255,176,.5)"><b>Başlangıç paketi</b><div class="sub">Alındı • teşekkürler</div></div>` : `<div style="flex:none;position:relative;overflow:hidden;margin:6px 0 10px;padding:16px 14px 14px;border-radius:20px;border:1.5px solid #ffd25c;background:radial-gradient(120% 140% at 85% 0%,rgba(255,170,60,.38),transparent 60%),linear-gradient(135deg,#2a1450,#14103a);box-shadow:0 0 22px rgba(255,170,60,.35)"><span style="position:absolute;top:12px;right:12px;background:#f0a02c;color:#3a2605;font:800 10px Figtree,system-ui;padding:4px 10px;border-radius:10px;letter-spacing:.06em">EN İYİ DEĞER</span><div style="font:800 10px Figtree,system-ui;letter-spacing:.16em;color:#ffd58a">BAŞLANGIÇ PAKETİ</div><div style="font:900 22px Unbounded,Figtree,system-ui;margin:2px 0 8px">Hepsi bir arada</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">1.500 altın</span><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">3 Kalkan</span><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">3 Kara delik</span><span style="padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);font:700 12px Figtree,system-ui">Neon blok teması</span></div><button class="btn-pri" style="width:100%;min-height:46px" onclick="v11Odeme('starter')">₺79,99 • Al</button></div>`) +
         `<div class="card"><div class="rowx" style="justify-content:space-between;gap:8px"><div><b>Reklamsız paket</b><div class="sub">${v.na ? 'Aktif. Ödüller reklamsız gelir.' : 'Ödülleri reklam izlemeden al'}</div></div>${v.na ? `<span class="sub" style="color:var(--ion)">Aktif</span>` : `<button class="btn-sec" onclick="v11Odeme('noads')">${URUN.noads[1]}</button>`}</div></div>` +

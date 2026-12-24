@@ -559,7 +559,7 @@
     sote: { ad: 'Brokoli biber sote', mal: { brokoli: 1, acibiber: 1 }, yagli: 1 },
     guvec: { ad: 'Güveç', herhangi: 3, tuz: 1, yagli: 1 }
   };
-  const yemekAcik = id => { const y = YEMEK[id]; return y.herhangi ? acik('misir') : Object.keys(y.mal).every(acik) && (!y.tuz || bolumNo() >= 10) && (!y.seker || bolumNo() >= 15); };
+  const yemekAcik = id => { const y = YEMEK[id]; return y.herhangi ? acik('misir') : Object.keys(y.mal).every(acik) && (!y.tuz || bolumNo() >= 10) && (!y.seker || bolumNo() >= 30); };
   function yemekHesap(id, e) {
     const y = YEMEK[id], sb = e.sebze || {}; let mal = y.mal;
     if (y.herhangi) { mal = {}; let n = y.herhangi; Object.keys(sb).filter(k => sb[k] > 0 && TOHUM[k]).sort((a, b) => TOHUM[b].tok - TOHUM[a].tok).forEach(k => { const al = Math.min(n, sb[k]); if (al > 0) { mal[k] = al; n -= al; } }); if (n > 0) mal = null; }
@@ -569,6 +569,7 @@
     return { tamam, mal, tok, y, yag, etiket: (y.herhangi ? '3 sebze' : ad(y.mal)) + (y.tuz ? ' + Tuz' : '') + (y.seker ? ' + Şeker' : '') + (yag ? ' + Yağ' : '') };
   }
   /* Pişirme: sebze/gaz hemen harcanır; yemek gerçek zamanda pişer (altınla kısalır), tabakta masaya gelir, oyuncu masada yer. */
+  Object.assign(window.__evIc, { YEMEK, yemekAcik, dusGor }); // tests/fayda.js
   const mut = () => { const e = E(); if (!e.mut) e.mut = { pis: null, tabak: null }; return e.mut; };
   const sureDk = tok => Math.max(2, Math.round(1 + tok / 20)), HIZ_ALTIN = 3; // dk başına 3 altın
   const hizBtn = m => { const dk = Math.max(1, Math.ceil((m.pis.bit - Date.now()) / 6e4)), ucret = dk * HIZ_ALTIN; return `<button class="evB" onclick="evHizlandir()" style="width:100%;margin-top:6px" ${oyunDurumu.altin >= ucret ? '' : 'disabled'}>Hızlandır (${ucret} altın)</button>`; };

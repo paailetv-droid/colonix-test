@@ -55,7 +55,7 @@ Object.assign(DIL_EN.tam, {
   'koleksiyonu tamamlandı. Görevler sekmesinden ödülü al': 'collection complete. Claim the reward from the Missions tab',
   '1.500 altın • 3 Kalkan • 3 Kara delik • Neon blok teması': '1,500 gold • 3 Shields • 3 Black Holes • Neon block theme', 'Reklamsız paket': 'Ad-free pack',
   'Reklam aralarını kaldırır. İstediğin ödüllü reklamlar açık kalır.': 'Removes interstitial ads. Rewarded ads you choose to watch remain available.', 'Başlangıç paketi açıldı': 'Starter pack unlocked', 'Reklam araları kaldırıldı': 'Interstitial ads removed',
-  'Paylaşım metni kopyalandı': 'Share text copied', 'Kilitli bir elementi açar': 'Unlocks a locked element', 'Kilitli elementlerden birini eşit şansla açar': 'Unlocks one of the locked elements at random', 'Görev süresi': 'Mission time', 'İrtifa': 'Altitude'
+  'Paylaşım metni kopyalandı': 'Share text copied', 'Kilitli bir elementi açar': 'Unlocks a locked element', 'Ödüllü setlerden eksik bir element açar (eşit şans)': 'Unlocks a missing element from a reward set (equal odds)', 'Kilitli elementlerden birini eşit şansla açar': 'Unlocks one of the locked elements at random', 'Görev süresi': 'Mission time', 'İrtifa': 'Altitude'
 });
 Object.assign(DIL_EN.parca, {});
 Object.assign(DIL_EN.tam, {

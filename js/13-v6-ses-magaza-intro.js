@@ -106,6 +106,7 @@ function kuflariUygula() {
 function kutuAc() {
   let kal = GERCEK_EL.filter(e => !v3.kesif.includes(e)); if (!kal.length) kal = TUM_EL.filter(e => !v3.kesif.includes(e)); if (!kal.length) return toastGoster('Tüm elementleri keşfettin! 🎉');
   if (oyunDurumu.altin < 150) return toastGoster(`${150 - oyunDurumu.altin} altın eksik`, 'rose');
+  const st = window.setEksik ? kal.filter(e => setEksik().includes(e)) : []; if (st.length) kal = st; // önce ödüllü koleksiyonların eksikleri çıkar
   oyunDurumu.altin -= 150; const e = kal[Math.floor(Math.random() * kal.length)]; v3.kesif.push(e); kaydet(); navGit('magaza'); if (window.v11Kutla) v11Kutla(e);
 }
 navRota('magaza', function (k) { // Mağaza paneli (v11 'Özel teklifler' eklentisi navSonra ile 18-v11'de)
@@ -136,7 +137,7 @@ function altinlaDevam() {
 /* Element Radarı: hedef elementler havuzda ikiye katlanır */
 baslatKanca('radar-esyasi', _ob2 => function () {
   if (oyunDurumu.bolumNo === 1 && !kuralGosterildi) return _ob2();
-  if (v3.ek.radar > 0) { const s = bolumElSec(oyunDurumu.bolumNo); if (!s.radar) { s.havuz.push(...s.cift, ...s.cift); s.radar = 1; } v3.ek.radar--; v3Yaz(); }
+  if (v3.ek.radar > 0 && !window.__duel) { const s = bolumElSec(oyunDurumu.bolumNo); if (!s.radar) { s.havuz.push(...s.cift, ...s.cift); s.radar = 1; v3.ek.radar--; v3Yaz(); } } // düelloda ve radarı açık bölümün tekrarında harcanmaz
   _ob2();
 });
 kuflariUygula();
