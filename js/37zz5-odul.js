@@ -1,4 +1,4 @@
-/* ColoniX — Ödül sahnesi: oyuncu ne kazandığını büyük görür, "Topla" der, altın kasaya uçar.
+/* ColoniX — Ödül sahnesi: oyuncu ne kazandığını büyük görür, "Topla" der, altın külçeleri kasaya uçar. Dekor ve altın çekirdeği: js/37zz4b.
    odulAl(fn, {bas, sandik}): fn çalışır; öncesi/sonrası karşılaştırılır (altın, güçlendirici, element, seri koruma, görünüm) ve artan her şey sahnede çıkar.
      Ödül yoksa hiçbir şey değişmez, bildirimler aynen gösterilir. odulSahne({bas, sandik, liste}): hazır listeyle açar. Art arda gelenler sıraya girer.
    Maden (oyun) ve bölüm sonu ekranında açılmaz: orada kazanç kartı var (js/37r). Test: tests/odul.js */
@@ -8,8 +8,7 @@
   let no = 0;
   /* ---- resimler: hepsi oyunun kendi çizimi ---- */
   const svg = (ic, vb) => `<svg viewBox="0 0 ${vb || '100 100'}" aria-hidden="true">${ic}</svg>`;
-  const para = () => { const i = 'od' + (++no); return svg(`<defs><radialGradient id="${i}" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#fff6c9"/><stop offset=".45" stop-color="#ffcf4a"/><stop offset="1" stop-color="#d98a12"/></radialGradient></defs>
-    ${[[30, 70, 21], [70, 72, 21], [50, 44, 31]].map(([x, y, r]) => `<circle cx="${x}" cy="${y + 4}" r="${r}" fill="#8a4c06"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${i})" stroke="#ffe9a0" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r * .7}" fill="none" stroke="#b56c0c" stroke-width="${r * .1}"/><circle cx="${x}" cy="${y}" r="${r * .36}" fill="none" stroke="#b56c0c" stroke-width="${r * .12}"/><path d="M${x - r * .62} ${y - r * .4}A${r * .76} ${r * .76} 0 0 1 ${x} ${y - r * .78}" fill="none" stroke="#fffbe6" stroke-width="${r * .11}" stroke-linecap="round"/>`).join('')}`); };
+  const para = () => `<img alt="" src="${odMaden.kulce('yigin')}">`; // altın külçe yığını (js/37zz4b)
   const levha = (a, b, ic) => { const i = 'od' + (++no); return svg(`<defs><linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="8" y="13" width="84" height="84" rx="22" fill="#060818" opacity=".55"/><rect x="8" y="7" width="84" height="84" rx="22" fill="url(#${i})" stroke="#fff" stroke-opacity=".75" stroke-width="3"/><path d="M18 30Q20 16 34 15H66Q80 16 82 30Q50 22 18 30Z" fill="#fff" opacity=".3"/>${ic}`); };
   const R = {
     altin: para,
@@ -43,24 +42,24 @@
   const adet = o => o.n == null ? '' : o.tur === 'el' ? '×' + o.n : '+' + o.n + (o.tur === 'sure' ? t(' sn', ' s') : '');
 
   /* ---- sahne ---- */
+  let dek = null; const dekKapat = () => { if (dek) dek.kapat(); dek = null; };
   const sira = []; let acik = null, sonKap = 0;
   window.odulAcik = () => !!acik || Date.now() - sonKap < 500; // js/37r: üst kazanç çubuğu aynı ödülü ikinci kez yazmasın
   window.odulSahne = o => { if (!o || !o.liste || !o.liste.length) return; sira.push(o); if (!acik) ac(); };
   function ac() {
     const o = sira.shift(); if (!o) return; const L = o.liste.slice(0, 8), al = L.find(q => q.tur === 'altin'), e = document.createElement('div'), son = oyunDurumu.altin, bas = al ? Math.max(0, son - al.n) : son;
-    e.className = 'odSahne' + (sade() ? ' sade' : '') + (o.sandik ? ' sandikli' : ''); e.id = 'odulEkran'; e.dataset.noemoji = '1'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', o.bas);
-    e.innerHTML = `<div class="odCuz"><span id="odCuz">${bas}</span><i>${para()}</i></div><div class="odOrta"><div class="odIsin"></div><div class="odBas">${o.bas}</div>${o.sandik ? SANDIK : ''}<div class="odL n${Math.min(L.length, 4)}">${L.map((q, i) => `<div class="odK" style="--g:${i}" data-tur="${q.tur}"><div class="odR">${resim(q)}</div>${q.n == null ? '' : `<b>${adet(q)}</b>`}<span>${adi(q)}</span></div>`).join('')}</div>${o.soz ? `<div class="odSoz">${o.soz}</div>` : ''}${o.alt ? `<div class="odAlt">${o.alt}</div>` : ''}</div><button type="button" class="btn-pri" id="odTopla">${o.dg || t('Topla', 'Collect')}</button>`;
-    for (let i = 0; i < 26 && !sade(); i++) { const k = document.createElement('i'); k.className = 'odKon'; k.style.cssText = `left:${4 + Math.random() * 92}%;background:${['#ffd25e', '#5eead4', '#f472b6', '#7dd3fc', '#a78bfa'][i % 5]};animation-delay:${(o.sandik ? 1 : .25) + Math.random() * .9}s;animation-duration:${2.2 + Math.random() * 1.6}s;--d:${Math.round(Math.random() * 720 - 360)}deg`; e.appendChild(k); }
-    { const k = G('kzBar'); if (k) k.classList.remove('ac'); } document.body.appendChild(e); acik = { e, o, bas, son, al }; const b = G('odTopla'); b.onclick = topla; try { b.focus({ preventScroll: true }); } catch (x) { hataKaydi(x, 'odul-odak'); }
-    try { if (o.sandik) { muzikMotoru.efektCal('kaydir'); setTimeout(() => { if (acik && acik.e === e) { muzikMotoru.efektCal('saf'); muzikMotoru.titret([15, 40, 30]); } }, sade() ? 0 : 850); } else { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } } catch (x) { hataKaydi(x, 'odul-ses'); }
+    e.className = 'odSahne' + (sade() ? ' sade' : '') + (o.sandik ? ' sandikli' : '') + (al && L.length === 1 && !o.sandik ? ' tekAltin' : ''); e.id = 'odulEkran'; e.dataset.noemoji = '1'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', o.bas);
+    e.innerHTML = `<div class="odCuz"><span id="odCuz">${bas}</span><i>${para()}</i></div><div class="odOrta"><div class="odBas"><span>${o.bas}</span></div>${o.sandik ? SANDIK : ''}<div class="odL n${Math.min(L.length, 4)}">${L.map((q, i) => `<div class="odK" style="--g:${i}" data-tur="${q.tur}"><div class="odR">${al && L.length === 1 && !o.sandik ? '' : resim(q)}</div>${q.n == null ? '' : `<b>${adet(q)}</b>`}<span>${adi(q)}</span></div>`).join('')}</div>${o.soz ? `<div class="odSoz">${o.soz}</div>` : ''}${o.alt ? `<div class="odAlt">${o.alt}</div>` : ''}</div><button type="button" class="btn-pri" id="odTopla"><span>${o.dg || t('Topla', 'Collect')}</span></button>`;
+    { const k = G('kzBar'); if (k) k.classList.remove('ac'); } document.body.appendChild(e); const hr = e.classList.contains('tekAltin'); try { dekKapat(); dek = odMaden.kur(e, { sade: sade(), n: al ? al.n : 0, el: hr ? e.querySelector('.odR') : null }); } catch (x) { hataKaydi(x, 'odul-dekor'); } acik = { e, o, bas, son, al }; const b = G('odTopla'); b.onclick = topla; try { b.focus({ preventScroll: true }); } catch (x) { hataKaydi(x, 'odul-odak'); }
+    try { if (o.sandik) { muzikMotoru.efektCal('kaydir'); setTimeout(() => { if (acik && acik.e === e) { muzikMotoru.efektCal('saf'); muzikMotoru.titret([15, 40, 30]); } }, sade() ? 0 : 850); } else if (hr && !sade()) { muzikMotoru.efektCal('kaydir'); muzikMotoru.titret([20, 60, 20, 60, 20]); setTimeout(() => { if (acik && acik.e === e && !acik.kap) { muzikMotoru.efektCal('saf'); muzikMotoru.titret([60, 30, 40]); } }, 860); } else { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } } catch (x) { hataKaydi(x, 'odul-ses'); }
   }
   function topla() {
-    const A = acik; if (!A || A.kap) return; A.kap = 1; const { e, al } = A, hiz = sade(); e.classList.add('gidiyor');
+    const A = acik; if (!A || A.kap) return; A.kap = 1; const { e, al } = A, hiz = sade(); e.classList.add('gidiyor'); if (dek) dek.topla();
     try { muzikMotoru.efektCal(al ? 'firlat' : 'yerles'); } catch (x) { hataKaydi(x, 'odul-ses2'); }
     if (al) {
       const c = G('odCuz'), h = c.parentElement.getBoundingClientRect(), k = e.querySelector('.odK[data-tur="altin"] .odR').getBoundingClientRect();
       if (!hiz) for (let i = 0; i < 12; i++) {
-        const p = document.createElement('i'); p.className = 'odUc'; p.innerHTML = svg('<circle cx="50" cy="50" r="46" fill="#ffcf4a" stroke="#a85f08" stroke-width="7"/><circle cx="50" cy="50" r="20" fill="none" stroke="#a85f08" stroke-width="8"/>'); const x0 = k.left + k.width / 2, y0 = k.top + k.height / 2, sx = Math.random() * 120 - 60, sy = Math.random() * 90 - 30;
+        const p = document.createElement('i'); p.className = 'odUc'; p.innerHTML = `<img alt="" src="${odMaden.kulce('tek')}">`; const x0 = k.left + k.width / 2, y0 = k.top + k.height / 2, sx = Math.random() * 120 - 60, sy = Math.random() * 90 - 30;
         p.style.left = x0 - 13 + 'px'; p.style.top = y0 - 13 + 'px'; e.appendChild(p);
         p.animate([{ transform: 'translate(0,0) scale(.6)', opacity: 1 }, { transform: `translate(${sx}px,${sy}px) scale(1.1)`, opacity: 1, offset: .3 }, { transform: `translate(${h.right - 20 - x0}px,${h.top + h.height / 2 - y0}px) scale(.7)`, opacity: 1 }], { duration: 560, delay: i * 26, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'both' });
       }
@@ -68,7 +67,7 @@
     }
     setTimeout(kapat, hiz ? 250 : al ? 980 : 420);
   }
-  function kapat() { const A = acik; if (!A) return; A.e.remove(); acik = null; sonKap = Date.now(); try { hudYenile(); } catch (x) { hataKaydi(x, 'odul-hud'); } (A.o.sonra || []).forEach(f => { try { f(); } catch (x) { hataKaydi(x, 'odul-sonra'); } }); if (sira.length) ac(); }
+  function kapat() { const A = acik; if (!A) return; dekKapat(); A.e.remove(); acik = null; sonKap = Date.now(); try { hudYenile(); } catch (x) { hataKaydi(x, 'odul-hud'); } (A.o.sonra || []).forEach(f => { try { f(); } catch (x) { hataKaydi(x, 'odul-sonra'); } }); if (sira.length) ac(); }
 
   /* ---- öncesi / sonrası karşılaştırma ---- */
   const dolap = () => { try { return window.__evIc.E().dolap || {}; } catch (e) { return {}; } };
