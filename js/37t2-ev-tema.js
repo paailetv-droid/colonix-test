@@ -4,7 +4,7 @@
 (function () {
   window.evOzellik = lv => ({ uyku: .1 * (lv - 1), dolap: 10 * (lv - 1), gaz: .05 * (lv - 1) });
   window.EV_AD = { 1: 'Sığınak', 2: 'Cilalı ahşap oda', 3: 'Metal modül', 4: 'Konfor odası', 5: 'Yıldız odası' };
-  window.EV_SV = {}; [2, 3, 4, 5].forEach(l => { const o = evOzellik(l); EV_SV[l] = `${EV_AD[l]} • uyku +%${Math.round(o.uyku * 100)} • dolap ${30 + o.dolap} • gaz −%${Math.round(o.gaz * 100)}`; });
+  window.EV_SV = {}; [2, 3, 4, 5].forEach(l => { const o = evOzellik(l); EV_SV[l] = `${EV_AD[l]} • uyku +%${Math.round(o.uyku * 100)} • daha büyük dolap • gaz −%${Math.round(o.gaz * 100)}`; });
   /* renkler: dizi = degrade. led: null = yok */
   const T = {
     1: { raf: ['#a87a4c', '#6b4a2c'], erzak: ['#c0562b', '#4a8f5a', '#b8932b'], dolap: ['#3a4252', '#1d232e', '#2a303c'], dolapK: 'rgba(200,225,245,.6)', dolapL: '100,220,255', mini: ['#eef1f6', '#b4bccb'], miniK: '#6b7384', dus: ['#8e97a8', '#d7dce6', '#8e97a8'], tezgah: ['#b7bdc8', '#969ca9'], govde: '#5a4a3a', kapak: '#2a2230', kulp: '#c9a15a', ocak: '#2e2a30',

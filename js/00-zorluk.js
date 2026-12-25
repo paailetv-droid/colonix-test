@@ -19,16 +19,14 @@ const ZORLUK_VARSAYILAN = {
   yabanci: [[4, 0, 0], [6, 8, 1], [9, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-4. bölümde yabancı YOK (kademeli tanıtım)
   yabanciRenk: { son: 17, fark: 45, yakin: 20, benzer: [[29, 1], [9999, 2]] }, // yabancı rengi (kullanıcı kararı): 1-17. bölümde hedeflerden belirgin farklı (Lab renk farkı ≥ fark); sonra [bölüm üst sınırı, hedefe benzer renkte gelen yabancı türü]
   kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 1, karaDelik: 11, ruzgar: 15, soguk: 16, erit: 19, sis: 20, zaman: 22, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
-  ciftlik: { // yetiştirme (ev deneme kutusu + sera): gerçek zamanlı büyüme + bölüm/uyku/sulama hızlandırması. tasarim/ekonomi.md "çiftlik"
-    bolumKesinti: 0.08, seraKesinti: 0.04,        // her biten bölüm: tüm bitkilerin süresinin %8'i (+ sera varsa %4) kadar kısalır
-    uykuDk: 0.5, uykuEsik: 75, uykuDkSaat: 4, uykuAclik: [[30, .5], [50, .8]], uykuGunduz: .6, uykuReklamDk: 15,                    // uyku: geri gelen her enerji puanı için 0,5 dk atlatır; enerji ≥90 iken uyunmaz
+  ciftlik: { // yetiştirme (ev kutusu + sera): yalnız MADEN BÖLÜMÜYLE büyür; tohum, gerçek saat, altınla büyütme YOK (js/37u). tasarim/ekonomi.md "çiftlik"
+    kutuBolum: 1, seraBolum: 3, suMal: 4,         // kutu her bölümde bir ürün verir (günlük yemek); sera yatağı 3 bölümde, dikilirken 4 su verildiyse 2 bölümde (bolluk ve altın)
+    uykuEsik: 75, uykuKazanc: 60, uykuSaat: 8, uykuAclik: [[30, .5], [50, .8]], // uyku: tek dokunuş, bir gece; temel kazanç × (ev seviyesi + türbin) × açlık çarpanı; enerji ≥ eşik iken uyunmaz
     zindelik: { bolumTok: 4, bolumEn: 5, madenEn: 6, tokDk: 28, enDk: 36, dusEng: 15, uykuTok: 1 }, // tokluk/enerji düşüşü: bölüm başına puan, madenden en çok geri gelen enerji, kaç gerçek dakikada 1 puan, oyunda yokken en çok düşüş, uykuda saat başına tokluk (24 Ara: kullanıcı isteğiyle yavaşladı)
     gaz: { lambaSaat: 1.4, pisir: 3 }, // ev gazı: oyun saati başına lamba yüzdesi (eskiden 4,2: depo 1 oyun gününde bitiyordu, şimdi 3), bir yemeğin harcadığı (eskiden 5)
     yuru: { esik: 20, biri: .4, ikisi: .28, alarmSn: 60 }, // enerji ya da tokluk esik altındaysa yürüyüş hızı çarpanı; alarm kaç sn'de bir tekrarlanır
-    sulamaOran: 0.1, sulamaEng: 2, suMal: 4,      // sula: süre %10 kısalır, bitki başına ≤2, 4 su
-    kutuCarpan: 0.4, seraLv: [0.4, 0.44, 0.48, 0.52, 0.56], // hasat altını: kutu ×0,4; sera ×0,4…0,56. HEP buyutOran'dan (0,6) küçük kalmalı: yoksa altınla büyüt → hasat = sonsuz altın
-    bitki: { golet: { dk: 30, altin: 4, n: 3 }, filiz: { dk: 90, altin: 9, n: 3 }, turp: { dk: 120, altin: 12, n: 3 }, salatalik: { dk: 300, altin: 30, n: 4 }, fasulye: { dk: 420, altin: 45, n: 4 }, isik: { dk: 480, altin: 46, n: 4 }, misir: { dk: 540, altin: 52, n: 4 }, ispanak: { dk: 600, altin: 58, n: 4 }, patates: { dk: 720, altin: 70, n: 5 }, patlican: { dk: 780, altin: 78, n: 5 }, sogan: { dk: 840, altin: 85, n: 5 }, kabak: { dk: 960, altin: 95, n: 5 }, acibiber: { dk: 1020, altin: 100, n: 5 }, brokoli: { dk: 1200, altin: 115, n: 5 }, pancar: { dk: 1260, altin: 122, n: 5 }, bezelye: { dk: 1320, altin: 130, n: 5 } }, // açılış sırasıyla (bölümler js/37u TOHUM.bolum: 1, 5, sonra 3'er; sera 25'ten sonra 4'er). süre (dk), hasat altını, kutu hasadında sebze adedi (sera +1, sera sv4 +1); altın/dk ≈ .13 → .098
-    buyutOran: 0.6,                               // altınla hemen büyütme: ceil(kalan dk × altın/dk × 0.6) altın (hasat değerinin en çok %60'ı)
+    kutuAltin: 3, seraLv: [0.16, 0.176, 0.192, 0.208, 0.224], // hasat altını: kutu sabit 3; sera = bitki.altin × seviye çarpanı (eski çarpanın 0,4'ü: ürün artık daha sık çıkar, günlük gelir aynı kalır)
+    bitki: { golet: { altin: 4, n: 3 }, filiz: { altin: 9, n: 3 }, turp: { altin: 12, n: 3 }, salatalik: { altin: 30, n: 4 }, fasulye: { altin: 45, n: 4 }, isik: { altin: 46, n: 4 }, misir: { altin: 52, n: 4 }, ispanak: { altin: 58, n: 4 }, patates: { altin: 70, n: 5 }, patlican: { altin: 78, n: 5 }, sogan: { altin: 85, n: 5 }, kabak: { altin: 95, n: 5 }, acibiber: { altin: 100, n: 5 }, brokoli: { altin: 115, n: 5 }, pancar: { altin: 122, n: 5 }, bezelye: { altin: 130, n: 5 } }, // açılış sırasıyla (bölümler js/37u TOHUM.bolum). altin: sera hasadının temeli, n: kutu hasadında sebze adedi (sera +1, sera sv4 +1)
   },
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
     kur: { ev: 26, bahce: 150, panel: 400, kule: 500, sera: 600 }, // yapı kurma (altın). Kural: yapı, açıldığı bölümde alınabilir (önce 600'lük bir görünüm alınmış olsa bile). Ölçü: ilk 3 bölümün ölçülen geliri 285 (ek ödülsüz) → türbin açıldığı an alınabilmeli (tasarim/ekonomi.md)
@@ -50,6 +48,7 @@ const ZORLUK_VARSAYILAN = {
   },
   /* Yapı yükseltme: YALNIZ element (altın yok). el: iki element; b: Sv2, Sv3, Sv4, Sv5'in bölümü. O bölümde bu iki element mutlaka hedeftir, bölüm bitince yükseltme açılır.
      Bölümler yeni sebze bölümleriyle (js/37u TOHUM.bolum) çakışmamalı: tests/yukselt_element.js */
+  tup: { dolu: 12, az: 4, cizgi: .7 }, // element tüpü (js/37t3): 12 tanede dolu görünür, 4'ün altı 'az'; yükseltme tüpünde çizgi yüksekliği
   yukselt: {
     adet: [4, 6, 8, 10],
     ev: { el: ['C', 'H'], b: [4, 13, 26, 40] }, bahce: { el: ['Na', 'Cl'], b: [12, 19, 31, 43] }, panel: { el: ['K', 'P'], b: [16, 24, 35, 46] },

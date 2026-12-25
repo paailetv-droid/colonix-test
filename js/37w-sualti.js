@@ -223,7 +223,7 @@
       if (dd < c.rad) kesfet(D, c);
     });
     /* tüp toplama + sandık */
-    D.tup.forEach(q => { if (!q.al && Math.hypot(D.x - q.x, D.y - (q.y + Math.sin(T * 1.5 + q.ph) * 5)) < 36) { q.al = true; odulElement(D, q.el, 1); D.msjGoster(`🧪 +1 <b>${q.el}</b>`, 1800); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (e) { } D.el.querySelector('#suCam').textContent = '🧪 ' + D.tup.filter(u => u.al).length; } });
+    D.tup.forEach(q => { if (!q.al && Math.hypot(D.x - q.x, D.y - (q.y + Math.sin(T * 1.5 + q.ph) * 5)) < 36) { q.al = true; odulElement(D, q.el, 1); D.msjGoster(`🧪 <b>${elAd(q.el)}</b>`, 1800); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (e) { } D.el.querySelector('#suCam').textContent = '🧪 ' + D.tup.filter(u => u.al).length; } });
     D.vent.forEach(v => { if (v.al) return; const ic = Math.abs(D.x - v.x) < 55 && D.y < v.y - 6 && D.y > v.y - 190; v.p = ic ? v.p + dt / .9 : Math.max(0, v.p - dt);
       if (v.p >= 1) { const g = window.__evIc && __evIc.gaz && __evIc.gaz(); if (!g) { v.p = 0; return; } if (g.depo >= 99) { v.p = 0; gazDolu(D); return; } const g0 = g.depo; g.depo = Math.min(100, g.depo + Math.round(25 * (window.dgVerim ? dgVerim() : 1))); v.al = true; try { v3Yaz(); muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (e) { } if (g.depo >= 95) { g.depo = 100; gazDolu(D); } else D.msjGoster(`⛽ ${t('Ev gazı', 'House gas')} +%${Math.round(g.depo - g0)} = ${Math.floor((g.depo - g0) / 5)} ${t('yemek', 'meals')}`, 2600); } });
     { const g = window.__evIc && __evIc.gaz && __evIc.gaz(), e = D.el.querySelector('#suGaz'); if (e && g) { const tam = g.depo >= 99; e.textContent = '⛽ %' + (tam ? 100 : Math.round(g.depo)); e.style.color = tam ? '#4ade80' : ''; } }

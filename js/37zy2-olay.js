@@ -239,7 +239,7 @@ x.strokeStyle = `rgba(236,248,255,${.4 * g})`; x.lineWidth = 1; for (let i = 0; 
 
   /* ---------- sonuç ---------- */
   const resim119 = () => '<canvas id="olTuval" width="264" height="224"></canvas>';
-  const ELX = (tur, n) => ZORLUK.yukselt[tur].el.map(q => `<span><i style="${blokStil(q)}"></i>${n}</span>`).join('');
+  const ELX = (tur, n) => ZORLUK.yukselt[tur].el.map(q => `<span><i style="${blokStil(q)}"></i></span>`).join('');
   function kart(o) {
     const e = document.createElement('div'); e.id = 'olKart'; e.setAttribute('role', 'dialog'); e.innerHTML = `<div>${o.resim || ''}<b>${o.bas}</b><p>${o.soz}</p>${o.ic || ''}<button type="button" class="btn-pri">${o.dg || t('Tamam', 'OK')}</button></div>`; G('kolEkran').parentNode.appendChild(e);
     e.querySelector('button').onclick = () => { e.remove(); cip(); if (o.fn) { try { o.fn(); } catch (er) { hataKaydi(er, 'olay-kart'); } } };

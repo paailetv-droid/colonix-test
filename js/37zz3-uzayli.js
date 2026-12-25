@@ -150,7 +150,7 @@
   };
   /* ---------- Sohbet: yalnız Pin çevirir ---------- */
   const SIM = { altin: ['◎', 'altın', 'gold'], enerji: ['⚡', 'enerji', 'energy'], tokluk: ['🍲', 'tokluk', 'fullness'], yakit: ['🚀', 'yakıt', 'fuel'] };
-  function hedText(a) { return a.hed.map(h => SIM[h[0]] ? `${SIM[h[0]][0]} ${h[1]} ${t(SIM[h[0]][1], SIM[h[0]][2])}` : `${h[0]} ×${h[1]}`).join(' • '); }
+  function hedText(a) { return a.hed.map(h => SIM[h[0]] ? `${SIM[h[0]][0]} ${h[1]} ${t(SIM[h[0]][1], SIM[h[0]][2])}` : elAd(h[0])).join(' • '); }
   function hediyeVer(a) {
     a.hed.forEach(h => {
       const [k, n] = h;

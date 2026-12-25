@@ -40,7 +40,7 @@
     return (R[o.tur] || R.hediye)();
   }
   const adi = o => o.ad || (o.tur === 'el' ? (ELEMENTLER[o.k] || {}).ad || o.k : ADE[o.tur] ? t(ADE[o.tur][0], ADE[o.tur][1]) : '');
-  const adet = o => o.n == null ? '' : o.tur === 'el' ? '×' + o.n : '+' + o.n + (o.tur === 'sure' ? t(' sn', ' s') : '');
+  const adet = o => o.n == null ? '' : o.tur === 'el' ? '' : '+' + o.n + (o.tur === 'sure' ? t(' sn', ' s') : '');
 
   /* ---- sahne ---- */
   let dek = null; const dekKapat = () => { if (dek) dek.kapat(); dek = null; };

@@ -38,7 +38,7 @@
   let kart, say = 0, ivme = 0;
   function kartOlustur() {
     const h = (typeof kasaEl !== 'undefined' && kasaEl) || G('ekranYasam'); if (!h || G('kzKart')) return;
-    h.insertAdjacentHTML('beforeend', `<div id="kzKart" class="kapali"><div class="kz"><div class="kzBas" id="kzBas"></div><div class="kzBuyuk">${typeof ik === 'function' ? ik('coin', 40) : '🪙'}<span id="kzTop">0</span></div><div class="kzAlt" id="kzAlt"></div><div id="kzEl" data-noemoji="1"></div><div id="kzSat"></div><div id="kzYol" data-noemoji="1"></div>
+    h.insertAdjacentHTML('beforeend', `<div id="kzKart" class="kapali"><div class="kz"><div class="kzBas" id="kzBas"></div><div class="kzBuyuk">${typeof ik === 'function' ? ik('coin', 40) : '🪙'}<span id="kzTop">0</span></div><div class="kzAlt" id="kzAlt"></div><div id="kzEl" data-noemoji="1"></div><div id="kzBit" data-noemoji="1"></div><div id="kzSat"></div><div id="kzYol" data-noemoji="1"></div>
       <button class="kzIki" id="kzIki" type="button"></button><button class="kzDev" id="kzDev" type="button"></button></div></div>`);
     G('kzIki').onclick = () => { if (window.odulIki) odulIki(); };
     G('kzDev').onclick = () => { clearInterval(ivme); G('kzKart').classList.add('kapali'); if (window.v11YeniEl) v11YeniEl(true); };
@@ -58,9 +58,13 @@
     let h = ''; const f = r.iki ? 2 : 1; r.L.forEach(([ad, v], i) => { h += `<div class="kzSat${v ? '' : ' yok'}"><span>${ad}</span><b>${typeof v === 'string' ? v : '+' + (v || 0)}</b></div>`; });
     if (r.iki) h += `<div class="kzSat"><span>🎬 ${T('Reklam bonusu (2×)')}</span><b>+${s.altin / 2}</b></div>`;
     G('kzSat').innerHTML = h;
-    { // toplanan elementler (dolaba giren adet) + bu bölümde keşfedilen yeni element
-      const e = G('kzEl'), kat = d.ciftEl ? 2 : 1, el = Object.entries(d.ilerleme || {}).filter(([k, n]) => n > 0 && ELEMENTLER[k]), yeni = window.v11YeniEl ? v11YeniEl() : [], im = JSON.stringify([kartB, kat, el, yeni]);
-      if (e && e.dataset.im !== im) { e.dataset.im = im; const kutu = (k, y, i) => `<span class="kzE${yeni.includes(k) ? ' yeni' : ''}" style="--g:${i}"><i style="${blokStil(k)}"></i><b>${y}</b></span>`; e.innerHTML = el.map(([k, n], i) => kutu(k, '×' + n * kat, i)).join(' ') + ' ' + yeni.filter(k => !el.some(q => q[0] === k)).map((k, i) => kutu(k, T('Yeni'), el.length + i)).join(' '); }
+    { // toplanan elementler: tüp eski seviyesinden yükselir (rakam yok, js/37t3) + bu bölümde keşfedilen yeni element
+      const e = G('kzEl'), kat = d.ciftEl ? 2 : 1, dl = (window.__evIc && __evIc.E().dolap) || {}, el = Object.entries(d.ilerleme || {}).filter(([k, n]) => n > 0 && ELEMENTLER[k]), yeni = window.v11YeniEl ? v11YeniEl() : [], im = JSON.stringify([kartB, kat, el, yeni]);
+      if (e && e.dataset.im !== im) { e.dataset.im = im; e.innerHTML = el.map(([k, n], i) => `<span class="kzT" style="--g:${i}">${tupHtml(k, { n: d.dolapA ? d.dolapA[k] || 0 : (dl[k] || 0) + n * kat, n0: d.dolapO ? d.dolapO[k] || 0 : dl[k] || 0 })}${yeni.includes(k) ? `<b>${T('Yeni')}</b>` : ''}</span>`).join(' ') + ' ' + yeni.filter(k => !el.some(q => q[0] === k)).map((k, i) => `<span class="kzE yeni" style="--g:${el.length + i}"><i style="${blokStil(k)}"></i><b>${T('Yeni')}</b></span>`).join(' '); }
+    }
+    { // bitkiler: bu bölümde olgunlaşan filizden ürüne büyür ("+3 Turp"), yeni açılan sebze filiz olarak görünür
+      const e = G('kzBit'), b = d.bitki, im = JSON.stringify([kartB, b]);
+      if (e && b && e.dataset.im !== im) { e.dataset.im = im; const I = __evIc.TOHUM; e.innerHTML = b.ol.slice(0, b.yeni ? 3 : 4).map((q, i) => `<span class="kzB" style="--g:${i}">${bitkiSvg(q.id, 1)}<b>+${q.n} ${T(I[q.id].sebze)}</b></span>`).join(' ') + (b.yeni ? ` <span class="kzB" style="--g:${b.ol.length}">${bitkiSvg(b.yeni)}<b class="kzYeni">${T('Yeni')}: ${T(I[b.yeni].sebze)}</b></span>` : ''); }
     }
     { const e = G('kzYol'), b = kartB || d.bolumNo, im = b + ((v3.kuf || {}).roket || ''); if (e && (e.dataset.im !== im || !e.firstChild)) { e.dataset.im = im; const y = Math.min(1, b / ZORLUK.sonBolum) * 100; e.innerHTML = `<i><u style="width:${y}%"></u></i><span style="left:clamp(20px,${y}%,calc(100% - 20px))">${window.aracSvg ? aracSvg(null, 40) : ''}</span>`; } } // roket 60 bölümlük yolda ilerler
     const hedef = r.top; if (+el.dataset.h !== hedef) { el.dataset.h = hedef; clearInterval(ivme); const bas = +el.textContent || 0, t0 = performance.now(); ivme = setInterval(() => { const q = Math.min(1, (performance.now() - t0) / 900); el.textContent = Math.round(bas + (hedef - bas) * (1 - Math.pow(1 - q, 3))); if (q >= 1) clearInterval(ivme); }, 30); }
@@ -72,7 +76,7 @@
     const d = D(); if (d.aktifEkran === 'life') return; const r = _y.apply(this, arguments);
     try {
       kartOlustur(); const k = G('kzKart'); if (!k || !d.sira) return; kartB = d.bolumNo;
-      G("kzTop").dataset.h = ''; G('kzTop').textContent = '0'; k.classList.remove('kapali'); { const tk = G('toastKutusu'); if (tk) { tk.style.top = '44px'; tk.style.bottom = 'auto'; } } /* açık bildirim düğmelerin üstünde kalmasın */ ciz(); clearInterval(say); say = setInterval(() => { if (k.classList.contains('kapali')) clearInterval(say); else ciz(); }, 250);
+      G("kzTop").dataset.h = ''; G('kzTop').textContent = '0'; k.classList.remove('kapali'); { const tk = G('toastKutusu'); if (tk) { tk.style.top = '44px'; tk.style.bottom = 'auto'; } } /* açık bildirim düğmelerin üstünde kalmasın */ if (window.evBuyume) evBuyume(D()); ciz(); clearInterval(say); say = setInterval(() => { if (k.classList.contains('kapali')) clearInterval(say); else ciz(); }, 250);
     } catch (e) { if (window.hataKaydi) hataKaydi(e); }
     return r;
   });

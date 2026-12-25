@@ -196,14 +196,14 @@
     x.fillStyle = '#9fb0c6'; x.font = '800 6.5px ui-monospace,Menlo,monospace'; x.textAlign = 'center'; x.fillText(t('ELEMENT DEPOSU', 'ELEMENT STORE'), 34, 73);
     const D = dolap();
     EL6.forEach((s, i) => {
-      const cx = 17 + (i % 3) * 19, top = 80 + Math.floor(i / 3) * 106, h = 92, n = D[s] || 0, f = cl(n / 20, .06, 1), col = ELR[s];
+      const cx = 17 + (i % 3) * 19, top = 80 + Math.floor(i / 3) * 106, h = 92, n = D[s] || 0, f = window.tupOran ? Math.max(.03, tupOran(n)) : 0, col = ELR[s];
       x.fillStyle = '#05080c'; rr(x, cx - 7, top, 14, h, 7); x.fill();
       x.save(); rr(x, cx - 5.5, top + 1.5, 11, h - 3, 5.5); x.clip(); const fy = top + h - 2 - (h - 5) * f; x.fillStyle = lin(x, cx - 5, 0, cx + 5, 0, [[0, col + '66'], [.5, col], [1, col + '77']]); x.fillRect(cx - 6, fy, 12, h);
       x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(cx - 6, fy, 12, 1.4); const bub = (ts / 900 + i * .37) % 1; x.fillStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.arc(cx - 1 + Math.sin(ts / 300 + i) * 1.5, fy + (h - 5) * f * (1 - bub), 1.1, 0, 7); x.fill(); x.restore();
       x.fillStyle = lin(x, cx - 7, 0, cx + 7, 0, [[0, 'rgba(255,255,255,.28)'], [.25, 'rgba(255,255,255,.04)'], [1, 'rgba(255,255,255,.1)']]); rr(x, cx - 7, top, 14, h, 7); x.fill(); x.strokeStyle = 'rgba(200,215,235,.4)'; x.lineWidth = .8; x.stroke();
       yuvarla(x, cx - 8, top - 3, 16, 5, 2, '#5b6676'); yuvarla(x, cx - 8, top + h - 2, 16, 5, 2, '#444d5b');
       x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = rad(x, cx, top + h * (1 - f / 2), 2, 22, [[0, col + '55'], [1, col + '00']]); x.fillRect(cx - 24, top - 10, 48, h + 20); x.restore();
-      x.fillStyle = '#e2e8f0'; x.font = '800 8px ui-monospace,Menlo,monospace'; x.textAlign = 'center'; x.fillText(s, cx, top + h + 13); x.fillStyle = col; x.font = '700 6.5px ui-monospace,Menlo,monospace'; x.fillText(String(n), cx, top + h + 21);
+      x.fillStyle = '#e2e8f0'; x.font = '800 8px ui-monospace,Menlo,monospace'; x.textAlign = 'center'; x.fillText(s, cx, top + h + 13);
     });
   }
   function cizKonsol(x, ts, gece) {
@@ -315,11 +315,11 @@
   /* --- paneller --- */
   const md = h => { const m = G('rkMd'); m.innerHTML = `<div class="rkMc">${h}</div>`; m.style.display = 'flex'; A.modal = 1; };
   window.rkModalKapat = () => { panelNokta(); radyoDur(); if (A) { G('rkMd').style.display = 'none'; A.modal = 0; } };
-  const chipHtml = (D, sec, fn) => EL6.map(s => `<button type="button" class="rkCh ${sec === s ? 'on' : ''}" onclick="${fn}('${s}')" style="color:${ELR[s]}">${s}<span style="color:#94a3b8">${D[s] || 0}</span></button>`).join('');
+  const chipHtml = (sec, fn) => EL6.map(s => `<button type="button" class="rkCh ${sec === s ? 'on' : ''}" onclick="${fn}('${s}')" style="color:${ELR[s]}">${s}</button>`).join(''), tupSira = (D, sec, fn) => `<div style="display:flex;justify-content:space-between;margin:4px 0 10px">${EL6.map(s => tupHtml(s, { n: D[s] || 0, is: fn ? `${fn}('${s}')` : '' }).replace('data-el', `data-sec="${sec === s ? 1 : 0}" data-el`)).join('')}</div>`;
   function panel(k) {
     const D = dolap(), R = RK();
     if (k === 'reak') {
-      md(`<h3>${t('Element reaktörü', 'Element reactor')}</h3><p>${t('Madende topladığın elementler buraya dolar.', 'Elements you collect in the mine fill these tubes.')}</p><div>${EL6.map(s => `<span class="rkCh" style="color:${ELR[s]};cursor:default">${s}<span style="color:#94a3b8">${D[s] || 0}</span></span>`).join('')}</div><p style="color:#fde68a">${t('Yolculuk hazır. Yeni element için bölüm oyna.', 'Journey ready. Play a level for more elements.')}</p><button class="rkB" style="width:100%" onclick="rkModalKapat()">${t('Tamam', 'OK')}</button>`);
+      md(`<h3>${t('Element reaktörü', 'Element reactor')}</h3><p>${t('Madende topladığın elementler buraya dolar.', 'Elements you collect in the mine fill these tubes.')}</p>${tupSira(D)}<p style="color:#fde68a">${t('Yolculuk hazır. Yeni element için bölüm oyna.', 'Journey ready. Play a level for more elements.')}</p><button class="rkB" style="width:100%" onclick="rkModalKapat()">${t('Tamam', 'OK')}</button>`);
     } else if (k === 'tara') {
       const bitti = R.tarGun === gunNo();
       md(`<h3>${t('Yörüngeyi Tara', 'Scan Orbit')}</h3><p>${bitti ? t('Bugünkü tarama tamam. Yarın yeniden dene.', 'Today’s scan is done. Try again tomorrow.') : t('Tarama 3 saniye sürer ve element toplar.', 'The scan takes 3 seconds and finds elements.')}</p><button class="rkB" style="width:100%;margin-bottom:8px" ${bitti ? 'disabled style="opacity:.4;width:100%;margin-bottom:8px"' : ''} onclick="rkTaraBasla()">${t('Taramayı başlat', 'Start scan')}</button><button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
@@ -329,7 +329,7 @@
   }
   function donusPanel() {
     const D = dolap(), ok = (D[A.src] || 0) >= 3 && A.src !== A.hdf;
-    md(`<h3>${t('Element dönüştürücü', 'Element converter')}</h3><p style="font-size:17px;font-weight:800;color:#e2e8f0">3 ${A.src} → 1 ${A.hdf}</p><p style="color:#fbbf24;font-size:13px;min-height:18px">${A.src === A.hdf ? t('Farklı bir element seç.', 'Pick a different element.') : (D[A.src] || 0) < 3 ? t(`Eksik: ${3 - (D[A.src] || 0)} ${A.src}. Madende topla.`, `Missing: ${3 - (D[A.src] || 0)} ${A.src}. Collect in the mine.`) : t('Hazır.', 'Ready.')}</p><div style="font-size:11px;color:#64748b;margin-bottom:4px">${t('Harca (3 tane gider)', 'Spend (uses 3)')}</div><div>${chipHtml(D, A.src, 'rkSec1')}</div><div style="font-size:11px;color:#64748b;margin:2px 0 4px">${t('Al (1 tane gelir)', 'Get (gives 1)')}</div><div>${chipHtml({}, A.hdf, 'rkSec2')}</div><button class="rkB" style="width:100%;margin:6px 0 8px" ${ok ? '' : 'disabled style="opacity:.4;width:100%;margin:6px 0 8px"'} onclick="rkDonustur()">${t('Dönüştür', 'Convert')}</button><button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
+    md(`<h3>${t('Element dönüştürücü', 'Element converter')}</h3><p style="font-size:17px;font-weight:800;color:#e2e8f0">${elAd(A.src)} → ${elAd(A.hdf)}</p><p style="color:#fbbf24;font-size:13px;min-height:18px">${A.src === A.hdf ? t('Farklı bir element seç.', 'Pick a different element.') : (D[A.src] || 0) < 3 ? elYokYazi([[A.src, D[A.src] || 0]]) : t('Hazır.', 'Ready.')}</p><div style="font-size:11px;color:#64748b;margin-bottom:4px">${t('Harca', 'Spend')}</div>${tupSira(D, A.src, 'rkSec1')}<div style="font-size:11px;color:#64748b;margin:2px 0 4px">${t('Al: çok verir, az alırsın', 'Get: spend a lot, gain a little')}</div><div>${chipHtml(A.hdf, 'rkSec2')}</div><button class="rkB" style="width:100%;margin:6px 0 8px" ${ok ? '' : 'disabled style="opacity:.4;width:100%;margin:6px 0 8px"'} onclick="rkDonustur()">${t('Dönüştür', 'Convert')}</button><button class="rkB cik" style="width:100%" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`);
   }
 
   /* ---- İletişim paneli: yalnızca Web Audio ile üretilen düşük sesli frekans ayarı (diyalog/altyazı/çeviri yok) ----
@@ -427,12 +427,12 @@
   }
   window.__rkRadyo = { RD, hedefHz, kodKaydet, kodMu, LEH, lehNo, yeniGelis, kelimeSoyle };
   window.rkSec1 = s => { A.src = s; donusPanel(); }; window.rkSec2 = s => { A.hdf = s; donusPanel(); };
-  window.rkDonustur = () => { const D = dolap(); if (!A || A.src === A.hdf || (D[A.src] || 0) < 3) return; D[A.src] -= 3; D[A.hdf] = (D[A.hdf] || 0) + 1; A.flas = 1; try { v3Yaz(); muzikMotoru.efektCal('saf'); toastGoster(`${A.src} −3  →  ${A.hdf} +1`, 'sky'); } catch (e) { hataKaydi(e, 'rk-donus'); } donusPanel(); };
+  window.rkDonustur = () => { const D = dolap(); if (!A || A.src === A.hdf || (D[A.src] || 0) < 3) return; D[A.src] -= 3; D[A.hdf] = (D[A.hdf] || 0) + 1; A.flas = 1; try { v3Yaz(); muzikMotoru.efektCal('saf'); toastGoster(`${elAd(A.src)} → ${elAd(A.hdf)}`, 'sky'); } catch (e) { hataKaydi(e, 'rk-donus'); } donusPanel(); };
   window.rkTaraBasla = () => { if (!A || RK().tarGun === gunNo()) return; G('rkMd').style.display = 'none'; A.modal = 0; A.tara = 3.2; try { muzikMotoru.efektCal('saf'); } catch (e) { hataKaydi(e, 'rk-ses'); } };
   function taraBitir() { return window.odulAl ? odulAl(taraVer, { bas: t('Yörüngede bulundu', 'Found in orbit') }) : taraVer(); }
   function taraVer() {
     const R = RK(), D = dolap(), n = Math.max(1, Math.round((2 + Math.floor((v3.zirve || 0) / 10)) * (window.dgVerim ? dgVerim() : 1))), sec = EL6.slice().sort(() => Math.random() - .5).slice(0, 3), alt = 15;
-    sec.forEach(s => { D[s] = (D[s] || 0) + n; }); oyunDurumu.altin += alt; R.tarGun = gunNo(); R.n = (R.n || 0) + 1; try { v3Yaz(); hudYenile(); toastGoster(`${sec.map(s => '+' + n + ' ' + s).join(' ')} • +${alt} ${t('altın', 'gold')}`, 'emerald'); } catch (e) { hataKaydi(e, 'rk-tara'); }
+    sec.forEach(s => { D[s] = (D[s] || 0) + n; }); oyunDurumu.altin += alt; R.tarGun = gunNo(); R.n = (R.n || 0) + 1; try { v3Yaz(); hudYenile(); toastGoster(`${sec.map(elAd).join(', ')} • +${alt} ${t('altın', 'gold')}`, 'emerald'); } catch (e) { hataKaydi(e, 'rk-tara'); }
   }
   const panelYazi = () => t('İletişim Paneli', 'Comms Panel') + ((window.hkBekle && hkBekle()) || (window.hkGorev && hkGorev()) ? '<i class="rkNokta"></i>' : ''); // kırmızı nokta: okunmamış mesaj ya da yapılacak çağrı/cevap
   const panelNokta = () => { const b = G('rkPanelDg'); if (b) b.innerHTML = panelYazi(); };
