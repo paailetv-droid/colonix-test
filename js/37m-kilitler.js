@@ -23,7 +23,7 @@
       const eski = zirve(); v3.zirve = Math.max(eski, d.bolumNo || 1); v3.bitti = d.bolumNo || 1; const yeni = v3.zirve > eski ? Object.entries(ZORLUK.kilit).filter(([, n]) => n > eski && n <= v3.zirve).map(([k]) => k) : [];
       v3Yaz(); const b = $('kolBanner'); if (!b) return;
       if (!acik('koloni')) { b.innerHTML = `<div class="h2" style="margin:0 0 4px;font-size:16px">${t('Elementler saklandı', 'Elements stored')}</div><div class="sub">${t(`Koloni: Bölüm ${ZORLUK.kilit.koloni} bitince açılır.`, `Colony opens after Level ${ZORLUK.kilit.koloni}.`)}</div>`; b.style.display = 'block'; }
-      const kartta = (b.querySelector('[data-yapi]') || { dataset: {} }).dataset.yapi, mt = b.querySelector('[data-meteor]'), gos = yeni.filter(k => ZORLUK.kilit[k] <= 1 && k !== 'yapi_' + kartta && !(mt && k.startsWith('yapi_'))); // sonraki açılışları kartın kendisi sırayla duyurur (js/25 YENI) // yeni yapı zaten kart başlığında
+      const kartta = (b.querySelector('[data-yapi]') || { dataset: {} }).dataset.yapi, gos = yeni.filter(k => ZORLUK.kilit[k] <= 1 && k !== 'yapi_' + kartta); // sonraki açılışları kartın kendisi sırayla duyurur (js/25 YENI) // yeni yapı zaten kart başlığında
       if (yeni.length) {
         if (gos.length) b.insertAdjacentHTML('afterbegin', `<div data-noemoji="1" id="yeniAcildi" role="button" onclick="this.remove()" style="cursor:pointer;margin:0 0 8px;padding:8px 10px;border-radius:12px;border:2px solid #fde68a;background:rgba(253,230,138,.1)"><b style="color:#fde68a">${t('Yeni açıldı', 'Unlocked')}:</b> ${gos.map(ad).join(', ')}</div>`);
         try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 40, 20]); } catch (e) { hataKaydi(e, 'kilit-ses'); }
