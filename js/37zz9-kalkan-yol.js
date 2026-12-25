@@ -1,6 +1,6 @@
 /* ColoniX — Kalkana yönlendirme (kullanıcı kararı).
    A) İLK METEORDAN ÖNCE: bölüm 3 biter bitmez (ya da meteorlu bölüme ilk girişte) tam ekran "Meteor geliyor" uyarısı; geçme düğmesi yok. Tek düğme elinden tutar:
-      element dolabı → yalnız "Üret" parlar → yalnız "Bölüm N oyna" parlar. Kalkan üretilince (v3.kyOgr) bir daha çıkmaz. Ev yoksa önce ev kurdurur; elementi ya da altını yetmeyen oyuncu durdurulmaz (kalkansıza meteor zaten gelmez).
+      element dolabı → yalnız adet seçimi (1–5) ve "Üret" parlar → yalnız "Bölüm N oyna" parlar. Kalkan üretilince (v3.kyOgr) bir daha çıkmaz. Ev yoksa önce ev kurdurur; elementi ya da altını yetmeyen oyuncu durdurulmaz (kalkansıza meteor zaten gelmez).
    B) KAYBEDİNCE: meteorlu bölümde yanan ve elinde kalkanı kalmayan oyuncunun kartında en üstte tek yol çıkar:
      C ve K dolapta varsa "Kalkan üret" → element dolabı → aynı satırda "Bölüm N oyna" • eksikse "Reklam izle, kalkan al" → ödül sahnesi → "Kalkanla oyna".
    Reklamla kalkan yalnız burada verilir. Düelloda çıkmaz. Test: tests/kalkan_yol.js */
@@ -59,10 +59,10 @@
     const yer = (q, l, a, w, h) => { q.style.cssText = `left:${l}px;top:${a}px;width:${Math.max(0, w)}px;height:${Math.max(0, h)}px`; };
     el = { o, iv: setInterval(() => {
       if (d().aktifEkran === 'game' || Date.now() - T0 > 180000) return birak();
-      const oyna = G('kalkanOyna'), b = oyna || document.querySelector('.rcSat[data-k="C+K"] .evB'), ust = odulAcik() || G('adEkran') || G('avSec'); if (!b || !b.offsetWidth || ust) { o.className = ust || gor ? 'yok' : 'yol'; if (!gor && !ust) y.textContent = t('Element dolabına gidiyoruz…', 'Going to the element locker…'); if (gor && !ust && Date.now() - sonG > 2500 || !gor && Date.now() - T0 > 15000) birak(); return; } // panel kapandı ya da açılmadı: oyuncu serbest
+      const oyna = G('kalkanOyna'), b = document.querySelector('.rcSat[data-k="C+K"] .rcAdet'), ust = odulAcik() || G('adEkran') || G('avSec'); if (!b || !b.offsetWidth || ust) { o.className = ust || gor ? 'yok' : 'yol'; if (!gor && !ust) y.textContent = t('Element dolabına gidiyoruz…', 'Going to the element locker…'); if (gor && !ust && Date.now() - sonG > 2500 || !gor && Date.now() - T0 > 15000) birak(); return; } // panel kapandı ya da açılmadı: oyuncu serbest
       if (!gor) { gor = 1; } sonG = Date.now(); let r = b.getBoundingClientRect(); if (r.bottom > innerHeight - 70 || r.top < 60) { b.scrollIntoView({ block: 'center' }); r = b.getBoundingClientRect(); } o.className = Math.abs(r.top - y0) > 2 ? 'bek' : 'ac'; y0 = r.top; // panel kayarken bekle
       const p = 7, l = r.left - p, a = r.top - p, w = r.width + p * 2, h = r.height + p * 2; yer(kr[0], 0, 0, innerWidth, a); yer(kr[1], 0, a + h, innerWidth, innerHeight - a - h); yer(kr[2], 0, a, l, h); yer(kr[3], l + w, a, innerWidth - l - w, h); yer(hl, l, a, w, h);
-      const yz = oyna ? t('Kalkanın hazır. Şimdi bölüme dön!', 'Your shield is ready. Back to the level!') : t('Üret’e dokun: kalkan yap', 'Tap Make to build a shield'); if (y.textContent !== yz) y.textContent = yz; y.style.top = Math.max(8, a - 74) + 'px';
+      const yz = oyna ? t('Kalkanın hazır. Şimdi bölüme dön!', 'Your shield is ready. Back to the level!') : t('Kaç kalkan? Seç, Üret’e dokun', 'How many shields? Pick, then tap Make'); if (y.textContent !== yz) y.textContent = yz; y.style.top = Math.max(8, a - 122) + 'px';
     }, 100) };
   }
   function birak() { if (!el) return; clearInterval(el.iv); el.o.remove(); el = null; }
