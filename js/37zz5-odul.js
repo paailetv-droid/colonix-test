@@ -102,4 +102,10 @@
   const alindi = () => ({ bas: t('Artık senin', 'It is yours'), dg: t('Harika', 'Great') }); ['satinAl', 'esyaIslem', 'stilAl', 'seriKoruAl'].forEach(a => sar(a, alindi));
   ['testVer', 'v11Satin'].forEach(a => sar(a, () => ({ bas: t('Teşekkürler, komutan', 'Thank you, Commander'), sandik: 1 })));
   { const _r = window.reklamGoster; window.reklamGoster = function (b, cb, sn) { return _r.call(this, b, cb && function () { const a = arguments; return odulAl(() => cb.apply(null, a), { bas: t('Reklam ödülü', 'Ad reward') }); }, sn); }; }
+  /* Tek seferlik iade (25 Ara): Buz Bloklar 1200'e alınmışken fiyat 600'e indi. Eski kayıtta Buz varsa ana sayfada 600 altın bir kez verilir; yoksa işaret hemen konur, 600'e sonradan alana verilmez. */
+  if (!v3.iadeBuz) {
+    if (!(v3.sahip || []).includes('❄ Buz Bloklar')) v3.iadeBuz = 1;
+    else { const iv = setInterval(() => { const i = G('ekranIntro'); if (oyunDurumu.aktifEkran !== 'splash' || (i && getComputedStyle(i).display !== 'none') || acik) return; clearInterval(iv); if (v3.iadeBuz) return;
+      odulAl(() => { v3.iadeBuz = 1; oyunDurumu.altin += 600; v3Yaz(); ayarlariYaz(muzikMotoru.ayarlar); }, { bas: t('Buz görünümü iadesi', 'Ice look refund') }); }, 500); }
+  }
 })();
