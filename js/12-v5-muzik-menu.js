@@ -62,7 +62,7 @@ function yasamBaslat2() { // bölüm sonu ödülü: tamamlama + kalan süre + g�
   if (!v3.gun || v3.gun.t !== bugunStr()) v3.gun = { t: bugunStr(), ok: 0 };
   let gunB = 0; if (!v3.gun.ok) { v3.gun.ok = 1; gunB = E.ilkGunAltin; }
   const hizli = !window.__duel && (d.gecenSn || 0) <= E.hizli.sn ? E.hizli.altin : 0;
-  const tamam = hizli ? 0 : Math.round(Math.min(E.tamam.ust, E.tamam.taban + E.tamam.artis * d.bolumNo)), sureB = hizli ? 0 : Math.min(E.sureUst, Math.floor(Math.max(0, d.kalanSure) / E.sureBolu));
+  const tamam = hizli ? 0 : Math.round(Math.min(E.tamam.ust, E.tamam.taban + E.tamam.artis * d.bolumNo) + (d.bolumNo >= E.tamam.hikaye[0] ? E.tamam.hikaye[1] : 0)), sureB = hizli ? 0 : Math.min(E.sureUst, Math.floor(Math.max(0, d.kalanSure) / E.sureBolu));
   const altin = hizli + tamam + sureB + gunB; /* devam (altın/reklam) ödülü DÜŞÜRMEZ: kullanıcı kararı */
   d.altin += altin; d.sira = { altin, kalem: { hizli, tamam, sureB, gunB, oyunIci } }; v3Yaz(); _yasam();
 }

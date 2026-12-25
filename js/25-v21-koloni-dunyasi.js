@@ -30,7 +30,7 @@
   const golIt = (px, py, k) => { k = k || 1; const dx = (px - GOL.x) / (GOL.rx * k), dy = (py - GOL.y) / (GOL.ry * 1.1 * k), d = Math.hypot(dx, dy); if (d >= 1) return { x: px, y: py }; const u = d < .001 ? 1 : 1.03 / d; return { x: GOL.x + (d < .001 ? 1 : dx) * (d < .001 ? 1 : u) * GOL.rx * k, y: GOL.y + (d < .001 ? 0 : dy * u) * GOL.ry * 1.1 * k }; }; // göletin içine girilmez
   /* yapılar engel: üstünden geçilmez; yalnız "gir" ile (av.gir) içeri yürünür */
   const TABAN = { ev: 50, bahce: 15, panel: 50, kule: 34, sera: 52 }; // yapı tabanının yarı genişliği (ön sıra ölçeğinde)
-  const engeller = pay => { const L = []; pay = pay || 0; try { const st = S(), g = GZ(view); g.plots.forEach((q, i) => { if (!q || !q.born || !POS[i]) return; const k = sc(POS[i].y) / sc(274); L.push({ x: POS[i].x, y: POS[i].y - 2, rx: (TABAN[q.t] || 40) * k + pay, ry: 14 * k }); if (q.t === 'sera') L.push({ x: POS[i].x, y: POS[i].y - 38 * k, rx: 54 * k + pay, ry: 38 * k }); /* cam saydam: arkasından geçen içinde gibi görünür, hep önden dolaşılır */ }); const rk = view === st.cur && window.rkKonum && rkKonum(); if (rk) L.push({ x: rk.x, y: rk.y + 2, rx: 36 + pay, ry: 10 }); } catch (e) {} return L; }; // pay: yürüyenin gövde yarı genişliği
+  const engeller = pay => { const L = []; pay = pay || 0; try { const st = S(), g = GZ(view); g.plots.forEach((q, i) => { if (!q || !q.born || !POS[i]) return; const k = sc(POS[i].y) / sc(274); L.push({ x: POS[i].x, y: POS[i].y - 2, rx: (TABAN[q.t] || 40) * k + pay, ry: 14 * k }); if (q.t === 'sera') L.push({ x: POS[i].x, y: POS[i].y - 38 * k, rx: 54 * k + pay, ry: 38 * k }); /* cam saydam: arkasından geçen içinde gibi görünür, hep önden dolaşılır */ }); const rk = view === st.cur && window.rkKonum && rkKonum(); if (rk) L.push({ x: rk.x, y: rk.y + 2, rx: 36 + pay, ry: 10 }); const ka = view === st.cur && window.olEngel && olEngel(); if (ka) L.push({ x: ka.x, y: ka.y, rx: ka.rx + pay, ry: ka.ry }); } catch (e) {} return L; }; // pay: yürüyenin gövde yarı genişliği
   /* gir: kapısına yürünen yapı (yalnız o yapı engel sayılmaz) */
   const girdigi = o => av.gir && Math.hypot((av.tx - o.x) / o.rx, (av.ty - o.y) / o.ry) < 1.5;
   const yasakIt = (px, py, pin) => { let q = golIt(px, py, 1.04); const L = engeller(pin ? 15 : 7).filter(o => pin || !girdigi(o)); for (let n = 0; n < 2; n++) L.forEach(o => { const dx = (q.x - o.x) / o.rx, dy = (q.y - o.y) / o.ry, d = Math.hypot(dx, dy); if (d < 1) { const u = d < .001 ? 0 : 1.03 / d; q = { x: o.x + dx * u * o.rx, y: d < .001 ? o.y + o.ry * 1.03 : o.y + dy * u * o.ry + (Math.abs(dy / d) < .3 ? 1.5 : 0) }; } }); return q; };
@@ -120,6 +120,7 @@
   const saglam = t => Object.values(S().gez).reduce((n, g) => n + g.plots.filter(p => p && p.t === t && p.born && !p.hasar).reduce((m, q) => m + lvOf(q), 0), 0);
   const grupSayi = g => SIRA.filter(t => YAPI[t].grup === g).reduce((n, t) => n + saglam(t), 0);
   const hasarlar = () => { const r = []; Object.keys(S().gez).forEach(gi => S().gez[gi].plots.forEach((p, i) => { if (p && p.born && p.hasar) r.push({ gi: +gi, i, t: p.t }); })); return r; };
+  const onarEl = t => { const d = elDolap(), n = ZORLUK.olay.onarim; return ZORLUK.yukselt[t].el.map(x => [x, n, Math.max(0, n - (d[x] || 0))]); }; // fırtına hasarı (hasar: 2) elementle onarılır
   const onarMal = t => Math.max(4, Math.round(YAPI[t].taban * .5));
   const bosVar = () => GZ(S().cur).plots.some((p, i) => !p && plotAcikMi(i));
   /* Yapı türü sınırı: gezegen başına her türden 1 (Bölüm ZORLUK.ekonomi.ikinciYapi sonrası 2) — arsalar diğer yapılara kalsın. Test bayrağı __kademeHepsi sınırı kaldırır. */
@@ -399,14 +400,16 @@
   window.kolonKatBul = katBul;
   window.kolonOnar = function (gi, i) {
     const st = S(), p = st.gez[gi] && st.gez[gi].plots[i]; if (!p || !p.hasar) return;
-    const y = YAPI[p.t], mal = onarMal(p.t) * 3; if (oyunDurumu.altin < mal) return adTeklif(mal - oyunDurumu.altin);
-    oyunDurumu.altin -= mal; p.hasar = 0; v3Yaz(); try { KM.stinger(2); } catch (e) { hataKaydi(e); } if (+gi === view) patla(POS[i].x, POS[i].y);
+    const y = YAPI[p.t], mal = onarMal(p.t) * 3;
+    if (p.hasar === 2) { const L = onarEl(p.t), ek = L.filter(q => q[2]); if (ek.length) return toastGoster(`Eksik: ${ek.map(q => q[2] + ' ' + q[0]).join(', ')}. Madende topla`, 'amber'); const dl = elDolap(); L.forEach(([x, n]) => { dl[x] -= n; }); } // fırtına hasarı: element
+    else { if (oyunDurumu.altin < mal) return adTeklif(mal - oyunDurumu.altin); oyunDurumu.altin -= mal; }
+    p.hasar = 0; v3Yaz(); try { KM.stinger(2); } catch (e) { hataKaydi(e); } if (+gi === view) patla(POS[i].x, POS[i].y);
     toastGoster(`${y.ad} onarıldı: bonus geri geldi`, 'emerald'); yenile(); try { menuYenile(); } catch (e) { hataKaydi(e); }
   };
   function onarHtml() {
     const h = hasarlar(); if (!h.length) return '';
-    return h.map(q => { const y = YAPI[q.t], kt = KAT[y.kat], mal = onarMal(q.t), var_ = oyunDurumu.altin, yeter = var_ >= mal * 3, nok = 0;
-      return `<div class="card kol-yapi" style="border-color:#EF4444!important"><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad} hasarlı</b><span class="sub">${ad(q.gi)}</span></div><div class="sub" style="color:#FCA5A5">Bonusu durdu. Onarınca geri gelir.</div></div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="flex:none;width:88px;min-width:88px;max-width:88px;height:auto;min-height:46px;padding:4px 6px;${yeter ? '' : 'opacity:.7'}" onclick="kolonOnar(${q.gi},${q.i})"><span style="display:block;line-height:1.1">Onar</span><span style="display:block;font-size:11px;opacity:.85">${mal * 3} altın</span></button>${nok ? `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${nok} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${nok},'altin')">${IC.coin} ${nok * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${nok},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>` : ''}</div>`; }).join('');
+    return h.map(q => { const y = YAPI[q.t], kt = KAT[y.kat], mal = onarMal(q.t), var_ = oyunDurumu.altin, fir = GZ(q.gi).plots[q.i].hasar === 2, el = onarEl(q.t), yeter = fir ? el.every(e => !e[2]) : var_ >= mal * 3, nok = 0;
+      return `<div class="card kol-yapi" style="border-color:#EF4444!important"><div style="flex:1;min-width:0"><div class="rowx" style="justify-content:space-between;gap:6px"><b>${y.ad} hasarlı</b><span class="sub">${ad(q.gi)}</span></div><div class="sub" style="color:#FCA5A5">Bonusu durdu. Onarınca geri gelir.</div></div><button class="${yeter ? 'btn-pri' : 'btn-sec'}" style="flex:none;width:88px;min-width:88px;max-width:88px;height:auto;min-height:46px;padding:4px 6px;${yeter ? '' : 'opacity:.7'}" onclick="kolonOnar(${q.gi},${q.i})"><span style="display:block;line-height:1.1">Onar</span><span style="display:block;font-size:11px;opacity:.85">${fir ? el.map(e => e[1] + ' ' + e[0]).join(' + ') : mal * 3 + ' altın'}</span></button>${nok ? `<div class="kol-al"><div class="sub" style="width:100%;color:var(--sun)">${nok} ${kt.ad} eksik</div><button class="btn-sec" onclick="kolonAl('${y.kat}',${nok},'altin')">${IC.coin} ${nok * FIYAT} altınla al</button><button class="btn-ion" onclick="kolonAl('${y.kat}',${nok},'reklam')">${IC.ad} Reklam izle +${REKL}</button></div>` : ''}</div>`; }).join('');
   }
 
   /* ---------- Görsel katmanlar: zemin dokusu, çok katmanlı gökyüzü ---------- */
@@ -466,7 +469,7 @@
     { const b = G('kolGolBtn'); if (b) { const g = golGoster && !eylem && (!G('kolModal') || G('kolModal').style.display === 'none') ? '1' : '0'; if (b.dataset.g !== g) { b.dataset.g = g; b.style.display = g === '1' ? 'flex' : 'none'; } if (g === '1') { const et = window.arsGolEtiket ? window.arsGolEtiket() : '🏺 Arşiv'; if (b.dataset.e !== et) { b.dataset.e = et; (b.firstElementChild || b).textContent = et; } b.style.left = Math.max(18, Math.min(82, (GOL.x - cam) / VW * 100)) + '%'; b.style.top = Math.max(2, (GOL.y - 70 + OY) / VHD * 100) + '%'; } } }
     { const b = G('kolTelBtn'); if (b) { const g = telYakin && (!G('kolModal') || G('kolModal').style.display === 'none') ? '1' : '0'; if (b.dataset.g !== g) { b.dataset.g = g; b.style.display = g === '1' ? 'flex' : 'none'; } if (g === '1') { b.style.left = Math.max(18, Math.min(82, (TEL.x - cam) / VW * 100)) + '%'; b.style.top = Math.max(2, (TEL.y - 118 * sc(TEL.y) + OY) / VHD * 100) + '%'; } } }
     cam += ((son ? kamPos() : 0) - cam) * Math.min(1, dt * 6);
-    const f = faz(), isik = gunIsik(f), gece = isik < .35;
+    const f = window.olFaz ? olFaz(faz()) : faz(), isik = gunIsik(f), gece = isik < .35;
     /* gök */
     const gu = mix([5, 6, 24], pal.gu, isik), ga0 = mix(mix([18, 14, 70], pal.gu, .3), pal.ga, isik), batim = cl(1 - Math.abs(isik - .45) / .3) * (isik > .05 ? 1 : 0), ga = mix(ga0, [255, 140, 80], batim * .5);
     const sg = x.createLinearGradient(0, -OY, 0, 210); sg.addColorStop(0, rgb(mix(gu, [2, 3, 12], .35 * (1 - isik)))); sg.addColorStop(.55, rgb(mix(gu, ga, .45))); sg.addColorStop(1, rgb(ga)); x.fillStyle = sg; x.fillRect(0, -OY, VW, VB + OY); gokKatmanlari(x, ts, isik, pal, ga);
@@ -510,7 +513,7 @@
           x.strokeStyle = oneri ? `rgba(255,214,90,${.5 + .5 * pul})` : 'rgba(255,255,255,.24)'; x.lineWidth = oneri ? 2.6 : 1.4; x.setLineDash([7, 6]); x.lineDashOffset = -ts / 90; x.beginPath(); x.ellipse(0, 0, 56, 15, 0, 0, 7); x.stroke(); x.setLineDash([]);
           { const rr = 12 + (oneri ? 1.8 * pul : 0); x.fillStyle = 'rgba(14,16,34,.62)'; x.beginPath(); x.arc(0, -8, rr, 0, 7); x.fill(); x.strokeStyle = oneri ? 'rgba(240,215,150,.95)' : 'rgba(225,215,190,.7)'; x.lineWidth = 1.4; x.stroke(); x.lineWidth = 1.8; x.lineCap = 'round'; x.beginPath(); x.moveTo(-5, -8); x.lineTo(5, -8); x.moveTo(0, -13); x.lineTo(0, -3); x.stroke(); if (oneri) { x.strokeStyle = `rgba(240,215,150,${.3 * (1 - pul)})`; x.lineWidth = 1.4; x.beginPath(); x.arc(0, -8, rr + 5 + 8 * pul, 0, 7); x.stroke(); } } x.restore();
         } else if (!pl.born) { const s = sc(p.y); x.save(); x.translate(p.x, p.y); x.scale(s, s); x.fillStyle = 'rgba(0,0,0,.18)'; x.beginPath(); x.ellipse(0, 0, 56, 15, 0, 0, 7); x.fill(); x.fillStyle = '#c98b3c'; for (let k = -1; k <= 1; k += 2) x.fillRect(k * 40 - 2, -22, 4, 24); x.strokeStyle = '#f5f0e6'; x.lineWidth = 2; x.beginPath(); x.moveTo(-40, -16); x.lineTo(40, -16); x.stroke(); x.fillStyle = '#e8a33b'; x.fillRect(-12, -14, 24, 14); x.restore(); if (pl.bitis && pl.bitis > Date.now()) iskeleCiz(x, p.x, p.y, sc(p.y), ts, pl.bitis); }
-        else { const yeniMi = pl.born > 1e6 && ts >= pl.born && ts - pl.born < 900, bo = yeniMi ? cl((ts - pl.born) / 900) : 1, lv = lvOf(pl); cizYapi(x, pl.t, p.x, p.y, sc(p.y) * (1 + .04 * (lv - 1)), gece, ts, pal, yeniMi ? bo : 1); if (window.yapiLvDekor) { try { yapiLvDekor(x, pl.t, p.x, p.y, sc(p.y), lv, gece, ts); } catch (er) { hataKaydi(er, 'lv-dekor'); } } if (lv >= 2) lvRozet(x, p.x, p.y, sc(p.y), lv); if (pl.bitis && pl.bitis > Date.now()) iskeleCiz(x, p.x, p.y, sc(p.y), ts, pl.bitis); if (pl.hasar) hasarCiz(x, p.x, p.y, sc(p.y), ts); }
+        else { const yeniMi = pl.born > 1e6 && ts >= pl.born && ts - pl.born < 900, bo = yeniMi ? cl((ts - pl.born) / 900) : 1, lv = lvOf(pl); cizYapi(x, pl.t, p.x, p.y, sc(p.y) * (1 + .04 * (lv - 1)), gece, window.olTs ? olTs(pl.t, ts) : ts, pal, yeniMi ? bo : 1); if (window.yapiLvDekor) { try { yapiLvDekor(x, pl.t, p.x, p.y, sc(p.y), lv, gece, ts); } catch (er) { hataKaydi(er, 'lv-dekor'); } } if (lv >= 2) lvRozet(x, p.x, p.y, sc(p.y), lv); if (pl.bitis && pl.bitis > Date.now()) iskeleCiz(x, p.x, p.y, sc(p.y), ts, pl.bitis); if (pl.hasar) hasarCiz(x, p.x, p.y, sc(p.y), ts); }
       } });
     });
     gez.kesif.forEach((k, i) => { if (!k) nesneler.push({ y: KESIF[i].y, c: () => { const p = KESIF[i], pul = .5 + .5 * Math.sin(ts / 300 + i); x.save(); x.translate(p.x, p.y); const s = sc(p.y); x.scale(s, s); const r = x.createRadialGradient(0, -10, 2, 0, -10, 24); r.addColorStop(0, `rgba(255,240,150,${.6 + .3 * pul})`); r.addColorStop(1, 'rgba(255,240,150,0)'); x.fillStyle = r; x.beginPath(); x.arc(0, -10, 24, 0, 7); x.fill(); x.fillStyle = '#fff3b0'; x.beginPath(); x.moveTo(0, -22 - pul * 2); x.lineTo(5, -10); x.lineTo(0, -2); x.lineTo(-5, -10); x.closePath(); x.fill(); x.restore(); } }); });
@@ -641,7 +644,6 @@
       <div id="kolHud"><button class="hb" onclick="profilAc()" aria-label="Profil">${svgIk('user', 20)}</button><button class="hb" onclick="ayarlariAc()" aria-label="Ayarlar">${window.ik('settings', 20)}</button>
         <button id="kolOk1" class="hb" style="min-width:36px;padding:0 6px" aria-label="Önceki gezegen" onclick="kolonGez(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bs"><b id="kolBaslik"></b><span id="kolKesif"></span><span id="kolAltin" style="color:#fbbf24;font-weight:800;margin-left:8px"></span></div><button id="kolOk2" class="hb" style="min-width:36px;padding:0 6px" aria-label="Sonraki gezegen" onclick="kolonGez(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="hb" onclick="avatarSec(true)" aria-label="Karakter" style="padding:0 6px;display:none"><canvas id="kolAvKucuk" width="44" height="44" style="width:30px;height:30px;display:block"></canvas></button><button id="kolSeri" class="hb" onclick="v11SeriAc()" aria-label="Seri"></button></div>
-      <button id="kolPaket" type="button" style="display:none" onclick="v11Odeme('starter')">${window.ik('gift', 16)}<span>Başlangıç paketi</span><span id="kolPakSn" class="tabular-nums"></span></button>
       <div id="kolRes"></div>
       <div id="kolEylem"></div>
       <button id="kolGolBtn" data-g="0" onclick="arsGolTikla()"><span>Dalış yap</span></button>
@@ -675,7 +677,7 @@
     const tap = e => {
       const r = cv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * VW, vy = (e.clientY - r.top) / r.height * VHD - OY, wx = vx + cam;
       if (view !== S().cur) return; const gez = GZ(view); if (eylem) window.kolEylemKapat(); av.gir = false;
-      if (tabelaTikla(wx, vy, e) || (window.uzTikla && window.uzTikla(wx, vy)) || (window.rbTikla && window.rbTikla(wx, vy)) || anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy))) return;
+      if (tabelaTikla(wx, vy, e) || (window.uzTikla && window.uzTikla(wx, vy)) || (window.rbTikla && window.rbTikla(wx, vy)) || (window.olTikla && window.olTikla(wx, vy)) || anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy))) return;
       if (Math.abs(wx - GOL.x) < GOL.rx * 1.25 && Math.abs(vy - GOL.y) < GOL.ry * 1.45) { const q = golIt(cl(wx, 24, WW - 24), cl(vy, YT, YB), 1.04); av.tx = q.x; av.ty = q.y; av.hedefPlot = -1; av.ins = 0; window.kolEylemGoster(GOL.x - 70, GOL.y - 20, [[(() => { const g = window.gazDurum ? gazDurum() : null; return g && g.seviye !== 'normal' ? t(`Metan Dalışı • %${g.pct} → %100`, `Methane Dive • ${g.pct}% → 100%`) : t('Metan Dalışı', 'Methane Dive'); })(), () => (window.suAltiAc ? window.suAltiAc() : window.arsGolTikla())]]); return; } // su birikintisi: kıyıya yürü, üstünde seçenek
       if (Math.abs(wx - TEL.x) < 30 && vy > TEL.y - 85 * sc(TEL.y) && vy < TEL.y + 12) { if (telYakin) { teleskopKisayol(); return; } av.tx = TEL.x - 34; av.ty = TEL.y; av.hedefPlot = -1; av.ins = 0; return; } // teleskoba yürü
       if (vy < 130 && geceMi() && yapiSay() >= 3) { gokAc(); return; }
@@ -776,6 +778,7 @@
       const el = ZORLUK.malzeme.kalkan.el, dl = elDolap(), kat = d.ciftEl ? 2 : 1;
       if (el.every(s => (dl[s] || 0) + kat * ((d.ilerleme || {})[s] || 0) >= 1)) return { meteor: 1, bas: zr === ZORLUK.kademe.meteor - 1 ? t('Sonraki bölümde meteor var', 'Meteor in the next level') : t('Meteor yaklaşıyor', 'A meteor is coming'), ic: `<div class="skF">${el.map(s => `<i class="skEl" style="${blokStil(s)}"></i>`).join('<em>+</em>')}</div><b>${t('Kalkan üret, durdur.', 'Make a shield, stop it.')}</b>`, dg: t('Kalkan üret', 'Make a shield'), is: giris ? `bilDolabaGit('${el.slice().sort().join('+')}')` : git[1] };
     }
+    { const o = giris && window.olGeldi && olGeldi(zr); if (o) return o; } // fırtına kolonide bekliyor
     v3.yb = v3.yb || {}; const yapiKart = hatirlat => {
     const y = slotMu() && giris ? SIRA.find(q => zr >= (ZORLUK.kilit['yapi_' + q] || 0) && !g.some(p => p && p.t === q)) : null;
     if (y) {
@@ -797,6 +800,7 @@
       if (oz && (!sb || ZORLUK.kilit[oz] <= sb.b)) { gor[oz] = 1; v3Yaz(); const q = YENI[oz], e = en ? 1 : 0; return { yeni: 1, bas: `${t('Yeni', 'New')}: ${q[0][e]}`, ic: `<span>${q[1][e]}</span>`, dg: git[0], is: git[1] }; }
       if (sb) { gor['s_' + sb.id] = 1; v3Yaz(); return { yeni: 1, bas: `${t('Yeni sebze', 'New vegetable')}: ${sb.ad}`, ic: `<div class="skF">${sb.el.map(s => `<i class="skEl" style="${blokStil(s)}"></i>`).join('<em>+</em>')}</div><b>${t('Tohumu üret, ek.', 'Make the seed, plant it.')}</b>`, dg: sb.sera ? git[0] : t('Tohumu üret', 'Make the seed'), is: !sb.sera ? `bilDolabaGit('${sb.k}')` : git[1] }; }
     }
+    { const o = giris && window.olYaklasan && olYaklasan(zr); if (o) return o; } // yaklaşan fırtına: hazırlık eksik
     /* yeni özellik/sebze yoksa: Vael iz getirdi (iz alınana kadar bekler, kaybolmaz) */
     { const q = giris && zvSira(zr), k = 'v_' + (ZV().iz || 0); if (q && !gor[k]) { gor[k] = 1; v3Yaz(); return { yeni: 1, bas: t('Vael geldi', 'Vael is here'), ic: `<div style="width:84px;height:84px;margin:0 auto">${vaelLevha(ZV().iz || 0, ZV().iz || 0)}</div><span>${t('Sana bir iz getirdi.', 'They brought you a trace.')}</span>`, dg: git[0], is: git[1] }; } }
     /* yükseltmenin elementleri tamamlandı: aynı yükseltme en çok 3 bölüm sonunda hatırlatılır */
@@ -1009,6 +1013,8 @@
       if (yap) { const kalan = p.bitis - t0, c = hizlaAltin(kalan);
         sag = `<div style="text-align:right;flex:none"><div class="sub">${p.born ? 'Yükseltme' : 'İnşaat'}</div><b data-bt="${p.bitis}">${fmt(kalan)}</b></div>`;
         alt = `<div class="kol-al"><button class="btn-sec" onclick="kolonHizla(${view},${i},'altin')">${IC.coin} ${c ? c + ' altın: bitir' : 'Ücretsiz bitir'}</button><button class="btn-ion" onclick="kolonHizla(${view},${i},'reklam')">${IC.ad} −15 dk</button></div>`;
+      } else if (p.hasar === 2) { const L = onarEl(p.t), tam = L.every(q => !q[2]);
+        sag = `<div class="sub" style="margin-top:6px;color:#fca5a5">Hasarlı: bonusu durdu.</div><div class="yukEl">${L.map(([x, n, e0]) => `<span data-tam="${e0 ? 0 : 1}"><i style="${blokStil(x)}"></i>${n - e0}/${n}</span>`).join('')}</div><button class="${tam ? 'btn-pri' : 'btn-sec'}" style="display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:44px;margin-top:8px;font-size:17px;${tam ? '' : 'opacity:.7'}" onclick="kolonOnar(${view},${i})">Onar</button>`;
       } else if (p.hasar) { const om = onarMal(p.t) * 3;
         sag = `<div class="sub" style="margin-top:6px;color:#fca5a5">Hasarlı: bonusu durdu.</div><button class="${oyunDurumu.altin >= om ? 'btn-pri' : 'btn-sec'}" style="display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:44px;margin-top:6px;font-size:17px" onclick="kolonOnar(${view},${i})">Onar • ${om} altın</button>`;
       } else if (lv >= 5) sag = '<span class="sub" style="color:var(--sun);flex:none">En üst seviye</span>';
@@ -1437,6 +1443,7 @@
     const st = S(); if (view !== st.cur || evIcinde) return; av.gir = true; av.tx = POS[ip].x; av.ty = POS[ip].y + 14; av.hedefPlot = -1; av.ins = 0; let n = 0;
     const iv = setInterval(() => { n++; if (!kolAcik() || !av.gir) { clearInterval(iv); return; } if (n > 350 || Math.hypot(av.x - av.tx, av.y - av.ty) < 6) { clearInterval(iv); avGizli = true; evIcinde = true; setTimeout(() => { if (G('kolEkran')) { evIcAc(ip); } }, 350); } }, 100);
   }
+  window.__kolSakla = v => { avGizli = !!v; }; // fırtına: kahraman evin içinde (js/37zy2)
   window.__kolCam = () => cam;
   window.__kolYer = () => { const g = GZ(S().cur); return { gol: GOL, tel: TEL, pos: POS, plots: g.plots, tb: tbP(g.tabela), cur: S().cur, view }; };
   window.__kolIc = { S, GZ, lvOf, cizAvatar, cizOturan, G, av: () => av, pos: () => POS, kapat: () => kolModalKapat(), gece: () => false, ucretKur, SIRA, altinHedef, yukHazir, elMal };
@@ -1620,7 +1627,7 @@
   /* --- ses bağlantıları --- */
   const _kk3 = window.kolonKapat; window.kolonKapat = function () { try { KolSes.cik(); } catch (e) { hataKaydi(e); } return _kk3.apply(this, arguments); };
   const _ka3 = window.kolonAc; window.kolonAc = function () { const acikti = kolAcik(); _ka3.apply(this, arguments); if (!kolAcik() || acikti) return; try { KolSes.gir(); kolSesDurum(); } catch (e) { console.error(e); } };
-  /* ana sayfa: panel açılınca koloniyi yalnız sakla / geri getir (karşılama, ziyaret ve kayıt tekrarlanmaz) */
+  /* panel açılınca koloniyi yalnız sakla / geri getir (karşılama, ziyaret ve kayıt tekrarlanmaz) */
   window.kolonGoster = v => { const e = G('kolEkran'); if (!e) return; window.__kolGizli = v ? 0 : 1; e.style.display = v ? 'flex' : 'none'; if (!v) { try { KolSes.cik(); } catch (x) { hataKaydi(x); } return; }
     try { sigdir(); yenile(); KolSes.gir(); kolSesDurum(); } catch (x) { hataKaydi(x, 'kol-goster'); } sonTs = 0; if (!raf) raf = requestAnimationFrame(dongu); };
   const _sa = window.kolonSeferAl; window.kolonSeferAl = function () { const r = _sa.apply(this, arguments); try { KolSes.olay('sef'); } catch (e) { hataKaydi(e); } return r; };

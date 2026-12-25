@@ -32,6 +32,7 @@
 
   const ADE = { sure: ['Ek süre', 'Extra time'], radar: ['Element Radarı', 'Element Radar'], boost: ['Çift Element', 'Double Element'], koruma: ['Seri koruma', 'Streak shield'], altin: ['Altın', 'Gold'], enerji: ['Enerji', 'Energy'], tokluk: ['Tokluk', 'Fullness'], yakit: ['Yakıt', 'Fuel'] };
   function resim(o) {
+    if (o.img) return `<img alt="" src="${o.img}">`;
     if (o.tur === 'el') return `<span class="odEl" style="${blokStil(o.k)}"></span>`;
     if (o.tur === 'iz') return vaelLevha(o.k + 1, o.k);
     if (o.tur === 'tema') return `<img alt="" src="${window.temaOnizle ? temaOnizle(o.k) : ''}">`;

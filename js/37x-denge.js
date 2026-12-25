@@ -34,6 +34,7 @@
     try {
       const e = ev(); if (!e) return { taraf: null, metin: '' };
       if (window.hkBekle && hkBekle()) return { taraf: 'koloni', metin: t('📡 Yeni mesaj: Öncü-1’e gir.', '📡 New message: board Pioneer-1.') };
+      { const o = window.olMetin && olMetin(); if (o) return { taraf: 'koloni', metin: o }; } // yaklaşan fırtına
       const g = window.gazDurum ? gazDurum() : { pct: 100, seviye: 'normal' };
       if (g.seviye !== 'normal') return { taraf: 'koloni', metin: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`) };
       if ((e.enerji || 0) < 25 && (e.icS | 0) > 0) return { taraf: 'koloni', metin: t('Enerji düşük: minibardan iç.', 'Low energy: drink from the minibar.') };
@@ -88,6 +89,7 @@
     const e = ev() || {}, g = window.gazDurum ? gazDurum() : { seviye: 'normal', pct: 100 }, gn = gunNo();
     if ((e.enerji || 0) <= 0) return { m: t('Enerji bitti. Maden açık; içecek hazırla.', 'Out of energy. The mine stays open; brew a drink.'), r: '#f87171', ad: 'acilReaktor' };
     if (window.hkBekle && hkBekle()) return { m: t('📡 Yeni mesaj: Öncü-1’e gir.', '📡 New message: board Pioneer-1.'), r: '#5eead4' };
+    { const o = window.olMetin && olMetin(); if (o) return { m: o, r: '#ffb937' }; }
     if (g.seviye !== 'normal') return { m: t(`Ev gazı %${g.pct}: metan dalışı.`, `House gas ${g.pct}%: methane dive.`), r: '#2dd4bf' };
     if ((v3.rk || {}).tarGun !== gn) return { m: t('Öncü-1: yörüngeyi tara.', 'Pioneer-1: scan the orbit.'), r: '#2dd4bf' };
     if ((v3.su || {}).sandik !== gn) return { m: t('Derin sandığı aç.', 'Open the deep chest.'), r: '#2dd4bf' };

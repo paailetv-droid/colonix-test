@@ -13,7 +13,7 @@
     ['ayar', () => acik('ekranAyarlar'), () => ayarlariKapat()],
     ['profil', () => acik('profilEkran'), () => profilKapat()],
     ['istat', () => acik('istatEkran'), () => istatKapat()],
-    ['panel', () => acik('panelEkran'), () => navGit('ana')],
+    ['panel', () => acik('panelEkran'), () => (window.panelGeri ? panelGeri() : navGit('ana'))],
     ['kural', () => ['rules', 'rules2'].includes(oyunDurumu.aktifEkran), () => ekranGecis('splash')]
   ];
   const b = document.createElement('button'); b.id = 'geriBtn'; b.type = 'button'; b.setAttribute('aria-label', 'Geri'); b.setAttribute('data-noemoji', '1');
