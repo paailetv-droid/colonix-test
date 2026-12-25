@@ -1,5 +1,5 @@
 /* ColoniX — MADEN MALZEMELERİ: Kalkan, Kara delik, Soğutucu, Taş eritici, Zaman kapsülü.
-   Madende kendiliğinden çıkmaz, satılmaz: yalnız kolonide element dolabında üretilir (tarif: ZORLUK.malzeme, js/37y TARIF). Stok: v3.ek[tür], en çok ZORLUK.ekonomi.malzemeUst.
+   Madende kendiliğinden çıkmaz, satılmaz: kolonide element dolabında üretilir; tek istisna meteorlu bölümde kaybedince reklamla 1 kalkan (js/37zz9) (tarif: ZORLUK.malzeme, js/37y TARIF). Stok: v3.ek[tür], en çok ZORLUK.ekonomi.malzemeUst.
    Düğmeye stok yokken basınca ve malzeme ilk açıldığında kısa bilgi levhası çıkar (oyun durur). Düello kendi kurallarıyla sürer (js/22): bu dosya karışmaz.
    Klasik betik: ortak kapsam. Test: tests/malzeme.js */
 (function () {
@@ -23,7 +23,7 @@
     const b = BILGI[k], kasa = G('ekranGame'); if (!b || !kasa || G('mlzLevha')) return; DURUM.durakla('levha');
     const o = document.createElement('div'); o.id = 'mlzLevha'; o.setAttribute('role', 'dialog'); o.setAttribute('data-noemoji', '1');
     const kare = s => `<i style="${blokStil(s)}"></i>`;
-    o.innerHTML = `<div class="mlzK"><span class="mlzIk">${ik(b.ik, 34)}</span><b class="mlzAd">${MLZ.ad(k)}</b><p>${MLZ.is(k)}</p><div class="mlzEl">${kare(M[k].el[0])}<em>+</em>${kare(M[k].el[1])}</div><p class="mlzYer">${t('Yalnız kolonide üretilir:', 'Made only in the colony:')}<br><b>${t('Element dolabı', 'Element locker')}</b></p><button type="button" class="btn-pri">${t('Tamam', 'OK')}</button></div>`;
+    o.innerHTML = `<div class="mlzK"><span class="mlzIk">${ik(b.ik, 34)}</span><b class="mlzAd">${MLZ.ad(k)}</b><p>${MLZ.is(k)}</p><div class="mlzEl">${kare(M[k].el[0])}<em>+</em>${kare(M[k].el[1])}</div><p class="mlzYer">${k === 'kalkan' ? t('Kolonide üretilir:', 'Made in the colony:') : t('Yalnız kolonide üretilir:', 'Made only in the colony:')}<br><b>${t('Element dolabı', 'Element locker')}</b></p><button type="button" class="btn-pri">${t('Tamam', 'OK')}</button></div>`;
     o.querySelector('button').onclick = () => { levhaKapat(); try { muzikMotoru.efektCal('kaydir'); } catch (e) { hataKaydi(e, 'mlz-levha'); } };
     kasa.appendChild(o); v3.mlzG = v3.mlzG || {}; v3.mlzG[k] = 1; v3Yaz();
   };

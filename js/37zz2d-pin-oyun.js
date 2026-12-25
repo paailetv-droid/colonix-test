@@ -59,7 +59,7 @@
     s('suregucu', 'Mağazadan +30 sn al (60 altın), sonraki bölüme eklenir. Enerji ve tokluk 40 üstündeyse her biri +8 sn verir.', 'Buy +30 s in the shop (60 gold); it is added to the next level. Energy and fullness above 40 give +8 s each.', 'magaza|enerji|sure', 'Ek süre', 'Extra time'),
     s('kesifkutu', 'Element Keşif Kutusu 150 altın: koleksiyonundaki kilitli elementlerden birini açar. Hepsinin şansı eşit.', 'The Element Discovery Box costs 150 gold: it unlocks one locked element of your collection, all with equal chance.', 'koleksiyon|magaza', 'Keşif Kutusu', 'Discovery Box'),
     s('tema_blok', 'Mağaza, Görünümler: Neon ve Buz 1200, Kristal 2000 altın. Bloklarla birlikte tahta ve arka plan da değişir.', 'Shop, Looks: Neon and Ice cost 1200, Crystal 2000 gold. The board and background change with the blocks.', 'magaza|stil_b', 'Blok temaları', 'Block themes'),
-    s('yedek_kalkan', 'Kalkanı element dolabında C+K ile yaparsın, madendeki Kalkan düğmesine eklenir. En çok 5 birikir.', 'You make shields at the element locker from C+K; they go to the Shield button in the mine. Up to 5 are kept.', 'kalkan|dolap', 'Kalkan üretmek', 'Making shields'),
+    s('yedek_kalkan', 'Kalkanı element dolabında C+K ile yaparsın, madendeki Kalkan düğmesine eklenir. En çok 5 birikir. Yanınca elementin yoksa reklamla 1 kalkan alırsın.', 'You make shields at the element locker from C+K; they go to the Shield button in the mine. Up to 5 are kept. If you lose and lack elements, an ad gives you 1 shield.', 'kalkan|dolap', 'Kalkan üretmek', 'Making shields'),
     s('malzeme', 'Maden malzemeleri beş tane: kalkan, kara delik, soğutucu, taş eritici, zaman kapsülü. Yalnız element dolabında üretilir, madende kullanılır.', 'There are five mine items: shield, black hole, coolant, stone melter, time capsule. Made only at the element locker, used in the mine.', 'kalkan|karadelik|sogutucu|eritici|zaman_kapsul', 'Maden malzemeleri', 'Mine items'),
     s('sogutucu', 'Soğutucu parçaları 15 saniye yavaş düşürür. Element dolabında H+Na ile üretilir, Bölüm 15.', 'Coolant makes pieces fall slowly for 15 seconds. Make it at the element locker from H+Na, level 15.', 'malzeme|zaman_kapsul', 'Soğutucu', 'Coolant'),
     s('eritici', 'Taş eritici seçtiğin bir kareyi eritir; taşı da eritir. Element dolabında C+Cl ile üretilir, Bölüm 18.', 'The stone melter melts one square you pick, even stone. Make it at the element locker from C+Cl, level 18.', 'malzeme|tas', 'Taş eritici', 'Stone melter'),
@@ -301,6 +301,8 @@ karakter|karakter/kahraman & hangi/karli/iyi/avantaj
 yedek_kalkan|kalkan izi/yedek kalkan
 yedek_kalkan|kalkan & uret & nere/gidiyor/ne 
 yedek_kalkan|c+k/c k /ck & ne/yap
+yedek_kalkan|kalkan & reklam
+yedek_kalkan|kalkan & kalmadi/yok & ne yap/nasil/nere
 frekans|frekans
 arac_b|ufo/kuyruklu yildiz & roket/aldim/al /gorun/ise/ne /nerede & aldim/roket/gorun/altin/ise yara
 muzik_b|pin s song/pins song/pin song/pinin sarki/pin in sarki/pin sarkisi/olay ufku muzi & muzik/muzig/song/sarki/nedir/nasil
