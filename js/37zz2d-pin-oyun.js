@@ -33,6 +33,7 @@
     s('yapi_tasi', 'Yapılar kurulduğu yerde kalır; taşınmaz ve silinmez. Yalnız tabelayı sürükleyip taşıyabilirsin.', 'Structures stay where they are built; they cannot be moved or removed. Only the sign can be dragged.', 'kur|tabela', 'Yapı taşınır mı?', 'Move a structure?'),
     s('ol_gece', () => `Dondurucu gece ${ZORLUK.olay.gece.gel}. bölümden sonra gelir. Ev gazını en az %${ZORLUK.olay.gece.gaz} yap, metan dalışı en hızlısı. Yoksa soğuk bir yapını çatlatır.`, () => `The freezing night comes after level ${ZORLUK.olay.gece.gel}. Bring house gas to at least ${ZORLUK.olay.gece.gaz}%; a methane dive is fastest. Otherwise the cold cracks a structure.`, 'dalis_nasil|onar', 'Dondurucu gece', 'Freezing night'),
     s('ol_asit', () => `Asit yağmuru ${ZORLUK.olay.asit.gel}. bölümden sonra gelir. Element dolabında Na + H + O ile asit önleyici üret, sonra yapılarına dokunup sür.`, () => `Acid rain comes after level ${ZORLUK.olay.asit.gel}. Make acid guard at the element locker with Na + H + O, then tap your structures to coat them.`, 'onar|lab', 'Asit yağmuru', 'Acid rain'),
+    s('ol_deprem', () => `Deprem ${ZORLUK.olay.deprem.gel}. bölümden sonra gelir. Açığa koş, yapılardan uzak dur. Evin çatlar; onarım için C ve H biriktir.`, () => `The earthquake comes after level ${ZORLUK.olay.deprem.gel}. Run to the open, away from structures. Your house will crack; save C and H for repairs.`, 'onar|firtina', 'Deprem', 'Earthquake'),
     s('ol_hazir', () => (window.olMetin && olMetin()) || 'Şu an yaklaşan fırtına yok. Gelirse İletişim Paneli 3 bölüm önceden haber verir.', () => (window.olMetin && olMetin()) || 'No storm is coming right now. If one does, the Comms Panel warns you 3 levels ahead.', 'firtina|ol_asit|ol_gece', 'Fırtınaya hazırlık', 'Storm prep'),
     s('ol_kask', () => !(v3.olay || {}).kask ? 'Kask dışarıda nefes almanı sağlar. Eski bir kask bulursan bana göster.' : 'O kask benim ekibimin, Şafak-3’ün. Beni burada bırakıp gittiler. Nereye vardıklarını ben de merak ediyorum.', () => !(v3.olay || {}).kask ? 'A helmet lets you breathe outside. If you find an old one, show it to me.' : 'That helmet belongs to my crew, Dawn-3. They left me here. I wonder where they ended up too.', 'pin_ekip|kapi119', 'Kask kimin?', 'Whose helmet?'),
     s('ol_kaya', () => !(v3.olay || {}).kaya ? 'Kayalarda henüz bir yazı görmedim, komutan.' : 'Asit kayanın kabuğunu soydu, altından 119 çıktı. Gökteki 119. Kapı’nın numarası.', () => !(v3.olay || {}).kaya ? 'I have not seen any writing on the rocks yet, commander.' : 'The acid peeled the rock and 119 came out. It is the number of the 119th Gate in the sky.', 'kapi119|ol_kask', 'Kayadaki 119', '119 on the rock'),
@@ -200,6 +201,7 @@ rokyakit|yakit/yakiti & oncu/roket/doldur/nere/nasil/bitti
 sefer|sefer & yakit & nasil/ne/dol/kac
 sefer|sefer/seferi/kesif sefer & yakit/gonder/kazan/sur/dakika/ekip/ise yara/nasil/ne ver/nedir
 paket|gonderilen/gonderdi/yolladi/panelden & kutu/paket/hediye/esya
+ol_deprem|deprem/sarsinti/zelzele/earthquake
 ol_asit|asit/acid
 ol_asit|asit & yagmur/bulut/onleyici/nasil/ne yap/korun/sur/uret/geliyor
 ol_gece|dondurucu/donduran & gece/soguk/ne/nasil

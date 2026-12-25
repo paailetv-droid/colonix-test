@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (a, b) => EN() ? b : a;
-  const HK = () => { const h = v3.hk = v3.hk || { log: [], i: 0, bek: null, cagri: 0, yakit: 0, bit: 0, bild: null, v: 2 }; h.log = h.log || []; if (h.v !== 2) tasi(h); return h; }, Z = () => Math.max(v3.zirve || 0, zEk); let zEk = 0;
+  const HK = () => { const h = v3.hk = v3.hk || { log: [], i: 0, bek: null, cagri: 0, yakit: 0, bit: 0, bild: null, v: 3 }; h.log = h.log || []; if (!h.v) tasi(h); if (h.v === 2) { h.v = 3; const n = CH.findIndex(c => c.id === 'd1'); if (h.i > n || (h.i === n && Z() >= ZORLUK.olay.deprem.gel)) h.i++; } /* v3: listeye deprem haberi eklendi */ return h; }, Z = () => Math.max(v3.zirve || 0, zEk); let zEk = 0;
   /* Kod adları (takma ad): gerçek insan adı kullanılmaz. Anahtarlar kayıt uyumu için aynı kaldı. */
   const KIM = { ben: ['Sen', 'You', '#5eead4'], aren: ['Halo-7', 'Halo-7', '#f0abfc'], mira: ['Boreas-2', 'Boreas-2', '#8fd0ff'], tano: ['Rigel-9', 'Rigel-9', '#c4b5fd'], yuna: ['Flora-4', 'Flora-4', '#86efac'], sefa: ['Triton-5', 'Triton-5', '#fbbf24'], bora: ['Zephyr-1', 'Zephyr-1', '#fb923c'], leyla: ['Quasar-6', 'Quasar-6', '#67e8f9'] };
   /* b: bu bölüm bitince gelir. sart: ek koşul (fırtına yaşandı mı: js/37zy2-olay.js). sec: seçenekler {tr, en, yt: karşılık}; tr/en işlev de olabilir (sonuca göre değişen söz).
@@ -43,6 +43,9 @@
     { id: 'c6', b: 28, kim: 'leyla', tr: 'Quasar-6. 119. Kapı senin çağrına cevap veriyor!', en: 'Quasar-6. The 119th Gate is answering your call!',
       sec: [{ tr: 'Ne diyor?', en: 'What does it say?', yt: { tr: 'Söz değil, bir nabız: 119 saniyede bir. Sen çağırdığından beri hızlandı.', en: 'Not words, a pulse: once every 119 seconds. It has grown faster since you called.' } },
             { tr: 'Oraya nasıl giderim?', en: 'How do I get there?', yt: { tr: 'Öncü-1 ile. Önce kolonini büyüt, yakıtı sonra düşünürüz.', en: 'With Pioneer-1. Grow your colony first; we will think about fuel later.' } }] },
+    { id: 'd1', b: 30, kim: 'tano', tr: 'Rigel-9. Yerin altında titreşim ölçtüm. 3 bölüm sonra deprem var. Bip!', en: 'Rigel-9. I measured tremors deep below you. An earthquake comes in 3 levels. Beep!',
+      sec: [{ tr: 'Nasıl korunurum?', en: 'How do I stay safe?', yt: { tr: 'Açığa koş, yapılardan uzak dur. Evin çatlar: Karbon ve Hidrojen biriktir. Bip.', en: 'Run to the open, away from structures. Your house will crack: save Carbon and Hydrogen. Beep.' } },
+            { tr: 'Kolonim yıkılır mı?', en: 'Will my colony fall?', yt: { tr: 'Yıkılmaz, çatlar. Onarım için Karbon ve Hidrojen biriktir. Bip.', en: 'It will crack, not fall. Save Carbon and Hydrogen for repairs. Beep.' } }] },
     { id: 'c7', b: 34, kim: 'mira', tr: 'Boreas-2. Kapı’ya yalnız Öncü-1 gidebilir ama yakıtı yok. Formülü Rigel-9 arıyor.', en: 'Boreas-2. Only Pioneer-1 can reach the Gate, but it has no fuel. Rigel-9 is looking for the formula.',
       sec: [{ tr: 'Ne zaman bulur?', en: 'When will it find it?', yt: { tr: 'Yakında. Sen o zamana kadar yapılarını yükselt.', en: 'Soon. Until then, upgrade your structures.' } },
             { tr: 'Başka yol yok mu?', en: 'Is there no other way?', yt: { tr: 'Yok. Kapı o kadar yüksekte ki yalnız Öncü-1 çıkabilir.', en: 'No. The Gate is so high that only Pioneer-1 can climb to it.' } }] },
@@ -63,7 +66,7 @@
   /* Eski kayıt (paketli sürüm, h.v yok): sıra numarası yeni listeye çevrilir. Açılmamış paketin içi sessizce oyuncuya verilir, paketli mesajlar geçmişten silinir. */
   const ESKI_B = [5, 9, 10, 11, 15, 17, 19, 23, 28, 34, 37, 40, 46, 50, 55, 60];
   function tasi(h) {
-    h.v = 2; if (!h.log.length && !h.i) return;
+    h.v = 3; if (!h.log.length && !h.i) return;
     h.log.forEach(m => { const q = m.pk; if (q && !q.al) { oyunDurumu.altin += q.altin || 0; try { const d = window.__evIc.E().dolap; Object.keys(q.el || {}).forEach(k => { d[k] = (d[k] || 0) + q.el[k]; }); } catch (e) { hataKaydi(e, 'hk-tasi'); } } });
     if (h.bek && h.bek !== 'c0') { for (let i = h.log.length - 1; i >= 0; i--) if (h.log[i].kim !== 'ben' && h.log[i].kim !== 'sis') { h.log.splice(i, 1); break; } h.bek = null; } // cevap bekleyen eski soru yeni hâliyle yeniden gelir
     h.log = h.log.filter(m => !m.pk && !/paket|kesen hazır/i.test(m.tr || '')); const b = ESKI_B[h.i]; h.i = b == null ? CH.length : CH.findIndex(c => c.b >= b); v3Yaz();

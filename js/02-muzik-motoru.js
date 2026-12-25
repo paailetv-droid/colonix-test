@@ -231,7 +231,7 @@
         if (!this.ayarlar.titresim) return;
         try {
           const H = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Haptics; // yerel uygulama (iOS/Android)
-          if (H && H.vibrate) { H.vibrate({ duration: Array.isArray(kalip) ? kalip[0] : kalip }); return; }
+          if (H && H.vibrate) { let t = 0; [].concat(kalip).forEach((ms, k) => { if (k % 2 === 0) { if (t) setTimeout(() => H.vibrate({ duration: ms }), t); else H.vibrate({ duration: ms }); } t += ms; }); return; }
           if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') { navigator.vibrate(kalip); return; }
           this.iosDokun(kalip); // iPhone/iPad Safari: navigator.vibrate yok → gizli "switch" kutusuyla dokunsal vuruş (iOS 17.4+)
         } catch (e) { hataKaydi(e); }
