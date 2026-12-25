@@ -8,7 +8,7 @@
 
   function bar(parcalar) {
     let el = G('kzBar'); if (!el) { el = document.createElement('div'); el.id = 'kzBar'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-    el.innerHTML = parcalar.join('<span style="opacity:.4">•</span>'); void el.offsetWidth; el.classList.add('ac');
+    el.innerHTML = parcalar.join('<span style="opacity:.4">•</span>'); void el.offsetWidth; el.classList.add('ac'); if (window.mesajDiz) mesajDiz();
     clearTimeout(bTimer); bTimer = setTimeout(() => el.classList.remove('ac'), 2800);
   }
   function pop(n) {

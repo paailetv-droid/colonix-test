@@ -1,0 +1,19 @@
+/* ColoniX — Mesajların yeri (kullanıcı kararı): Pin'in sözü ve bildirimler işlem yapılan panelin üstüne binmez, yukarıda durur, birbirine karışmaz.
+   Pin: maden dışında her yerde üst çubuğun altında. Ev, sera, kokpit ve koloni penceresi açıkken altın kazancı (#kzBar) ve bildirim (#toastKutusu) da yukarıda; üst üste gelirse alt alta dizilir.
+   Madende yer: madenMesajYeri (js/06). Test: tests/mesaj_yeri.js */
+(function () {
+  'use strict';
+  const G = id => document.getElementById(id), gor = e => !!e && !!e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden', koy = (e, k, v) => { if (e.style.getPropertyValue(k) !== v) e.style.setProperty(k, v, 'important'); };
+  const IC = [['evIc', '.evSaat'], ['rkIc', '.rkUst'], ['seraIc', '.sUst']], acikIc = () => IC.find(([id]) => gor(G(id)));
+  const TOAST = () => { const k = G('toastKutusu'); return k && k.style.opacity === '1' ? k : null; }, PIN = () => { const p = G('pinBild'); return p && p.style.opacity === '1' ? p : null; }, KZ = () => { const b = G('kzBar'); return b && b.classList.contains('ac') ? b : null; };
+  window.mesajDiz = function () {
+    const tk = G('toastKutusu'), pn = G('pinBild'), kz = G('kzBar'), maden = oyunDurumu.aktifEkran === 'game', ic = maden ? null : acikIc(), kart = G('kzKart') && !G('kzKart').classList.contains('kapali'), ust = !maden && !kart && (ic || gor(G('kolModal')));
+    if (tk && !ust && tk._ust) { tk._ust = 0; tk.style.removeProperty('top'); tk.style.removeProperty('bottom'); if (kart) tk.style.top = '44px'; else if (!(maden && window.madenMesajYeri && madenMesajYeri(tk))) { tk.style.top = 'auto'; tk.style.bottom = '112px'; } }
+    if (kz && !ic && kz._ust) { kz._ust = 0; kz.style.removeProperty('top'); } if (maden) { if (pn && pn._ust) { pn._ust = 0; pn.style.removeProperty('top'); pn.style.removeProperty('bottom'); if (window.madenMesajYeri) madenMesajYeri(pn); } return; }
+    const kr = G('kozmosKasa').getBoundingClientRect(); let y = kr.top + 64; if (ic) { const c = G(ic[0]).querySelector(ic[1]); if (gor(c)) y = c.getBoundingClientRect().bottom + 6; } else { const c = G('altinCip'); if (gor(c)) y = Math.max(y, c.getBoundingClientRect().bottom + 8); }
+    const b = KZ(); if (b && ic) { b._ust = 1; koy(b, 'top', Math.round(y) + 'px'); y += b.offsetHeight + 6; } else if (b) y = Math.max(y, 14 + b.offsetHeight + kr.top);
+    if (ust && TOAST()) { tk._ust = 1; koy(tk, 'top', Math.round(y - kr.top) + 'px'); koy(tk, 'bottom', 'auto'); y += tk.offsetHeight + 6; }
+    if (PIN()) { pn._ust = 1; koy(pn, 'top', Math.round(y) + 'px'); koy(pn, 'bottom', 'auto'); }
+  };
+  setInterval(() => { try { if (PIN() || TOAST() || KZ()) mesajDiz(); } catch (e) { hataKaydi(e, 'mesaj-yeri'); } }, 150); // yeni mesaj, açılan panel ya da değişen ekran
+})();
