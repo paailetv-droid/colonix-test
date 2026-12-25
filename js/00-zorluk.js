@@ -31,8 +31,8 @@ const ZORLUK_VARSAYILAN = {
     buyutOran: 0.6,                               // altınla hemen büyütme: ceil(kalan dk × altın/dk × 0.6) altın (hasat değerinin en çok %60'ı)
   },
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
-    kur: { ev: 26, bahce: 220, panel: 700, kule: 1000, sera: 1300 }, // yapı kurma (altın). Ölçü: ilk 3 bölümün ölçülen geliri 285 (ek ödülsüz) → türbin açıldığı an alınabilmeli (tasarim/ekonomi.md)
-    reklamAltin: 60, reklamGun: 5, tasmaBol: 5,
+    kur: { ev: 26, bahce: 150, panel: 400, kule: 500, sera: 600 }, // yapı kurma (altın). Kural: yapı, açıldığı bölümde alınabilir (önce 600'lük bir görünüm alınmış olsa bile). Ölçü: ilk 3 bölümün ölçülen geliri 285 (ek ödülsüz) → türbin açıldığı an alınabilmeli (tasarim/ekonomi.md)
+    reklamAltin: 100, reklamGun: 5, tasmaBol: 5,
     insaatDk: [4, 8, 15, 30, 55, 90, 150, 240], // n. yapının inşaat süresi (dk)
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok
     bolumMin: 1, bolumK: 0.25, bolumMax: 4,      // bölüm sonu: her inşaattan clamp(1 + 0.25 × element, 1, 4) dk düşer
