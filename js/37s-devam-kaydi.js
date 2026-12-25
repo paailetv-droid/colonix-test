@@ -3,7 +3,7 @@
    Kayıt: localStorage 'kozmos_devam' (3 sn'de bir + arka plana giderken). Ana menüye çıkınca KALIR (Oyna → "kaldığın yerden"); kazanınca ya da kara deliğe düşünce silinir. */
 (function () {
   const ANAHTAR = 'kozmos_devam', G = id => document.getElementById(id), T = s => (window.dilCevir ? window.dilCevir(s) : s);
-  const EK = ['kalkanAktif', 'sogukSn', 'zamanSn', 'devam', 'devamAlt', 'sureRek', 'mtGeri', 'mtSay', 'maxKombo', 'hasarSayisi']; // harcanan malzeme ve haklar da geri gelir
+  const EK = ['kalkanAktif', 'sogukSn', 'zamanSn', 'devam', 'devamAlt', 'sureRek', 'mtGeri', 'mtSay', 'maxKombo', 'hasarSayisi', 'mlzKul']; // harcanan malzeme ve haklar da geri gelir
   const oku = () => { try { const h = localStorage.getItem(ANAHTAR); return h ? JSON.parse(h) : null; } catch (e) { return null; } };
   const sil = () => { try { localStorage.removeItem(ANAHTAR); } catch (e) { } };
   window.devamKaydiYaz = function () {

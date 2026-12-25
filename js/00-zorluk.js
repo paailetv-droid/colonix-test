@@ -39,7 +39,7 @@ const ZORLUK_VARSAYILAN = {
     ilkGunAltin: 20,                             // günün ilk galibiyeti
     tamam: { taban: 36, artis: 0.5, ust: 62, hikaye: [10, 13] }, sureBolu: 8, sureUst: 25, hizli: { sn: 60, altin: 100 }, // hizli: ilk 60 sn içinde biten bölüm 100 altın (tamamlama + süre bonusunun yerine). Diğerleri: bölüm tamamlama: min(62, 36 + bölüm/2), 10. bölümden sonra +13 (kaldırılan mesaj paketlerinin altını); kalan süre: ⌊sn/8⌋ (≤25)
     koloniAltin: 4,                              // türbin ve sera: seviye başına bölüm sonu altını
-    malzemeUst: 5,                               // element dolabında üretilen maden malzemesi: her türden en çok 5
+    malzemeUst: 999, malzemeBolum: 3, malzemeHedef: 5, // maden malzemesi: depo sınırsız (999), bir bölümde her türden en çok 3 kullanılır; stok 5'in altındaysa elementi hedef olabilir
     haftaAltin: 200, sandikAltin: 30,
     komboAltin: 1, komboTavan: 2,                // kombo ≥3: +1…+3 altın
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
@@ -57,7 +57,7 @@ const ZORLUK_VARSAYILAN = {
   },
   sonBolum: 60, // ilk sürüm: 1 galaksi (6 gezegen × 10 bölüm). Oyuncu gelirse artırılır (harita NG'si de).
   kilit: { koloni: 1, yapi_ev: 1, yapi_bahce: 3, robot: 1, iletisim: 5, yapi_panel: 10, dus: 10, yapi_kule: 18, yapi_sera: 25, sir: 20, kolonim: 30, stil: 36, uzayli: 30, arsiv: 44, etkinlik: 52, teleskop: 1 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
-  meteor: { ilk: 4, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 3, ilkBekle: [0, 0, 0, 0, 40, 50], tekBolum: 6 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum bölümde en çok 1 meteor
+  meteor: { ilk: 4, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 3, ilkBekle: [0, 0, 0, 0, 40, 50], tekBolum: 6, ikiBolum: 14, enCok: 3, yay: .22 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum 1, b≤ikiBolum 2, sonra enCok meteor (kalkan hakkıyla aynı: her meteorun kalkanı var), araları en az bölüm süresi × yay; b≤tekBolum bölümde en çok 1 meteor
   olay: { kum: { haber: 11, gel: 14, altin: 100 }, gece: { haber: 17, gel: 20, altin: 100, gaz: 50, don: 2 }, asit: { haber: 23, gel: 26, altin: 150 }, deprem: { haber: 30, gel: 33, altin: 150 }, onarim: 2, iz: 3 }, // koloni olayları (js/37zy2): haber bölümü, geldiği bölüm, hazırlanana altın; gaz: gereken ev gazı %; onarim: hasarlı yapıya iki elementten kaçar
   duello: { // düello (js/22): altın yok, yalnız puan: süre sınırı yok, zorluk geçen süreyle artar
     asama: [[0, 2, 1, 8], [2.5, 2, 2, 12], [5, 3, 2, 14], [6, 3, 3, 17], [9, 4, 3, 20], [10, 4, 4, 23], [12, 4, 5, 27], [15, 4, 6, 32]], // [dakika, hedef element sayısı, yabancı tür sayısı, yabancı payı %]

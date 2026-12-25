@@ -69,9 +69,9 @@
     if (u <= ad + .5) { a.x = p.x; a.y = p.y; A.yol.shift(); if (!A.yol.length) { a.yur = 0; const f = A.bitir; A.bitir = null; if (f) f(); } return; }
     a.x += dx / u * ad; a.y += dy / u * ad; if (Math.abs(dx) > 1) a.dir = dx > 0 ? 1 : -1; a.yur = (a.yur || 0) + dt * Math.min(1.6, h / 62);
   };
-  /* Aç ya da yorgun (20'nin altı): her yerde (koloni, ev, Öncü-1) çok yavaş yürür; ekran kenarı kızarır, alarm çalar, Pin ne yapılacağını söyler. */
+  /* Aç ya da yorgun (20'nin altı): her yerde (koloni, ev, Öncü-1) çok yavaş yürür; ekran kızarır, alarm çalar; düğmeli uyarıyı js/37zz9b verir. */
   const YH = ZORLUK.ciftlik.yuru, dusuk = () => { try { const e = __evIc.E(); return { en: (e.enerji || 0) < YH.esik, tk: (e.tokluk || 0) < YH.esik }; } catch (x) { return { en: false, tk: false }; } };
-  window.yuruHiz = () => { const d = dusuk(); return d.en && d.tk ? YH.ikisi : d.en || d.tk ? YH.biri : 1; };
+  window.yuruHiz = () => { if (window.canYol && canYol()) return 1; /* yönlendirilirken bekletme */ const d = dusuk(); return d.en && d.tk ? YH.ikisi : d.en || d.tk ? YH.biri : 1; };
   const gorunur = id => { const o = document.getElementById(id); return !!(o && getComputedStyle(o).display !== 'none'); };
   let once = '', son = 0;
   function acAlarm() {
@@ -81,8 +81,6 @@
     if (!o) { o = document.createElement('div'); o.id = 'acAlarm'; document.body.appendChild(o); }
     const n = Date.now(); if (s === once && n - son < YH.alarmSn * 1000) return; once = s; son = n;
     try { muzikMotoru.efektCal('alarm'); muzikMotoru.titret([60, 60, 60]); } catch (x) { hataKaydi(x, 'ac-alarm'); }
-    const en = window.dilAl && dilAl() === 'en', m = d.tk && d.en ? ['Aç ve yorgunsun: ye, uyu.', 'Hungry and tired: eat, sleep.'] : d.tk ? ['Karnın aç: bir şey ye.', 'You are hungry: eat something.'] : ['Enerji düşük: uyu ya da içecek iç.', 'Low energy: sleep or drink the energy drink.'];
-    if (window.pinBildir) pinBildir(m[en ? 1 : 0], 'alarm-' + s, 1000);
   }
   window.__acAlarm = acAlarm; setInterval(acAlarm, 1000);
 })();

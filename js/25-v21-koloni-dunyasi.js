@@ -571,7 +571,6 @@
     if (!st.ogr) return 'Parmağını kaydır: yürü.';
     { const hy = window.__kolHayat(); if (hy <= 25) return 'Koloni zayıf: madene in.'; if (hy <= 60) return 'Koloni element bekliyor.'; }
     if (hasarlar().length) return `${hasarlar().length} yapı hasarlı: Onar.`;
-    if (yukHazir()) return 'Yükseltme hazır.';
     if (yapilabilir().length) return 'Yapı kurabilirsin.';
     const sn = siradakiYapi(); if (sn) return `Sıradaki: ${YAPI[sn[0]].ad} (Bölüm ${sn[1]}).`;
     return 'Madene in: koloni büyür.';
@@ -1183,7 +1182,7 @@
   let sozT = 0;
   function avSoz(ev) {
     const e = G('kolEkran'); if (!e || !kolAcik()) return; const a = S().avatar; if (a < 0) return; const L = SOZ[a] && SOZ[a][ev]; if (!L) return;
-    let b = G('kolSoz'); if (!b) { e.insertAdjacentHTML('beforeend', '<div id="kolSoz" style="position:absolute;left:12px;right:12px;top:64px;z-index:20;pointer-events:none;transition:opacity .4s;opacity:0"></div>'); b = G('kolSoz'); }
+    let b = G('kolSoz'); if (!b) { e.insertAdjacentHTML('beforeend', '<div id="kolSoz" style="position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 100px);z-index:20;pointer-events:none;transition:opacity .4s;opacity:0"></div>'); b = G('kolSoz'); }
     b.innerHTML = `<div class="card" style="padding:7px 10px;display:flex;gap:8px;align-items:center;margin:0;border-color:#5eead4"><canvas id="kolSozAv" width="44" height="44" style="width:34px;height:34px;flex:none"></canvas><div style="min-width:0"><div class="sub" style="color:#5eead4;line-height:1.1">${esc(AV[a].ad)}</div><div style="font-weight:700;line-height:1.25">${esc(L[Math.floor(Math.random() * L.length)])}</div></div></div>`;
     const c = G('kolSozAv'); if (c) { const x = c.getContext('2d'); cizAvatarOrj(x, a, 22, 41, 1, 1, 0, 0, false); }
     b.style.opacity = 1; clearTimeout(sozT); sozT = setTimeout(() => { b.style.opacity = 0; }, 3600);

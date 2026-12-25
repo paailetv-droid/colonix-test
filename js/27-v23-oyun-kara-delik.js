@@ -244,7 +244,7 @@
   /* Önce çözüm, sonra tehlike: hiç kalkan üretmemiş oyuncuya meteor gelmez (bölüm sonu kartı: js/25 sonucKarti) */
   const kalkanBilir = window.kalkanBilir = () => { if (window.__kademeHepsi || (v3.ek && v3.ek.kalkan > 0) || (v3.mek && v3.mek.meteor)) return true; try { return !!(__evIc.E().yap || {})['C+K']; } catch (e) { return false; } };
   const meteorAcik = () => kademeAcik('meteor', oyunDurumu.bolumNo) && kalkanBilir();
-  const kalanHak = d => { const M = ZORLUK.meteor; return (d.bolumNo || 1) <= M.tekBolum ? 1 : 99; };
+  const kalanHak = d => { const M = ZORLUK.meteor; const b = d.bolumNo || 1; return b <= M.tekBolum ? 1 : b <= M.ikiBolum ? 2 : M.enCok; };
 
   function bannerGuncelle() {
     const d = oyunDurumu, mw = d.meteorUyari, bn = G('meteorUyariBanner'); if (!mw || !bn) return;
@@ -285,7 +285,7 @@
   function baslat(opt) {
     const d = oyunDurumu; if (d.meteorUyari || d.aktifEkran !== 'game') return;
     if (!window.__duel && !meteorAcik()) return;
-    if (!window.__duel && (d.mtSay || 0) >= kalanHak(d) && !(opt && opt.zorla)) return; // 3-4. bölümde tek meteor
+    if (!window.__duel && (d.mtSay || 0) >= kalanHak(d) && !(opt && opt.zorla)) return; // bölüm başına meteor sınırı
     d.mtSay = (d.mtSay || 0) + 1;
     kur(); if (!ov) return;
     const fin = !window.__duel && (d.bolumNo % 10 === 0);
@@ -335,7 +335,7 @@
     d.sonMeteorMs = performance.now();
     meteorSisi();
     if (d.kalkanAktif) {                                    // kalkan her durumda durdurur: hiçbir şey silinmez
-      d.kalkanAktif = false; const dp = duelPuan();
+      kalkanVur(); const dp = duelPuan();
       try { parcacikUret((c + 0.5) * cw, top * ch, '#34D399', 24); } catch (e) { hataKaydi(e); }
       toastGoster('🛡️ Kalkan meteoru durdurdu' + dp, 'emerald');
     } else if (h <= GUVENLI) {                                    // temiz iniş
@@ -377,7 +377,7 @@
     if (d.mtGeri === undefined) d.mtGeri = ilkBekleme(d.bolumNo || 1);
     if (d.meteorUyari) return;
     d.mtGeri -= dt * (d.bdAim ? 0.12 : 1);
-    if (d.mtGeri <= 0) { baslat(); d.mtGeri = aralik(d.bolumNo || 1); }
+    if (d.mtGeri <= 0) { baslat(); const b = d.bolumNo || 1; d.mtGeri = b % 10 === 0 ? aralik(b) : Math.max(aralik(b), __sureHesapla(b) * ZORLUK.meteor.yay); } // meteorlar bölüme yayılır (fırtına bölümünde sık)
   }, 250);
 
   meteorUyarisiBaslat = baslat;
@@ -422,7 +422,7 @@
     const d = oyunDurumu, now = performance.now();
     d.sonHasarMs = now; d.hasarSayisi = (d.hasarSayisi || 0) + 1;
     if (d.kalkanAktif) {
-      d.kalkanAktif = false; d.sera = 65;
+      kalkanVur(); d.sera = 65;
       toastGoster('🛡️ Kalkan koloniyi korudu', 'emerald'); try { hudYenile(); } catch (e) { hataKaydi(e); }
       return;
     }

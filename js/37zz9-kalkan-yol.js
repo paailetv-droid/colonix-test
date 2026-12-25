@@ -1,6 +1,6 @@
 /* ColoniX — Kalkana yönlendirme (kullanıcı kararı).
    A) İLK METEORDAN ÖNCE: bölüm 3 biter bitmez (ya da meteorlu bölüme ilk girişte) tam ekran "Meteor geliyor" uyarısı; geçme düğmesi yok. Tek düğme elinden tutar:
-      element dolabı → yalnız adet seçimi (1–5) ve "Üret" parlar → yalnız "Bölüm N oyna" parlar. Kalkan üretilince (v3.kyOgr) bir daha çıkmaz. Ev yoksa önce ev kurdurur; elementi ya da altını yetmeyen oyuncu durdurulmaz (kalkansıza meteor zaten gelmez).
+      element dolabı → yalnız adet seçimi ve "Üret" parlar → yalnız "Bölüm N oyna" parlar. Kalkan üretilince (v3.kyOgr) bir daha çıkmaz. Ev yoksa önce ev kurdurur; elementi ya da altını yetmeyen oyuncu durdurulmaz (kalkansıza meteor zaten gelmez).
    B) KAYBEDİNCE: meteorlu bölümde yanan ve elinde kalkanı kalmayan oyuncunun kartında en üstte tek yol çıkar:
      C ve K dolapta varsa "Kalkan üret" → element dolabı → aynı satırda "Bölüm N oyna" • eksikse "Reklam izle, kalkan al" → ödül sahnesi → "Kalkanla oyna".
    Reklamla kalkan yalnız burada verilir. Düelloda çıkmaz. Test: tests/kalkan_yol.js */

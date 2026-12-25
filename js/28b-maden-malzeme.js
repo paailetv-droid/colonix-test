@@ -1,5 +1,5 @@
 /* ColoniX — MADEN MALZEMELERİ: Kalkan, Kara delik, Soğutucu, Taş eritici, Zaman kapsülü.
-   Madende kendiliğinden çıkmaz, satılmaz: kolonide element dolabında üretilir; tek istisna meteorlu bölümde kaybedince reklamla 1 kalkan (js/37zz9) (tarif: ZORLUK.malzeme, js/37y TARIF). Stok: v3.ek[tür], en çok ZORLUK.ekonomi.malzemeUst.
+   Madende kendiliğinden çıkmaz, satılmaz: kolonide element dolabında üretilir; tek istisna meteorlu bölümde kaybedince reklamla 1 kalkan (js/37zz9) (tarif: ZORLUK.malzeme, js/37y TARIF). Stok: v3.ek[tür], sınırsız depo. Bir bölümde her türden en çok ZORLUK.ekonomi.malzemeBolum (3) kullanılır (d.mlzKul). Düğmedeki sayı bu bölümde kullanılabilecek olandır. Kalkana bir kez dokunulur: açık kalır, her meteorda bir tane harcanır.
    Düğmeye stok yokken basınca ve malzeme ilk açıldığında kısa bilgi levhası çıkar (oyun durur). Düello kendi kurallarıyla sürer (js/22): bu dosya karışmaz.
    Klasik betik: ortak kapsam. Test: tests/malzeme.js */
 (function () {
@@ -13,7 +13,9 @@
     zaman: { ad: ['Zaman kapsülü', 'Time capsule'], is: [`Süreyi ${M.zaman.sn} sn durdurur.`, `Stops the clock for ${M.zaman.sn} s.`], ik: 'clock', btn: 'btnZaman', kd: 'zaman' }
   };
   const TUR = Object.keys(BILGI), stok = k => (v3.ek && v3.ek[k]) || 0;
-  window.MLZ = { BILGI, TUR, stok, ust: ZORLUK.ekonomi.malzemeUst, ad: k => BILGI[k].ad[EN() ? 1 : 0], is: k => BILGI[k].is[EN() ? 1 : 0] };
+  window.MLZ = { BILGI, TUR, stok, ust: ZORLUK.ekonomi.malzemeUst, hak: ZORLUK.ekonomi.malzemeBolum, kul: k => (oyunDurumu.mlzKul || {})[k] || 0, kalan: k => Math.max(0, Math.min(stok(k), MLZ.hak - MLZ.kul(k))),
+    harca: k => { const d = oyunDurumu; v3.ek[k]--; (d.mlzKul = d.mlzKul || {})[k] = MLZ.kul(k) + 1; v3Yaz(); }, // depodan 1 düşer, bölüm hakkına sayılır
+    bitti: k => { if (stok(k) <= 0 || MLZ.kul(k) < MLZ.hak) return false; toastGoster(t(`Bu bölümde ${MLZ.hak} hakkın bitti.`, `All ${MLZ.hak} uses are spent this level.`), 'amber'); return true; }, ad: k => BILGI[k].ad[EN() ? 1 : 0], is: k => BILGI[k].is[EN() ? 1 : 0] };
   const oyunda = () => d().aktifEkran === 'game' && !d().duraklatildi && !window.__duel;
 
   /* ---------- bilgi levhası ---------- */
@@ -29,7 +31,7 @@
   };
   /* ilk açılışta kendiliğinden, bölüm başına en çok bir levha */
   baslatKanca('malzeme-bolum', _b => function () {
-    levhaKapat(); eritBitir(); d().sogukSn = 0; d().zamanSn = 0; const r = _b.apply(this, arguments), b = d().bolumNo;
+    levhaKapat(); eritBitir(); d().sogukSn = 0; d().zamanSn = 0; d().mlzKul = {}; const r = _b.apply(this, arguments), b = d().bolumNo;
     if (!window.__duel && !window.__kademeHepsi) {
       const k = TUR.find(k => kademeAcik(BILGI[k].kd, b) && !(v3.mlzG && v3.mlzG[k])); let n = 0;
       if (k) { const iv = setInterval(() => { if (d().bolumNo !== b || d().aktifEkran !== 'game' || ++n > 60) return clearInterval(iv); if (oyunda() && !(window.__ogr && window.__ogr.on)) { clearInterval(iv); mlzLevha(k); } }, 700); }
@@ -38,11 +40,11 @@
   });
 
   /* ---------- kullanma ---------- */
-  const harca = k => { v3.ek[k]--; v3Yaz(); };
+  const harca = k => MLZ.harca(k);
   window.mlzKullan = function (k) {
     muzikMotoru.kilidiAcVeCal(); if (!oyunda() || d().bdAim) return;
     if (k !== 'erit' && d()[k + 'Sn'] > 0) return toastGoster(t(`${MLZ.ad(k)} zaten açık`, `${MLZ.ad(k)} is already on`), 'sky');
-    if (stok(k) <= 0) return mlzLevha(k);
+    if (MLZ.bitti(k)) return; if (stok(k) <= 0) return mlzLevha(k);
     if (k === 'erit') return eritBasla();
     harca(k); d()[k + 'Sn'] = M[k].sn; try { muzikMotoru.efektCal('kalkan'); muzikMotoru.titret(30); } catch (e) { hataKaydi(e, 'mlz-ses'); }
     toastGoster(MLZ.is(k), 'sky'); hudYenile();
@@ -54,7 +56,7 @@
   function dugmeler() {
     TUR.forEach(k => {
       const e = G(BILGI[k].btn); if (!e) return; const acik = k === 'kalkan' ? d().kalkanAktif : d()[k + 'Sn'] > 0, sn = Math.ceil(d()[k + 'Sn'] || 0);
-      const n = window.__duel ? (k === 'kalkan' || k === 'kara' ? gucHak(k === 'kara' ? 'karadelik' : k) : 0) : stok(k), rz = e.querySelector('.pwN'), yz = acik ? (sn ? sn + '' : '✓') : n + '';
+      const n = window.__duel ? (k === 'kalkan' || k === 'kara' ? gucHak(k === 'kara' ? 'karadelik' : k) : 0) : MLZ.kalan(k), rz = e.querySelector('.pwN'), yz = acik ? (sn ? sn + '' : '✓' + (k === 'kalkan' && n ? n : '')) : n + '';
       if (rz && rz.textContent !== yz) rz.textContent = yz; e.dataset.yok = !acik && n <= 0 ? 1 : 0; e.dataset.acik = acik ? 1 : 0; e.setAttribute('aria-label', MLZ.ad(k) + ' ' + yz);
       if (window.__duel && !['kalkan', 'kara'].includes(k)) e.style.display = 'none';
     });

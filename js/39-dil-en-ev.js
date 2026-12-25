@@ -136,7 +136,7 @@ Object.assign(DIL_EN.tam,{'Sor':'Ask'});
 Object.assign(DIL_EN.tam,{'Bir yapı hasarlı: Onar.':'A structure is damaged: Repair.','Enerji düşük: uyu ya da içecek iç.':'Low energy: sleep or drink the energy drink.','Karnın aç: bir şey ye.':'You are hungry: eat something.'});
 DIL_EN.kalip.push([/^(.+) için (.+) topla$/, 'Collect $2 for $1']);
 Object.assign(DIL_EN.tam,{'Pin şarj ünitesi':'Pin charging dock','Pin’in pili düşük: dokun, Şarj et.':'Pin battery low: tap, Charge.','Pin şarj oldu.':'Pin is charged.','Şarj bitti.':'Charging stopped.','Pin şarj oluyor.':'Pin is charging.'});
-Object.assign(DIL_EN.tam,{'Zemine dokun: yürü.':'Tap the ground to walk.','Koloni zayıf: madene in.':'Colony is weak: go mining.','Koloni element bekliyor.':'The colony waits for elements.','Yükseltme hazır.':'Upgrade ready.','Yapı kurabilirsin.':'You can build.','Madene in: koloni büyür.':'Go mining: the colony grows.'});
+Object.assign(DIL_EN.tam,{'Zemine dokun: yürü.':'Tap the ground to walk.','Koloni zayıf: madene in.':'Colony is weak: go mining.','Koloni element bekliyor.':'The colony waits for elements.','Yapı kurabilirsin.':'You can build.','Madene in: koloni büyür.':'Go mining: the colony grows.'});
 DIL_EN.kalip.push([/^(\d+) yapı hasarlı: Onar\.$/, '$1 damaged: Repair.'],[/^Sıradaki: (.+) \(Bölüm (\d+)\)\.$/, 'Next: $1 (Level $2).']);
 Object.assign(DIL_EN.tam,{'Pin seni takip ediyor.':'Pin follows you.','Pin burada bekliyor.':'Pin waits here.','Peşindeyim.':'Right behind you.','Buradayım. Sor.':'I am here. Ask.','Önce şarjı bitir.':'Stop charging first.','Sinyal geldi: İletişim Paneli’ne bak.':'A signal answered: check the Comms Panel.'});
 Object.assign(DIL_EN.tam,{'Günde 1 kez, enerjiyi anında doldurur.':'Once a day, refills energy instantly.'});

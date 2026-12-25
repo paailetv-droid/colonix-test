@@ -1,7 +1,7 @@
 /* ColoniX — ANA SAYFA ↔ KOLONİ geçişi (kullanıcı kararı: ana sayfa oyunun giriş kapısıdır, silinmez).
    • Oyun hep ana sayfadan (js/18) açılır; bölümden "Ana menü", düello ve paneller de oraya döner. Koloniye ana sayfadaki Koloni kartından ya da bölüm sonu kartından girilir.
    • Alt menü (js/17) kolonide de durur: "Ana sayfa" koloniden çıkarır. Koloniden açılan panelde/kurallarda "Geri" koloniye döner.
-   • Kolonide alt satır: Günlük (Sefer, Hatıralar, Kayıt, Kurallar) | Oyna | Düello: koloniden madene doğrudan inilir.
+   • Kolonide alt satır: Günlük (Sefer, Hatıralar, Kayıt, Kurallar) | Oyna: koloniden madene doğrudan inilir. Düello yalnız ana sayfadadır.
    Test: tests/koloni_ana.js, tests/koloni_cubuk.js */
 (function () {
   'use strict';
@@ -42,7 +42,7 @@
     m.style.display = 'flex';
   };
   /* alt satır + üst bar tazeleme (js/25 yenile çağırır) */
-  window.kolAltSatir = () => { const n = kolGunlukSatir().some(q => q.nokta), i = window.ik; return `<button type="button" data-noemoji="1" onclick="gunlukMenu()">${svgIk('scroll', 20)}<span>${t('Günlük', 'Journal')}</span>${n ? '<i></i>' : ''}</button><button type="button" id="kolOyna" data-noemoji="1" onclick="oynaBasla()">${i('play', 22)}<span>${t(`Bölüm ${oyunDurumu.bolumNo} Oyna`, `Play Level ${oyunDurumu.bolumNo}`)}</span></button><button type="button" id="kolDuel" data-noemoji="1" onclick="duelAc()">${i('bolt', 20)}<span>${t('Düello', 'Duel')}</span></button>`; };
+  window.kolAltSatir = () => { const n = kolGunlukSatir().some(q => q.nokta), i = window.ik; return `<button type="button" data-noemoji="1" onclick="gunlukMenu()">${svgIk('scroll', 20)}<span>${t('Günlük', 'Journal')}</span>${n ? '<i></i>' : ''}</button><button type="button" id="kolOyna" data-noemoji="1" onclick="oynaBasla()">${i('play', 22)}<span>${t(`Bölüm ${oyunDurumu.bolumNo} Oyna`, `Play Level ${oyunDurumu.bolumNo}`)}</span></button>`; };
   const ust = () => {
     const s = G('kolSeri'), k = G('v11SeriChip'); if (s && k && s.dataset.h !== k.innerHTML) { s.dataset.h = k.innerHTML; s.innerHTML = k.innerHTML; }
   };
@@ -52,7 +52,7 @@
   st.textContent = `#kolEkran{z-index:43!important;bottom:72px!important}
 .kozmos-kasa:has(#kolSin) #altNav{visibility:hidden}#kolEkran:has(#kolSin){bottom:0!important}
 #kolBar button{height:58px!important;flex:0 0 76px!important;overflow:visible!important}#kolBar #kolOyna{flex:1 1 0!important;flex-direction:row!important;gap:8px;border:2px solid #ffe08a;background:linear-gradient(180deg,#6ff08f,#1fa34a);color:#06230f;font:800 17px Unbounded,Figtree,sans-serif}
-#kolBar #kolDuel{border:2px solid var(--sun);color:var(--sun)}#kolBar #kolOyna:active{filter:brightness(.88)}
+#kolBar #kolOyna:active{filter:brightness(.88)}
 #kolBant{bottom:80px!important}
 /* kolonideyken "Ana sayfa" seçili görünmez: dokununca oraya götürür */
 .kozmos-kasa:has(#kolEkran[style*="flex"]) #altNav #nav_ana.on{color:#C3C6F5!important;background:transparent!important}.kozmos-kasa:has(#kolEkran[style*="flex"]) #altNav #nav_ana.on::before{display:none}
