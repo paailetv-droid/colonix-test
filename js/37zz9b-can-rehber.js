@@ -44,7 +44,7 @@
   const siraB = () => oyunDurumu.bolumNo + (v3.bitti === oyunDurumu.bolumNo ? 1 : 0), mEl = k => ZORLUK.malzeme[k].el, mVar = k => mEl(k).every(s => el(s) > 0), mh = () => { if (!v3.mh || v3.mh.b !== siraB()) v3.mh = { b: siraB(), g: {} }; return v3.mh.g; };
   const oyna = () => ({ f: () => { if (I().icinde()) evOyna(); else oynaBasla(); } }), oynaY = () => t(`Bölüm ${siraB()} oyna`, `Play level ${siraB()}`), mEksik = () => mEl('kalkan').filter(s => !(el(s) > 0)).join(' + ');
   MLZ.TUR.forEach(k => { YOL[k] = { tur: k, ad: () => k === 'kalkan' ? t(`Bölüm ${siraB()}: meteor var. Kalkanını oluştur.`, `Level ${siraB()} has a meteor. Make your shield.`) : MLZ.is(k), dg: () => k === 'kalkan' ? t('Kalkan üret', 'Make a shield') : t('Üret', 'Make it'),
-    adim: () => MLZ.stok(k) < MLZ.ust && mVar(k) ? { yer: 'dolap', q: k === 'kalkan' ? '.rcSat[data-k="C+K"] .rcSec' : recete(mEl(k).slice().sort().join('+')), y: k === 'kalkan' ? t('Kaç kalkan? Seç, Üret’e dokun.', 'How many shields? Pick, then tap Make.') : t('Üret’e dokun.', 'Tap Make.') } : null }; });
+    adim: () => MLZ.stok(k) < MLZ.ust && mVar(k) ? { yer: 'dolap', q: recete(mEl(k).slice().sort().join('+')), y: t('Üret’e dokun.', 'Tap Make.') } : null }; });
   YOL.eksik = { tur: 'kalkan', ad: () => t(`Kalkan için ${mEksik()} eksik. Madende topla.`, `Missing ${mEksik()} for a shield. Collect it in the mine.`), dg: oynaY, adim: () => MLZ.stok('kalkan') <= 0 && !mVar('kalkan') ? oyna() : null };
   YOL.hazir = { tur: 'hazir', ad: () => t('Madende kullan.', 'Use it in the mine.'), dg: oynaY, adim: oyna };
   function malzemeSec() {
