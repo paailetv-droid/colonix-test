@@ -37,7 +37,7 @@ const ZORLUK_VARSAYILAN = {
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok
     bolumMin: 1, bolumK: 0.25, bolumMax: 4,      // bölüm sonu: her inşaattan clamp(1 + 0.25 × element, 1, 4) dk düşer
     ilkGunAltin: 20,                             // günün ilk galibiyeti
-    tamam: { taban: 36, artis: 0.5, ust: 62, hikaye: [10, 13] }, sureBolu: 8, sureUst: 25, hizli: { sn: 60, altin: 100 }, // hizli: ilk 60 sn içinde biten bölüm 100 altın (tamamlama + süre bonusunun yerine). Diğerleri: bölüm tamamlama: min(62, 36 + bölüm/2), 10. bölümden sonra +13 (kaldırılan mesaj paketlerinin altını); kalan süre: ⌊sn/8⌋ (≤25)
+    tamam: { taban: 36, artis: 0.5, ust: 62, hikaye: [10, 13] }, sureBolu: 8, sureUst: 25, hizli: { sn: 120, altin: 100 }, // hizli: ilk 120 sn içinde biten bölüm 100 altın (tamamlama + süre bonusunun yerine). Diğerleri: bölüm tamamlama: min(62, 36 + bölüm/2), 10. bölümden sonra +13 (kaldırılan mesaj paketlerinin altını); kalan süre: ⌊sn/8⌋ (≤25)
     koloniAltin: 4,                              // türbin ve sera: seviye başına bölüm sonu altını
     malzemeUst: 999, malzemeBolum: 3, malzemeHedef: 5, // maden malzemesi: depo sınırsız (999), bir bölümde her türden en çok 3 kullanılır; stok 5'in altındaysa elementi hedef olabilir
     haftaAltin: 200, sandikAltin: 30,

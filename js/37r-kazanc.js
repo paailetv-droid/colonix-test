@@ -45,7 +45,7 @@
   }
   function satirlar(s) {
     const d = D(), k = s.kalem || {}, iki = d.iki, f = iki ? 2 : 1, L = [];
-    if (k.hizli) L.push([T('1 dakikada bitirdin!'), k.hizli]); else { L.push([T('Bölüm tamamlama'), k.tamam]); L.push([T('Kalan süre bonusu'), k.sureB]); }
+    if (k.hizli) L.push([T('2 dakikada bitirdin!'), k.hizli]); else { L.push([T('Bölüm tamamlama'), k.tamam]); L.push([T('Kalan süre bonusu'), k.sureB]); }
     if (k.gunB) L.push([T('Günün ilk galibiyeti') + ' (' + T('günde bir') + ')', k.gunB]); L.push([T('Oyun içi: hedef, kombo, taş'), k.oyunIci]);
     const kol = d.koloniAltin || 0, boss = d.bossAltin || 0; if (kol) L.push([T('Türbin ve sera'), kol]); if (boss) L.push([T('BOSS bölümü'), boss]); if (d.ciftEl) L.push([T('Çift element'), '×2']);
     return { L, top: (s.altin || 0) + (k.oyunIci || 0) + kol + boss, iki };
