@@ -15,7 +15,7 @@
     if (o.pencere) { const m = el.querySelector(o.pencere); if (m) m.classList.add('icKay'); }
     if (o.kay) setInterval(() => { if (!o.A()) return; const k = el.querySelector(o.kay); if (k) k.classList.toggle('icKay', !!kayar()); }, 250);
     el.addEventListener('pointerdown', e => {
-      son = 0; if (d || (e.target.closest && (e.target.closest('input,select,textarea') || (o.pencere && e.target.closest(o.pencere))))) return;
+      if (d && e.isPrimary) biter(); son = 0; if (d || (e.target.closest && (e.target.closest('input,select,textarea') || (o.pencere && e.target.closest(o.pencere))))) return;
       const k = kayar(); d = { id: e.pointerId, bek: true, sx: e.clientX, sy: e.clientY, liste: !!(k && k.contains(e.target)) };
     });
     el.addEventListener('pointermove', e => {
@@ -27,6 +27,9 @@
     });
     const birak = e => { if (!d || e.pointerId !== d.id) return; if (e.type === 'lostpointercapture' && e.target !== el) return; // dokunmada parmak eşyadan ekrana devredilir: bu olay "bırakma" değildir
       const sur = !d.bek; d = null; if (!sur) return; son = performance.now(); const A = o.A(); if (A) { A.cubuk = null; A.av.yur = 0; if (o.bitti) o.bitti(); } };
+    /* bırakma haberi hiç gelmezse (bildirim, ekran kaydı, uygulama değişimi) kontrol kilitlenmesin */
+    const biter = () => { if (!d) return; const sur = !d.bek; d = null; const A = o.A(); if (sur && A) { A.cubuk = null; A.av.yur = 0; if (o.bitti) o.bitti(); } };
+    window.addEventListener('blur', biter); document.addEventListener('visibilitychange', biter); window.addEventListener('pointercancel', birak); window.addEventListener('touchend', e => { if (!e.touches.length) setTimeout(() => { if (d && !d.bek) biter(); }, 60); }, { passive: true });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(k => el.addEventListener(k, birak)); window.addEventListener('pointerup', birak);
     el.addEventListener('click', e => { if (performance.now() - son < 350) { e.stopPropagation(); e.preventDefault(); } }, true); // sürüşün sonu dokunma sayılmaz
   };

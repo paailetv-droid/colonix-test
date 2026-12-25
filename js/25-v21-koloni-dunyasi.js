@@ -41,7 +41,8 @@
       const ax = (px - o.x) / o.rx, ay = (py - o.y) / o.ry, bx = (tx - o.x) / o.rx, by = (ty - o.y) / o.ry, vx = bx - ax, vy = by - ay, vv = vx * vx + vy * vy; if (vv < 1e-6) return;
       const u = -(ax * vx + ay * vy) / vv; if (u <= 0 || u >= 1) return; const cx = ax + vx * u, cy = ay + vy * u; if (Math.hypot(cx, cy) >= 1 || (en && en.u <= u)) return;
       const n = Math.sqrt(vv), sx = -vy / n, sy = vx / n, R = 1.22; let yon = cx * sx + cy * sy >= 0 ? 1 : -1; const yy = k => o.y + sy * k * R * o.ry; // yakın taraftan dolaş; orası arazi dışıysa öbür taraf
-      if (yy(yon) < YT || yy(yon) > YB) yon = -yon; en = { u, x: cl(o.x + sx * yon * R * o.rx, 24, WW - 24), y: cl(yy(yon), YT, YB) };
+      if (yy(yon) < YT || yy(yon) > YB) yon = -yon;
+      if (o.x === GOL.x && ay < 0 && Math.abs(ax) < 1 && yy(yon) > o.y) { en = { u, x: o.x + (ax + bx >= 0 ? 1 : -1) * 1.12 * o.rx, y: o.y }; return; } /* arka kıyıdaysa önce en yakın uca çıkar */ en = { u, x: cl(o.x + sx * yon * R * o.rx, 24, WW - 24), y: cl(yy(yon), YT, YB) };
     });
     return en || { x: tx, y: ty };
   };
@@ -447,6 +448,7 @@
     const cv = G('kolCv'); if (!cv) return; const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return;
     const vhd = Math.round(Math.max(300, Math.min(1100, VW * r.height / r.width))); if (vhd === VHD && cv.height) return;
     VHD = vhd; OY = Math.round(Math.max(0, (VHD - 300) * .46)); VB = VHD - OY; YB = Math.max(292, Math.round(VB - 100));
+    GOL.ry = Math.max(30, Math.min(80, (YB - 216.5) / 2.288)); GOL.y = 198.5 + GOL.ry * 1.144; // gölet kısa ekranda küçülür: önünde her zaman 18 birimlik yürüme şeridi kalır (yoksa kahraman kıyıda sıkışır)
     cv.width = 780; cv.height = Math.round(780 * VHD / VW); Object.keys(dekorCache).forEach(k => delete dekorCache[k]); zeminDokuSil();
   }
   function cizSahne(ts) {
@@ -455,13 +457,16 @@
     const gi = view, pal = palOf(gi), st = S(), gez = GZ(gi), son = gi === st.cur;
     /* hareket */
     if (son) {
-      { const q = yasakIt(av.tx, av.ty); av.tx = q.x; av.ty = q.y; telYerles(); }
-      const dx = av.tx - av.x, dy = av.ty - av.y, dist = Math.hypot(dx, dy);
+      { const q = yasakIt(av.tx, av.ty); if (q.y < YT) q.y = Math.min(YB, 2 * GOL.y - q.y); /* göletin arkasında yol yok: ön kıyıya gelir */ av.tx = q.x; av.ty = q.y; telYerles(); }
+      const dx = av.tx - av.x, dy = av.ty - av.y, dist = Math.hypot(dx, dy), ox = av.x, oy = av.y, oyur = av.yur;
       if (av.ins > 0) { av.ins -= dt; av.yur = 0; if (av.ins <= 0 && av.hedefPlot >= 0) { const p = gez.plots[av.hedefPlot]; if (p && !p.born && !p.bitis) { insaatBaslat(p, av.hedefPlot); patla(POS[av.hedefPlot].x, POS[av.hedefPlot].y); try { KM.stinger(1); } catch (e) { hataKaydi(e); } } av.hedefPlot = -1; } }
       else if (cubuk && !avGizli) { const yh = yuruHiz(), v = (26 + 134 * cubuk.m) * yh; av.x = cl(av.x + cubuk.nx * v * dt, 24, WW - 24); av.y = cl(av.y + cubuk.ny * v * dt, YT, YB); if (Math.abs(cubuk.nx) > .12) av.dir = cubuk.nx > 0 ? 1 : -1; av.yur += dt * (.55 + 1.05 * cubuk.m) * yh; }   // parmakla sürüş: 360°, hız parmağın uzaklığına göre
       else if (dist > 2.5) { const h = Math.min(150, 64 + dist * .22) * yuruHiz(), v = h * dt, ara = yolNokta(av.x, av.y, av.tx, av.ty), ex = ara.x - av.x, ey = ara.y - av.y, k = Math.min(1, v / (Math.hypot(ex, ey) || 1)); av.x += ex * k; av.y += ey * k; if (Math.abs(ex) > 1) av.dir = ex > 0 ? 1 : -1; av.yur += dt * Math.min(1.6, h / 62); }
       else { av.yur = 0; if (av.hedefPlot >= 0 && av.ins <= 0 && gez.plots[av.hedefPlot] && !gez.plots[av.hedefPlot].born && !gez.plots[av.hedefPlot].bitis) av.ins = 1.1; }
       { const q = yasakIt(av.x, av.y); av.x = q.x; av.y = q.y; if (cubuk) { av.tx = av.x; av.ty = av.y; } }
+      /* önü kapalıysa yerinde saymaz: adım durur; dokunulan yere 1 sn boyunca hiç yaklaşamıyorsa yürüyüş biter */
+      if (av.yur > oyur && dt > 0) { if (Math.hypot(av.x - ox, av.y - oy) < 9 * dt * yuruHiz()) av.yur = 0; }
+      if (!cubuk && av.ins <= 0 && dist > 2.5) { if (!av.tk || Math.hypot(av.x - av.tk.x, av.y - av.tk.y) > 6 || av.tk.tx !== av.tx || av.tk.ty !== av.ty) av.tk = { x: av.x, y: av.y, tx: av.tx, ty: av.ty, s: 0 }; else if ((av.tk.s += dt) > 1) { av.tk = null; av.tx = av.x; av.ty = av.y; av.yur = 0; } } else av.tk = null;
       gez.kesif.forEach((k, i) => { if (!k && Math.hypot(av.x - KESIF[i].x, (av.y - KESIF[i].y) * 1.6) < 22) kesfet(i); });
     }
     if (eylem) { const el = G('kolEylem'); if (Date.now() > eylem.bit) window.kolEylemKapat(); else if (el) { el.style.left = Math.max(22, Math.min(78, (eylem.wx - cam) / VW * 100)) + '%'; el.style.top = Math.max(8, (eylem.wy + OY) / VHD * 100) + '%'; } }
@@ -671,8 +676,11 @@
     };
     const birak = e => { if (!avDrag || e.pointerId !== avDrag.id) return; const d = avDrag; avDrag = null; cubuk = null; if (d.bek) { if (e.type === 'pointerup') tap(d.e); } else { av.tx = av.x; av.ty = av.y; } };
     cv.addEventListener('pointermove', surukle); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(k => cv.addEventListener(k, birak));
+    ['pointerup', 'pointercancel'].forEach(k => window.addEventListener(k, e => { if (avDrag && !avDrag.bek) birak(e); else if (avDrag && e.pointerId === avDrag.id && e.target !== cv) avDrag = null; }));
+    const suBirak = () => { if (!avDrag) return; avDrag = null; cubuk = null; av.tx = av.x; av.ty = av.y; }; window.addEventListener('blur', suBirak); document.addEventListener('visibilitychange', suBirak);
+    window.addEventListener('touchend', e => { if (!e.touches.length) setTimeout(() => { if (avDrag && !avDrag.bek) suBirak(); }, 60); }, { passive: true }); // ekranda parmak kalmadıysa sürüş kesin biter
     cv.addEventListener('pointerdown', e => {
-      if (avDrag) return; const r0 = cv.getBoundingClientRect(), x0 = (e.clientX - r0.left) / r0.width * VW + cam, y0 = (e.clientY - r0.top) / r0.height * VHD - OY;
+      if (avDrag) { if (!e.isPrimary) return; avDrag = null; cubuk = null; } /* önceki parmağın bırakıldığı haberi gelmediyse kontrol kilitlenmez */ const r0 = cv.getBoundingClientRect(), x0 = (e.clientX - r0.left) / r0.width * VW + cam, y0 = (e.clientY - r0.top) / r0.height * VHD - OY;
       if (view === S().cur && !avGizli && !tabelaUstunde(x0, y0)) { avDrag = { id: e.pointerId, bek: true, sx: e.clientX, sy: e.clientY, e }; return; }
       tap(e);
     });
