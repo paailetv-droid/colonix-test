@@ -174,7 +174,7 @@ void main(){
   /* Pin'in sözleri: [ms, TR, EN]; sonuç satırı duruma göre */
   const SOZ = {
     kum: [[600, 'İçeridesin. Camdan bak.', 'You are inside. Look out the window.'], [4200, 'Kum duvarı geliyor!', 'The wall of sand is coming!'], [9300, 'Tam içindeyiz. Cama yaklaşma.', 'We are inside it. Stay back from the glass.'], [18600, 'Geçiyor…', 'It is passing…']],
-    gece: [[600, 'İçeridesin. Camdan bak.', 'You are inside. Look out the window.'], [4200, 'Güneş battı. Sıcaklık düşüyor.', 'The sun is gone. Temperature is falling.'], [9300, 'Eksi 90 derece. Cam donuyor.', 'Minus 90 degrees. The glass is freezing.'], [18600, 'Sabah oluyor…', 'Morning is coming…']],
+    gece: [[600, 'İçeridesin. Camdan bak.', 'You are inside. Look out the window.'], [4200, 'Güneş battı. Sıcaklık düşüyor.', 'The sun is gone. Temperature is falling.'], [9300, 'Eksi 180 derece. Cam donuyor.', 'Minus 180 degrees. The glass is freezing.'], [18600, 'Sabah oluyor…', 'Morning is coming…']],
     asit: [[600, 'İçeridesin. Camdan bak.', 'You are inside. Look out the window.'], [4200, 'Asit bulutu üstümüzde.', 'The acid cloud is above us.'], [9300, 'Yağmur yeri eritiyor!', 'The rain is melting the ground!'], [18600, 'Bulut dağılıyor…', 'The cloud is breaking up…']],
     deprem: [[500, 'Açıktasın. Olduğun yerde kal.', 'You are in the open. Stay where you are.'], [3600, 'Geliyor!', 'Here it comes!'], [5600, 'Yer yarılıyor!', 'The ground is splitting!'], [13200, 'Duruyor… İyi misin, komutan?', 'It is stopping… Are you all right, commander?']]
   };

@@ -30,7 +30,7 @@
   const golIt = (px, py, k) => { k = k || 1; const dx = (px - GOL.x) / (GOL.rx * k), dy = (py - GOL.y) / (GOL.ry * 1.1 * k), d = Math.hypot(dx, dy); if (d >= 1) return { x: px, y: py }; const u = d < .001 ? 1 : 1.03 / d; return { x: GOL.x + (d < .001 ? 1 : dx) * (d < .001 ? 1 : u) * GOL.rx * k, y: GOL.y + (d < .001 ? 0 : dy * u) * GOL.ry * 1.1 * k }; }; // göletin içine girilmez
   /* yapılar engel: üstünden geçilmez; yalnız "gir" ile (av.gir) içeri yürünür */
   const TABAN = { ev: 50, bahce: 15, panel: 50, kule: 34, sera: 52 }; // yapı tabanının yarı genişliği (ön sıra ölçeğinde)
-  const engeller = pay => { const L = []; pay = pay || 0; try { const st = S(), g = GZ(view); g.plots.forEach((q, i) => { if (!q || !q.born || !POS[i]) return; const k = sc(POS[i].y) / sc(274); L.push({ x: POS[i].x, y: POS[i].y - 2, rx: (TABAN[q.t] || 40) * k + pay, ry: 14 * k }); if (q.t === 'sera') L.push({ x: POS[i].x, y: POS[i].y - 38 * k, rx: 54 * k + pay, ry: 38 * k }); /* cam saydam: arkasından geçen içinde gibi görünür, hep önden dolaşılır */ }); const rk = view === st.cur && window.rkKonum && rkKonum(); if (rk) L.push({ x: rk.x, y: rk.y + 2, rx: 36 + pay, ry: 10 }); const ka = view === st.cur && window.olEngel && olEngel(); if (ka) L.push({ x: ka.x, y: ka.y, rx: ka.rx + pay, ry: ka.ry }); } catch (e) {} return L; }; // pay: yürüyenin gövde yarı genişliği
+  const engeller = pay => { const L = []; pay = pay || 0; try { const st = S(), g = GZ(view); g.plots.forEach((q, i) => { if (!q || !q.born || !POS[i]) return; const k = sc(POS[i].y) / sc(274); L.push({ x: POS[i].x, y: POS[i].y - 2, rx: (TABAN[q.t] || 40) * k + pay, ry: 14 * k }); if (q.t === 'sera') L.push({ x: POS[i].x, y: POS[i].y - 38 * k, rx: 54 * k + pay, ry: 38 * k }); /* cam saydam: arkasından geçen içinde gibi görünür, hep önden dolaşılır */ }); const rk = view === st.cur && window.rkKonum && rkKonum(); if (rk) L.push({ x: rk.x, y: rk.y + 2, rx: 36 + pay, ry: 10 }); const ka = view === st.cur && window.olEngel && olEngel(); if (ka) ka.forEach(o => L.push({ x: o.x, y: o.y, rx: o.rx + pay, ry: o.ry })); } catch (e) {} return L; }; // pay: yürüyenin gövde yarı genişliği
   /* gir: kapısına yürünen yapı (yalnız o yapı engel sayılmaz) */
   const girdigi = o => av.gir && Math.hypot((av.tx - o.x) / o.rx, (av.ty - o.y) / o.ry) < 1.5;
   const yasakIt = (px, py, pin) => { let q = golIt(px, py, 1.04); const L = engeller(pin ? 15 : 7).filter(o => pin || !girdigi(o)); for (let n = 0; n < 2; n++) L.forEach(o => { const dx = (q.x - o.x) / o.rx, dy = (q.y - o.y) / o.ry, d = Math.hypot(dx, dy); if (d < 1) { const u = d < .001 ? 0 : 1.03 / d; q = { x: o.x + dx * u * o.rx, y: d < .001 ? o.y + o.ry * 1.03 : o.y + dy * u * o.ry + (Math.abs(dy / d) < .3 ? 1.5 : 0) }; } }); return q; };
@@ -117,7 +117,8 @@
   const plotArka = i => { if (window.__kademeHepsi) return false; try { const g = GZ(S().cur), pp = POS[i]; if (!pp || pp.y > 250 || g.plots[i]) return false; const hi = g.plots.findIndex(q => q && q.t === 'ev' && q.born); return hi >= 0 && Math.abs(pp.x - (POS[hi].x + 138)) < 100; } catch (e) { return false; } };
   const plotAcikMi = i => window.__kademeHepsi ? true : i < SLOT_T.length;
   const HEDEF_LV = () => Math.min(60, 24 + 9 * (bolgeSay() - 1));
-  const saglam = t => Object.values(S().gez).reduce((n, g) => n + g.plots.filter(p => p && p.t === t && p.born && !p.hasar).reduce((m, q) => m + lvOf(q), 0), 0);
+  const donuk = t => !!(window.olDonuk && olDonuk(t)); // dondurucu geceden sonra yapı 2 bölüm buz tutar (js/37zy2)
+  const saglam = t => Object.values(S().gez).reduce((n, g) => n + g.plots.filter(p => p && p.t === t && p.born && !p.hasar && !donuk(p.t)).reduce((m, q) => m + lvOf(q), 0), 0);
   const grupSayi = g => SIRA.filter(t => YAPI[t].grup === g).reduce((n, t) => n + saglam(t), 0);
   const hasarlar = () => { const r = []; Object.keys(S().gez).forEach(gi => S().gez[gi].plots.forEach((p, i) => { if (p && p.born && p.hasar) r.push({ gi: +gi, i, t: p.t }); })); return r; };
   const onarEl = t => { const d = elDolap(), n = ZORLUK.olay.onarim; return ZORLUK.yukselt[t].el.map(x => [x, n, Math.max(0, n - (d[x] || 0))]); }; // fırtına hasarı (hasar: 2) elementle onarılır
@@ -501,8 +502,9 @@
     zeminDoku(x, cam, isik, pal);
     /* dünya katmanı */
     x.save(); x.translate(-cam, 0);
+    if (son && window.olZemin) { try { olZemin(x, ts, cam, isik); } catch (er) { hataKaydi(er, 'olay-zemin'); } }
     const nesneler = [], rozetler = [];
-    (dekorCache[gi] = dekorCache[gi] || dekorUret(gi)).forEach(dk => nesneler.push({ y: dk.y, c: () => cizDekor(x, dk, pal, gece, ts) }));
+    (dekorCache[gi] = dekorCache[gi] || dekorUret(gi)).forEach(dk => (son && window.olBos && olBos(dk)) || nesneler.push({ y: dk.y, c: () => cizDekor(x, dk, pal, gece, ts) }));
     POS.forEach((p, i) => {
       const pl = gez.plots[i];
       nesneler.push({ y: p.y, c: () => {
@@ -514,7 +516,7 @@
           x.strokeStyle = oneri ? `rgba(255,214,90,${.5 + .5 * pul})` : 'rgba(255,255,255,.24)'; x.lineWidth = oneri ? 2.6 : 1.4; x.setLineDash([7, 6]); x.lineDashOffset = -ts / 90; x.beginPath(); x.ellipse(0, 0, 56, 15, 0, 0, 7); x.stroke(); x.setLineDash([]);
           { const rr = 12 + (oneri ? 1.8 * pul : 0); x.fillStyle = 'rgba(14,16,34,.62)'; x.beginPath(); x.arc(0, -8, rr, 0, 7); x.fill(); x.strokeStyle = oneri ? 'rgba(240,215,150,.95)' : 'rgba(225,215,190,.7)'; x.lineWidth = 1.4; x.stroke(); x.lineWidth = 1.8; x.lineCap = 'round'; x.beginPath(); x.moveTo(-5, -8); x.lineTo(5, -8); x.moveTo(0, -13); x.lineTo(0, -3); x.stroke(); if (oneri) { x.strokeStyle = `rgba(240,215,150,${.3 * (1 - pul)})`; x.lineWidth = 1.4; x.beginPath(); x.arc(0, -8, rr + 5 + 8 * pul, 0, 7); x.stroke(); } } x.restore();
         } else if (!pl.born) { const s = sc(p.y); x.save(); x.translate(p.x, p.y); x.scale(s, s); x.fillStyle = 'rgba(0,0,0,.18)'; x.beginPath(); x.ellipse(0, 0, 56, 15, 0, 0, 7); x.fill(); x.fillStyle = '#c98b3c'; for (let k = -1; k <= 1; k += 2) x.fillRect(k * 40 - 2, -22, 4, 24); x.strokeStyle = '#f5f0e6'; x.lineWidth = 2; x.beginPath(); x.moveTo(-40, -16); x.lineTo(40, -16); x.stroke(); x.fillStyle = '#e8a33b'; x.fillRect(-12, -14, 24, 14); x.restore(); if (pl.bitis && pl.bitis > Date.now()) iskeleCiz(x, p.x, p.y, sc(p.y), ts, pl.bitis); }
-        else { const yeniMi = pl.born > 1e6 && ts >= pl.born && ts - pl.born < 900, bo = yeniMi ? cl((ts - pl.born) / 900) : 1, lv = lvOf(pl); cizYapi(x, pl.t, p.x, p.y, sc(p.y) * (1 + .04 * (lv - 1)), gece, window.olTs ? olTs(pl.t, ts) : ts, pal, yeniMi ? bo : 1); if (window.yapiLvDekor) { try { yapiLvDekor(x, pl.t, p.x, p.y, sc(p.y), lv, gece, ts); } catch (er) { hataKaydi(er, 'lv-dekor'); } } if (lv >= 2) lvRozet(x, p.x, p.y, sc(p.y), lv); if (pl.bitis && pl.bitis > Date.now()) iskeleCiz(x, p.x, p.y, sc(p.y), ts, pl.bitis); if (pl.hasar) hasarCiz(x, p.x, p.y, sc(p.y), ts); }
+        else { const yeniMi = pl.born > 1e6 && ts >= pl.born && ts - pl.born < 900, bo = yeniMi ? cl((ts - pl.born) / 900) : 1, lv = lvOf(pl), hs = pl.hasar || (son && window.olDenHasar ? olDenHasar(pl.t) : 0), yt = window.olYatik ? olYatik(pl.t, hs) : 0; if (yt) { x.save(); x.translate(p.x, p.y); x.rotate(yt); x.translate(-p.x, -p.y); } cizYapi(x, pl.t, p.x, p.y, sc(p.y) * (1 + .04 * (lv - 1)), gece, window.olTs ? olTs(pl.t, ts) : ts, pal, yeniMi ? bo : 1); if (window.yapiLvDekor) { try { yapiLvDekor(x, pl.t, p.x, p.y, sc(p.y), lv, gece, ts); } catch (er) { hataKaydi(er, 'lv-dekor'); } } if (son && window.olKapla) { try { olKapla(x, pl.t, p.x, p.y, sc(p.y) * (1 + .04 * (lv - 1)), gece, pal); } catch (er) { hataKaydi(er, 'olay-kapla'); } } if (yt) x.restore(); if (lv >= 2) lvRozet(x, p.x, p.y, sc(p.y), lv); if (pl.bitis && pl.bitis > Date.now()) iskeleCiz(x, p.x, p.y, sc(p.y), ts, pl.bitis); if (hs) hasarCiz(x, p.x, p.y, sc(p.y), ts); }
       } });
     });
     gez.kesif.forEach((k, i) => { if (!k) nesneler.push({ y: KESIF[i].y, c: () => { const p = KESIF[i], pul = .5 + .5 * Math.sin(ts / 300 + i); x.save(); x.translate(p.x, p.y); const s = sc(p.y); x.scale(s, s); const r = x.createRadialGradient(0, -10, 2, 0, -10, 24); r.addColorStop(0, `rgba(255,240,150,${.6 + .3 * pul})`); r.addColorStop(1, 'rgba(255,240,150,0)'); x.fillStyle = r; x.beginPath(); x.arc(0, -10, 24, 0, 7); x.fill(); x.fillStyle = '#fff3b0'; x.beginPath(); x.moveTo(0, -22 - pul * 2); x.lineTo(5, -10); x.lineTo(0, -2); x.lineTo(-5, -10); x.closePath(); x.fill(); x.restore(); } }); });
@@ -966,7 +968,7 @@
   const elDolap = () => { try { return window.__evIc ? window.__evIc.E().dolap : {}; } catch (e) { return {}; } };
   const elMal = (t, lv) => { const n = YK.adet[lv - 1] - (S().avatar === 5 ? 1 : 0); return YK[t].el.map(x => [x, n]); }; // lv = şimdiki seviye
   const elEksik = (t, lv, ek) => { const d = elDolap(); return elMal(t, lv).map(([x, n]) => [x, n, Math.max(0, n - (d[x] || 0) - ((ek && ek[x]) || 0))]); };
-  const yukUygun = q => !!(q && q.born && !q.bitis && !q.hasar && YK[q.t] && lvOf(q) < 5);
+  const yukUygun = q => !!(q && q.born && !q.bitis && !q.hasar && !donuk(q.t) && YK[q.t] && lvOf(q) < 5);
   /* hazır yükseltme: bölümü bitmiş ve elementleri tamam olan ilk yapı. ek: henüz dolaba girmemiş bölüm kazancı, z: biten bölüm */
   const yukHazir = (ek, z) => GZ(S().cur).plots.map((q, i) => ({ q, i })).filter(({ q }) => yukUygun(q) && yukAcik(q.t, lvOf(q), z) && elEksik(q.t, lvOf(q), ek).every(e => !e[2])).map(({ q, i }) => ({ i, t: q.t, lv: lvOf(q) })).sort((a, b) => yukB(a.t, a.lv) - yukB(b.t, b.lv))[0] || null;
   /* bölümün hedef çifti: 1) takvimde bu bölüme yazılı yükseltme 2) bölümü geçmiş ama elementi hâlâ eksik yükseltme (js/37y akıllı hedef) */
@@ -980,6 +982,7 @@
     const st = S(), p = st.gez[gi] && st.gez[gi].plots[i]; if (!p || !p.born || (p.bitis && p.bitis > Date.now())) return;
     const lv = lvOf(p); if (lv >= 5) return toastGoster('Bu yapı en üst seviyede', 'sky');
     if (p.hasar) return toastGoster('Önce yapıyı onar', 'amber');
+    if (donuk(p.t)) return toastGoster(olDonMetin(), 'sky');
     const y = YAPI[p.t], dk = Math.round(yukDk(lv) * (st.avatar === 3 ? .8 : 1));
     if (!yukAcik(p.t, lv)) return toastGoster(`Bölüm ${yukB(p.t, lv)} bitince açılır`, 'sky');
     const elE = elEksik(p.t, lv).filter(q => q[2] > 0); if (elE.length) return toastGoster(`Eksik: ${elE.map(q => q[2] + ' ' + q[0]).join(', ')}. Madende topla`, 'amber');
@@ -1014,6 +1017,7 @@
       if (yap) { const kalan = p.bitis - t0, c = hizlaAltin(kalan);
         sag = `<div style="text-align:right;flex:none"><div class="sub">${p.born ? 'Yükseltme' : 'İnşaat'}</div><b data-bt="${p.bitis}">${fmt(kalan)}</b></div>`;
         alt = `<div class="kol-al"><button class="btn-sec" onclick="kolonHizla(${view},${i},'altin')">${IC.coin} ${c ? c + ' altın: bitir' : 'Ücretsiz bitir'}</button><button class="btn-ion" onclick="kolonHizla(${view},${i},'reklam')">${IC.ad} −15 dk</button></div>`;
+      } else if (donuk(p.t)) { sag = `<div class="sub" style="margin-top:6px;color:#bfe6ff">${olDonMetin()}</div>`;
       } else if (p.hasar === 2) { const L = onarEl(p.t), tam = L.every(q => !q[2]);
         sag = `<div class="sub" style="margin-top:6px;color:#fca5a5">Hasarlı: bonusu durdu.</div><div class="yukEl">${L.map(([x, n, e0]) => `<span data-tam="${e0 ? 0 : 1}"><i style="${blokStil(x)}"></i>${n - e0}/${n}</span>`).join('')}</div><button class="${tam ? 'btn-pri' : 'btn-sec'}" style="display:flex;align-items:center;justify-content:center;width:100%;max-width:none;height:44px;margin-top:8px;font-size:17px;${tam ? '' : 'opacity:.7'}" onclick="kolonOnar(${view},${i})">Onar</button>`;
       } else if (p.hasar) { const om = onarMal(p.t) * 3;
@@ -1448,7 +1452,7 @@
   window.__kolSakla = v => { avGizli = !!v; }; // fırtına: kahraman evin içinde (js/37zy2)
   window.__kolCam = () => cam;
   window.__kolYer = () => { const g = GZ(S().cur); return { gol: GOL, tel: TEL, pos: POS, plots: g.plots, tb: tbP(g.tabela), cur: S().cur, view }; };
-  window.__kolIc = { S, GZ, lvOf, cizAvatar, cizOturan, G, av: () => av, pos: () => POS, kapat: () => kolModalKapat(), gece: () => false, ucretKur, SIRA, altinHedef, yukHazir, elMal };
+  window.__kolIc = { S, GZ, lvOf, cizAvatar, cizOturan, G, av: () => av, pos: () => POS, yb: () => YB, kapat: () => kolModalKapat(), gece: () => false, ucretKur, SIRA, altinHedef, yukHazir, elMal };
   /* sıradaki altın hedefi: önce kurulacak yapı (kilitliyse de: şimdiden biriktirir), hepsi kurulunca mağazadaki en ucuz görünüm */
   function altinHedef() {
     const P = GZ(S().cur).plots, y = SIRA.filter(q => !P.some(p => p && p.t === q)).sort((a, b) => ZORLUK.kilit['yapi_' + a] - ZORLUK.kilit['yapi_' + b])[0];

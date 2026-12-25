@@ -95,7 +95,7 @@
     function ayarlariOku() {
       try {
         const raw = localStorage.getItem(DEPO_ANAHTARI);
-        if (!raw) return { muzik: true, efekt: true, titresim: true, rahat: false, bolumNo: 1, altin: 120 };
+        if (!raw) return { muzik: true, efekt: true, titresim: true, rahat: false, bolumNo: 1, altin: 119 };
         const p = JSON.parse(raw);
         return {
           muzik: p.muzik !== undefined ? Boolean(p.muzik) : true,
@@ -103,10 +103,10 @@
           titresim: p.titresim !== undefined ? Boolean(p.titresim) : true,
           rahat: p.rahat !== undefined ? Boolean(p.rahat) : false,
           bolumNo: typeof p.bolumNo === 'number' && p.bolumNo >= 1 ? p.bolumNo : 1,
-          altin: typeof p.altin === 'number' ? p.altin : 120
+          altin: typeof p.altin === 'number' ? p.altin : 119
         };
       } catch (e) {
-        return { muzik: true, efekt: true, titresim: true, rahat: false, bolumNo: 1, altin: 120 };
+        return { muzik: true, efekt: true, titresim: true, rahat: false, bolumNo: 1, altin: 119 };
       }
     }
 

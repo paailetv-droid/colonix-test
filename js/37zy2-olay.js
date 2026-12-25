@@ -1,12 +1,12 @@
 /* ColoniX — Koloni olayları (kullanıcı kararı): İletişim Paneli haber verir → oyuncunun 3 bölümü ve TEK işi olur → kolonide Pin radarla uyarır, tek düğme "Eve gir" → olay kahramanın gözünden izlenir (js/37zy3 sinema) → sonuç.
    kum (haber 11, gelir 14): türbini kilitle, paneli ört • gece (17 → 20): ev gazını %50 yap • asit (23 → 26): dolapta H+Na+O üret, yapılara sür • deprem (30 → 33): önlenemez, ev ve bir yapı hasar görür; onarım elementleri önceden toplanır, arazide yaşanır.
-   Hazırsa altın; değilse TEK yapı hasar görür ve elementle onarılır (hasar: 2, js/25 kolonOnar). Altın, sebze, bölüm kaybı yok. Saate değil bölüme bağlı: oyuna girmeyen bir şey kaçırmaz.
+   Hazırsa altın; değilse en çok İKİ yapı hasar görür ve elementle onarılır (hasar: 2, js/25 kolonOnar). Altın, sebze, bölüm kaybı yok. Saate değil bölüme bağlı: oyuna girmeyen bir şey kaçırmaz.
    Kum kaskı, asit "119" yazılı kayayı ortaya çıkarır (hikâyenin sonraki sorusu: js/37zy).
-   Durum: v3.olay = { kum|gece|asit: { uy (haberi görüldü), hz (hazırlanan yapılar), bit, son: 'tam'|'hasar'|'gec', t (hasarlı yapı), gos (sonucu gösterilecek) }, asitUr, kask, kaya }. Sayılar: ZORLUK.olay. Test: tests/olay.js */
+   Durum: v3.olay = { kum|gece|asit: { uy (haberi görüldü), hz (hazırlanan yapılar), bit, iz (yaşandığı bölüm: arazideki iz, js/37zy4), bk (buz çözülünce hasar), son: 'tam'|'hasar'|'gec', t (hasarlı yapı), gos (sonucu gösterilecek) }, asitUr, kask, kaya }. Sayılar: ZORLUK.olay. Test: tests/olay.js */
 (function () {
   'use strict';
   const Z = ZORLUK.olay, SIRA = ['kum', 'gece', 'asit', 'deprem'], ISLI = id => id === 'kum' || id === 'asit' /* yapıya dokunarak hazırlanılan */, G = id => document.getElementById(id), EN = () => !!(window.dilAl && dilAl() === 'en'), t = (a, b) => EN() ? b : a, cl = (v, a, b) => Math.max(a, Math.min(b, v));
-  const K = () => window.__kolIc, D = () => (v3.olay = v3.olay || {}), O = id => { const d = D(); return d[id] = d[id] || { hz: {} }; }, zr = () => v3.zirve || 0;
+  const yum = u => u * u * (3 - 2 * u), K = () => window.__kolIc, D = () => (v3.olay = v3.olay || {}), O = id => { const d = D(); return d[id] = d[id] || { hz: {} }; }, zr = () => v3.zirve || 0;
   const AD = { kum: ['Kum fırtınası', 'Sandstorm'], gece: ['Dondurucu gece', 'Freezing night'], asit: ['Asit yağmuru', 'Acid rain'], deprem: ['Deprem', 'Earthquake'] };
   const HEDEF = { kum: ['bahce', 'panel'], asit: ['bahce', 'panel', 'sera', 'kule'] };
   const IS = { bahce: ['Kilitle', 'Lock'], panel: ['Ört', 'Cover'], ev: ['Kapakları kapat', 'Close shutters'] }, OLDU = { bahce: ['Türbin kilitlendi', 'Turbine locked'], panel: ['Panel örtüldü', 'Panel covered'], ev: ['Ev kapandı', 'House sealed'] };
@@ -20,6 +20,14 @@
   const evMal = () => { const d = window.__evIc ? __evIc.E().dolap : {}; return ZORLUK.yukselt.ev.el.every(q => (d[q] || 0) >= Z.onarim); };
   const hazir = id => id === 'deprem' ? evMal() : id === 'gece' ? !!O(id).hz.gaz : hedefler(id).every(q => O(id).hz[q]);
   const kalan = id => Z[id].gel - zr();
+  /* ---- olayın izi (js/37zy4 çizer): o.iz = olayın yaşandığı bölüm. 0 yok … 1 taze. Deprem yarığı kalıcıdır ---- */
+  let den = null, izT = 0, izId = null; const gecen = id => { const o = O(id); return o.iz == null ? 99 : zr() - o.iz; };
+  window.olIz = id => { if (perde) return 0; if (den) return den.id === id ? 1 : 0; const o = O(id); if (!o.bit || o.son === 'gec') return 0; if (id === 'deprem') return 1; const n = gecen(id); return id === 'gece' ? (n >= Z.gece.don ? 0 : n > 0 ? .55 : 1) : Math.max(0, 1 - n / Z.iz); };
+  window.olIzAcilma = () => izId === 'deprem' ? yum(cl((performance.now() - izT - 500) / 2300, 0, 1)) : 1; // yarık gözünün önünde açılır
+  const donKalan = () => O('gece').bit && O('gece').son !== 'gec' ? Math.max(0, Z.gece.don - gecen('gece')) : 0;
+  window.olDonuk = tur => tur !== 'ev' && donKalan() > 0; // ev içeriden ısınır, donmaz
+  window.olDonMetin = () => { const n = donKalan(); return t(`Buz tuttu: ${n} bölüm sonra çözülür`, `Frozen: thaws in ${n} level${n > 1 ? 's' : ''}`); };
+  window.olDenHasar = tur => den && den.h.includes(tur) ? 2 : 0; window.olKorumali = tur => !den && !!O('asit').hz[tur];
   const isle = () => { // haber işareti; haberi hiç görülmeden geçilmiş olay (eski kayıt) atlanır
     const z = zr(), s = suan(z); let y = 0; if (s && !O(s).uy) { O(s).uy = 1; y = 1; }
     SIRA.forEach(id => { const o = O(id); if (!o.bit && !o.uy && z >= Z[id].gel) { o.bit = 1; o.son = 'gec'; if (id === 'kum') D().kask = 1; if (id === 'asit') D().kaya = 1; y = 1; } });
@@ -103,21 +111,22 @@
   window.olFaz = f => { if (!perde || perde.id !== 'gece') return f; const u = perde.u || 0, k = yum(cl(u / 2800, 0, 1)) * (1 - yum(cl((u - 10000) / 1900, 0, 1))); return (f + ((.75 - f) % 1 + 1) % 1 * k) % 1; };
   /* türbin: kilitliyken durur; fırtınada kilitsizse deli gibi döner; hasarda durur */
   let donme = null;
-  window.olTs = (tur, ts) => { if (tur !== 'bahce') return ts; const id = perde ? perde.id : suan(); if (id === 'kum' && O('kum').hz.bahce) { if (donme == null) donme = ts; return donme; } donme = null; return perde && perde.id === 'kum' ? ts * 5 : ts; };
+  window.olTs = (tur, ts) => { if (tur !== 'bahce') return ts; if (olIz('gece') > 0) return 0; const id = perde ? perde.id : suan(); if (id === 'kum' && O('kum').hz.bahce) { if (donme == null) donme = ts; return donme; } donme = null; return perde && perde.id === 'kum' ? ts * 5 : ts; };
   { const _r = window.rkCiz; window.rkCiz = function (N, x, ts, gece, sc) { if (_r) _r.apply(this, arguments); try {
     const id = perde ? perde.id : suan(); if (id && ISLI(id)) hedefler(id).forEach(q => { const p = P(yer(q)), s = sc(p.y); if (O(id).hz[q]) N.push({ y: p.y + .5, c: () => koruCiz(x, id, q, p, s, ts) }); else if (!perde && !window.__kolEylem()) N.push({ y: 9999, c: () => etiket(x, p.x, p.y - (YUKS[q] + 12) * s, id === 'asit' ? t('Koru', 'Protect') : t(IS[q][0], IS[q][1]), ts) }); });
     if (kaskVar()) N.push({ y: KASK.y, c: () => { const g = x.createRadialGradient(KASK.x, KASK.y - 8, 3, KASK.x, KASK.y - 8, 34); g.addColorStop(0, 'rgba(255,226,150,.6)'); g.addColorStop(1, 'rgba(255,226,150,0)'); x.fillStyle = g; x.beginPath(); x.arc(KASK.x, KASK.y - 8, 34, 0, 7); x.fill(); kaskCiz(x, KASK.x, KASK.y, 1); etiket(x, KASK.x, KASK.y - 44, t('Al', 'Take'), ts); } });
     if (kayaVar()) N.push({ y: KAYA.y, c: () => { kayaCiz(x, KAYA.x, KAYA.y, sc(KAYA.y), ts, !D().kaya); if (!D().kaya) etiket(x, KAYA.x, KAYA.y - 78, t('Bak', 'Look'), ts); } });
   } catch (e) { hataKaydi(e, 'olay-ciz'); } }; }
-  window.olEngel = () => kayaVar() ? { x: KAYA.x, y: KAYA.y - 2, rx: 30, ry: 10 } : null;
+  window.olEngel = () => { const L = []; if (kayaVar()) L.push({ x: KAYA.x, y: KAYA.y - 2, rx: 30, ry: 10 }); if (olIz('deprem') > 0) { const c = olYarikYer(); L.push({ x: c.x, y: c.y, rx: 170, ry: 21 }); } return L; };
 
   /* ---------- geri sayım çipi (kolonide, sol üst) ---------- */
   function cip() {
-    const kol = G('kolEkran'); if (!kol) return; let c = G('olCip'); const id = suan(); if (!id || perde) { if (c) c.style.display = 'none'; return; }
-    if (!c) { c = document.createElement('button'); c.id = 'olCip'; c.type = 'button'; c.setAttribute('data-noemoji', '1'); c.onclick = () => olGit(); kol.appendChild(c); }
+    const kol = G('kolEkran'); if (!kol) return; let c = G('olCip'); const id = suan(), dn = !id && !perde && donKalan() > 0; if ((!id && !dn) || perde) { if (c) c.style.display = 'none'; return; }
+    if (!c) { c = document.createElement('button'); c.id = 'olCip'; c.type = 'button'; c.setAttribute('data-noemoji', '1'); c.onclick = () => suan() ? olGit() : toastGoster(t('Bölüm bitir: buz çözülür.', 'Finish levels: the ice will thaw.'), 'sky'); kol.appendChild(c); }
+    if (dn) { const m = `<b>${t('Koloni buz tuttu', 'Colony frozen')}</b><span>${t(`${donKalan()} bölüm sonra çözülür`, `Thaws in ${donKalan()} level${donKalan() > 1 ? 's' : ''}`)}</span>`; c.style.display = 'block'; c.dataset.h = 2; if (c.dataset.m !== m) { c.dataset.m = m; c.innerHTML = m; } return; }
     const h = hazir(id), n = kalan(id), m = `<b>${ad(id)}</b><span>${t(`${n} bölüm sonra`, n === 1 ? 'in 1 level' : `in ${n} levels`)} • <em>${h ? t('Hazır', 'Ready') : t('Hazırlan', 'Get ready')}</em></span>`; c.style.display = 'block'; c.dataset.h = h ? 1 : 0; if (c.dataset.m !== m) { c.dataset.m = m; c.innerHTML = m; }
   }
-  { const st = document.createElement('style'); st.id = 'olStil'; st.textContent = `#olCip{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 164px);z-index:10;min-height:44px;padding:5px 14px 6px;border-radius:14px;border:1.5px solid #ffb937;background:rgba(16,12,28,.88);color:#fff;text-align:left;font-family:Figtree,system-ui;cursor:pointer}#olCip b{display:block;font-size:14px;line-height:1.25}#olCip span{font-size:12.5px;color:#d9def0}#olCip em{font-style:normal;font-weight:800;color:#ffc759}#olCip[data-h="1"]{border-color:#4ade80}#olCip[data-h="1"] em{color:#86efac}#olCip:active{filter:brightness(1.3)}
+  { const st = document.createElement('style'); st.id = 'olStil'; st.textContent = `#olCip{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 164px);z-index:10;min-height:44px;padding:5px 14px 6px;border-radius:14px;border:1.5px solid #ffb937;background:rgba(16,12,28,.88);color:#fff;text-align:left;font-family:Figtree,system-ui;cursor:pointer}#olCip b{display:block;font-size:14px;line-height:1.25}#olCip span{font-size:12.5px;color:#d9def0}#olCip em{font-style:normal;font-weight:800;color:#ffc759}#olCip[data-h="1"]{border-color:#4ade80}#olCip[data-h="2"]{border-color:#9bd8ff}#olCip[data-h="1"] em{color:#86efac}#olCip:active{filter:brightness(1.3)}
 #olUyari{position:absolute;left:12px;right:12px;bottom:92px;z-index:3;padding:14px;border-radius:20px;border:2px solid #ff6b4a;background:rgba(14,8,18,.94);color:#fff;font-family:Figtree,system-ui;animation:ouG .35s ease-out,ouP 1.2s infinite .35s}@keyframes ouG{from{transform:translateY(60px);opacity:0}}@keyframes ouP{50%{border-color:#ffb937;box-shadow:0 0 26px rgba(255,107,74,.55)}}
 #olUyari .ouU{display:flex;gap:12px;align-items:center}#olUyari canvas{position:static;flex:none;width:104px;height:104px}#olUyari em{font-style:normal;font-size:12px;font-weight:800;color:#5eead4;border:1px solid rgba(94,234,212,.6);border-radius:7px;padding:1px 7px}#olUyari b{display:block;margin-top:6px;font-size:18px;font-weight:800;line-height:1.25}#olUyari p{margin:4px 0 0;font-size:15px;line-height:1.35;color:#e5dcef}#olUyari .ouM{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:8px 0 10px}#olUyari strong{font:900 30px Unbounded,Figtree,sans-serif;color:#ffb937}#olUyari .ouM span{font-size:15px;font-weight:700}
 #olGirB{width:100%;height:58px;border-radius:16px;border:2px solid #ffe08a;background:linear-gradient(180deg,#ff8a5c,#d8391c);color:#fff;font:800 20px Unbounded,Figtree,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transform:scale(.8)}#olGirB.gor{opacity:1;pointer-events:auto;transform:none;transition:.25s cubic-bezier(.3,1.7,.5,1)}#olGirB:active{filter:brightness(.8)}
@@ -128,18 +137,18 @@
 
   /* ---------- olay: uyarı → koşu → sinema (yedek: ~12 sn 2B fırtına) ---------- */
   let perde = null; const SURE = 12000, sade = () => { try { return matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; } };
-  const SOZ = { kum: [['Fırtına geldi!', 'The storm is here!'], ['Eve gir!', 'Get inside!']], gece: [['Gece çöktü: −90°', 'Night has fallen: −90°'], ['Eve gir!', 'Get inside!']], asit: [['Asit yağmuru başladı!', 'Acid rain has started!'], ['Eve gir!', 'Get inside!']], deprem: [['Yer sarsılıyor!', 'The ground is shaking!'], ['Olduğun yerde kal!', 'Stay where you are!']] };
+  const SOZ = { kum: [['Fırtına geldi!', 'The storm is here!'], ['Eve gir!', 'Get inside!']], gece: [['Gece çöktü: −180°', 'Night has fallen: −180°'], ['Eve gir!', 'Get inside!']], asit: [['Asit yağmuru başladı!', 'Acid rain has started!'], ['Eve gir!', 'Get inside!']], deprem: [['Yer sarsılıyor!', 'The ground is shaking!'], ['Olduğun yerde kal!', 'Stay where you are!']] };
   function ses(id) { // rüzgâr / yağmur uğultusu
     try { if (!window.KM || KM.muted || KM.hiddenOff || !KM.ctx || !KM.bus || !KM.bus.noise) return null; const c = KM.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), a = c.createGain(), T = c.currentTime; s.buffer = KM.bus.noise; s.loop = true; f.type = 'bandpass'; f.Q.value = id === 'asit' ? .5 : 1.4; f.frequency.value = { kum: 420, gece: 700, asit: 3000, deprem: 85 }[id];
       a.gain.setValueAtTime(.0001, T); a.gain.linearRampToValueAtTime(id === 'asit' ? .07 : .16, T + 2.5); a.gain.setValueAtTime(id === 'asit' ? .07 : .16, T + 9.5); a.gain.linearRampToValueAtTime(.0001, T + 12); const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = .35; lg.gain.value = id === 'asit' ? 300 : 180; l.connect(lg); lg.connect(f.frequency); l.start(); l.stop(T + 12.2); s.connect(f); f.connect(a); a.connect(c.destination); s.start(); s.stop(T + 12.2); return () => { try { a.gain.cancelScheduledValues(c.currentTime); a.gain.setTargetAtTime(.0001, c.currentTime, .1); } catch (e) { hataKaydi(e, 'olay-ses'); } }; } catch (e) { hataKaydi(e, 'olay-ses'); return null; }
   }
   /* sonuç, sahneden ÖNCE belirlenir ve kaydedilir: oyun ortada kapansa da kaybolmaz (gos: gösterilecek) */
   function coz(id) {
-    const o = O(id); if (id === 'deprem') { const b = ['bahce', 'kule', 'panel', 'sera'].find(q => yer(q) >= 0 && !plots()[yer(q)].hasar); o.bit = o.gos = 1; o.son = 'hasar'; o.t = 'ev'; o.tl = b ? ['ev', b] : ['ev']; return v3Yaz(); }
-    const acik = id === 'gece' ? (o.hz.gaz ? [] : ['kule', 'panel', 'bahce', 'ev'].filter(q => yer(q) >= 0).slice(0, 1)) : hedefler(id).filter(q => !o.hz[q]), aday = acik.filter(q => !plots()[yer(q)].hasar);
-    o.bit = 1; o.gos = 1; if (acik.length) { o.son = 'hasar'; o.t = aday[0] || acik[0]; } else o.son = 'tam'; v3Yaz();
+    const o = O(id); o.iz = zr(); if (id === 'deprem') { const b = ['bahce', 'kule', 'panel', 'sera'].find(q => yer(q) >= 0 && !plots()[yer(q)].hasar); o.bit = o.gos = 1; o.son = 'hasar'; o.t = 'ev'; o.tl = b ? ['ev', b] : ['ev']; return v3Yaz(); }
+    const acik = id === 'gece' ? (o.hz.gaz ? [] : ['kule', 'panel', 'bahce', 'ev'].filter(q => yer(q) >= 0)) : hedefler(id).filter(q => !o.hz[q]), aday = acik.filter(q => !plots()[yer(q)].hasar);
+    o.bit = 1; o.gos = 1; if (acik.length) { o.son = 'hasar'; o.tl = (aday.length ? aday : acik).slice(0, 2); o.t = o.tl[0]; } else o.son = 'tam'; if (id === 'gece') o.bk = o.son === 'hasar' ? 1 : 2; /* buz çözülünce: 1 hasar ortaya çıkar, 2 yalnız haber */ v3Yaz();
   }
-  const kir = id => { const o = O(id); if (o.son !== 'hasar') return; let y = 0; (o.tl || [o.t]).forEach(k => { const q = plots()[yer(k)]; if (q && !q.hasar) { q.hasar = 2; y = 1; } }); if (y) { v3Yaz(); try { __kolYenile(); } catch (e) { hataKaydi(e, 'olay-kir'); } } };
+  const kir = id => { const o = O(id); if (o.son !== 'hasar' || o.bk) return; let y = 0; (o.tl || [o.t]).forEach(k => { const q = plots()[yer(k)]; if (q && !q.hasar) { q.hasar = 2; y = 1; } }); if (y) { v3Yaz(); try { __kolYenile(); } catch (e) { hataKaydi(e, 'olay-kir'); } } };
   /* 1) UYARI: Pin'in radarı. Oyuncunun tek seçeneği vardır (kullanıcı kararı): eve girmek; depremde açığa koşmak */
   const HABERCI = { kum: 'Triton-5', gece: 'Boreas-2', asit: 'Triton-5', deprem: 'Rigel-9' }, MIL = { kum: 38, gece: 52, asit: 31, deprem: 24 };
   const RADAR = { kum: ['Radarım kum fırtınasını yakaladı.', 'My radar caught the sandstorm.'], gece: ['Radarım soğuk dalgasını yakaladı.', 'My radar caught the cold wave.'], asit: ['Radarım asit bulutunu yakaladı.', 'My radar caught the acid cloud.'], deprem: ['Yer sarsıntısını algıladım.', 'I am detecting the tremor.'] };
@@ -178,11 +187,10 @@
   }
   /* 3) sinema (js/37zy3); ekran kartı desteklemiyorsa eski 2B fırtına */
   function sinema() {
-    const p = perde, id = p.id, o = O(id); p.asama = 'sahne'; if (p.ses) { p.ses(); p.ses = null; } G('kolCv').style.transform = ''; const h = p.deneme ? (id === 'deprem' ? ['ev', 'bahce'] : ['bahce']).filter(q => yer(q) >= 0) : o.son === 'hasar' ? o.tl || [o.t] : [];
+    const p = perde, id = p.id, o = O(id); p.asama = 'sahne'; if (p.ses) { p.ses(); p.ses = null; } G('kolCv').style.transform = ''; const h = p.deneme ? (id === 'deprem' ? ['ev', 'bahce'] : ['bahce', 'panel']).filter(q => yer(q) >= 0) : o.son === 'hasar' ? o.tl || [o.t] : [];
     const L = (id === 'deprem' ? ['ev', 'bahce', 'kule', 'panel', 'sera'] : ['bahce', 'panel', 'kule', 'sera'].concat(h.includes('ev') ? ['ev'] : [])).filter(q => yer(q) >= 0).map(q => ({ t: q, koru: ISLI(id) && !!o.hz[q], hasar: h.includes(q) }));
     if (window.olSinema && olSinema(id, { yapilar: L, koruCiz, bitti: bitir })) return; p.t0 = performance.now(); p.son = 0; p.ses = ses(id); G('olSoz').style.display = ''; __kolSakla(id !== 'deprem'); requestAnimationFrame(kare);
   }
-  const yum = u => u * u * (3 - 2 * u);
   function kare() {
     const p = perde; if (!p) return; const u = performance.now() - p.t0, dt = Math.min(50, u - p.son); p.son = u; p.u = u; if (u >= SURE || !acikMi()) return bitir();
     try { ciz(p, u, dt); const s = p.d.querySelector('span'), o = O(p.id), i = u < 1800 ? SOZ[p.id][0] : u < 4200 ? SOZ[p.id][1] : u < 8000 ? ['', ''] : o.son === 'tam' ? ['Yapılar dayanıyor!', 'The structures are holding!'] : [YAP[o.t][0] + ' zarar gördü!', YAP[o.t][1] + ' is damaged!'], m = t(i[0], i[1]); if (s.textContent !== m) s.textContent = m; sahneGez(p, u, o); } catch (e) { hataKaydi(e, 'olay-kare'); return bitir(); }
@@ -218,7 +226,15 @@ x.strokeStyle = `rgba(236,248,255,${.4 * g})`; x.lineWidth = 1; for (let i = 0; 
   function bitir() {
     const p = perde; if (!p) return; perde = null; if (p.ses) p.ses(); p.d.remove(); const kol = G('kolEkran'); if (kol) { kol.parentNode.classList.remove('olayda'); G('kolCv').style.transform = ''; } if (!p.deneme) kir(p.id);
     const iE = yer('ev'); try { const a = K().av(); a.gir = false; if (iE >= 0) { a.x = a.tx = P(iE).x; a.y = P(iE).y + 18; a.ty = P(iE).y + 34; } __kolSakla(false); } catch (e) { hataKaydi(e, 'olay-bitir'); }
-    if (acikMi() && !p.deneme) sonuc(p.id);
+    /* 4) kolonide: iz ortaya çıkar (depremde yer gözünün önünde yarılır), sonra sonuç kartı */
+    if (p.deneme) den = { id: p.id, h: p.id === 'gece' ? [] : p.id === 'deprem' ? ['ev', 'bahce'] : ['bahce', 'panel'] };
+    izT = performance.now(); izId = p.id; izBit = izT + (p.id === 'deprem' ? 4200 : 2000); if (acikMi()) { if (p.id === 'deprem') sarsinti(); setTimeout(() => { if (acikMi() && !p.deneme && O(p.id).gos) sonuc(p.id); }, izBit - izT); }
+  }
+
+  let izBit = 0;
+  function sarsinti() {
+    const s = ses('deprem'), T = performance.now(); try { muzikMotoru.efektCal('alarm'); muzikMotoru.titret([200, 40, 400, 40, 500, 40, 500, 60, 300, 80, 150]); } catch (e) { hataKaydi(e, 'olay-sarsinti'); }
+    const kare = () => { const u = performance.now() - T, c = G('kolCv'); if (!c) return; if (u > 3100 || !acikMi()) { c.style.transform = ''; if (s) s(); return; } const g = (sade() ? 0 : 9) * Math.min(1, u / 400) * (1 - yum(cl((u - 2100) / 1000, 0, 1))); c.style.transform = `scale(1.03) translate(${(Math.random() - .5) * g}px,${(Math.random() - .5) * g}px)`; requestAnimationFrame(kare); }; requestAnimationFrame(kare);
   }
 
   /* ---------- sonuç ---------- */
@@ -230,18 +246,20 @@ x.strokeStyle = `rgba(236,248,255,${.4 * g})`; x.lineWidth = 1; for (let i = 0; 
     const c = G('olTuval'); if (c) { const x = c.getContext('2d'); if (o.kask) kaskCiz(x, 126, 190, 5.6); else kayaCiz(x, 132, 200, 3.4, 0, 1); }
   }
   window.olKartKapat = () => { const b = document.querySelector('#olKart button'); if (b) b.click(); };
-  function sonuc(id) {
-    const o = O(id); o.gos = 0; if (o.son === 'tam' || id === 'deprem') oyunDurumu.altin += Z[id].altin; v3Yaz();
+  function sonuc(id, cozuldu) {
+    const o = O(id); o.gos = 0; if (!cozuldu && (o.son === 'tam' || id === 'deprem')) oyunDurumu.altin += Z[id].altin; v3Yaz();
     const sonra = fn => { if (id !== 'gece') return; kart({ fn, kask: 1, resim: resim119(), bas: t('Pin kaskı tanıdı', 'Pin knows the helmet'), soz: t('“Bu kask Şafak-3 ekibinin. Beni burada bırakıp gittiler.”', '“This helmet is from the Dawn-3 crew. They left me here.”') }); };
-    const hasarKart = () => { const L = o.tl || [o.t], i = yer(o.t), adl = k => L.map((q, n) => n ? YAP[q][k].charAt(0).toLocaleLowerCase(k ? 'en' : 'tr') + YAP[q][k].slice(1) : YAP[q][k]).join(k ? ' and ' : ' ve '); kart({ bas: t(`${adl(0)} hasarlı`, `${adl(1)} ${L.length > 1 ? 'are' : 'is'} damaged`), soz: t('Elementle onar. Başka kaybın yok.', 'Repair with elements. Nothing else is lost.'), ic: L.map(q => `<div class="olEl">${ELX(q, Z.onarim)}</div>`).join(''), dg: t('Onarmaya git', 'Go repair'), fn: () => { const git = () => { if (i >= 0) yapiAc(i); }; if (id === 'gece') sonra(git); else git(); } }); };
+    const donKart = () => kart({ fn: () => sonra(), bas: t('Kolonin buz tuttu', 'Your colony is frozen'), soz: t(`Yapıların ${Z.gece.don} bölüm çalışmaz. Çözülünce hasara bakarız.`, `Structures stop for ${Z.gece.don} levels. We check the damage after the thaw.`) });
+    const hasarKart = () => { const L = o.tl || [o.t], i = yer(o.t), adl = k => L.map((q, n) => n ? YAP[q][k].charAt(0).toLocaleLowerCase(k ? 'en' : 'tr') + YAP[q][k].slice(1) : YAP[q][k]).join(k ? ' and ' : ' ve '); kart({ bas: t(`${id === 'gece' ? 'Buz çözüldü. ' : ''}${adl(0)} hasarlı`, `${adl(1)} ${L.length > 1 ? 'are' : 'is'} damaged`), soz: t('Elementle onar. Başka kaybın yok.', 'Repair with elements. Nothing else is lost.'), ic: L.map(q => `<div class="olEl">${ELX(q, Z.onarim)}</div>`).join(''), dg: t('Onarmaya git', 'Go repair'), fn: () => { if (i >= 0) yapiAc(i); } }); };
+    if (cozuldu) return hasarKart();
     const dep = id === 'deprem';
-    if (o.son === 'tam' || dep) { odulSahne({ bas: dep ? t('Depremi atlattın!', 'You survived the quake!') : t('Tek çizik yok!', 'Not a scratch!'), soz: dep ? t('Geçmiş olsun, komutan.', 'Glad you are safe, commander.') : t(`Kolonin dayandı.`, 'Your colony held out.'), liste: [{ tur: 'altin', n: Z[id].altin }] }); const iv = setInterval(() => { if (G('odulEkran') || odulAcik()) return; clearInterval(iv); if (acikMi()) dep ? hasarKart() : sonra(); }, 250); }
-    else hasarKart();
+    if (o.son === 'tam' || dep) { odulSahne({ bas: dep ? t('Depremi atlattın!', 'You survived the quake!') : t('Tek çizik yok!', 'Not a scratch!'), soz: dep ? t('Geçmiş olsun, komutan.', 'Glad you are safe, commander.') : id === 'gece' ? t(`Yapıların ${Z.gece.don} bölüm buzda kalacak.`, `Structures stay frozen for ${Z.gece.don} levels.`) : t(`Kolonin dayandı.`, 'Your colony held out.'), liste: [{ tur: 'altin', n: Z[id].altin }] }); const iv = setInterval(() => { if (G('odulEkran') || odulAcik()) return; clearInterval(iv); if (acikMi()) dep ? hasarKart() : sonra(); }, 250); }
+    else if (id === 'gece') donKart(); else hasarKart();
     cip(); try { __kolYenile(); } catch (e) { hataKaydi(e, 'olay-sonuc'); }
   }
   /* bekçi: koloni açık ve boştayken vakti gelen olay başlar; yarım kalan sonuç gösterilir */
   let bos = 0;
-  setInterval(() => { try { isle(); if (!acikMi()) { bos = 0; return; } cip(); if (perde || !bosta()) { bos = 0; return; } if (++bos < 3) return; const g = SIRA.find(id => O(id).gos); if (g) { kir(g); return sonuc(g); } const id = vakti(); if (id) { bos = 0; baslat(id); } } catch (e) { hataKaydi(e, 'olay-bekci'); } }, 600);
+  setInterval(() => { try { isle(); if (!acikMi()) { bos = 0; return; } cip(); if (perde || !bosta()) { bos = 0; return; } if (++bos < 3 || performance.now() < izBit) return; { const o = O('gece'); if (o.bk && !o.gos && !donKalan()) { const n = o.bk; o.bk = 0; v3Yaz(); cip(); bos = 0; if (n === 1) { kir('gece'); return sonuc('gece', 1); } pinBildir(t('Buz çözüldü. Yapıların çalışıyor.', 'The ice has thawed. Your structures work again.'), 'ol-cozul'); return; } } const g = SIRA.find(id => O(id).gos); if (g) { kir(g); return sonuc(g); } const id = vakti(); if (id) { bos = 0; baslat(id); } } catch (e) { hataKaydi(e, 'olay-bekci'); } }, 600);
 
   /* ---------- asit önleyici (element dolabı) ve hedef elementler ---------- */
   __bil.TARIF['H+Na+O'] = { ad: ['Asit önleyici', 'Acid guard'], yer: ['Yapılarına sür', 'For your structures'], b: Z.asit.haber, gizli: () => suan() !== 'asit', dolu: () => !!D().asitUr, sonra: 'olSur()' /* üretilince satırın düğmesi */, f: () => { if (D().asitUr) return 'dolu'; D().asitUr = 1; } };
