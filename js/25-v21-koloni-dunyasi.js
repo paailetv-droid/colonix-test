@@ -794,6 +794,14 @@
       }
     }
     return null; };
+    const yukKart = ev => { // yükseltmenin tüpleri doldu; ev: yalnız ev yükseltmesinin kendi bölümünde, öne geçer
+      const ek = {}; Object.entries(d.ilerleme || {}).forEach(([s, n]) => { ek[s] = n * (d.ciftEl ? 2 : 1); });
+      const h = yukHazir(ek, zr), k = h && h.t + (h.lv + 1); v3.yk = v3.yk || {};
+      if (!h || (v3.yk[k] || 0) >= 3 || (ev && (h.t !== 'ev' || yukB('ev', h.lv) !== zr))) return null;
+      v3.yk[k] = (v3.yk[k] || 0) + 1; v3Yaz();
+      return { yeni: ev ? 1 : 0, yapi: h.t, bas: YUK_BAS[h.t][en ? 1 : 0], ic: `<div class="skF">${elMal(h.t, h.lv).map(([s, n]) => tupHtml(s, { n, gerek: n })).join('')}</div><b>${t('Tüplerin dolu', 'Your tubes are full')}</b>`, dg: t('Yükselt', 'Upgrade'), is: `yapiYukGit(${h.i})` };
+    };
+    { const e = giris && yukKart(true); if (e) return e; }
     const yk = yapiKart(false); if (yk) return yk;
     const gor = v3.yeniG = v3.yeniG || {}, m1 = giris && window.hkGelen ? hkGelen(zr) : null;
     if (m1 && (gor['m_' + m1.id] || 0) < 3) {
@@ -809,14 +817,7 @@
     /* yeni özellik/sebze yoksa: Vael iz getirdi (iz alınana kadar bekler, kaybolmaz) */
     { const q = giris && zvSira(zr), k = 'v_' + (ZV().iz || 0); if (q && !gor[k]) { gor[k] = 1; v3Yaz(); return { yeni: 1, bas: t('Vael geldi', 'Vael is here'), ic: `<div style="width:84px;height:84px;margin:0 auto">${vaelLevha(ZV().iz || 0, ZV().iz || 0)}</div><span>${t('Sana bir iz getirdi.', 'They brought you a trace.')}</span>`, dg: git[0], is: git[1] }; } }
     /* yükseltmenin elementleri tamamlandı: aynı yükseltme en çok 3 bölüm sonunda hatırlatılır */
-    if (giris) {
-      const ek = {}; Object.entries(d.ilerleme || {}).forEach(([s, n]) => { ek[s] = n * (d.ciftEl ? 2 : 1); });
-      const h = yukHazir(ek, zr), k = h && h.t + (h.lv + 1); v3.yk = v3.yk || {};
-      if (h && (v3.yk[k] || 0) < 3) {
-        v3.yk[k] = (v3.yk[k] || 0) + 1; v3Yaz();
-        return { yapi: h.t, bas: YUK_BAS[h.t][en ? 1 : 0], ic: `<div class="skF">${elMal(h.t, h.lv).map(([s, n]) => tupHtml(s, { n, gerek: n })).join('')}</div><b>${t('Tüplerin dolu', 'Your tubes are full')}</b>`, dg: t('Yükselt', 'Upgrade'), is: `yapiYukGit(${h.i})` };
-      }
-    }
+    { const y = giris && yukKart(false); if (y) return y; }
     /* maden malzemesi: stokta hiç yok ve elementi tamam (her tür en çok 2 kez; kalkan bittikçe her seferinde) */
     if (giris && window.MLZ) {
       const dl = elDolap(), kat = d.ciftEl ? 2 : 1; v3.mk = v3.mk || {};
