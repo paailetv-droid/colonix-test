@@ -246,7 +246,7 @@ return T(`${x.sebze}: ${acik ? 'açık; kutuda ya da serada kendiliğinden filiz
     if (/(ne zaman acil|acilir mi|neden kilit|kilitli|acik degil|acilmiyor|acilmadi|kilit|kacinci bolumde|hangi bolumde|ne zaman gelecek)/.test(q)) { son = 'kilit'; out.m = kilitCevap(q); out.c = ['yapilar', 'simdi']; return out; }
     // 4) belirli element
     const el = elementBul(raw); const elSoru = /(element|ne ise yarar|nerede kullan|ne yapar|nedir|ne icin|kullan|ise yarar|neye yarar)/.test(q) || (raw.trim().split(/\s+/).length <= 2);
-    if (el && elSoru && !(el[0] === 'Au' && !/element/.test(q)) && !/(tohum|havuc|marul|hasat)/.test(q)) { son = 'element'; out.m = elementCevap(el[0], el[1], q); out.c = ['lab', 'dolap', 'yukselt']; return out; }
+    if (el && elSoru && !(el[0] === 'Au' && !/element/.test(q)) && !/(tohum|havuc|marul|ispanak|hasat)/.test(q)) { son = 'element'; out.m = elementCevap(el[0], el[1], q); out.c = ['lab', 'dolap', 'yukselt']; return out; }
     // 5) konu eşleşmesi
     const sc = sc0, sira = Object.entries(sc).sort((a, b) => b[1] - a[1]);
     if (GENEL.test(q) && son && BY[son] && q.split(' ').filter(w => !DUR.has(w)).length === 0 && BY[son].d) { out.canli = 1; out.m = T(BY[son].d[0], BY[son].d[1]); out.c = BY[son].r || []; return out; }

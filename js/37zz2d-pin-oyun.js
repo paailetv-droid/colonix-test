@@ -167,13 +167,13 @@ uyku|yataga/yatakta/yatak & yatam/yatir/yatmiyor/yatiyor
 uyku|uyu/uyku/uyur/yatak/yatag & ${NS}/uyuyam/oyna/dakika/sur
 buyumuyor|bitki/sebze/tohum/cicek/ektigim/fidan & buyumu/buyume di/olmuyor/solmus/kurudu/soldu
 sulama|sula & ${NS}/gun/sera/bitki/su /yamiyorum
-hasat|hasat/topla/toplar/alirim & sebze/bitki/hasat/urun/havuc/marul/domates & ${NS}/kazan
-hasat|bitki/sebze/havuc/marul/domates & oldu/buyudu/buyuyen/hazir
+hasat|hasat/topla/toplar/alirim & sebze/bitki/hasat/urun/havuc/marul/ispanak/domates & ${NS}/kazan
+hasat|bitki/sebze/havuc/marul/ispanak/domates & oldu/buyudu/buyuyen/hazir
 hasat|hasat & ${NS}
-buyut|bitki/sebze/tohum/buyut/havuc/marul & hizli/hemen/yavas/altinla/cabuk/bekle/dugme
+buyut|bitki/sebze/tohum/buyut/havuc/marul/ispanak & hizli/hemen/yavas/altinla/cabuk/bekle/dugme
 kutu|deneme kutu/saksi/pencere & ${NS}/ek/kutu/onu/ise
 tohum|tohum & ${NS}/uret/yarat/eksik/olmuyor/ek/yap
-tohum|sebze/havuc/marul/domates/bitki & ekerim/ekil/yetis/ekeyim/ekmek/ekebil & nasil/nere
+tohum|sebze/havuc/marul/ispanak/domates/bitki & ekerim/ekil/yetis/ekeyim/ekmek/ekebil & nasil/nere
 sebze_liste|hangi/cesit/kac/neler/yeni & tohum/sebze/bitki & var/ek/acil/acili/neler
 dolap|dolap/dolab/dolabi & doldu/dolu/kapasite/ise yara/nedir/ne/buyut/kac
 lab|element/elementi/elementleri/ikisini & birles/karis/bilesim/kombin/tarif/recete
@@ -327,7 +327,7 @@ arac_b|ufo/kuyruklu yildiz & roket/aldim/al /gorun/ise/ne /nerede & aldim/roket/
 muzik_b|pin s song/pins song/pin song/pinin sarki/pin in sarki/pin sarkisi/olay ufku muzi & muzik/muzig/song/sarki/nedir/nasil
 dalis_nasil|gol/golet/golden & gaz/metan & al/nasil/ne yap/topla/icin
 dalis_nasil|metan & alcam/almak/alicam/alacagim/lazim/topla
-hasat|olmus/oldu/buyumus/hazir & domates/havuc/marul/turp/sebze/bitki/misir & nasil/ne/al
+hasat|olmus/oldu/buyumus/hazir & domates/havuc/marul/ispanak/turp/sebze/bitki/misir & nasil/ne/al
 tokluk|acikiyor/acikti/acim
 dusus|cabuk/surekli/hemen & acikiyor/yoruluyor
 ev_yukselt|ev /evim /evi & kotu/cirkin/eski/duzelt/yenile/guzel
@@ -338,7 +338,7 @@ rahat|blok/parca & cok hizli/hizli dus
 geri|buradan/burdan/oradan & cik/ciki
 kombo|kombo & ${NS}/kazan/yap
 puan|puan/puanim & hesap/art/nasil/kazan
-minibar|sebze/hasat/havuc/marul/domates/urun & saklan/depolan/birik/bozul/curu/nerede dur
+minibar|sebze/hasat/havuc/marul/ispanak/domates/urun & saklan/depolan/birik/bozul/curu/nerede dur
 minibar|sebze & nerede/nereye & hasat/topla/depolan
 minibar|yiyemiyorum/yedirmiyor/yenmiyor
 devam|devam & kac/altin/kere/kez/etmek/azal/dus/ceza

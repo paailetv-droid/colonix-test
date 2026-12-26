@@ -8,17 +8,17 @@
   'use strict';
   const K = window.__kolIc; if (!K) return;
   const G = id => document.getElementById(id), kasa = G('kozmosKasa');
-  /* 16 SEBZE: Marul 1, Havuç 5, sera (25) açılana dek 3 bölümde bir, sonra 4 bölümde bir yenisi. mal: açıldığı bölümde hedef olarak gelen iki element (js/37y akıllı hedef). Dahili kimlikler eski kayıtlarla uyumlu: filiz=Havuç, golet=Marul, isik=Domates.
+  /* 16 SEBZE: Ispanak 1, Havuç 5, sera (25) açılana dek 3 bölümde bir, sonra 4 bölümde bir yenisi. mal: açıldığı bölümde hedef olarak gelen iki element (js/37y akıllı hedef). Dahili kimlikler eski kayıtlarla uyumlu: filiz=Havuç, golet=Marul, isik=Domates.
      bolum = açılış bölümü, tok = sebzenin temel tokluk değeri (yemek hesabı). */
   const TOHUM = {
-    golet: { sebze: 'Marul', mal: ['H', 'N'], bolum: 1, tok: 10 },
+    ispanak: { sebze: 'Ispanak', mal: ['H', 'N'], bolum: 1, tok: 10 },
     filiz: { sebze: 'Havuç', mal: ['C', 'O'], bolum: 5, tok: 15 },
     turp: { sebze: 'Turp', mal: ['C', 'P'], bolum: 8, tok: 12 },
     salatalik: { sebze: 'Salatalık', mal: ['H', 'K'], bolum: 11, tok: 18 },
     fasulye: { sebze: 'Fasulye', mal: ['N', 'P'], bolum: 14, tok: 22 },
     isik: { sebze: 'Domates', mal: ['K', 'N'], bolum: 17, tok: 20 },
     misir: { sebze: 'Mısır', mal: ['C', 'N'], bolum: 20, tok: 25 },
-    ispanak: { sebze: 'Ispanak', mal: ['N', 'O'], bolum: 23, tok: 24 },
+    golet: { sebze: 'Marul', mal: ['N', 'O'], bolum: 23, tok: 24 },
     patates: { sebze: 'Patates', mal: ['O', 'P'], bolum: 29, tok: 30 },
     patlican: { sebze: 'Patlıcan', mal: ['N', 'Na'], bolum: 33, tok: 32 },
     sogan: { sebze: 'Soğan', mal: ['K', 'Na'], bolum: 37, tok: 28 },
@@ -30,15 +30,15 @@
   };
   const ESKI_ID = { yaprak: 'filiz', temel: 'filiz', domates: 'golet', biber: 'isik', havuc: 'isik' };
   const C = ZORLUK.ciftlik; Object.keys(TOHUM).forEach(k => { TOHUM[k].n = C.bitki[k].n || 3; TOHUM[k].altin = C.bitki[k].altin; });
-  const SIRA = Object.keys(TOHUM), ERZAK_BASLA = 6;
+  const SIRA = Object.keys(TOHUM), ILK = SIRA[0] /* oyunun ilk sebzesi: baştan bilinir */, ERZAK_BASLA = 6;
   /* BÜYÜME: k = { id, buy, gerek } bölüm sayısıyla; kutu[0] = ev kutusu, kutu[1…] = sera yatakları. Boş yer kalmaz: toplanan yere hemen yenisi dikilir. */
   const seraLvN = () => { let lv = 0; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'sera' && p.born) lv = Math.max(lv, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'seralv'); } return lv; };
   const kalan = k => Math.max(0, k.gerek - k.buy), hazirMi = k => !!k && k.buy >= k.gerek;
   const hasatAltin = (id, sera, lv) => sera ? Math.max(1, Math.round(TOHUM[id].altin * C.seraLv[Math.min(4, (lv || 1) - 1)])) : C.kutuAltin;
   const hasatN = (id, sera, lv) => TOHUM[id].n + (sera ? 1 + ((lv || 1) >= 4 ? 1 : 0) : 0);
-  function dik(e, i, id) { const k = { id, buy: 0, gerek: i ? C.seraBolum : C.kutuBolum }; if (!e.rec[id] && id !== 'golet') k.yeni = 1; e.rec[id] = 1; if (i && (e.su | 0) >= C.suMal && (window.__kademeHepsi || depoLv())) { e.su -= C.suMal; k.gerek--; k.s = 1; } e.kutu[i] = k; return k; }
+  function dik(e, i, id) { const k = { id, buy: 0, gerek: i ? C.seraBolum : C.kutuBolum }; if (!e.rec[id] && id !== ILK) k.yeni = 1; e.rec[id] = 1; if (i && (e.su | 0) >= C.suMal && (window.__kademeHepsi || depoLv())) { e.su -= C.suMal; k.gerek--; k.s = 1; } e.kutu[i] = k; return k; }
   /* dikilecek sebzeyi oyun seçer: minibarda en az olan, başka yerde dikili olmayan; eşitse daha doyurucu */
-  function secBitki(e, i) { const L = SIRA.filter(id => (id === 'golet' || e.rec[id]) && acik(id) && (i || !seraOzel(id))), dk = id => e.kutu.some((k, j) => k && j !== i && k.id === id) ? 1 : 0, sb = e.sebze || {}; return L.sort((a, b) => dk(a) - dk(b) || (sb[a] || 0) - (sb[b] || 0) || TOHUM[b].tok - TOHUM[a].tok)[0] || 'golet'; }
+  function secBitki(e, i) { const L = SIRA.filter(id => (id === ILK || e.rec[id]) && acik(id) && (i || !seraOzel(id))), dk = id => e.kutu.some((k, j) => k && j !== i && k.id === id) ? 1 : 0, sb = e.sebze || {}; return L.sort((a, b) => dk(a) - dk(b) || (sb[a] || 0) - (sb[b] || 0) || TOHUM[b].tok - TOHUM[a].tok)[0] || ILK; }
   function senk() { const e = E(), n = kutuSayi(); for (let i = 0; i < n; i++) if (!e.kutu[i]) dik(e, i, secBitki(e, i)); }
   /* topla: ürün minibara, altın kasaya, yerine yenisi. Dönen: { id, n, altin, eski } */
   function topla1(e, i) { const k = e.kutu[i]; if (!hazirMi(k)) return null; const lv = seraLvN(), n = hasatN(k.id, i > 0, lv), altin = hasatAltin(k.id, i > 0, lv); e.sebze[k.id] = (e.sebze[k.id] || 0) + n; oyunDurumu.altin += altin; e.kutu[i] = null; dik(e, i, secBitki(e, i)); return { id: k.id, n, altin, eski: k }; }
@@ -480,7 +480,7 @@
   /* Yemekler: tokluk = sebzelerin temel tokluk toplamı × (1 + 0,25 × katkı sayısı). Katkı: tuz, şeker. */
   const YEMEK = {
     haslama: { ad: 'Haşlanmış havuç', mal: { filiz: 1 } },
-    havuclu: { ad: 'Havuçlu salata', mal: { filiz: 1, golet: 1 }, enerji: 3, cig: 1 },
+    havuclu: { ad: 'Havuçlu salata', mal: { filiz: 1, ispanak: 1 }, enerji: 3, cig: 1 },
     salata: { ad: 'Salata', mal: { golet: 1, isik: 1 }, enerji: 5, cig: 1 },
     bahce: { ad: 'Domates salatası', mal: { isik: 1, salatalik: 1 }, enerji: 6, cig: 1 },
     yesil: { ad: 'Ispanak salatası', mal: { ispanak: 1, turp: 1 }, enerji: 6, cig: 1 },
