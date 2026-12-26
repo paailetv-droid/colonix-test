@@ -1,5 +1,5 @@
 /* ColoniX — 60 bölümlük hikâye: Öncü-1 İletişim Paneli.
-   Akış: Bölüm 5'te oyuncu çağrı yapar → 9'da cevap gelir (Halo-7, Soluk Ay) → seçenekli sohbet sürer → 50–60 arası yakıt (H+N+O) → 60'ta kalkış.
+   Akış: Bölüm 6'da oyuncu çağrı yapar → 8'de cevap gelir (Halo-7, Soluk Ay) → seçenekli sohbet sürer → 50–60 arası yakıt (H+N+O) → 60'ta kalkış.
    Durum: v3.hk = { log[], i (sıradaki bölüm), bek (cevap bekleyen id), cagri, yakit, bit, bild }. Panel: Öncü-1 kokpiti → İletişim Paneli. */
 (function () {
   'use strict';
@@ -11,8 +11,8 @@
      Kullanıcı kararı: kimse panelden eşya YOLLAMAZ. Her konuşma üç işten birini yapar: hikâyeyi ilerletir, yaklaşanı haber verir ya da işe yarar bilgi verir. */
   const bitti = (id, z) => () => Z() > z || !window.olBitti || olBitti(id), iyi = (id, a, b) => () => window.olSon && olSon(id) === 'hasar' ? b : a;
   const CH = [
-    { id: 'c0', b: 5, kim: 'ben', cagri: 1, tr: 'Öncü-1’den arıyorum. Kızıl Vadi’deyim, tek başımayım. Beni duyan var mı?', en: 'Calling from Pioneer-1. I am in Red Valley, alone. Can anyone hear me?' },
-    { id: 'c1', b: 9, kim: 'aren', tr: 'Sinyalin ulaştı! Ben Halo-7. Kelen’e giderken düştüm.', en: 'Your signal reached me! I am Halo-7. I went down on the way to Kelen.',
+    { id: 'c0', b: 6, kim: 'ben', cagri: 1, tr: 'Öncü-1’den arıyorum. Kızıl Vadi’deyim, tek başımayım. Beni duyan var mı?', en: 'Calling from Pioneer-1. I am in Red Valley, alone. Can anyone hear me?' },
+    { id: 'c1', b: 8, kim: 'aren', tr: 'Sinyalin ulaştı! Ben Halo-7. Kelen’e giderken düştüm.', en: 'Your signal reached me! I am Halo-7. I went down on the way to Kelen.',
       sec: [{ tr: 'Neredesin?', en: 'Where are you?', yt: { tr: 'Bir kraterdeyim, yerimi bilmiyorum. Sinyalini açık tut, birbirimizi bulalım.', en: 'In a crater, I do not know where. Keep your signal on and we will find each other.' } },
             { tr: 'İyi misin?', en: 'Are you all right?', yt: { tr: 'Havam yetiyor, gemim uçmuyor. Sinyalini açık tut, birbirimizi bulalım.', en: 'I have enough air, but my ship will not fly. Keep your signal on and we will find each other.' } }] },
     { id: 'c1b', b: 10, kim: 'aren', tr: 'Vericim zayıf. Sinyalini diğer kolonilere ilettim, seni arayacaklar.', en: 'My transmitter is weak. I relayed your signal to the other colonies; they will call you.' },
@@ -64,7 +64,7 @@
       sec: [{ tr: 'Kalkışa hazırım.', en: 'Ready for launch.', yt: { tr: 'Yolun açık olsun, komutan.', en: 'Safe travels, commander.' } }] }
   ];
   /* Eski kayıt (paketli sürüm, h.v yok): sıra numarası yeni listeye çevrilir. Açılmamış paketin içi sessizce oyuncuya verilir, paketli mesajlar geçmişten silinir. */
-  const ESKI_B = [5, 9, 10, 11, 15, 17, 19, 23, 28, 34, 37, 40, 46, 50, 55, 60];
+  const ESKI_B = [5, 8, 10, 11, 15, 17, 19, 23, 28, 34, 37, 40, 46, 50, 55, 60];
   function tasi(h) {
     h.v = 3; if (!h.log.length && !h.i) return;
     h.log.forEach(m => { const q = m.pk; if (q && !q.al) { oyunDurumu.altin += q.altin || 0; try { const d = window.__evIc.E().dolap; Object.keys(q.el || {}).forEach(k => { d[k] = (d[k] || 0) + q.el[k]; }); } catch (e) { hataKaydi(e, 'hk-tasi'); } } });
@@ -208,7 +208,7 @@
     else if (c && c.cagri) alt = `<button class="rkB" style="width:100%" onclick="hkYaz(0)">${t('Çağrıyı yaz', 'Write the call')}</button>`;
     else if (c) alt = c.sec.map((s, i) => `<button class="rkB" style="width:100%;margin-top:6px" onclick="hkYaz(${i})">${t(s.tr, s.en)}</button>`).join('');
     else if (Z() >= 50 && !h.bit) alt = `<div style="color:#fbbf24;font-size:13px">${t('Yakıt', 'Fuel')} %${h.yakit}${h.yakit >= 100 ? '' : t(' • Tezgâhta H+N+O birleştir', ' • Combine H+N+O at the lab')}</div>` + `<div style="color:#7ff5df;font-size:13px;margin-top:4px">${cxVar() ? t('Anahtar: CX hazır', 'Key: CX is ready') : Z() >= 60 ? t('Vael seni bekliyor. Son izleri getirdi.', 'Vael is waiting with the last traces.') : t(`Anahtar: ${vaelDurum().iz || 0}/10 iz`, `Key: ${vaelDurum().iz || 0}/10 traces`)}</div>` + (cxDurum() === 'hazir' ? `<button class="rkB" style="width:100%;margin-top:8px" onclick="hkKalkis()">🚀 ${t('Kalkış', 'Launch')}</button>` : '');
-    else if (!log.length) alt = `<div style="color:#94a3b8;font-size:13px">${t('Bölüm 5’ten sonra çağrı yapabilirsin.', 'After level 5 you can make a call.')}</div>`;
+    else if (!log.length) alt = `<div style="color:#94a3b8;font-size:13px">${t('Bölüm 6’dan sonra çağrı yapabilirsin.', 'After level 6 you can make a call.')}</div>`;
     else if (!h.bit) alt = `<div style="color:#94a3b8;font-size:13px">${t('Yeni mesaj için bölüm oyna.', 'Play a level for new messages.')}</div>`;
     if (c && !gz) alt = `<div id="hkYazi" aria-live="polite" style="min-height:44px;margin:8px 0;padding:10px 12px;border:1px solid rgba(94,234,212,.45);border-radius:12px;background:#04090f;color:#64748b;font:600 14px/1.4 Figtree,system-ui">${c.cagri ? t('Ekran hazır.', 'Screen ready.') : t('Cevabını seç.', 'Pick your reply.')}</div><div id="hkSecler">${alt}</div>`;
     return `<h3>${t('İletişim Paneli', 'Comms Panel')}</h3><div id="hkAkis" style="max-height:46vh;overflow:auto">${bub}</div>${alt}<button class="rkB" style="width:100%;margin-top:10px" onclick="rkModalKapat()">${t('Kapat', 'Close')}</button>`;
@@ -235,7 +235,7 @@
         const h = HK(), c = bek();
         setTimeout(() => { try {
           if (!kolAcikMi() || document.getElementById('hkKart') || document.getElementById('tlsEkran')) return;
-          if (!h.giris && Z() < 5 && !c) { h.giris = 1; v3Yaz(); if (window.pinGiris && (!navigator.webdriver || window.__pinSinemaZorla)) { pinGiris(); return; } if (window.pinGiris) return; kart(t('Yalnız kaldık', 'Stranded alone'), t('Uzayda yalnızız. 5. bölümde İletişim Paneli’nden yardım çağır.', 'We are alone in space. At level 5, call for help on the Comms Panel.'), t('Tamam', 'OK')); return; }
+          if (!h.giris && Z() < 6 && !c) { h.giris = 1; v3Yaz(); if (window.pinGiris && (!navigator.webdriver || window.__pinSinemaZorla)) { pinGiris(); return; } if (window.pinGiris) return; kart(t('Yalnız kaldık', 'Stranded alone'), t('Uzayda yalnızız. 6. bölümde İletişim Paneli’nden yardım çağır.', 'We are alone in space. At level 6, call for help on the Comms Panel.'), t('Tamam', 'OK')); return; }
           if (!c && window.cxDurum && cxDurum() === 'hazir' && h.bild !== 'kapi' && !odulAcik()) { h.bild = 'kapi'; v3Yaz(); kart(t('Kapı seni bekliyor', 'The Gate is waiting'), t('Öncü-1 kalkışa hazır.', 'Pioneer-1 is ready to launch.'), t('Öncü-1’e git', 'Go to Pioneer-1'), () => { if (window.rkGir) rkGir(); }); return; }
           if (c && h.bild !== c.id) { h.bild = c.id; v3Yaz(); kart(c.cagri ? t('Çağrı vakti', 'Time to call') : t('Yeni mesaj var', 'New message'), c.cagri ? t('Öncü-1’e gir, İletişim Paneli’nden yardım çağır.', 'Board Pioneer-1 and call for help.') : t('Biri cevap verdi. Öncü-1’e gir, oku.', 'Someone replied. Board Pioneer-1 and read it.'), t('Öncü-1’e git', 'Go to Pioneer-1'), () => { if (window.rkGir) rkGir(); }); }
         } catch (e) { hataKaydi(e, 'hk-kart2'); } }, 1500);

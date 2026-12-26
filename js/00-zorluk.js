@@ -55,8 +55,8 @@ const ZORLUK_VARSAYILAN = {
     kule: { el: ['H', 'O'], b: [26, 30, 38, 44] }, sera: { el: ['N', 'O'], b: [28, 36, 42, 48] }
   },
   sonBolum: 60, // ilk sürüm: 1 galaksi (6 gezegen × 10 bölüm). Oyuncu gelirse artırılır (harita NG'si de).
-  kilit: { koloni: 1, yapi_ev: 1, yapi_bahce: 3, robot: 1, iletisim: 5, yapi_panel: 10, dus: 10, yapi_kule: 18, yapi_sera: 25, sir: 20, kolonim: 30, stil: 36, uzayli: 30, arsiv: 44, etkinlik: 52, teleskop: 1 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
-  meteor: { ilk: 4, bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 3, ilkBekle: [0, 0, 0, 0, 40, 50], tekBolum: 6, ikiBolum: 14, enCok: 3, yay: .22 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum 1, b≤ikiBolum 2, sonra enCok meteor (kalkan hakkıyla aynı: her meteorun kalkanı var), araları en az bölüm süresi × yay; b≤tekBolum bölümde en çok 1 meteor
+  kilit: { koloni: 1, yapi_ev: 1, yapi_bahce: 3, robot: 1, iletisim: 6, yapi_panel: 10, dus: 10, yapi_kule: 18, yapi_sera: 25, sir: 20, kolonim: 30, stil: 36, uzayli: 30, arsiv: 44, etkinlik: 52, teleskop: 1 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
+  meteor: { ilk: 4, sakin: [7, 9], /* meteorsuz bölümler: hemen öncesinde Öncü-1 çağrısı var (js/37zy c0, c1), aynı anda kalkan görevi çıkmasın */ bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, bossK: 0.62, uyari: 3, ilkBekle: [0, 0, 0, 0, 40, 50], tekBolum: 6, ikiBolum: 14, enCok: 3, yay: .22 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum 1, b≤ikiBolum 2, sonra enCok meteor (kalkan hakkıyla aynı: her meteorun kalkanı var), araları en az bölüm süresi × yay; b≤tekBolum bölümde en çok 1 meteor
   olay: { kum: { haber: 11, gel: 14, altin: 100 }, gece: { haber: 17, gel: 20, altin: 100, gaz: 50, don: 2 }, asit: { haber: 23, gel: 26, altin: 150 }, deprem: { haber: 30, gel: 33, altin: 150 }, onarim: 2, iz: 3 }, // koloni olayları (js/37zy2): haber bölümü, geldiği bölüm, hazırlanana altın; gaz: gereken ev gazı %; onarim: hasarlı yapıya iki elementten kaçar
   duello: { // düello (js/22): altın yok, yalnız puan: süre sınırı yok, zorluk geçen süreyle artar
     asama: [[0, 2, 1, 8], [2.5, 2, 2, 12], [5, 3, 2, 14], [6, 3, 3, 17], [9, 4, 3, 20], [10, 4, 4, 23], [12, 4, 5, 27], [15, 4, 6, 32]], // [dakika, hedef element sayısı, yabancı tür sayısı, yabancı payı %]
@@ -78,7 +78,7 @@ function oyunAltin(n) { if (window.__duel) return 0; oyunDurumu.altin += n; retu
 /* Özellik kilidi: bölüm 'kilit[ad]' bitirildi mi? (test bayrağı her şeyi açar) */
 function kilitAcik(ad) { if (window.__kademeHepsi) return true; const n = ZORLUK.kilit[ad]; return !n || (v3.zirve || 0) >= n; }
 /* Kademeli açılış: mekanik 'ad' bu bölümde (ya da sonra) açık mı? Düello ve test bayrağı (window.__kademeHepsi) her şeyi açar. */
-function kademeAcik(ad, b) { if (window.__duel || window.__kademeHepsi) return true; b = b || (typeof oyunDurumu !== 'undefined' && oyunDurumu.bolumNo) || 1; return b >= (ZORLUK.kademe[ad] || 1); }
+function kademeAcik(ad, b) { if (window.__duel || window.__kademeHepsi) return true; b = b || (typeof oyunDurumu !== 'undefined' && oyunDurumu.bolumNo) || 1; if (ad === 'meteor' && ZORLUK.meteor.sakin.includes(b)) return false; return b >= (ZORLUK.kademe[ad] || 1); }
 const ZORLUK_KEY = 'kozmos_zorluk';
 /* "a.b.c" yolundaki değeri okur/yazar */
 function zorlukOku(yol, kok = ZORLUK) { return yol.split('.').reduce((o, k) => (o == null ? o : o[k]), kok); }
