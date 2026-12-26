@@ -8,6 +8,8 @@
   const C = ZORLUK.ciftlik, EK = ZORLUK.ekonomi, ZN = C.zindelik, KL = ZORLUK.kilit;
   const s = (id, tr, en, r, bt, be) => [id, '', tr, en, r, bt, be];
   P.ekle([
+    /* bölüm düğmesi (js/37zz9c) */
+    s('bolum_dugme', () => `Alttaki yeşil düğmeye dokun: ${window.bolumNeden ? `Bölüm ${siradakiBolum()} başlar. ${bolumNeden()}.` : 'bölüm başlar.'} Düğme sönükse önce yapılacak bir iş vardır; yine de basabilirsin.`, () => `Tap the green button at the bottom: ${window.bolumNeden ? `Level ${siradakiBolum()} starts. ${bolumNeden()}.` : 'the level starts.'} If it is dim, there is something to do first; you can still press it.`, 'oyun|simdi', 'Bölümü nereden oynarım?', 'Where do I start a level?'),
     /* ev ve gaz */
     s('gaz_bitme', 'Lamba yandıkça gaz azalır; her bölümde de biraz gider. Pişirme %3, panelsiz duş %10 harcar. Ev seviyesi yükselince gaz daha yavaş biter.', 'Gas goes down while the lamp burns, and a little every level. Cooking takes 3%, a shower without a panel 10%. A higher house level saves gas.', 'dalis_nasil|tup|ev_yukselt', 'Gaz neden azalıyor?', 'Why does gas run low?'),
     s('dalis_hava', 'Bir dalışta yaklaşık 3 dakikalık havan var. Yüzeye çıkınca hava dolar. Hava biterse kendiliğinden yukarı çıkarsın; bir şey kaybetmezsin.', 'You have about 3 minutes of air per dive. It refills at the surface. If it runs out you float up by yourself and lose nothing.', 'dalis_nasil|dalis_sandik', 'Dalışta hava', 'Air while diving'),
@@ -90,6 +92,10 @@
   const NS = 'nasil/nerede/nerden/nereden/ne /nedir/neler/niye/neden/kac/yap/istiyorum', YOK = 'bitti/bitiyor/bitince/yok/az /kalmadi/lazim/yetersiz/yetmiyor/bos/gerek';
   const DUS = 'dus/azal/bitiyor/eksil/iniyor/gidiyor', DEG = 'degis/cevir/sec', AL = 'al /alirim/alinir/alabilir/almak/satin', SV = 'yuksel/seviye/buyutmek/gelistir/guzellestir/sv';
   const K = `
+bolum_dugme|bolum/madene & nereden/nerden/nerede & oyna/basla/gir/in
+bolum_dugme|bolum & dugme/buton & nerede/sonuk/neden/niye/soluk/ne 
+bolum_dugme|bolumu/bolume/yeni bolum/siradaki bolum & nasil & basla/gec/oyna/gir
+bolum_dugme|yesil & dugme/buton
 dalis_nasil|metan/golet/gole /golde/suya & dal/dalis/gir/topla/baca/in
 dalis_nasil|dalis/dalar/dalma/dalin/dalal & ${NS}/gid/basla/git
 dalis_nasil|ev gazi/evin gazi/gaz & dalis/dal

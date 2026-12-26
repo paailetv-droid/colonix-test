@@ -80,7 +80,7 @@
   /* TEK düğme: "Topla". Seçili yatak yalnız bilgi verir. */
   function panel() {
     if (!A || A.top) return; I.senk(); const L = yataklar(), hz = L.filter(hazirMi).length, enY = Math.min(...L.map(kalan)), k = sec >= 0 ? E().kutu[sec + 1] : null, kilit = sec >= L.length; bas();
-    let h = hz ? `<button class="sB" id="seraTop" onclick="seraTopla()">${T2('Topla', 'Harvest')}</button>` : `<div class="sSoz">${T2(`Sebzeler büyüyor, ${enY} bölüm oyna.`, `Growing. Play ${enY} level${enY > 1 ? 's' : ''}.`)}</div><button class="sB" onclick="seraOyna()">${T2('Bölüm oyna', 'Play a level')}</button>`;
+    let h = hz ? `<button class="sB" id="seraTop" onclick="seraTopla()">${T2('Topla', 'Harvest')}</button>` : `<div class="sSoz">${T2(`Sebzeler büyüyor, ${enY} bölüm oyna.`, `Growing. Play ${enY} level${enY > 1 ? 's' : ''}.`)}</div>`;
     if (kilit) h += `<div class="sSat"><span>${T2(`Bu yatak sera seviye ${sec === 3 ? 3 : 5}’te açılır.`, `This bed opens at greenhouse level ${sec === 3 ? 3 : 5}.`)}</span></div>`;
     else if (k) h += `<div class="sSat">${I.sebIk(k.id)}<span><b>${sbA(k.id)}</b><br>${hazirMi(k) ? T2('Hazır', 'Ready') : T2(`${kalan(k)} bölüm sonra hazır`, `Ready in ${kalan(k)} level${kalan(k) > 1 ? 's' : ''}`)}</span></div>`;
     if (window.__kademeHepsi || evSuDepo()) h += SU() >= SU_MAL ? `<div class="sSat"><span>${T2('Su var: dikilen bitki 1 bölüm erken büyür.', 'Water is ready: new plants grow 1 level faster.')}</span></div>` : `<div class="sSat"><span>${T2('Su bitti. Sulanan bitki 1 bölüm erken büyür.', 'Out of water. Watered plants grow 1 level faster.')}</span><button class="sS" onclick="seraEve('dolap')">${T2('Su üret', 'Make water')} ›</button></div>`;

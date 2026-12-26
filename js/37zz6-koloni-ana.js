@@ -42,7 +42,7 @@
     m.style.display = 'flex';
   };
   /* alt satır + üst bar tazeleme (js/25 yenile çağırır) */
-  window.kolAltSatir = () => { const n = kolGunlukSatir().some(q => q.nokta), i = window.ik; return `<button type="button" data-noemoji="1" onclick="gunlukMenu()">${svgIk('scroll', 20)}<span>${t('Günlük', 'Journal')}</span>${n ? '<i></i>' : ''}</button><button type="button" id="kolOyna" data-noemoji="1" onclick="oynaBasla()">${i('play', 22)}<span>${t(`Bölüm ${oyunDurumu.bolumNo} Oyna`, `Play Level ${oyunDurumu.bolumNo}`)}</span></button>`; };
+  window.kolAltSatir = () => { const n = kolGunlukSatir().some(q => q.nokta); return `<button type="button" data-noemoji="1" onclick="gunlukMenu()">${svgIk('scroll', 20)}<span>${t('Günlük', 'Journal')}</span>${n ? '<i></i>' : ''}</button><button type="button" id="kolOyna" data-noemoji="1" onclick="oynaBasla()">${window.bolumDugmeIc ? bolumDugmeIc() : ''}</button>`; };
   const ust = () => {
     const s = G('kolSeri'), k = G('v11SeriChip'); if (s && k && s.dataset.h !== k.innerHTML) { s.dataset.h = k.innerHTML; s.innerHTML = k.innerHTML; }
   };

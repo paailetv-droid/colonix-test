@@ -115,8 +115,8 @@
 #rkIc .rkUst b{font-size:14px;letter-spacing:.04em;color:#e2e8f0}#rkIc .rkUst small{display:block;color:#64748b;font-weight:700;font-size:10px;letter-spacing:.12em}
 #rkIc .rkSahne{position:relative;flex:none;margin:0 6px}#rkIc canvas{width:100%;display:block;border-radius:14px;touch-action:manipulation}
 #rkIc .rkHs{position:absolute;background:transparent;border:0;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:rgba(94,234,212,.22)}
-#rkIc .rkAl{flex:1;min-height:0;overflow-y:auto;padding:10px 12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
-#rkIc .rkB{min-height:46px;border-radius:13px;border:1px solid rgba(94,234,212,.4);background:linear-gradient(#10243a,#0a1626);color:#99f6e4;font:800 13px Figtree,system-ui;cursor:pointer;padding:6px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #040a12}#rkIc .rkB:active{transform:translateY(1px)}
+#rkIc .rkAl{flex:1;min-height:0;overflow-y:auto;padding:8px 12px 2px;display:grid;grid-template-columns:1fr 1fr;gap:7px;align-content:start}
+#rkIc .rkB{min-height:44px;border-radius:13px;border:1px solid rgba(94,234,212,.4);background:linear-gradient(#10243a,#0a1626);color:#99f6e4;font:800 13px Figtree,system-ui;cursor:pointer;padding:6px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #040a12}#rkIc .rkB:active{transform:translateY(1px)}
 #rkIc .rkB{position:relative}#rkIc .rkNokta{position:absolute;top:-4px;right:-3px;width:14px;height:14px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 3px #05070d,0 0 12px #f87171;animation:rkNok 1.2s ease-in-out infinite}@keyframes rkNok{50%{transform:scale(1.25)}}
 #rkIc .rkB.cik{border-color:rgba(251,191,36,.6);color:#fde68a;background:linear-gradient(#2a2108,#161004)}
 #rkIc .rkMd{position:absolute;inset:0;z-index:5;background:rgba(2,5,12,.78);display:none;align-items:center;justify-content:center;padding:18px}

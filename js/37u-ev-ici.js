@@ -100,7 +100,7 @@
 #evIc .evAltin{flex:none;display:flex;align-items:center;gap:4px;height:34px;padding:0 10px;border-radius:17px;border:1.5px solid rgba(251,191,36,.7);background:rgba(10,10,40,.88);color:#fde68a;font:800 14px Figtree,system-ui}#evIc .evBar{flex:1;min-width:0}#evIc .evBar small{display:flex;justify-content:space-between;font:700 11px Figtree;color:#b9b4f5}#evIc .evBar i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:2px}#evIc .evBar i b{display:block;height:100%;border-radius:4px}
 #evIc .evSahne{position:relative;flex:none;margin:0 6px}#evIc canvas{width:100%;display:block;border-radius:14px;touch-action:manipulation}
 #evIc .evHs{position:absolute;background:transparent;border:0;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:rgba(253,230,138,.25)}
-#evIc .evSheet{flex:1;min-height:0;overflow-y:auto;padding:10px 14px 18px}#evIc .evK{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+#evIc .evSheet>.evK:last-child{margin-bottom:0}#evIc .evSheet{flex:1;min-height:0;overflow-y:auto;padding:10px 14px 6px}#evIc .evK{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;margin-bottom:8px}
 #evIc .evB{height:42px;padding:0 16px;border-radius:12px;border:0;background:linear-gradient(#ffd25c,#f0a02c);color:#3a2605;font:800 14px Figtree;cursor:pointer;box-shadow:0 3px 0 #a8681a}#evIc .evB[disabled]{opacity:.4;box-shadow:none}
 #evIc .evS{height:34px;padding:0 12px;border-radius:10px;border:1px solid #3b4a9a;background:#141a44;color:#fde68a;font:800 12px Figtree;cursor:pointer}
 #evIc .evAdim{display:flex;align-items:center;gap:10px;background:#12343a;border:1.5px solid #2dd4bf}#evIc .evAdim span{flex:1;min-width:0;font:700 14px/1.3 Figtree,system-ui;color:#d9fffa}#evIc .evAdim .evB{flex:none;background:linear-gradient(#5eead4,#14b8a6);color:#04201c;box-shadow:0 3px 0 #0b6b60;padding:0 12px}#evIc .evTek{display:block;width:100%;height:50px;font-size:17px}#evIc .evYeni{font:800 11px Figtree,system-ui;padding:2px 8px;border-radius:9px;background:#ffd45e;color:#3a2605}#evIc .evSoz{padding:8px 4px 12px;font:700 16px/1.35 Figtree,system-ui;color:#fff;text-align:center}#evIc.dlAcik .evSheet{position:relative;z-index:2;margin-top:-84px;background:#0a0718;border-radius:18px 18px 0 0}
@@ -423,12 +423,12 @@
       sera: hzS && { m: Y('Serada ürün hazır.', 'The greenhouse is ready.'), b: Y('Seraya git', 'Go to greenhouse'), f: 'evSeraya()' },
       gaz: !gz && { m: Y('Ocağın gazı bitti.', 'The stove is out of gas.'), b: Y('Metan dalışına git', 'Go methane diving'), f: 'evGazDoldur()' },
       dus: !(e.su >= DUS_SU) ? { m: Y('Su bitti.', 'Out of water.'), b: Y('Su üret', 'Make water'), k: 'dolap' } : !panelVar() && gaz().depo < DUS_GAZ && { m: Y('Suyu ısıtacak gaz yok.', 'No gas to heat the water.'), b: Y('Metan dalışına git', 'Go methane diving'), f: 'evGazDoldur()' },
-      oyna: { m: !hz0 ? Y('Sebzelerin maden bölümleriyle büyür.', 'Your vegetables grow as you mine.') : yer === 'pencere' ? Y('Karnın tok. Acıkınca pişir.', 'You are full. Cook it when hungry.') : Y('Her şey yolunda. Madene in.', 'All is well. Go mining.'), b: Y('Bölüm oyna', 'Play a level'), f: 'evOyna()' }
+      oyna: {} // iş yok: kart çıkmaz, alttaki Bölüm düğmesi parlar (js/37zz9c)
     };
     const SR = { genel: 'icecek yemek uyku sera pisir gaz oyna', pencere: 'yemek pisir oyna', mutfak: gz ? '' : 'gaz', dus: dusKur() ? 'dus' : '' }[yer];
     if (!SR) return null; const s = SR.split(' ').find(q => S1[q] && S1[q].k !== yer); return s ? Object.assign({ id: s }, S1[s]) : null;
   }
-  const adimHtml = d => d ? `<div class="evK evAdim" data-adim="${d.id}"><span>${d.m}</span><button class="evB" onclick="${d.k ? `git('${d.k}')` : d.f}">${d.b} ›</button></div>` : '';
+  const adimHtml = d => d && d.m ? `<div class="evK evAdim" data-adim="${d.id}"><span>${d.m}</span><button class="evB" onclick="${d.k ? `git('${d.k}')` : d.f}">${d.b} ›</button></div>` : '';
   window.evDolapAc = q => { if (!A) return; if (q) A.secT = q; git('dolap'); };
   function parlat(ac = true) { try { const d = ac && adim(A.yer || 'genel'), s = G('evSahne'); s.querySelectorAll('.evHs').forEach(b => b.classList.toggle('evIsik', !!(d && (d.k || d.isik) && b.getAttribute('aria-label') === ETKT[d.k || d.isik]))); } catch (x) { hataKaydi(x, 'ev-parlat'); } }
   function adimBas(yer) { const sh = G('evSheet'); if (!A || !sh) return; const o = sh.querySelector('.evAdim'); if (o) o.remove(); A.yer = yer; G('evIc').classList.toggle('dlAcik', /^(dolap|minibar)$/.test(yer)); const bas = sh.querySelector('.evBas'), h = adimHtml(adim(yer));
@@ -474,7 +474,7 @@
   /* ---------- sebze kutusu: yalnız kısa bilgi; toplama "Yemek yap" sahnesinde kahramanın işidir ---------- */
   const seraOzel = id => TOHUM[id].bolum > (ZORLUK.kilit.yapi_sera || 25); // sera açıldıktan sonra gelen sebzeler yalnız serada yetişir (deneme kutusu = başlangıç sebzeleri)
   window.__seraOzel = seraOzel;
-  const hazirYazi = k => hazirMi(k) ? Y('Hazır', 'Ready') : Y(`${kalan(k)} bölüm sonra hazır`, `Ready in ${kalan(k)} level${kalan(k) > 1 ? 's' : ''}`);
+  const hazirYazi = k => hazirMi(k) ? (tokMu() ? Y('Hazır. Acıkınca pişir.', 'Ready. Cook it when hungry.') : Y('Hazır', 'Ready')) : Y(`${kalan(k)} bölüm sonra hazır`, `Ready in ${kalan(k)} level${kalan(k) > 1 ? 's' : ''}`);
   function kutuPanel() { senk(); const k = E().kutu[0]; sheet(basHtml(Y('Sebze kutusu', 'Vegetable box')) + satirHtml(sebIk(k.id), sebAd(k.id) + (k.yeni ? ` <em class="evYeni">${Y('Yeni', 'New')}</em>` : ''), hazirYazi(k))); }
   window.evGazDoldur = () => { if (!A) return; kapat(); setTimeout(() => { try { window.suAltiAc(); } catch (er) { hataKaydi(er, 'ev-gol'); } }, 350); }; // gaz yalnız metan dalışından gelir
   /* Yemekler: tokluk = sebzelerin temel tokluk toplamı × (1 + 0,25 × katkı sayısı). Katkı: tuz, şeker. */
@@ -590,8 +590,8 @@
   /* ocak ve masa: TEK düğme */
   function mutfakPanel() {
     senk(); const g = gaz().depo, gz = g >= PIS_GAZ, o = ogun(), bas = basHtml(Y('Mutfak', 'Kitchen'), `<span style="color:${gz ? '#5eead4' : '#fca5a5'}">${Y(`Gaz %${Math.round(g)}`, `Gas ${Math.round(g)}%`)}</span>`);
-    if (tokMu()) return sheet(bas + `<div class="evSoz">${Y('Karnın tok.', 'You are full.')}</div><button class="evB evTek" onclick="evOyna()">${Y('Bölüm oyna', 'Play a level')}</button>`);
-    if (!o) { const n = kalan(E().kutu[0]) || 1; return sheet(bas + `<div class="evSoz">${Y(`Sebze büyüyor, ${n} bölüm oyna.`, `Vegetables are growing. Play ${n} level${n > 1 ? 's' : ''}.`)}</div><button class="evB evTek" onclick="evOyna()">${Y('Bölüm oyna', 'Play a level')}</button>`); }
+    if (tokMu()) return sheet(bas + `<div class="evSoz">${Y('Karnın tok.', 'You are full.')}</div>`);
+    if (!o) { const n = kalan(E().kutu[0]) || 1; return sheet(bas + `<div class="evSoz">${Y(`Sebze büyüyor, ${n} bölüm oyna.`, `Vegetables are growing. Play ${n} level${n > 1 ? 's' : ''}.`)}</div>`); }
     sheet(bas + satirHtml(o.sebze.slice(0, 2).map(id => sebIk(id)).join(''), o.ad, Y(`+${o.tok} tokluk`, `+${o.tok} fullness`) + (gz || o.konserve ? '' : Y(' • gaz olsa daha çok doyurur', ' • gas would fill you more'))) + `<button class="evB evTek" id="evYap" style="margin-top:8px" onclick="evYemekYap()">${Y('Yemek yap', 'Cook a meal')}</button>`);
   }
   window.evIcecekIc = () => { const e = E(); if (!A || mesgul() || !((e.icS | 0) > 0)) return; if (e.enerji >= 99) return toastGoster(Y('Enerji dolu.', 'Energy is full.'), 'sky'); e.icS--; e.enerji = 100; saatEkle(5); v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (x) { hataKaydi(x, 'ev-ses'); } toastGoster(Y('Enerji doldu', 'Energy refilled'), 'emerald'); senk(); panel('minibar'); };
@@ -607,7 +607,7 @@
 
   function genelSheet() {
     const lv = A.lv;
-    sheet(`<div class="evK"><b>Evin içi${lv >= 2 ? ' (Seviye ' + lv + ')' : ''}</b><div class="sub" style="color:#b9b4f5;margin-top:4px">Enerji ve tokluk 40 üstündeyse her biri bölüme +8 sn ekler; 20 altındaysa −8 sn alır.<br>Kaydır: yürü. Eşyaya dokun: kullan.</div></div>`);
+    sheet(`<div class="evK"><b>Evin içi${lv >= 2 ? ' (Seviye ' + lv + ')' : ''}</b><div class="sub" style="color:#b9b4f5;margin-top:4px">${Y('Enerji ve tokluk 40 üstü: bölüme +8 sn.', 'Energy and fullness above 40: +8 s per level.')}<br>${Y('Kaydır: yürü. Eşyaya dokun: kullan.', 'Drag: walk. Tap an object: use it.')}</div></div>`);
     adimBas('genel');
   }
   window.evIcAc = function (ip) {
