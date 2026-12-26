@@ -302,3 +302,9 @@ body{font-weight:600}
 @media (max-width:430px){#v11Ust{gap:6px!important}#v11Ust .chip{padding:0 9px;gap:4px;font-size:13px}}
 @media (max-width:380px){#v11Ust{gap:4px!important}#v11Ust .chip{padding:0 6px;gap:3px;font-size:12.5px}#v11Ust .ibtn{width:40px;min-width:40px;padding:0}}
 @media (max-width:345px){#v11Ust .chip:has(#mEl){display:none}} /* element sayısı Elementler sekmesinde de var */
+
+/* bölüm sonu: kartta iş varsa tek parlak düğme odur; "Sonraki bölüm" sade yazı olur */
+.skIs:not(.skAna) #yasamSonraki{min-height:52px;animation:none;background:transparent!important;border:0!important;box-shadow:none!important;color:#d6d4ff!important;text-shadow:none!important;font:800 17px Figtree,system-ui!important}
+.skIs .yasamAlt{display:none}
+.skIs #kolBanner{bottom:92px}.skIs #kolBanner .sk-dg{background:linear-gradient(#ffd778,#f2b84b);border-color:#ffe9b5;color:#3a2204}
+#yasamGezegenBaslik{padding:0 6px;font-size:20px;margin-top:44px}

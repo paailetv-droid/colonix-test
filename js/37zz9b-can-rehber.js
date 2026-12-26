@@ -46,8 +46,14 @@
   let uy = null, reh = null, sus = '', susT = 0, zor = ''; // uy: açık uyarı {tur, yol} • reh: süren yönlendirme • sus: × ile kapatılan • zor: üst bardan istenen
   const ORT = ['kolModal', 'rkIc', 'seraIc', 'adEkran', 'avSec', 'hkKart', 'pinSinema', 'olSinema', 'olPerde', 'kmUyari', 'kmEl', 'kzKart', 'odulSahne', 'profilEkran', 'ekranAyarlar', 'v11SeriKat', 'kolSin', 'kolTam', 'suEkran', 'tlsEkran', 'pinSor'];
   const engel = () => document.hidden || window.__duel || oyunDurumu.aktifEkran === 'game' || document.body.classList.contains('olayda') || !!document.querySelector('.olayda') || (window.odulAcik && odulAcik()) || ORT.some(i => gor(G(i)) && !G(i).classList.contains('kapali')) || (G('panelEkran') && G('panelEkran').classList.contains('katman-acik'));
+  /* TEK GÖREV (kullanıcı kararı): görev kartı açıkken ekranda yalnız o görevin düğmesi kalır. Alttaki Bölüm/Günlük düğmeleri, Pin satırı, kayan yazılar ve dolabın öteki tarifleri çekilir; iş bitince ya da × ile hepsi döner. */
+  function tekGorev(ac) {
+    const c = document.body.classList; c.toggle('gorev', ac); c.toggle('gorevAdim', ac && !!reh); c.toggle('gorevHazir', ac && !reh && !!uy && uy.yol === 'hazir');
+    const s = ac && reh && YOL[reh.y].adim(), m = s && /data-k="([^"]+)"/.exec(s.q || ''), h = m ? `.rcKart .rcSat:not([data-k="${m[1]}"]){display:none!important}` : ''; let e = G('gorevStil'); if (!e) { e = document.createElement('style'); e.id = 'gorevStil'; document.head.appendChild(e); } if (e.textContent !== h) e.textContent = h;
+  }
+  { const s = document.createElement('style'); s.textContent = 'body:is(.gorev,:has(#hkKart)) :is(#kolBar,#kolBant,.blCub,#pinBild,#toastKutusu,#kolSoz),.gorevAdim #evSheet .evX,.gorevHazir #evSheet{visibility:hidden!important;pointer-events:none}.gorevAdim #evSheet .rcBas{display:none}'; document.head.appendChild(s); }
   function kart(h, tus, mlz) {
-    let k = G('itKart'); if (!h) { if (k) k.remove(); return; }
+    let k = G('itKart'); tekGorev(!!h); if (!h) { if (k) k.remove(); return; }
     if (!k) { k = document.createElement('div'); k.id = 'itKart'; k.dataset.noemoji = '1'; k.setAttribute('role', 'alert'); document.body.appendChild(k); }
     if (k.dataset.h !== h) { k.dataset.h = h; k.dataset.mlz = mlz ? 1 : 0; k.innerHTML = h + `<button type="button" id="itKapat" aria-label="${t('Kapat', 'Close')}">×</button>`; G('itKapat').onclick = kapatK; if (tus && G('itDg')) G('itDg').onclick = tus; }
     const kr = G('kozmosKasa').getBoundingClientRect(), u = gor(G('evIc')) ? G('evIc').querySelector('.evSaat') : G('kolHud'); k.style.top = Math.round((gor(u) ? u.getBoundingClientRect().bottom : kr.top + 60) + 7) + 'px'; k.style.left = Math.round(kr.left + 10) + 'px'; k.style.width = Math.round(kr.width - 20) + 'px';

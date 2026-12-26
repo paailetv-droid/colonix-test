@@ -33,7 +33,8 @@
   };
   window.bolumDugmeIc = () => { const n = siradakiBolum(); return `${ik('play', 22)}<span class="blY"><b>${T(`Bölüm ${n} Oyna`, `Play Level ${n}`)}</b><small>${bolumNeden(n)}</small></span>`; };
 
-  /* yapılacak bir iş var mı → düğme sönük */
+  /* yapılacak bir iş var mı → Bölüm düğmesi görünmez, ekranda yalnız o işin düğmesi kalır */
+  const panelIs = () => [...document.querySelectorAll('#evSheet .evB:not([disabled]):not(.rcSoluk)')].some(b => b.offsetWidth > 0);
   const YER = {
     evIc: { is: () => { const s = G('evSheet'); return !!(s && s.querySelector('.evAdim,#evYap')) || (evAdim('genel') || {}).id !== 'oyna' || (window.__evSahne && __evSahne()); }, oyna: () => evOyna() },
     seraIc: { is: () => !!G('seraTop') || __seraDurum().top, oyna: () => seraOyna() },
@@ -47,9 +48,8 @@
         const e = G(id); if (!acikMi(e)) continue; let c = e.querySelector('.blCub');
         if (!c) { c = document.createElement('div'); c.className = 'blCub'; c.innerHTML = `<button type="button" class="blB" data-noemoji="1" onclick="bolumBas('${id}')"></button>`; e.appendChild(c); }
         const b = c.firstChild, h = bolumDugmeIc(); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; }
-        b.classList.toggle('soluk', !!(kartVar() || YER[id].is())); c.hidden = !!G('kalkanOyna');
+        c.hidden = !!(kartVar() || G('kalkanOyna') || YER[id].is() || (id === 'evIc' && panelIs())); // tek düğme: yapılacak iş varken Bölüm düğmesi çekilir
       }
-      const o = G('kolOyna'); if (o) o.classList.toggle('soluk', kartVar());
     } catch (x) { hataKaydi(x, 'bolum-cubuk'); }
   }
   window.bolumCubuk = tazele; setInterval(tazele, 300);
@@ -59,7 +59,6 @@
 .blB{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:58px;padding:0 12px;border-radius:16px;cursor:pointer;border:2px solid #ffe08a;background:linear-gradient(180deg,#6ff08f,#1fa34a);color:#06230f}
 .blB:active{filter:brightness(.88)}.blB svg,.blB .ic,#kolOyna .ic{flex:none}
 .blY{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.15;text-align:left}.blY b{font:800 17px/1.15 Unbounded,Figtree,sans-serif;white-space:nowrap}.blY small{max-width:100%;margin-top:2px;font:700 13px/1.2 Figtree,system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
-.blB.soluk,#kolBar #kolOyna.soluk{background:#14301f;border-color:#3d7a52;color:#b9e8c6}
 @media (max-height:640px){.blCub{padding-top:5px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}.blB{height:50px}}@media (max-width:350px){.blY b{font-size:14px}.blY small{font-size:12px}}`;
   document.head.appendChild(st);
 })();

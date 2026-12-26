@@ -768,7 +768,8 @@
     d.koloniAltin = alt; // kazanç kartında ve üstteki toplamda gösterilir (js/37r)
     const giris = !!(v3.hk && v3.hk.giris), kart = sonucKarti(d, giris);
     b.innerHTML = `<div class="sk-bas"${kart.yapi ? ` data-yapi="${kart.yapi}"` : ''}>${kart.bas}</div><div class="sk-satir"><div class="sk-ic">${kart.ic}</div><button type="button" class="sk-dg" onclick="${kart.is}">${kart.dg}</button></div>`;
-    b.classList.toggle('skYeni', !!kart.yeni); document.body.classList.toggle('skAna', !!kart.ana); // ana: asıl iş kartta (Kapı); parlak düğme o olur, "Tekrar oyna" sönük kalır
+    b.classList.toggle('skYeni', !!kart.yeni); document.body.classList.toggle('skIs', !!kart.yeni || !/kolonAc\(\)$/.test(kart.is)); // kartta iş varsa asıl düğme odur (css: Sonraki bölüm yazıya iner, alt düğmeler çekilir)
+    document.body.classList.toggle('skAna', !!kart.ana); // ana: asıl iş kartta (Kapı); parlak düğme o olur, "Tekrar oyna" sönük kalır
     { const cp = G('yasamIlerlemeCubuk'), ku = cp && cp.closest('.sicak-cam'); if (ku) ku.style.visibility = 'hidden'; } // canlılık kutusu kartın altında kalmasın
     b.style.display = 'block';
   });
