@@ -20,7 +20,7 @@
   const hsl = (h, sa, l, a) => 'hsla(' + Math.round(h) + ',' + Math.round(sa * 100) + '%,' + Math.round(Math.max(0, Math.min(1, l)) * 100) + '%,' + (a == null ? 1 : a) + ')';
   const tonu = rgb => { const [r, g, b] = rgb.map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return 220; let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; return h < 0 ? h + 360 : h; };
   /* Görünüm (tema): blok renklerini DOĞRUDAN çizimde değiştirir (CSS filtre iPhone'da güvenilmez). Neon: canlı/parlak, Buz: soğuk mavi, Kristal: keskin doygun. */
-  window.__temaParam = function () { const t = (v3.kuf && v3.kuf.tema) || ''; if (!t) return null; if (t.indexOf('hue-rotate(70') === 0) return { id: 'neon', dh: 70, sa: .2, l: .04 }; if (t.indexOf('hue-rotate(150') === 0) return { id: 'buz', dh: 150, buz: 1, sa: .02, l: .08 }; return { id: 'kr', dh: 0, sa: .22, l: -.03 }; };
+  window.__temaParam = function () { const t = (v3.kuf && v3.kuf.tema) || ''; if (!t) return null; if (t === 'cx') return { id: 'cx', dh: 0, sa: 0, l: 0 }; if (t.indexOf('hue-rotate(70') === 0) return { id: 'neon', dh: 70, sa: .2, l: .04 }; if (t.indexOf('hue-rotate(150') === 0) return { id: 'buz', dh: 150, buz: 1, sa: .02, l: .08 }; return { id: 'kr', dh: 0, sa: .22, l: -.03 }; };
   /* Maden bloğu: bitişik, düz renk, dört kenarı eğimli (yıldız, atom numarası ve iç çerçeve yok); harf kalır. Satın alınan temalar tonu ve yüzeyi değiştirir. */
   const blokHsl = el => {
     const tm = window.__temaParam ? __temaParam() : null, h0 = tonu(hx((ELEMENTLER[el] || ELEMENTLER.O).ust)), H = tm && tm.buz ? 172 + h0 / 360 * 100 : (h0 + (tm ? tm.dh : 0) + 360) % 360, sari = H > 36 && H < 72;
@@ -48,6 +48,9 @@
       else if (tm.id === 'buz') {                                                                                                                // kırağı + çatlak
         const b = ctx.createLinearGradient(0, by, 0, by + bs); b.addColorStop(0, 'rgba(235,250,255,.4)'); b.addColorStop(.45, 'rgba(180,225,255,.06)'); b.addColorStop(1, 'rgba(255,255,255,.2)'); ctx.fillStyle = b; ctx.fillRect(bx, by, bs, bs);
         ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = Math.max(1, bs * .035); ctx.beginPath(); ctx.moveTo(bx + bs * .1, by + bs * .9); ctx.lineTo(bx + bs * .3, by + bs * .7); ctx.lineTo(bx + bs * .22, by + bs * .56); ctx.moveTo(bx + bs * .9, by + bs * .1); ctx.lineTo(bx + bs * .74, by + bs * .27); ctx.stroke();
+      } else if (tm.id === 'cx') {                                                                                                               // koyu cam gövde, içinden kendi renginde ışık, altın köşeler
+        ctx.fillStyle = 'rgba(5,9,22,.5)'; ctx.fillRect(bx + bs * k, by + bs * k, bs * (1 - 2 * k), bs * (1 - 2 * k)); const m = ctx.createRadialGradient(bx + bs / 2, by + bs / 2, 0, bx + bs / 2, by + bs / 2, bs * .5); m.addColorStop(0, c(14, .95)); m.addColorStop(1, c(0, 0)); ctx.fillStyle = m; ctx.fillRect(bx + bs * k, by + bs * k, bs * (1 - 2 * k), bs * (1 - 2 * k));
+        const q = .27; P([0, 0, q, 0, 0, q], '#ffe6a0'); P([1, 0, 1, q, 1 - q, 0], '#e8b248'); P([0, 1, 0, 1 - q, q, 1], '#c98d2c'); P([1, 1, 1 - q, 1, 1, 1 - q], '#8a5516');
       } else { P([0, 0, 1, 0, .5, .5], 'rgba(255,255,255,.26)'); P([0, 1, 1, 1, .5, .5], 'rgba(0,0,30,.24)'); P([0, 0, 0, 1, .5, .5], 'rgba(255,255,255,.12)'); kenar('rgba(255,236,170,.9)', Math.max(1, bs * .045)); } // kesik mücevher yüzü + altın kenar
     }
     if (bs >= 14) {
@@ -59,13 +62,13 @@
   /* HTML'deki element kutuları (hedef çipleri, tepkime/harita/kutlama listeleri) oyundaki blokla AYNI görünsün: aynı çizim, resim olarak. */
   const blokOnb = new Map(); let blokStilEl = null;
   const blokCssYaz = () => { if (!blokStilEl) { blokStilEl = document.createElement('style'); blokStilEl.id = 'blokResimleri'; document.head.appendChild(blokStilEl); } blokStilEl.textContent = ':root{' + [...blokOnb].map(([k, u]) => '--bk-' + k + ':url(' + u + ')').join(';') + '}'; };
-  window.__blokOnbSil = () => { blokOnb.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) { hataKaydi(e); } }); blokOnb.clear(); }; // tema değişince kutular yeni görünümle çizilsin
+  window.__blokOnbSil = () => { const ks = [...blokOnb.keys()], us = [...blokOnb.values()]; blokOnb.clear(); ks.forEach(k => blokStil(k)); setTimeout(() => us.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) { hataKaydi(e); } }), 1500); }; // tema değişince ekrandaki kutular da hemen yeni görünümle çizilir; eski resimler sonra bırakılır
   window.blokStil = function (e) { // resim :root değişkeninde durur: HTML kısa ve deterministik kalır
     const def = ELEMENTLER[e] || ELEMENTLER.O;
     if (!blokOnb.has(e)) { try { const c = document.createElement('canvas'); c.width = c.height = 120; kristalTasCiz(c.getContext('2d'), 0, 0, 120, e, 1); const b64 = atob(c.toDataURL('image/png').split(',')[1]), ar = new Uint8Array(b64.length); for (let k = 0; k < b64.length; k++) ar[k] = b64.charCodeAt(k); blokOnb.set(e, URL.createObjectURL(new Blob([ar], { type: 'image/png' }))); blokCssYaz(); } catch (er) { hataKaydi(er); return 'background:' + def.ust + ';color:' + def.alt; } }
     return 'background:var(--bk-' + e + ') center/100% 100% no-repeat;color:transparent;box-shadow:none;text-shadow:none';
   };
-  try { document.fonts && document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => { blokOnb.forEach(u => { try { URL.revokeObjectURL(u); } catch (x) { hataKaydi(x); } }); const ks = [...blokOnb.keys()]; blokOnb.clear(); ks.forEach(k => blokStil(k)); }); } catch (e) { hataKaydi(e); }
+  try { document.fonts && document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => { window.__blokOnbSil(); }); } catch (e) { hataKaydi(e); }
   karanlikMaddeIziCiz = function (ctx, x, y, boyut) {
     const p = 1, bx = x + p, by = y + p, bs = Math.max(4, boyut - p * 2);
     ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.beginPath(); ctx.roundRect(bx, by, bs, bs, 4); ctx.fill();
@@ -110,7 +113,7 @@
   };
   const ICOLOR = { coin: '#F2B84B', star: '#F2B84B', trophy: '#F2B84B', gift: '#F2B84B', gem: '#3FD0C9', flame: '#E2557B' };
   window.ik = (n, s) => `<svg class="ic" width="${s || '1.15em'}" height="${s || '1.15em'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${ICOLOR[n] ? ` style="color:${ICOLOR[n]}"` : ''} aria-hidden="true">${P[n] || ''}</svg>`;
-  const EM = { '🪙': 'coin', '✦': 'coin', '⭐': 'star', '🎬': 'film', '🛡': 'shield', '🕳': 'hole', '⏱': 'clock', '🎁': 'gift', '🏆': 'trophy', '🥇': 'trophy', '🥈': 'trophy', '🥉': 'trophy', '🛸': 'rocket', '🌌': 'sparkle', '🎨': 'brush', '❄': 'snow', '💎': 'gem', '☄': 'comet', '🎼': 'music', '🎵': 'music', '📡': 'radar', '⚡': 'bolt', '🧪': 'flask', '🧊': 'flask', '📦': 'box', '🔥': 'flame', '🎯': 'target', '🪐': 'planet', '🚀': 'rocket', '⚠': 'alert', '⚙': 'settings', '🔊': 'music', '🔒': 'lock', '📍': 'target', '🌍': 'planet', '✨': 'sparkle', '🎉': 'sparkle', '🌟': 'star', '✕': 'x', '✖': 'x', '✔': 'check', '🏅': 'trophy', '👑': 'trophy' };
+  const EM = { '🪙': 'coin', '✦': 'coin', '⭐': 'star', '🎬': 'film', '🛡': 'shield', '🕳': 'hole', '⏱': 'clock', '🎁': 'gift', '🏆': 'trophy', '🥇': 'trophy', '🥈': 'trophy', '🥉': 'trophy', '🛸': 'rocket', '🌌': 'sparkle', '🎨': 'brush', '❄': 'snow', '💎': 'gem', '🔑': 'gem', '☄': 'comet', '🎼': 'music', '🎵': 'music', '📡': 'radar', '⚡': 'bolt', '🧪': 'flask', '🧊': 'flask', '📦': 'box', '🔥': 'flame', '🎯': 'target', '🪐': 'planet', '🚀': 'rocket', '⚠': 'alert', '⚙': 'settings', '🔊': 'music', '🔒': 'lock', '📍': 'target', '🌍': 'planet', '✨': 'sparkle', '🎉': 'sparkle', '🌟': 'star', '✕': 'x', '✖': 'x', '✔': 'check', '🏅': 'trophy', '👑': 'trophy' };
   const EMRE = /([\u{1F300}-\u{1FAFF}☀-✒✔-➿⏠-⏿⭐✦])️?|️/gu;
   const SKIP = /^(SCRIPT|STYLE|CANVAS|INPUT|TEXTAREA|OPTION|SVG|TITLE)$/;
   function donustur(root) {

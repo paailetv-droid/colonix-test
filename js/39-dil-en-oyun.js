@@ -85,7 +85,7 @@ Object.assign(DIL_EN.tam, { 'Koloni nefes alamıyor. Hayatta kalmak için madene
 DIL_EN.kalip.push([/^Koloni madenle yaşar\. Bölüm oyna\. Keşif: (\d+)\/5\.$/, 'The colony lives on the mine. Play a level. Scouting: $1/5.']);
 
 Object.assign(DIL_EN.tam, { 'GÖR': 'SEE', 'DİNLE': 'LISTEN', 'Ana ekran, harita ve bölüm sonunda görünür': 'Shown on home, map and level end', 'Yolculuk': 'Journey', 'Çift element': 'Double elements', 'Bölümdeki 2 hakkın bitince kullanılır': 'Used after your 2 free ones in a level' });
-Object.assign(DIL_EN.tam, { 'Neon Bloklar': 'Neon Blocks', 'Buz Bloklar': 'Ice Blocks', 'Kristal Bloklar': 'Crystal Blocks', 'UFO Roketi': 'UFO Rocket', 'Kuyruklu Yıldız': 'Comet', 'Pin’s Song': 'Pin’s Song',
+Object.assign(DIL_EN.tam, { 'Neon Bloklar': 'Neon Blocks', 'Buz Bloklar': 'Ice Blocks', 'Kristal Bloklar': 'Crystal Blocks', 'CX Bloklar': 'CX Blocks', '119. Kapı’yı açan kazanır': 'Won by opening the 119th Gate', '60. bölümden sonra Kapı’yı aç, senin olsun.': 'Open the Gate after level 60 and it is yours.', 'UFO Roketi': 'UFO Rocket', 'Kuyruklu Yıldız': 'Comet', 'Pin’s Song': 'Pin’s Song',
   'Satın alındı ve kullanımda:': 'Bought and in use:', 'Neon Bloklar. Bölümde görürsün.': 'Neon Blocks. You will see it in a level.', 'Buz Bloklar. Bölümde görürsün.': 'Ice Blocks. You will see it in a level.', 'Kristal Bloklar. Bölümde görürsün.': 'Crystal Blocks. You will see it in a level.',
   });
 DIL_EN.kalip.unshift([/^SIRA ÇARPANI x(.+)$/, 'RANK MULTIPLIER x$1'], [/^Satın alındı ve kullanımda: (.+)$/, 'Bought and in use: $1']);

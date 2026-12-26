@@ -30,7 +30,7 @@
   const golIt = (px, py, k) => { k = k || 1; const dx = (px - GOL.x) / (GOL.rx * k), dy = (py - GOL.y) / (GOL.ry * 1.1 * k), d = Math.hypot(dx, dy); if (d >= 1) return { x: px, y: py }; const u = d < .001 ? 1 : 1.03 / d; return { x: GOL.x + (d < .001 ? 1 : dx) * (d < .001 ? 1 : u) * GOL.rx * k, y: GOL.y + (d < .001 ? 0 : dy * u) * GOL.ry * 1.1 * k }; }; // göletin içine girilmez
   /* yapılar engel: üstünden geçilmez; yalnız "gir" ile (av.gir) içeri yürünür */
   const TABAN = { ev: 50, bahce: 15, panel: 50, kule: 34, sera: 52 }; // yapı tabanının yarı genişliği (ön sıra ölçeğinde)
-  const engeller = pay => { const L = []; pay = pay || 0; try { const st = S(), g = GZ(view); g.plots.forEach((q, i) => { if (!q || !q.born || !POS[i]) return; const k = sc(POS[i].y) / sc(274); L.push({ x: POS[i].x, y: POS[i].y - 2, rx: (TABAN[q.t] || 40) * k + pay, ry: 14 * k }); if (q.t === 'sera') L.push({ x: POS[i].x, y: POS[i].y - 38 * k, rx: 54 * k + pay, ry: 38 * k }); /* cam saydam: arkasından geçen içinde gibi görünür, hep önden dolaşılır */ }); const rk = view === st.cur && window.rkKonum && rkKonum(); if (rk) L.push({ x: rk.x, y: rk.y + 2, rx: 36 + pay, ry: 10 }); const ka = view === st.cur && window.olEngel && olEngel(); if (ka) ka.forEach(o => L.push({ x: o.x, y: o.y, rx: o.rx + pay, ry: o.ry })); } catch (e) {} return L; }; // pay: yürüyenin gövde yarı genişliği
+  const engeller = pay => { const L = []; pay = pay || 0; try { const st = S(), g = GZ(view); g.plots.forEach((q, i) => { if (!q || !q.born || !POS[i]) return; const k = sc(POS[i].y) / sc(274); L.push({ x: POS[i].x, y: POS[i].y - 2, rx: (TABAN[q.t] || 40) * k + pay, ry: 14 * k }); if (q.t === 'sera') L.push({ x: POS[i].x, y: POS[i].y - 38 * k, rx: 54 * k + pay, ry: 38 * k }); /* cam saydam: arkasından geçen içinde gibi görünür, hep önden dolaşılır */ }); const rk = view === st.cur && window.rkKonum && rkKonum(); if (rk) L.push({ x: rk.x, y: rk.y + 2, rx: 36 + pay, ry: 10 }); const ka = view === st.cur && window.olEngel && olEngel(); if (ka) ka.forEach(o => L.push({ x: o.x, y: o.y, rx: o.rx + pay, ry: o.ry })); } catch (e) {} { const an = view === (S() || {}).cur && window.cxEngel && cxEngel(); if (an) L.push({ x: an.x, y: an.y, rx: an.rx + pay, ry: an.ry }); } return L; }; // pay: yürüyenin gövde yarı genişliği
   /* gir: kapısına yürünen yapı (yalnız o yapı engel sayılmaz) */
   const girdigi = o => av.gir && Math.hypot((av.tx - o.x) / o.rx, (av.ty - o.y) / o.ry) < 1.5;
   const yasakIt = (px, py, pin) => { let q = golIt(px, py, 1.04); const L = engeller(pin ? 15 : 7).filter(o => pin || !girdigi(o)); for (let n = 0; n < 2; n++) L.forEach(o => { const dx = (q.x - o.x) / o.rx, dy = (q.y - o.y) / o.ry, d = Math.hypot(dx, dy); if (d < 1) { const u = d < .001 ? 0 : 1.03 / d; q = { x: o.x + dx * u * o.rx, y: d < .001 ? o.y + o.ry * 1.03 : o.y + dy * u * o.ry + (Math.abs(dy / d) < .3 ? 1.5 : 0) }; } }); return q; };
@@ -687,7 +687,7 @@
     const tap = e => {
       const r = cv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * VW, vy = (e.clientY - r.top) / r.height * VHD - OY, wx = vx + cam;
       if (view !== S().cur) return; const gez = GZ(view); if (eylem) window.kolEylemKapat(); av.gir = false;
-      if (tabelaTikla(wx, vy, e) || (window.uzTikla && window.uzTikla(wx, vy)) || (window.rbTikla && window.rbTikla(wx, vy)) || (window.olTikla && window.olTikla(wx, vy)) || anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy))) return;
+      if (tabelaTikla(wx, vy, e) || (window.uzTikla && window.uzTikla(wx, vy)) || (window.rbTikla && window.rbTikla(wx, vy)) || (window.olTikla && window.olTikla(wx, vy)) || anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy)) || (window.cxTikla && window.cxTikla(wx, vy))) return;
       if (Math.abs(wx - GOL.x) < GOL.rx * 1.25 && Math.abs(vy - GOL.y) < GOL.ry * 1.45) { const q = golIt(cl(wx, 24, WW - 24), cl(vy, YT, YB), 1.04); av.tx = q.x; av.ty = q.y; av.hedefPlot = -1; av.ins = 0; window.kolEylemGoster(GOL.x - 70, GOL.y - 20, [[(() => { const g = window.gazDurum ? gazDurum() : null; return g && g.seviye !== 'normal' ? t(`Metan Dalışı • %${g.pct} → %100`, `Methane Dive • ${g.pct}% → 100%`) : t('Metan Dalışı', 'Methane Dive'); })(), () => (window.suAltiAc ? window.suAltiAc() : window.arsGolTikla())]]); return; } // su birikintisi: kıyıya yürü, üstünde seçenek
       if (Math.abs(wx - TEL.x) < 30 && vy > TEL.y - 85 * sc(TEL.y) && vy < TEL.y + 12) { if (telYakin) { teleskopKisayol(); return; } av.tx = TEL.x - 34; av.ty = TEL.y; av.hedefPlot = -1; av.ins = 0; return; } // teleskoba yürü
       if (vy < 130 && geceMi() && yapiSay() >= 3) { gokAc(); return; }
@@ -768,7 +768,7 @@
     d.koloniAltin = alt; // kazanç kartında ve üstteki toplamda gösterilir (js/37r)
     const giris = !!(v3.hk && v3.hk.giris), kart = sonucKarti(d, giris);
     b.innerHTML = `<div class="sk-bas"${kart.yapi ? ` data-yapi="${kart.yapi}"` : ''}>${kart.bas}</div><div class="sk-satir"><div class="sk-ic">${kart.ic}</div><button type="button" class="sk-dg" onclick="${kart.is}">${kart.dg}</button></div>`;
-    b.classList.toggle('skYeni', !!kart.yeni);
+    b.classList.toggle('skYeni', !!kart.yeni); document.body.classList.toggle('skAna', !!kart.ana); // ana: asıl iş kartta (Kapı); parlak düğme o olur, "Tekrar oyna" sönük kalır
     { const cp = G('yasamIlerlemeCubuk'), ku = cp && cp.closest('.sicak-cam'); if (ku) ku.style.visibility = 'hidden'; } // canlılık kutusu kartın altında kalmasın
     b.style.display = 'block';
   });
@@ -784,6 +784,7 @@
   function sonucKarti(d, giris) {
     const en = window.dilAl && dilAl() === 'en', t = (a, b) => en ? b : a, g = GZ(S().cur).plots, zr = Math.max(v3.zirve || 0, d.bolumNo || 1), git = [t('Koloniye git', 'Go to colony'), 'kolonAc()'];
     { const o = giris && window.olGeldi && olGeldi(zr); if (o) return o; } // fırtına kolonide bekliyor
+    { const o = giris && window.cxKart && zr >= IZ[9].b && cxKart(zr, v3.yeniG = v3.yeniG || {}); if (o) return o; } // Kapı: anahtar hazır / kalkışta eksik olan
     v3.yb = v3.yb || {}; const yapiKart = hatirlat => {
     const y = slotMu() && giris ? SIRA.find(q => zr >= (ZORLUK.kilit['yapi_' + q] || 0) && !g.some(p => p && p.t === q)) : null;
     if (y) {
@@ -917,7 +918,7 @@
     { b: 'Bekleyiş', m: "Vael koloninin binalarına uzun uzun baktı. Sanki sayıyordu. Burayı kuran o değil; yalnızca beklemiş." },
     { b: 'Madde', m: "119. madde doğada bulunmuyor. Yalnızca su, ısı, düzen ve canlı bir topluluğu aynı yerde tutan bir koloninin içinde oluşabiliyor. Yani bu maddeyi biz yapacağız." },
     { b: 'Seçim', m: "İzler yan yana gelince anlam çıktı: dizi tamamlanırsa gezegenler arasında bir kapı açılacak. Ardında ne olduğunu bilen yok. Seçim bizde." },
-    { b: 'Coloniks', m: "Madde oluştu: CX, atom numarası 119. Bizim eserimiz. Kapı artık açık. Geriye tek soru kaldı: bu gezegenleri hazırlayan bizi mi bekliyordu, yoksa biz de bir başkasının eksik halkası mıyız?" }
+    { b: 'Coloniks', m: "Madde oluştu: CX, atom numarası 119. Bizim eserimiz. Kapı’nın anahtarı bu. Geriye tek soru kaldı: bu gezegenleri hazırlayan bizi mi bekliyordu, yoksa biz de bir başkasının eksik halkası mıyız?" }
   ];
   /* Vael KONUŞMAZ (kullanıcı kararı): gelir, bir iz bırakır, gider. Her iz bir kez gelir, tekrarı yoktur; on iz 119'un sırrını anlatır. b: hangi bölüm bitince; el: izin yanında bıraktığı element (×6) */
   const IZ = [
@@ -1132,7 +1133,10 @@
   /* --- Vael: ziyaretçi ve diyalog --- */
   const yapiSayisi = () => Object.values(S().gez).reduce((n, g) => n + g.plots.filter(p => p && p.born).length, 0);
   /* sıradaki iz: bölümü geçilmiş olmalı ve son izden bu yana en az bir bölüm bitmeli (eski oyuncuda izler yığılmaz) */
-  const zvSira = zr => { const zv = ZV(), n = zv.iz || 0, q = IZ[n]; return q && zr >= q.b && zr > (zv.zs || 0) && yapiSayisi() >= 2 ? q : null; };
+  const zvSira = zr => { const zv = ZV(), n = zv.iz || 0, q = IZ[n]; return q && zr >= q.b && (zr > (zv.zs || 0) || zr >= 60) && (yapiSayisi() >= 2 || zr >= IZ[9].b) ? q : null; };
+  /* bu gelişte kaç iz: normalde 1. Geç kalan oyuncuda son izden sonra kalanlar 60. bölüme yetişecek kadar birlikte gelir: Kapı'da kimse takılmaz */
+  const zvAdet = zr => zr > IZ[9].b ? Math.max(1, IZ.length - (ZV().iz || 0) - Math.max(0, 59 - zr)) : 1;
+  window.vaelDurum = () => ZV();
   const zvBekle = () => !!zvSira(v3.zirve || 0);
   let zvGit = 0; // iz alındı: Vael yükselip kaybolur
   function cizVael(x, px, py, s, ts, al) {
@@ -1146,26 +1150,29 @@
     for (let k = 0; k < 3; k++) { const a = ts / 900 + k * 2.1; x.fillStyle = 'rgba(94,234,212,.85)'; x.fillRect(Math.cos(a) * 22 - 2, -50 + Math.sin(a) * 11 - 2, 4, 4); }
     x.restore();
   }
-  /* on parçalı taş levha: bulunan parçalar ışır, ortadaki hücre hepsi bulununca 119 olur */
-  window.vaelLevha = function (n, yeni) {
-    const P = IZ.map((_, i) => { const a = i * Math.PI / 5 - Math.PI / 2 + .07, b = a + Math.PI / 5 - .14, q = (r, u) => `${(50 + r * Math.cos(u)).toFixed(1)} ${(50 + r * Math.sin(u)).toFixed(1)}`, c = i < n; return `<path d="M${q(43, a)}A43 43 0 0 1 ${q(43, b)}L${q(27, b)}A27 27 0 0 0 ${q(27, a)}Z" fill="${c ? '#1f8f84' : '#262a45'}" stroke="${i === yeni ? '#fff3b8' : c ? '#7ff5df' : '#3d4266'}" stroke-width="${i === yeni ? 3 : 1.6}"/><path d="M${q(39, a + .16)}L${q(32, a + .3)}L${q(38, b - .14)}" fill="none" stroke="${c ? '#dcfff7' : '#3d4266'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`; }).join('');
-    return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="53" r="47" fill="#05060f" opacity=".6"/><circle cx="50" cy="50" r="47" fill="#3a3f5e" stroke="#767da6" stroke-width="2"/>${P}<circle cx="50" cy="50" r="23" fill="#12142a" stroke="${n >= 10 ? '#ffd25e' : '#4d5380'}" stroke-width="2.4"/><text x="50" y="${n >= 10 ? 56 : 59}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="${n >= 10 ? 16 : 24}" fill="${n >= 10 ? '#ffd25e' : '#5f669a'}">${n >= 10 ? '119' : '?'}</text></svg>`;
+  /* on parçalı taş levha: bulunan parçalar ışır, ortadaki boş hücre hepsi bulununca CX olur. birles: parçalar ortaya toplanır (js/37zz9d) */
+  window.vaelLevha = function (n, yeni, birles) {
+    const yn = i => i === yeni || (yeni >= 0 && i > yeni && i < n);
+    const P = IZ.map((_, i) => { const a = i * Math.PI / 5 - Math.PI / 2 + .07, b = a + Math.PI / 5 - .14, q = (r, u) => `${(50 + r * Math.cos(u)).toFixed(1)} ${(50 + r * Math.sin(u)).toFixed(1)}`, c = i < n; return `<g class="cxP"><path d="M${q(43, a)}A43 43 0 0 1 ${q(43, b)}L${q(27, b)}A27 27 0 0 0 ${q(27, a)}Z" fill="${c ? '#1f8f84' : '#262a45'}" stroke="${yn(i) ? '#fff3b8' : c ? '#7ff5df' : '#3d4266'}" stroke-width="${yn(i) ? 3 : 1.6}"/><path d="M${q(39, a + .16)}L${q(32, a + .3)}L${q(38, b - .14)}" fill="none" stroke="${c ? '#dcfff7' : '#3d4266'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`; }).join('');
+    if (birles) return `<svg viewBox="0 0 100 100" aria-hidden="true" style="overflow:visible"><defs><radialGradient id="cxBi"><stop offset=".2" stop-color="#7ff5df" stop-opacity=".85"/><stop offset="1" stop-color="#7ff5df" stop-opacity="0"/></radialGradient></defs><g class="cxGv"><circle cx="50" cy="50" r="47" fill="#3a3f5e" stroke="#767da6" stroke-width="2"/><circle cx="50" cy="50" r="23" fill="#12142a" stroke="#4d5380" stroke-width="2.4"/></g><g class="cxLv">${P}</g><circle class="cxIs" cx="50" cy="50" r="64" fill="url(#cxBi)"/><g class="cxOl">${cxIc()}</g></svg>`;
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="53" r="47" fill="#05060f" opacity=".6"/><circle cx="50" cy="50" r="47" fill="#3a3f5e" stroke="#767da6" stroke-width="2"/>${P}<circle cx="50" cy="50" r="23" fill="#12142a" stroke="${n >= 10 ? '#ffd25e' : '#4d5380'}" stroke-width="2.4"/>${n >= 10 ? `<g transform="translate(26 26) scale(.48)">${cxIc()}</g>` : '<text x="50" y="59" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="24" fill="#5f669a">?</text>'}</svg>`;
   };
   const izDil = q => q.m[window.dilAl && dilAl() === 'en' ? 1 : 0];
+  const kapiAnahtar = n => window.dilAl && dilAl() === 'en' ? `Key to the 119th Gate: ${n}/${IZ.length}` : `119. Kapı’nın anahtarı: ${n}/${IZ.length}`;
   let zvGiris = false;
   window.zvIzAl = function () { // ilk gelişte iniş sahnesi, sonra doğrudan iz
     if (zvGiris || !zvBekle()) return; if (!(ZV().iz || 0)) { zvGiris = true; return sinema('in', () => { zvGiris = false; izVer(); }); } izVer();
   };
   function izVer() {
-    const q = zvSira(v3.zirve || 0); if (!q) return; const zv = ZV(), i = zv.iz || 0, en = window.dilAl && dilAl() === 'en', L = [{ tur: 'iz', k: i, ad: en ? `Trace ${i + 1}` : `${i + 1}. iz` }];
-    zv.iz = i + 1; zv.zs = v3.zirve || 0;
+    const zr = v3.zirve || 0, k = zvAdet(zr); if (!zvSira(zr)) return; const zv = ZV(), i = zv.iz || 0, q = IZ[i + k - 1], en = window.dilAl && dilAl() === 'en', L = [{ tur: 'iz', k: i, s: k, ad: k > 1 ? (en ? `${k} traces` : `${k} iz`) : en ? `Trace ${i + 1}` : `${i + 1}. iz` }];
+    zv.iz = i + k; zv.zs = zr; const sn = IZ[zv.iz], sb = sn && Math.max(sn.b, zr + 1), alt = kapiAnahtar(zv.iz) + (sn ? `<br>${en ? `Next trace: Level ${sb}` : `Sonraki iz: Bölüm ${sb}`}` : '');
     try { const D = window.__evIc.E().dolap, v = D[q.el] || 0, y = Math.max(v, Math.min(v + 6, window.__denge ? __denge.kap() : 30)); D[q.el] = y; if (y > v) L.push({ tur: 'el', k: q.el, n: y - v }); } catch (e) { hataKaydi(e, 'vael-element'); }
     v3Yaz(); try { KolSes.olay('vael'); } catch (e) { hataKaydi(e, 'vael-ses'); }
-    odulSahne({ bas: en ? 'Vael left a trace' : 'Vael bir iz bıraktı', soz: izDil(q), alt: en ? `The secret of 119: ${zv.iz}/${IZ.length}` : `119’un sırrı: ${zv.iz}/${IZ.length}`, liste: L, dg: en ? 'Take' : 'Al', sonra: [() => { if (zv.iz >= IZ.length) return sinema('out', yenile); /* son iz: Vael mekiğiyle ayrılır */ zvGit = performance.now(); yenile(); }] });
+    odulSahne({ bas: k > 1 ? (en ? 'Vael left the last traces' : 'Vael son izleri bıraktı') : en ? 'Vael left a trace' : 'Vael bir iz bıraktı', soz: izDil(q), alt, liste: L, dg: en ? 'Take' : 'Al', sonra: [() => { if (zv.iz >= IZ.length) return cxGoster(() => sinema('out', yenile)); /* son iz: levha CX olur, Vael mekiğiyle ayrılır */ zvGit = performance.now(); yenile(); }] });
   }
   function izHtml() { // Kayıt defterinin başı: levha + bulunan izler
     const n = ZV().iz || 0, en = window.dilAl && dilAl() === 'en';
-    return `<div id="izKutu" data-noemoji="1" style="text-align:center;margin:10px 0 4px"><div style="width:148px;height:148px;margin:0 auto">${vaelLevha(n, -1)}</div><b style="display:block;margin-top:6px;color:#7ff5df">${en ? 'The secret of 119' : '119’un sırrı'} ${n}/${IZ.length}</b>${n ? IZ.slice(0, n).map((q, i) => `<div style="margin-top:8px;text-align:left;line-height:1.4"><b style="color:var(--sun)">${i + 1}.</b> ${izDil(q)}</div>`).join('') : `<div class="sub" style="margin-top:4px">${en ? 'Vael will bring the traces.' : 'İzleri Vael getirecek.'}</div>`}</div>`;
+    return `<div id="izKutu" data-noemoji="1" style="text-align:center;margin:10px 0 4px"><div style="width:148px;height:148px;margin:0 auto">${vaelLevha(n, -1)}</div><b style="display:block;margin-top:6px;color:#7ff5df">${kapiAnahtar(n)}</b>${n ? IZ.slice(0, n).map((q, i) => `<div style="margin-top:8px;text-align:left;line-height:1.4"><b style="color:var(--sun)">${i + 1}.</b> ${izDil(q)}</div>`).join('') : `<div class="sub" style="margin-top:4px">${en ? 'Vael will bring the traces.' : 'İzleri Vael getirecek.'}</div>`}</div>`;
   }
   function zvHtml() { if (!zvBekle()) return ''; return `<div class="card" style="margin-top:6px;border-color:#5eead4"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="min-width:0"><b>Vael geldi</b><div class="sub">Sana bir iz getirdi.</div></div><button class="btn-pri" onclick="kolCekmeceKapat();zvIzAl()">İzi al</button></div></div>`; }
 
@@ -1386,6 +1393,7 @@
     }
     if (window.evCiz && gi === st.cur) { try { window.evCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     if (window.khCiz && gi === st.cur) { try { window.khCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
+    if (window.cxCiz && gi === st.cur) { try { window.cxCiz(N, x, ts, sc); } catch (er) { console.error(er); } }
     if (window.gsCiz && gi === st.cur) { try { window.gsCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     (st.taslar || []).forEach(t => { if (t.g === gi) N.push({ y: t.y, c: () => tasCiz(x, t, pal, gece) }); });
     ES().forEach(e => { if (e.d === 'disari' && e.gi === gi) N.push({ y: e.y, c: () => { x.save(); x.translate(e.x, e.y); const s = sc(e.y) * 1.05; x.scale(s, s); x.fillStyle = 'rgba(0,0,0,.2)'; x.beginPath(); x.ellipse(0, 1, 9, 2.6, 0, 0, 7); x.fill(); esyaCiz(x, e.id); x.restore(); } }); });
@@ -1461,7 +1469,7 @@
   function altinHedef() {
     const P = GZ(S().cur).plots, y = SIRA.filter(q => !P.some(p => p && p.t === q)).sort((a, b) => ZORLUK.kilit['yapi_' + a] - ZORLUK.kilit['yapi_' + b])[0];
     if (y) return { ad: YAPI[y].ad, uc: ucretKur(y, 0) };
-    const g = GOR.filter(q => !v3.sahip.includes(q[1])).sort((a, b) => a[2] - b[2])[0]; return g ? { ad: g[1], uc: g[2] } : null;
+    const g = GOR.filter(q => q[2] && !v3.sahip.includes(q[1])).sort((a, b) => a[2] - b[2])[0]; return g ? { ad: g[1], uc: g[2] } : null;
   }
   window.__kolSc = sc;
   window.__kolRoketGir = function (tx, ty, cb) { // karakter roketin rampasına yürür, içeri girince (koloni karakteri gizlenir) cb çalışır

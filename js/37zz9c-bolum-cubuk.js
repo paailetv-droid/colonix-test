@@ -9,7 +9,7 @@
   const AD = { ev: ['Ev', 'House'], bahce: ['Türbin', 'Turbine'], panel: ['Güneş paneli', 'Solar panel'], kule: ['Su deposu', 'Water tank'], sera: ['Sera', 'Greenhouse'] };
   const OZEL = { iletisim: ['İletişim Paneli', 'Comms Panel'], dus: ['Duşakabin', 'Shower'], stil: ['Stil', 'Style'] };
   const ILERI = 5; // en çok bu kadar bölüm ilerisi söylenir
-  window.siradakiBolum = () => oyunDurumu.bolumNo + (v3.bitti === oyunDurumu.bolumNo ? 1 : 0);
+  window.siradakiBolum = () => Math.min(ZORLUK.sonBolum || 60, oyunDurumu.bolumNo + (v3.bitti === oyunDurumu.bolumNo ? 1 : 0));
 
   /* n. bölümden başlayarak en yakın kazanç → {l: hangi bölümün sonunda, s: ad}. Aynı bölümde birden çoksa listedeki ilk sıra kazanır. */
   function kazanc(n) {
@@ -23,6 +23,7 @@
     Object.keys(ZORLUK.malzeme).forEach(k => ek(ZORLUK.malzeme[k].b, MLZ.ad(k)));
     Object.keys(OZEL).forEach(k => ek(ZORLUK.kilit[k], T(OZEL[k][0], OZEL[k][1])));
     { const g = Math.ceil(n / 10) * 10; if (g < son) ek(g, T('Yeni gezegen', 'New planet')); }
+    if ((v3.zirve || 0) < son && !(v3.hk || {}).bit) ek(son, T('119. Kapı', 'The 119th Gate'));
     { const k = e.kutu && e.kutu[0], q = k ? k.gerek - k.buy : 0; if (q > 0) ek(n + q - 1, T(`${V[k.id].sebze} hazır olur`, `${(window.DIL_EN && DIL_EN.tam[V[k.id].sebze]) || V[k.id].sebze} is ready`)); }
     return L.filter(q => q.l <= son).sort((a, b) => a.l - b.l)[0] || null; // sort kararlı: eşitlikte liste sırası
   }
@@ -36,7 +37,7 @@
   const YER = {
     evIc: { is: () => { const s = G('evSheet'); return !!(s && s.querySelector('.evAdim,#evYap')) || (evAdim('genel') || {}).id !== 'oyna' || (window.__evSahne && __evSahne()); }, oyna: () => evOyna() },
     seraIc: { is: () => !!G('seraTop') || __seraDurum().top, oyna: () => seraOyna() },
-    rkIc: { is: () => !!(window.hkBekle && hkBekle()), oyna: () => { rkIcKapat(); if (__rkTest.durum().acik) return; kolonKapat(); oynaBasla(); } }
+    rkIc: { is: () => !!(window.hkBekle && hkBekle()) || !!(window.cxIs && cxIs()), oyna: () => { rkIcKapat(); if (__rkTest.durum().acik) return; kolonKapat(); oynaBasla(); } }
   };
   const kartVar = () => { const k = G('itKart'); return !!k && k.offsetWidth > 0; }, acikMi = e => !!e && e.style.display === 'flex';
   window.bolumBas = id => { try { YER[id].oyna(); } catch (x) { hataKaydi(x, 'bolum-cubuk'); } };

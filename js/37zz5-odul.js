@@ -34,7 +34,7 @@
   function resim(o) {
     if (o.img) return `<img alt="" src="${o.img}">`;
     if (o.tur === 'el') return `<span class="odEl" style="${blokStil(o.k)}"></span>`;
-    if (o.tur === 'iz') return vaelLevha(o.k + 1, o.k);
+    if (o.tur === 'iz') return vaelLevha(o.k + (o.s || 1), o.k); if (o.tur === 'cx') return cxBirles(); if (o.tur === 'cxanit') return `<img alt="" src="${cxAnitSvg()}">`;
     if (o.tur === 'tema') return `<img alt="" src="${window.temaOnizle ? temaOnizle(o.k) : ''}">`;
     if (o.tur === 'roket') return window.aracSvg ? aracSvg(o.k, 96) : R.hediye();
     return (R[o.tur] || R.hediye)();

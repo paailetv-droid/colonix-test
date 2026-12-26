@@ -228,6 +228,7 @@
       [[8, -6], [-5, 7], [3, 10]].forEach((q, i) => { const bl = ((a - Math.atan2(q[1], q[0])) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2); g.fillStyle = `rgba(253,224,71,${Math.max(0, 1 - bl / 3)})`; g.beginPath(); g.arc(cx + q[0], cy + q[1], 1.6, 0, 7); g.fill(); });
       const bl = Math.floor(ts / 600) % 2; g.fillStyle = bl ? '#fbbf24' : '#92400e'; g.fillText(t('YOLCULUK HAZIR', 'JOURNEY READY'), 5, h - 4); g.fillStyle = '#94a3b8'; g.font = '600 6px ui-monospace,Menlo,monospace'; g.fillText('O2 98%', 38, 24); g.fillText('PWR 94%', 38, 31); g.fillText('21°C', 38, 38);
     });
+    if (window.cxYuva) cxYuva(x, ts); // Kapı anahtarının yuvası (js/37zz9d)
     // fiziksel kontroller
     const dugme = (cx, cy, col, on) => { x.fillStyle = '#0a0d12'; x.beginPath(); x.arc(cx, cy, 5.4, 0, 7); x.fill(); x.fillStyle = on ? col : col + '55'; x.beginPath(); x.arc(cx, cy, 4, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.4)'; x.beginPath(); x.arc(cx - 1.2, cy - 1.4, 1.3, 0, 7); x.fill(); if (on) { x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = rad(x, cx, cy, 0, 13, [[0, col + '88'], [1, col + '00']]); x.fillRect(cx - 13, cy - 13, 26, 26); x.restore(); } };
     const anahtar = (cx, cy, yukari) => { yuvarla(x, cx - 4, cy - 6, 8, 12, 2, '#0a0d12'); x.strokeStyle = '#cbd5e1'; x.lineWidth = 2.2; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx, cy + (yukari ? -7 : 7)); x.stroke(); x.fillStyle = '#e5e7eb'; x.beginPath(); x.arc(cx, cy + (yukari ? -7 : 7), 2, 0, 7); x.fill(); };

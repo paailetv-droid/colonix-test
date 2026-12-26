@@ -8,6 +8,10 @@
   const C = ZORLUK.ciftlik, EK = ZORLUK.ekonomi, ZN = C.zindelik, KL = ZORLUK.kilit;
   const s = (id, tr, en, r, bt, be) => [id, '', tr, en, r, bt, be];
   P.ekle([
+    /* CX, Kapı'nın anahtarı (js/37zz9d) */
+    s('cx_anahtar', () => { const n = window.vaelDurum && v3.kol3 ? vaelDurum().iz || 0 : 0, d = window.cxDurum ? cxDurum() : 'iz'; return d === 'bitti' ? 'CX, Kapı’nın yuvasında. Kapı’yı onunla açtın, komutan.' : d === 'iz' ? `119. Kapı’nın anahtarı 10 izden oluşur, sende ${n} iz var. İzleri Vael getirir. Bölüm oyna, kolonide izi al.` : 'Anahtar sende: CX. Öncü-1’in kokpitine tak. Yakıt %100 olunca ve 60. bölüm bitince Kapı’ya kalkarız.'; }, () => { const n = window.vaelDurum && v3.kol3 ? vaelDurum().iz || 0 : 0, d = window.cxDurum ? cxDurum() : 'iz'; return d === 'bitti' ? 'CX sits in the Gate. You opened it, commander.' : d === 'iz' ? `Ten traces make the key to the 119th Gate; you have ${n}. Vael brings them. Play levels, then take the trace in the colony.` : 'You hold the key: CX. Fit it into Pioneer-1’s cockpit. With 100% fuel and level 60 done, we launch to the Gate.'; }, 'vael|kapi119|rokyakit', '119. Kapı’nın anahtarı', 'The key to the 119th Gate'),
+    s('cx_gorunum', 'CX görünümü parayla satılmaz: 119. Kapı’yı açınca kazanırsın. Mağaza, Görünümler’den takıp çıkarırsın.', 'The CX look is not sold: you win it by opening the 119th Gate. Turn it on or off in Shop, Looks.', 'tema_blok|cx_anahtar', 'CX görünümü', 'CX look'),
+    s('cx_anit', () => window.cxAnitVar && cxAnitVar() ? 'CX anıtı güneş panelinin yanında parlıyor: 119. Kapı’yı açtığını gösterir.' : 'CX anıtı 119. Kapı’yı açınca kolonine dikilir.', () => window.cxAnitVar && cxAnitVar() ? 'The CX monument glows next to the solar panel: it shows you opened the 119th Gate.' : 'The CX monument rises in your colony once you open the 119th Gate.', 'cx_anahtar|kapi119', 'CX anıtı', 'CX monument'),
     /* bölüm düğmesi (js/37zz9c) */
     s('bolum_dugme', () => `Alttaki yeşil düğmeye dokun: ${window.bolumNeden ? `Bölüm ${siradakiBolum()} başlar. ${bolumNeden()}.` : 'bölüm başlar.'} Düğme sönükse önce yapılacak bir iş vardır; yine de basabilirsin.`, () => `Tap the green button at the bottom: ${window.bolumNeden ? `Level ${siradakiBolum()} starts. ${bolumNeden()}.` : 'the level starts.'} If it is dim, there is something to do first; you can still press it.`, 'oyun|simdi', 'Bölümü nereden oynarım?', 'Where do I start a level?'),
     /* ev ve gaz */
@@ -60,7 +64,7 @@
     s('boost', 'Çift Element 150 altın. 3 bölüm boyunca madende topladığın elementler dolaba 2 kat girer.', 'Double Element costs 150 gold. For 3 levels the elements you collect enter the locker doubled.', 'dolap|radar', 'Çift Element', 'Double Element'),
     s('suregucu', 'Mağazadan +30 sn al (60 altın), sonraki bölüme eklenir. Enerji ve tokluk 40 üstündeyse her biri +8 sn verir.', 'Buy +30 s in the shop (60 gold); it is added to the next level. Energy and fullness above 40 give +8 s each.', 'magaza|enerji|sure', 'Ek süre', 'Extra time'),
     s('kesifkutu', 'Element Keşif Kutusu 150 altın: koleksiyonundaki kilitli elementlerden birini açar. Hepsinin şansı eşit.', 'The Element Discovery Box costs 150 gold: it unlocks one locked element of your collection, all with equal chance.', 'koleksiyon|magaza', 'Keşif Kutusu', 'Discovery Box'),
-    s('tema_blok', 'Mağaza, Görünümler: Neon ve Buz 600, Kristal 1500 altın. Bloklarla birlikte tahta ve arka plan da değişir.', 'Shop, Looks: Neon and Ice cost 600, Crystal 1500 gold. The board and background change with the blocks.', 'magaza|stil_b', 'Blok temaları', 'Block themes'),
+    s('tema_blok', 'Mağaza, Görünümler: Neon ve Buz 600, Kristal 1500 altın. CX satılmaz, Kapı’yı açınca kazanılır. Bloklarla birlikte tahta ve arka plan da değişir.', 'Shop, Looks: Neon and Ice cost 600, Crystal 1500 gold. CX is not sold; you win it by opening the Gate. The board and background change with the blocks.', 'magaza|stil_b', 'Blok temaları', 'Block themes'),
     s('yedek_kalkan', 'Kalkanı element dolabında C+K ile yaparsın, madendeki Kalkan düğmesine eklenir. Depo sınırsız, bölümde en çok 3 harcanır. Yanınca elementin yoksa reklamla 1 kalkan alırsın.', 'You make shields at the element locker from C+K; they go to the Shield button in the mine. No storage limit; up to 3 are used per level. If you lose and lack elements, an ad gives you 1 shield.', 'kalkan|dolap', 'Kalkan üretmek', 'Making shields'),
     s('malzeme', 'Maden malzemeleri beş tane: kalkan, kara delik, soğutucu, taş eritici, zaman kapsülü. Yalnız element dolabında üretilir. Elinde kalmazsa kolonide hatırlatırım.', 'There are five mine items: shield, black hole, coolant, stone melter, time capsule. Made only at the element locker. When you run out I remind you in the colony.', 'kalkan|karadelik|sogutucu|eritici|zaman_kapsul', 'Maden malzemeleri', 'Mine items'),
     s('sogutucu', 'Soğutucu parçaları 15 saniye yavaş düşürür. Element dolabında H+Na ile üretilir, Bölüm 15.', 'Coolant makes pieces fall slowly for 15 seconds. Make it at the element locker from H+Na, level 15.', 'malzeme|zaman_kapsul', 'Soğutucu', 'Coolant'),
@@ -226,6 +230,14 @@ ol_kaya|kaya & 119/sayi/numara/ne yaz
 ana_sayfa|oyna dugmesi/oyna butonu/duello dugmesi/gunluk dugmesi/alt menu/menu & ${NS}/nerde/nerede/kayboldu
 roket_ic|roket/oncu & gir/icin/iceri
 roket|roket/oncu & ne zaman/kalk/uc/ise yara/nedir
+cx_anahtar|anahtar
+cx_anahtar|anahtar & kapi/119/nerede/nasil/ne /nedir/tak
+cx_anahtar|izler/levha & tamam/birles/ne ise/ise yara/topla/kac/kalan/eksik/bitince
+cx_anahtar|kac iz/iz kaldi/on iz & kaldi/tamam/birles/var/gerek/ne 
+cx_anahtar|cx & tak/nereye/nasil/ne ise/ise yara
+cx_gorunum|cx & gorunum/blok/tema/satin/kac altin/kilit
+cx_anit|anit/heykel
+cx_anit|cx/altin/parlayan & anit/heykel
 teleskop|teleskop & ${NS}/kullan/ara/ise
 mekik|uzayli/ziyaretci/misafir & gel/hediye/konus/ver/ne zaman
 hatira_b|hatira & ${NS}/bak

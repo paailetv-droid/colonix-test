@@ -1,9 +1,9 @@
-/* ColoniX — mağaza blok temaları (Neon / Buz / Kristal): tahta zemini, çerçevesi, ızgara çizgisi ve oyun ekranının arka planı.
+/* ColoniX — mağaza blok temaları (Neon / Buz / Kristal / CX): tahta zemini, çerçevesi, ızgara çizgisi ve oyun ekranının arka planı.
    Klasik betik: tüm js/*.js dosyaları index.html'deki sırayla TEK ortak kapsamda çalışır (modül değil).
    Resimler ilk kullanımda bir kez çizilir; kare başına ek yük yoktur. Tema kimliği js/17 __temaParam().id. */
 (function () {
-  const ADLAR = { neon: 0, buz: 1, kr: 2 };
-  const CIZGI = { neon: 'rgba(60,235,255,.17)', buz: 'rgba(190,232,255,.15)', kr: 'rgba(226,190,255,.15)' };
+  const ADLAR = { neon: 0, buz: 1, kr: 2, cx: 6 };
+  const CIZGI = { neon: 'rgba(60,235,255,.17)', buz: 'rgba(190,232,255,.15)', kr: 'rgba(226,190,255,.15)', cx: 'rgba(127,245,223,.13)' };
   const onb = {};
   const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const tuval = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
@@ -46,9 +46,23 @@
       for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i], d = P[j + 1][i + 1]; if (r() < .5) { yuz(a, b, c); yuz(b, d, c); } else { yuz(a, b, d); yuz(a, d, c); } }
       isik(x, W * .25, H * .12, W * .6, 'rgba(255,214,140,.20)', 'rgba(255,214,140,0)');
       [[0, 0, 2.36], [W, 0, -2.36], [0, H, .78], [W, H, -.78]].forEach(q => { for (let i = -2; i <= 2; i++) kristal(x, q[0], q[1], 34 + r() * 16, 80 + r() * 60, q[2] + i * .3, i % 2 ? 42 : 278, .8); });
+    },
+    cx(x, W, H) { // Kapı taşı: koyu bazalt, ortasında on parçalı halkanın oyması, köşelerde altın bağlar
+      const r = rng(119); x.fillStyle = dikey(x, H, [[0, '#0c1626'], [.5, '#0a2029'], [1, '#070d1a']]); x.fillRect(0, 0, W, H);
+      for (let i = 0; i < 420; i++) { x.fillStyle = `rgba(${r() < .5 ? '150,190,205' : '0,0,8'},${.03 + r() * .06})`; x.fillRect(r() * W, r() * H, 1 + r() * 5, 1 + r() * 3); }
+      isik(x, W / 2, H / 2, W * .72, 'rgba(45,212,191,.20)', 'rgba(45,212,191,0)'); x.save(); x.translate(W / 2, H / 2); x.scale(1, .87); halka(x, 0, 0, W * .38, .34); x.restore(); /* tahta uzun: halka yuvarlak görünsün */
+      [[0, 0, 1, 1], [W, 0, -1, 1], [0, H, 1, -1], [W, H, -1, -1]].forEach(([X, Y, a, b]) => { cokgen(x, [[X, Y], [X + a * 96, Y], [X + a * 60, Y + b * 22], [X + a * 22, Y + b * 60], [X, Y + b * 96]], '#a8741f'); cokgen(x, [[X, Y], [X + a * 82, Y], [X + a * 54, Y + b * 14], [X + a * 14, Y + b * 54], [X, Y + b * 82]], '#efc25f'); });
     }
   };
+  /* on parçalı Kapı halkası */
+  function halka(x, X, Y, R, al) { x.save(); x.globalAlpha = al; for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 + .05, b = a + Math.PI / 5 - .1; x.strokeStyle = '#2f4a57'; x.lineWidth = R * .27; x.beginPath(); x.arc(X, Y, R, a, b); x.stroke(); x.strokeStyle = '#d9a441'; x.lineWidth = R * .035; x.beginPath(); x.arc(X, Y, R * 1.15, a, b); x.stroke(); x.beginPath(); x.arc(X, Y, R * .85, a, b); x.stroke(); x.save(); x.shadowColor = '#5eead4'; x.shadowBlur = 18; x.strokeStyle = '#7ff5df'; x.lineWidth = R * .03; x.beginPath(); x.arc(X, Y, R, a + .1, b - .1); x.stroke(); x.restore(); } x.restore(); }
   const FON = {
+    cx(x, W, H) { // açık Kapı ve ardındaki yeni dünya
+      const r = rng(1190); x.fillStyle = dikey(x, H, [[0, '#03060f'], [.5, '#06202b'], [1, '#050a16']]); x.fillRect(0, 0, W, H);
+      for (let i = 0; i < 320; i++) { x.fillStyle = `rgba(${r() < .7 ? '225,245,255' : '255,225,160'},${.15 + r() * .7})`; x.beginPath(); x.arc(r() * W, r() * H, .7 + r() * 1.5, 0, 6.3); x.fill(); }
+      isik(x, W * .5, H * .5, W * .95, 'rgba(45,212,191,.34)', 'rgba(45,212,191,0)'); halka(x, W / 2, H * .5, W * .62, .8);
+      const D = window.cxDunya && cxDunya(); if (D) x.drawImage(D, W * .18, H * .87 - W * .32, W * .64, W * .64); isik(x, W * .5, H * .06, W * .5, 'rgba(255,214,120,.16)', 'rgba(255,214,120,0)');
+    },
     neon(x, W, H) { // ufukta neon halkalı gezegen, altta ışıklı enerji ızgarası
       const r = rng(9), u = H * .7; x.fillStyle = dikey(x, H, [[0, '#05031c'], [.4, '#150848'], [.7, '#4a0f73'], [.71, '#0a0420'], [1, '#120430']]); x.fillRect(0, 0, W, H);
       for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(${r() < .5 ? '170,240,255' : '255,190,245'},${.2 + r() * .7})`; x.beginPath(); x.arc(r() * W, r() * u, .8 + r() * 1.6, 0, 6.3); x.fill(); }
@@ -82,7 +96,8 @@
 .tahta-cerceve[data-tema]{background:var(--tema-zemin) center/100% 100% no-repeat #0a0a22!important}
 .tahta-cerceve[data-tema=neon].cerceve-guvenli{border-color:#27e6ff!important;box-shadow:0 0 0 2px rgba(255,47,208,.75),0 0 26px rgba(39,230,255,.6)!important}
 .tahta-cerceve[data-tema=buz].cerceve-guvenli{border-color:#d9f4ff!important;box-shadow:0 0 0 2px rgba(110,190,235,.8),0 0 24px rgba(190,236,255,.55)!important}
-.tahta-cerceve[data-tema=kr].cerceve-guvenli{border-color:#f0cf86!important;box-shadow:0 0 0 2px rgba(150,80,220,.85),0 0 24px rgba(214,130,255,.5)!important}</style>`);
+.tahta-cerceve[data-tema=kr].cerceve-guvenli{border-color:#f0cf86!important;box-shadow:0 0 0 2px rgba(150,80,220,.85),0 0 24px rgba(214,130,255,.5)!important}
+.tahta-cerceve[data-tema=cx].cerceve-guvenli{border-color:#e8b248!important;box-shadow:0 0 0 2px rgba(45,212,191,.8),0 0 24px rgba(94,234,212,.5)!important}</style>`);
   let son = '';
   window.temaTahtaUygula = function () {
     const tm = window.__temaParam ? __temaParam() : null, id = tm ? tm.id : '';

@@ -120,15 +120,16 @@
   window.hkLogEkle = (kim, tr, en) => { push(kim, tr, en); v3Yaz(); };
   window.hkYakit = () => HK().yakit | 0;
   window.hkYakitEkle = n => { const h = HK(); if (h.yakit >= 100) return 'dolu'; h.yakit = Math.min(100, h.yakit + n); v3Yaz(); toastGoster(t(`Yakıt %${h.yakit}`, `Fuel ${h.yakit}%`), 'emerald'); };
-  window.hkKalkis = () => { const h = HK(); if (h.bit || h.yakit < 100 || Z() < 60) return; h.bit = 1; push('sis', 'Öncü-1 gökyüzüne yükseldi. 119. Kapı açıldı.', 'Pioneer-1 rose into the sky. The 119th Gate opened.'); v3Yaz(); try { rkModalKapat(); } catch (e) { } kalkisAnim(() => { try { toastGoster(t('Galaksi tamam! Yeni bölümler yakında.', 'Galaxy complete! New levels coming soon.'), 'emerald'); } catch (e) { } if (window.rkTelsiz) rkTelsiz(); }); };
+  window.hkKalkis = () => { const h = HK(); if (h.bit || h.yakit < 100 || Z() < 60 || !cxVar()) return; h.bit = 1; { const q = vaelDurum(); q.cx = q.tak = 1; } cxOdulVer(); push('sis', '119. Kapı CX ile açıldı. Ardında yeni bir dünya var.', 'CX opened the 119th Gate. A new world lies beyond.'); push('sis', 'Öncü-1 haberi getirdi, koloniye döndü.', 'Pioneer-1 brought the news back to the colony.'); v3Yaz(); try { rkModalKapat(); } catch (e) { } kalkisAnim(() => cxOdulGoster(() => { if (window.rkTelsiz) rkTelsiz(); })); };
 
-  /* ---- Kalkış animasyonu (~11 sn): geri sayım → ateşleme → yükseliş → Kapı → beyaz ışık. Dokununca (2 sn sonra) atlanır. ---- */
+  /* ---- Kalkış animasyonu (~18 sn): geri sayım → ateşleme → yükseliş → CX Kapı'nın yuvasına oturur, on parça yanar, Kapı açılır → içinden geçiş → yeni dünya.
+     Dokununca (2 sn sonra) önce yeni dünyaya atlar, orada dokununca biter. ---- */
   function kalkisAnim(bitti) {
     const W = Math.min(innerWidth, 520), H = innerHeight, d = document.createElement('div');
     d.id = 'hkKalkis'; d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#05060f;display:flex;align-items:center;justify-content:center';
     const cv = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = `width:${W}px;height:${H}px`; d.appendChild(cv); document.body.appendChild(d);
     const x = cv.getContext('2d'); x.scale(dpr, dpr);
-    const T0 = performance.now(), DUR = 11000, yer = H * .78, st = Array.from({ length: 90 }, (_, i) => ({ x: ((i * 97) % 100) / 100 * W, y: ((i * 53) % 100) / 100 * H, r: .4 + (i % 4) * .35 })), duman = [];
+    const DUNYA = 12000, dn = cxDunya(), KR = Math.min(W * .25, H * .13), KY = H * .23, dur = KY + KR + 172; /* roketin Kapı önünde beklediği yer */ let T0 = performance.now(); const DUR = 18500, yer = H * .78, st = Array.from({ length: 90 }, (_, i) => ({ x: Math.abs(Math.sin(i * 127.1 + 3.7) * 43758.5) % 1 * W, y: Math.abs(Math.sin(i * 311.7 + 1.3) * 24634.6) % 1 * H, r: .4 + (i % 4) * .35 })), duman = [];
     let bit = false, son = 0, ses = {};
     const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k)), rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`, cl = (v, a, b) => Math.max(a, Math.min(b, v)), ease = u => u * u * (3 - 2 * u);
     const bip = k => { if (ses[k]) return; ses[k] = 1; try { muzikMotoru.efektCal('saf'); } catch (e) { } };
@@ -143,12 +144,13 @@
       x.fillStyle = '#566170'; x.fillRect(-16, -22, 32, 3); x.fillRect(-16, -8, 32, 3);
       x.restore();
     }
+    const alti = (cx, cy, r) => { x.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i; x[i ? 'lineTo' : 'moveTo'](cx + r * Math.cos(a), cy + r * Math.sin(a)); } x.closePath(); };
     function kare(now) {
       if (bit) return; const t = now - T0, u = cl(t / DUR, 0, 1), dt = Math.min(50, now - (son || now)); son = now;
-      const yuks = ease(cl((t - 3400) / 4600, 0, 1)), uzay = ease(cl((t - 4200) / 3000, 0, 1)), sar = t > 3000 && t < 8200 ? (1 - cl((t - 7000) / 1200, 0, 1)) * Math.min(1, (t - 3000) / 400) * 5 : 0;
+      const yuks = ease(cl((t - 3400) / 4600, 0, 1)), uzay = ease(cl((t - 4200) / 3000, 0, 1)), sar = t > 3000 && t < 7200 ? (1 - cl((t - 6000) / 1200, 0, 1)) * Math.min(1, (t - 3000) / 400) * 5 : 0;
       x.save(); if (sar > 0) x.translate((Math.random() - .5) * sar, (Math.random() - .5) * sar);
       const gok = mix(mix([120, 60, 80], [250, 170, 130], .5), [4, 6, 20], uzay); const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, rgb(mix([20, 14, 50], [2, 3, 12], uzay))); g.addColorStop(1, rgb(gok)); x.fillStyle = g; x.fillRect(-10, -10, W + 20, H + 20);
-      st.forEach(s => { x.globalAlpha = (.15 + .85 * uzay) * (.6 + .4 * Math.sin(now / 400 + s.x)); x.fillStyle = '#fff'; const hiz = uzay * yuks * 26 * s.r; x.fillRect(s.x, (s.y + (yuks > 0 ? t * .03 * s.r * 4 : 0)) % H, s.r, s.r + hiz); }); x.globalAlpha = 1;
+      st.forEach(s => { x.globalAlpha = (.15 + .85 * uzay) * (.6 + .4 * Math.sin(now / 400 + s.x)); x.fillStyle = '#fff'; const hiz = uzay * yuks * 26 * s.r * (1 - cl((t - 6200) / 900, 0, 1)); /* Kapı önünde durunca çizgiler noktaya döner */ x.fillRect(s.x, (s.y + (yuks > 0 ? Math.min(t, 7000) * .12 * s.r : 0)) % H, s.r, s.r + hiz); }); x.globalAlpha = 1;
       const kayma = yuks * H * 1.3;
       if (yuks < 1) { // dağlar + zemin + rampa
         x.fillStyle = rgb(mix([70, 36, 60], [4, 6, 20], uzay)); x.beginPath(); x.moveTo(0, yer + kayma * .5); for (let i = 0; i <= 8; i++) x.lineTo(i * W / 8, yer - 50 - (i % 2) * 40 - ((i * 37) % 30) + kayma * .5); x.lineTo(W, yer + kayma * .5); x.fill();
@@ -157,10 +159,16 @@
       }
       let rx = W / 2, ry = yer - 6, sc = 1.25, alev = 0;
       if (t > 2600) alev = cl((t - 2600) / 800, 0, 1) * (1 + .3 * yuks);
-      ry = yer - 6 - ease(cl((t - 3000) / 4800, 0, 1)) * H * .7; if (t > 7800) { const k = ease(cl((t - 7800) / 2200, 0, 1)); sc = 1.25 - k * 1.0; ry -= k * H * .08; }
-      // Kapı: üstte açılan ışık halkası
-      const kapi = ease(cl((t - 6200) / 2000, 0, 1));
-      if (kapi > 0) { const kx = W / 2, ky = H * .2, r = 18 + kapi * 70; for (let i = 3; i >= 0; i--) { const gr = x.createRadialGradient(kx, ky, 0, kx, ky, r * (1 + i * .5)); gr.addColorStop(0, `rgba(255,255,255,${.9 * kapi})`); gr.addColorStop(.5, `rgba(125,211,252,${.35 * kapi / (i + 1)})`); gr.addColorStop(1, 'rgba(125,211,252,0)'); x.fillStyle = gr; x.beginPath(); x.arc(kx, ky, r * (1 + i * .5), 0, 7); x.fill(); } x.strokeStyle = `rgba(255,255,255,${kapi})`; x.lineWidth = 3; x.beginPath(); x.ellipse(kx, ky, r, r * 1.5, 0, 0, 7); x.stroke(); }
+      ry = yer - 6 - ease(cl((t - 3000) / 3800, 0, 1)) * (yer - 6 - dur); if (t > 9600) { const k = ease(cl((t - 9600) / 1700, 0, 1)); sc = 1.25 - k * 1.17; ry += (KY - ry) * k; alev *= 1 - k * .7; }
+      // Kapı: on parçalı halka; ortası boş. CX roketten çıkar, yuvaya oturur, parçalar sırayla yanar, geçit açılır
+      const kapi = ease(cl((t - 5000) / 1200, 0, 1)), cxu = ease(cl((t - 6900) / 1300, 0, 1)), ac = ease(cl((t - 8900) / 900, 0, 1)), kx = W / 2;
+      if (kapi > 0) {
+        x.save(); x.globalAlpha = kapi; if (ac > 0) { const q = x.createRadialGradient(kx, KY, 0, kx, KY, KR * 2.4 * ac + 1); q.addColorStop(0, 'rgba(255,255,255,.95)'); q.addColorStop(.38, 'rgba(150,245,235,.75)'); q.addColorStop(1, 'rgba(45,212,191,0)'); x.fillStyle = q; x.beginPath(); x.arc(kx, KY, KR * 2.4 * ac + 1, 0, 7); x.fill(); }
+        for (let i = 0; i < 10; i++) { const y = cl((t - 8200 - i * 65) / 220, 0, 1), a = i * Math.PI / 5 - Math.PI / 2 + .05 + ac * t / 2600, b = a + Math.PI / 5 - .1; x.strokeStyle = '#1a2233'; x.lineWidth = KR * .34; x.beginPath(); x.arc(kx, KY, KR, a, b); x.stroke(); x.strokeStyle = '#56617c'; x.lineWidth = KR * .27; x.beginPath(); x.arc(kx, KY, KR, a + .02, b - .02); x.stroke(); x.strokeStyle = y ? `rgba(255,${Math.round(196 + 40 * y)},120,${.35 + .65 * y})` : 'rgba(148,163,184,.4)'; x.lineWidth = KR * .05; x.beginPath(); x.arc(kx, KY, KR * 1.1, a + .05, b - .05); x.stroke(); if (y) { x.strokeStyle = `rgba(127,245,223,${y})`; x.lineWidth = KR * .09; x.beginPath(); x.arc(kx, KY, KR * .95, a + .1, b - .1); x.stroke(); } }
+        if (ac < 1) { x.globalAlpha = kapi * (1 - ac); x.strokeStyle = '#6b7690'; x.lineWidth = 2; alti(kx, KY, KR * .36); x.stroke(); }
+        if (cxu > 0 && ac < 1) { const cy = dur - 66 + (KY - dur + 66) * cxu, r = KR * .34 * (.55 + .45 * cxu); x.globalAlpha = 1 - ac; const q = x.createRadialGradient(kx, cy, 0, kx, cy, r * 2.6); q.addColorStop(0, 'rgba(94,234,212,.8)'); q.addColorStop(1, 'rgba(94,234,212,0)'); x.fillStyle = q; x.beginPath(); x.arc(kx, cy, r * 2.6, 0, 7); x.fill(); alti(kx, cy, r); x.fillStyle = '#e0a93f'; x.fill(); alti(kx, cy, r * .76); x.fillStyle = '#17807a'; x.fill(); x.fillStyle = '#fff'; x.font = `800 ${r * .62}px Unbounded,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('CX', kx, cy + 1); x.textBaseline = 'alphabetic'; }
+        x.restore();
+      }
       // duman
       if (alev > 0 && yuks < .9) for (let i = 0; i < 3; i++) duman.push({ x: rx + (Math.random() - .5) * 26, y: ry + 8, vx: (Math.random() - .5) * 90, vy: 20 + Math.random() * 40, r: 6, a: .7 });
       for (let i = duman.length - 1; i >= 0; i--) { const q = duman[i]; q.x += q.vx * dt / 1000; q.y += (q.vy + yuks * 220) * dt / 1000; q.r += dt * .03; q.a -= dt * .0005; if (q.a <= 0) { duman.splice(i, 1); continue; } x.fillStyle = `rgba(230,225,235,${q.a})`; x.beginPath(); x.arc(q.x, q.y, q.r, 0, 7); x.fill(); }
@@ -169,16 +177,26 @@
       // geri sayım
       if (t < 3000) { const n = 3 - Math.floor(t / 1000), f = (t % 1000) / 1000; x.fillStyle = `rgba(255,255,255,${1 - f * .7})`; x.font = '900 84px Figtree,system-ui'; x.textAlign = 'center'; x.fillText(String(n), W / 2, H * .3 + f * 10); if (f < .05) try { muzikMotoru.titret(30); } catch (e) { } bip('c' + n); }
       if (t > 2600) { bip('ates'); try { if (t < 8000 && Math.floor(t / 300) !== ses.tit) { ses.tit = Math.floor(t / 300); muzikMotoru.titret(25); } } catch (e) { } }
-      if (t > 6200) bip('kapi');
-      // beyaz ışık + yazı
-      const fl = ease(cl((t - 9200) / 1200, 0, 1)); if (fl > 0) { x.fillStyle = `rgba(255,255,255,${fl})`; x.fillRect(0, 0, W, H); }
-      if (t > 10000) { const a = cl((t - 10000) / 700, 0, 1); x.fillStyle = `rgba(20,30,60,${a})`; x.font = '800 24px Figtree,system-ui'; x.textAlign = 'center'; x.fillText(t_('119. Kapı açıldı', 'The 119th Gate opened'), W / 2, H * .46); x.font = '600 15px Figtree,system-ui'; x.fillText(t_('Galaksi tamam! Yeni bölümler yakında.', 'Galaxy complete! New levels coming soon.'), W / 2, H * .46 + 30); }
-      if (t >= DUR + 1500) return son_();
+      if (t > 8200) bip('cx'); if (t > 8900) { if (!ses.kapi) try { muzikMotoru.titret([60, 40, 120]); } catch (e) { } bip('kapi'); }
+      const fl = ease(cl((t - 10700) / 1000, 0, 1)); if (fl > 0) { x.fillStyle = `rgba(240,255,252,${fl})`; x.fillRect(0, 0, W, H); }
+      // Kapı'nın ardı: yeni dünya
+      if (t > DUNYA - 300) {
+        const k = ease(cl((t - DUNYA + 300) / 1600, 0, 1)), yk = ease(cl((t - DUNYA) / 6500, 0, 1)), R = Math.min(W * .46, H * .27) * (.72 + .28 * yk), dy = H * .56;
+        x.save(); x.globalAlpha = k; const f = x.createLinearGradient(0, 0, 0, H); f.addColorStop(0, '#040714'); f.addColorStop(.6, '#0a1c30'); f.addColorStop(1, '#050915'); x.fillStyle = f; x.fillRect(0, 0, W, H);
+        st.forEach((s, i) => { x.globalAlpha = k * (.35 + .5 * Math.abs(Math.sin(now / 900 + i))); x.fillStyle = i % 6 ? '#e6f4ff' : '#ffe0a0'; x.fillRect(s.x, s.y, s.r * 1.3, s.r * 1.3); }); x.globalAlpha = k;
+        const gs = x.createRadialGradient(W * .1, H * .24, 0, W * .1, H * .24, W * .62); gs.addColorStop(0, 'rgba(255,240,205,.95)'); gs.addColorStop(.07, 'rgba(255,225,160,.55)'); gs.addColorStop(1, 'rgba(255,200,120,0)'); x.fillStyle = gs; x.fillRect(0, 0, W, H * .7);
+        const hv = x.createRadialGradient(W / 2, dy, R * .9, W / 2, dy, R * 1.28); hv.addColorStop(0, 'rgba(110,225,245,.34)'); hv.addColorStop(1, 'rgba(110,225,245,0)'); x.fillStyle = hv; x.beginPath(); x.arc(W / 2, dy, R * 1.28, 0, 7); x.fill(); x.drawImage(dn, W / 2 - R, dy - R, R * 2, R * 2);
+        const ay = x.createRadialGradient(W * .83, dy - R * 1.13, 1, W * .85, dy - R * 1.1, R * .13); ay.addColorStop(0, '#d9dde6'); ay.addColorStop(1, '#4b5468'); x.fillStyle = ay; x.beginPath(); x.arc(W * .85, dy - R * 1.1, R * .12, 0, 7); x.fill(); x.fillStyle = '#c98a6a'; x.beginPath(); x.arc(W * .7, dy - R * 1.24, R * .045, 0, 7); x.fill();
+        roket(W * (.16 + .1 * yk), H * (.93 - .06 * yk), .42 - .12 * yk, .5);
+        const a = cl((t - DUNYA - 1300) / 700, 0, 1); x.globalAlpha = k * a; x.fillStyle = '#fff'; x.textAlign = 'center'; x.shadowColor = '#02040c'; x.shadowBlur = 10; x.font = '800 26px Unbounded,Figtree,system-ui'; x.fillText(t_('Yeni bir dünya', 'A new world'), W / 2, H * .13); x.font = '700 16px Figtree,system-ui'; x.fillStyle = '#9ff5e3'; x.fillText(t_('Yolculuk burada sürecek.', 'The journey goes on here.'), W / 2, H * .13 + 30); x.fillStyle = '#dbeafe'; x.fillText(t_('Yeni bölümler yakında.', 'New levels coming soon.'), W / 2, H * .13 + 54);
+        x.restore();
+      }
+      if (t >= DUR) return son_();
       requestAnimationFrame(kare);
     }
     const t_ = t;
     function son_() { if (bit) return; bit = true; d.remove(); try { bitti && bitti(); } catch (e) { hataKaydi(e, 'hk-anim'); } }
-    d.addEventListener('click', () => { if (performance.now() - T0 > 2000) son_(); });
+    d.addEventListener('click', () => { const t = performance.now() - T0; if (t > DUNYA + 1500) son_(); else if (t > 2000 && t < DUNYA) T0 -= DUNYA - t; });
     requestAnimationFrame(kare);
   }
   window.hkKalkisAnim = kalkisAnim;
@@ -189,7 +207,7 @@
     if (gz) alt = `<div role="status" style="color:#94a3b8;font-size:13px">${kimAd(gz.kim)} ${t('yazıyor…', 'is typing…')}</div>`;
     else if (c && c.cagri) alt = `<button class="rkB" style="width:100%" onclick="hkYaz(0)">${t('Çağrıyı yaz', 'Write the call')}</button>`;
     else if (c) alt = c.sec.map((s, i) => `<button class="rkB" style="width:100%;margin-top:6px" onclick="hkYaz(${i})">${t(s.tr, s.en)}</button>`).join('');
-    else if (Z() >= 50 && !h.bit) alt = `<div style="color:#fbbf24;font-size:13px">${t('Yakıt', 'Fuel')} %${h.yakit}${h.yakit >= 100 ? '' : t(' • Tezgâhta H+N+O birleştir', ' • Combine H+N+O at the lab')}</div>` + (h.yakit >= 100 && Z() >= 60 ? `<button class="rkB" style="width:100%;margin-top:8px" onclick="hkKalkis()">🚀 ${t('Kalkış', 'Launch')}</button>` : '');
+    else if (Z() >= 50 && !h.bit) alt = `<div style="color:#fbbf24;font-size:13px">${t('Yakıt', 'Fuel')} %${h.yakit}${h.yakit >= 100 ? '' : t(' • Tezgâhta H+N+O birleştir', ' • Combine H+N+O at the lab')}</div>` + `<div style="color:#7ff5df;font-size:13px;margin-top:4px">${cxVar() ? t('Anahtar: CX hazır', 'Key: CX is ready') : Z() >= 60 ? t('Vael seni bekliyor. Son izleri getirdi.', 'Vael is waiting with the last traces.') : t(`Anahtar: ${vaelDurum().iz || 0}/10 iz`, `Key: ${vaelDurum().iz || 0}/10 traces`)}</div>` + (cxDurum() === 'hazir' ? `<button class="rkB" style="width:100%;margin-top:8px" onclick="hkKalkis()">🚀 ${t('Kalkış', 'Launch')}</button>` : '');
     else if (!log.length) alt = `<div style="color:#94a3b8;font-size:13px">${t('Bölüm 5’ten sonra çağrı yapabilirsin.', 'After level 5 you can make a call.')}</div>`;
     else if (!h.bit) alt = `<div style="color:#94a3b8;font-size:13px">${t('Yeni mesaj için bölüm oyna.', 'Play a level for new messages.')}</div>`;
     if (c && !gz) alt = `<div id="hkYazi" aria-live="polite" style="min-height:44px;margin:8px 0;padding:10px 12px;border:1px solid rgba(94,234,212,.45);border-radius:12px;background:#04090f;color:#64748b;font:600 14px/1.4 Figtree,system-ui">${c.cagri ? t('Ekran hazır.', 'Screen ready.') : t('Cevabını seç.', 'Pick your reply.')}</div><div id="hkSecler">${alt}</div>`;
@@ -218,6 +236,7 @@
         setTimeout(() => { try {
           if (!kolAcikMi() || document.getElementById('hkKart') || document.getElementById('tlsEkran')) return;
           if (!h.giris && Z() < 5 && !c) { h.giris = 1; v3Yaz(); if (window.pinGiris && (!navigator.webdriver || window.__pinSinemaZorla)) { pinGiris(); return; } if (window.pinGiris) return; kart(t('Yalnız kaldık', 'Stranded alone'), t('Uzayda yalnızız. 5. bölümde İletişim Paneli’nden yardım çağır.', 'We are alone in space. At level 5, call for help on the Comms Panel.'), t('Tamam', 'OK')); return; }
+          if (!c && window.cxDurum && cxDurum() === 'hazir' && h.bild !== 'kapi' && !odulAcik()) { h.bild = 'kapi'; v3Yaz(); kart(t('Kapı seni bekliyor', 'The Gate is waiting'), t('Öncü-1 kalkışa hazır.', 'Pioneer-1 is ready to launch.'), t('Öncü-1’e git', 'Go to Pioneer-1'), () => { if (window.rkGir) rkGir(); }); return; }
           if (c && h.bild !== c.id) { h.bild = c.id; v3Yaz(); kart(c.cagri ? t('Çağrı vakti', 'Time to call') : t('Yeni mesaj var', 'New message'), c.cagri ? t('Öncü-1’e gir, İletişim Paneli’nden yardım çağır.', 'Board Pioneer-1 and call for help.') : t('Biri cevap verdi. Öncü-1’e gir, oku.', 'Someone replied. Board Pioneer-1 and read it.'), t('Öncü-1’e git', 'Go to Pioneer-1'), () => { if (window.rkGir) rkGir(); }); }
         } catch (e) { hataKaydi(e, 'hk-kart2'); } }, 1500);
       } catch (e) { hataKaydi(e, 'hk-bildir'); }
