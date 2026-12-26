@@ -412,22 +412,25 @@
   const Y = (tr, en) => window.dilAl && dilAl() === 'en' ? en : tr;
   const sebAd = id => { try { return window.DIL_EN && dilAl() === 'en' ? (DIL_EN.tam[TOHUM[id].sebze] || TOHUM[id].sebze) : TOHUM[id].sebze; } catch (x) { return TOHUM[id].sebze; } };
   function adim(yer) {
-    senk(); const e = E(), og = ogun(), ac = e.tokluk < 60, hzS = e.kutu.slice(1, kutuSayi()).some(hazirMi), gz = gaz().depo >= C.gaz.pisir;
+    senk(); const e = E(), og = ogun(), ac = e.tokluk < 60, hzS = e.kutu.slice(1, kutuSayi()).some(hazirMi), gz = gaz().depo >= C.gaz.pisir, k0 = e.kutu[0], hz0 = hazirMi(k0);
+    /* yemek tek dokunuş: düğme sahneyi başlatır, kahraman mutfağa kendi gider. Gaz yoksa önce mutfak paneli (çiğ yeneceğini orada görür) */
+    const pis = m => gz ? { m, b: Y('Yemek yap', 'Cook a meal'), f: 'evYemekYap()', isik: 'mutfak' } : { m, b: Y('Mutfağa git', 'Go to the kitchen'), k: 'mutfak' };
     const S1 = {
       icecek: e.enerji < 40 && (e.icS | 0) > 0 && { m: Y('Enerji düşük. İçeceğin hazır.', 'Low energy. Your drink is ready.'), b: Y('Minibara git', 'Go to the minibar'), k: 'minibar' },
       uyku: e.enerji < 40 && { m: Y('Yorgunsun. Biraz uyu.', 'You are tired. Get some sleep.'), b: Y('Yatağa git', 'Go to bed'), k: 'yatak' },
-      yemek: ac && og && { m: Y('Karnın acıktı.', 'You are hungry.'), b: Y('Mutfağa git', 'Go to the kitchen'), k: 'mutfak' },
+      yemek: ac && og && pis(Y('Karnın acıktı.', 'You are hungry.')),
+      pisir: hz0 && og && e.tokluk < (yer === 'pencere' ? 95 : 80) && pis(Y(`${sebAd(k0.id)} hazır.`, `${sebAd(k0.id)} is ready.`)),
       sera: hzS && { m: Y('Serada ürün hazır.', 'The greenhouse is ready.'), b: Y('Seraya git', 'Go to greenhouse'), f: 'evSeraya()' },
       gaz: !gz && { m: Y('Ocağın gazı bitti.', 'The stove is out of gas.'), b: Y('Metan dalışına git', 'Go methane diving'), f: 'evGazDoldur()' },
       dus: !(e.su >= DUS_SU) ? { m: Y('Su bitti.', 'Out of water.'), b: Y('Su üret', 'Make water'), k: 'dolap' } : !panelVar() && gaz().depo < DUS_GAZ && { m: Y('Suyu ısıtacak gaz yok.', 'No gas to heat the water.'), b: Y('Metan dalışına git', 'Go methane diving'), f: 'evGazDoldur()' },
-      oyna: { m: Y('Sebzelerin maden bölümleriyle büyür.', 'Your vegetables grow as you mine.'), b: Y('Bölüm oyna', 'Play a level'), f: 'evOyna()' }
+      oyna: { m: !hz0 ? Y('Sebzelerin maden bölümleriyle büyür.', 'Your vegetables grow as you mine.') : yer === 'pencere' ? Y('Karnın tok. Acıkınca pişir.', 'You are full. Cook it when hungry.') : Y('Her şey yolunda. Madene in.', 'All is well. Go mining.'), b: Y('Bölüm oyna', 'Play a level'), f: 'evOyna()' }
     };
-    const SR = { genel: 'icecek yemek uyku sera gaz oyna', pencere: 'yemek oyna', mutfak: gz ? '' : 'gaz', dus: dusKur() ? 'dus' : '' }[yer];
+    const SR = { genel: 'icecek yemek uyku sera pisir gaz oyna', pencere: 'yemek pisir oyna', mutfak: gz ? '' : 'gaz', dus: dusKur() ? 'dus' : '' }[yer];
     if (!SR) return null; const s = SR.split(' ').find(q => S1[q] && S1[q].k !== yer); return s ? Object.assign({ id: s }, S1[s]) : null;
   }
   const adimHtml = d => d ? `<div class="evK evAdim" data-adim="${d.id}"><span>${d.m}</span><button class="evB" onclick="${d.k ? `git('${d.k}')` : d.f}">${d.b} ›</button></div>` : '';
   window.evDolapAc = q => { if (!A) return; if (q) A.secT = q; git('dolap'); };
-  function parlat(ac = true) { try { const d = ac && adim(A.yer || 'genel'), s = G('evSahne'); s.querySelectorAll('.evHs').forEach(b => b.classList.toggle('evIsik', !!(d && d.k && b.getAttribute('aria-label') === ETKT[d.k]))); } catch (x) { hataKaydi(x, 'ev-parlat'); } }
+  function parlat(ac = true) { try { const d = ac && adim(A.yer || 'genel'), s = G('evSahne'); s.querySelectorAll('.evHs').forEach(b => b.classList.toggle('evIsik', !!(d && (d.k || d.isik) && b.getAttribute('aria-label') === ETKT[d.k || d.isik]))); } catch (x) { hataKaydi(x, 'ev-parlat'); } }
   function adimBas(yer) { const sh = G('evSheet'); if (!A || !sh) return; const o = sh.querySelector('.evAdim'); if (o) o.remove(); A.yer = yer; G('evIc').classList.toggle('dlAcik', /^(dolap|minibar)$/.test(yer)); const bas = sh.querySelector('.evBas'), h = adimHtml(adim(yer));
     if (bas) bas.insertAdjacentHTML('afterend', h); else sh.insertAdjacentHTML('afterbegin', h); parlat(); }
   window.evOyna = () => { if (!A) return; kapat(); if (A) return; try { kolonKapat(); } catch (x) { hataKaydi(x, 'ev-oyna'); } oynaBasla(); };
@@ -471,7 +474,7 @@
   /* ---------- sebze kutusu: yalnız kısa bilgi; toplama "Yemek yap" sahnesinde kahramanın işidir ---------- */
   const seraOzel = id => TOHUM[id].bolum > (ZORLUK.kilit.yapi_sera || 25); // sera açıldıktan sonra gelen sebzeler yalnız serada yetişir (deneme kutusu = başlangıç sebzeleri)
   window.__seraOzel = seraOzel;
-  const hazirYazi = k => hazirMi(k) ? Y('Hazır. Yemek yapınca toplanır.', 'Ready. Picked when you cook.') : Y(`${kalan(k)} bölüm sonra hazır`, `Ready in ${kalan(k)} level${kalan(k) > 1 ? 's' : ''}`);
+  const hazirYazi = k => hazirMi(k) ? Y('Hazır', 'Ready') : Y(`${kalan(k)} bölüm sonra hazır`, `Ready in ${kalan(k)} level${kalan(k) > 1 ? 's' : ''}`);
   function kutuPanel() { senk(); const k = E().kutu[0]; sheet(basHtml(Y('Sebze kutusu', 'Vegetable box')) + satirHtml(sebIk(k.id), sebAd(k.id) + (k.yeni ? ` <em class="evYeni">${Y('Yeni', 'New')}</em>` : ''), hazirYazi(k))); }
   window.evGazDoldur = () => { if (!A) return; kapat(); setTimeout(() => { try { window.suAltiAc(); } catch (er) { hataKaydi(er, 'ev-gol'); } }, 350); }; // gaz yalnız metan dalışından gelir
   /* Yemekler: tokluk = sebzelerin temel tokluk toplamı × (1 + 0,25 × katkı sayısı). Katkı: tuz, şeker. */
@@ -587,7 +590,7 @@
   /* ocak ve masa: TEK düğme */
   function mutfakPanel() {
     senk(); const g = gaz().depo, gz = g >= PIS_GAZ, o = ogun(), bas = basHtml(Y('Mutfak', 'Kitchen'), `<span style="color:${gz ? '#5eead4' : '#fca5a5'}">${Y(`Gaz %${Math.round(g)}`, `Gas ${Math.round(g)}%`)}</span>`);
-    if (tokMu()) return sheet(bas + `<div class="evSoz">${Y('Karnın tok.', 'You are full.')}</div>`);
+    if (tokMu()) return sheet(bas + `<div class="evSoz">${Y('Karnın tok.', 'You are full.')}</div><button class="evB evTek" onclick="evOyna()">${Y('Bölüm oyna', 'Play a level')}</button>`);
     if (!o) { const n = kalan(E().kutu[0]) || 1; return sheet(bas + `<div class="evSoz">${Y(`Sebze büyüyor, ${n} bölüm oyna.`, `Vegetables are growing. Play ${n} level${n > 1 ? 's' : ''}.`)}</div><button class="evB evTek" onclick="evOyna()">${Y('Bölüm oyna', 'Play a level')}</button>`); }
     sheet(bas + satirHtml(o.sebze.slice(0, 2).map(id => sebIk(id)).join(''), o.ad, Y(`+${o.tok} tokluk`, `+${o.tok} fullness`) + (gz || o.konserve ? '' : Y(' • gaz olsa daha çok doyurur', ' • gas would fill you more'))) + `<button class="evB evTek" id="evYap" style="margin-top:8px" onclick="evYemekYap()">${Y('Yemek yap', 'Cook a meal')}</button>`);
   }
