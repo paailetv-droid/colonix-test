@@ -509,7 +509,7 @@
   }
   Object.assign(window.__evIc, { YEMEK, yemekAcik, dusGor }); // tests/fayda.js
   /* ---------- YEMEK: tek dokunuş ----------
-     ogun(): o an yapılacak en iyi yemek; doyana kadar sebze harcar. Gaz varsa pişer (tam tokluk; önce en doyurucu tarif, tuz/şeker/yağ varsa kendiliğinden girer),
+     ogun(): o an yapılacak en iyi yemek; doyana kadar sebze harcar. Kutudan toplanan sebze her zaman İLK pişer (topladığını yesin), kalan minibardan tamamlanır. Gaz varsa pişer (tam tokluk; önce en doyurucu tarif, tuz/şeker/yağ varsa kendiliğinden girer),
      gaz yoksa salata ya da çiğ (yarısı). Hiç sebze yoksa konserve. Hiçbiri yoksa null. al: true → harcanır ve kutudaki ürün toplanır. */
   const CIG = 0.5, PIS_GAZ = C.gaz.pisir, tokMu = () => E().tokluk >= 95, YE_MS = 3900;
   function ogun(al) {
@@ -517,9 +517,10 @@
     if (hz) q.sebze[k0.id] = (q.sebze[k0.id] || 0) + hasatN(k0.id); let tk = e.tokluk;
     const ekle = id => { if (o.sebze.length < 3 && !o.sebze.includes(id)) o.sebze.push(id); };
     for (let n = 0; n < 24 && tk < 99; n++) {
-      const r = Object.keys(YEMEK).filter(id => !!YEMEK[id].cig === !gz && yemekAcik(id)).map(id => Object.assign({ id }, yemekHesap(id, q))).filter(a => a.tamam).sort((a, b) => b.tok - a.tok)[0];
+      const tz = hz && !n ? k0.id : null; // yeni toplanan: ilk yemek onunla
+      const r = Object.keys(YEMEK).filter(id => !!YEMEK[id].cig === !gz && yemekAcik(id)).map(id => Object.assign({ id }, yemekHesap(id, q))).filter(a => a.tamam && (!tz || a.mal[tz])).sort((a, b) => b.tok - a.tok)[0];
       if (r) { Object.entries(r.mal).forEach(([id, a]) => { q.sebze[id] -= a; ekle(id); }); if (r.y.tuz) q.tuz--; if (r.y.seker) q.seker--; if (r.yag) q.yag--; tk += r.tok; o.en += r.y.enerji || 0; o.altin += r.y.altin || 0; if (!o.id) { o.id = r.id; o.ad = yemekAd(r.id); } continue; }
-      const t = Object.keys(q.sebze).filter(id => q.sebze[id] > 0 && TOHUM[id]).sort((a, b) => TOHUM[b].tok - TOHUM[a].tok)[0]; if (!t) break;
+      const t = tz || Object.keys(q.sebze).filter(id => q.sebze[id] > 0 && TOHUM[id]).sort((a, b) => TOHUM[b].tok - TOHUM[a].tok)[0]; if (!t) break;
       q.sebze[t]--; ekle(t); tk += TOHUM[t].tok * (gz ? 1 : CIG); if (!o.id) { o.id = 'tek'; o.ad = gz ? Y(`${sebAd(t)} çorbası`, `${sebAd(t)} soup`) : Y(`Çiğ ${sebAd(t).toLocaleLowerCase('tr')}`, `Raw ${sebAd(t).toLowerCase()}`); }
     }
     if (!o.id) { if (!((e.erzak | 0) > 0)) return null; o.konserve = true; o.id = 'erzak'; o.ad = Y('Konserve', 'Canned food'); o.sebze = ['erzak']; tk = e.tokluk + 40; }
@@ -531,7 +532,7 @@
     if (!A || mesgul()) return; senk(); const e = E(); if (tokMu()) return toastGoster(Y('Karnın tok.', 'You are full.'), 'sky'); const tk0 = e.tokluk, k0 = e.kutu[0], o = ogun(true); if (!o) return panel('mutfak');
     try { muzikMotoru.efektCal('kaydir'); muzikMotoru.titret(12); } catch (x) { hataKaydi(x, 'ev-ses'); } if (window.analitik) analitik('yemek', { id: o.id }); A.hud = { tk: tk0 }; if (o.hasat) A.eskiK = k0; const L = A.L, h = o.hasat, ses = () => { try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (x) { hataKaydi(x, 'ev-ses'); } };
     const al = h ? { y: Y(`${sebAd(h.id)} topluyor…`, `Picking ${sebAd(h.id).toLowerCase()}…`), git: [L.pencere.ax, L.pencere.ay], ms: 1300, bas: () => { A.av.dir = 1; }, son: () => { A.eskiK = null; A.tasi = [h.id]; ses(); toastGoster(`+${h.n} ${sebAd(h.id)}`, 'emerald'); } }
-      : o.konserve ? { y: Y('Konserve alıyor…', 'Grabbing a can…'), git: [L.raf.ax, L.raf.ay], ms: 700, son: () => { A.tasi = ['erzak']; ses(); } } : { y: Y('Minibardan alıyor…', 'Getting vegetables…'), git: [L.minibar.ax, L.minibar.ay], ms: 900, son: () => { A.tasi = o.sebze; ses(); } };
+      : o.konserve ? { y: Y('Konserve alıyor…', 'Grabbing a can…'), git: [L.raf.ax, L.raf.ay], ms: 700, son: () => { A.tasi = ['erzak']; ses(); } } : { y: Y(`Minibardan ${o.sebze.map(k => sebAd(k).toLocaleLowerCase('tr')).join(', ')} alıyor…`, `Getting ${o.sebze.map(k => sebAd(k).toLowerCase()).join(', ')} from the minibar…`), git: [L.minibar.ax, L.minibar.ay], ms: 900, son: () => { A.tasi = o.sebze; ses(); } };
     sahne([al, { y: o.gz ? Y(`${o.ad} pişiyor…`, `Cooking ${o.ad.toLowerCase()}…`) : Y(`${o.ad} hazırlanıyor…`, `Preparing ${o.ad.toLowerCase()}…`), git: [L.mutfak.ax, L.mutfak.ay], ms: o.gz ? 3600 : 1500, bas: () => { A.av.dir = 1; A.tasi = null; A.pisir = o.gz; A.hazir = !o.gz; try { muzikMotoru.efektCal('kaydir'); } catch (x) { hataKaydi(x, 'ev-ses'); } }, son: () => { A.pisir = false; A.hazir = false; } },
       { y: Y('Afiyet olsun…', 'Enjoy your meal…'), git: [L.masa.ax, L.masa.ay], ms: YE_MS, bas: () => { A.av.dir = 1; A.yeme = { t0: performance.now(), d: { id: o.id } }; }, her: p => { A.hud.tk = tk0 + o.tok * p; }, son: () => { A.yeme = null; } }],
     () => { ses(); toastGoster(Y(`Karnın doydu: +${o.tok} tokluk`, `You ate well: +${o.tok} fullness`), 'emerald'); genelSheet(); });
