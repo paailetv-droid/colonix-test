@@ -234,10 +234,10 @@
   }
   function boyut() { const k = G('tahtaKanvas'); if (ov.width !== k.width || ov.height !== k.height) { ov.width = k.width; ov.height = k.height; } ov.style.width = k.clientWidth + 'px'; ov.style.height = k.clientHeight + 'px'; }
 
-  // Kademeli meteor: aralık = max(taban, bas - azalis·(b-ilk)) sn (×bossK 10. bölümde, ×yabanciK yabancı yeni geldiyse b<9, ×kolayK kayıp serisinde), ±15% rastgele
+  // Kademeli meteor: aralık = max(taban, bas - azalis·(b-ilk)) sn (×yabanciK yabancı yeni geldiyse b<9, ×kolayK kayıp serisinde), ±15% rastgele
   function aralik(b) {
     const M = ZORLUK.meteor; let a = Math.max(M.taban, M.bas - M.azalis * (b - M.ilk));
-    if (b % 10 === 0) a *= M.bossK; else if (b < 9 && kademeAcik('yabanci', b)) a *= M.yabanciK;
+    if (b < 9 && kademeAcik('yabanci', b)) a *= M.yabanciK;
     return a * (window.__kolayK ? window.__kolayK() : 1) * (0.85 + Math.random() * 0.3);
   }
   function ilkBekleme(b) { const M = ZORLUK.meteor; return M.ilkBekle[b] || aralik(b) * 0.85; }
@@ -377,7 +377,7 @@
     if (d.mtGeri === undefined) d.mtGeri = ilkBekleme(d.bolumNo || 1);
     if (d.meteorUyari) return;
     d.mtGeri -= dt * (d.bdAim ? 0.12 : 1);
-    if (d.mtGeri <= 0) { baslat(); const b = d.bolumNo || 1; d.mtGeri = b % 10 === 0 ? aralik(b) : Math.max(aralik(b), __sureHesapla(b) * ZORLUK.meteor.yay); } // meteorlar bölüme yayılır (fırtına bölümünde sık)
+    if (d.mtGeri <= 0) { baslat(); const b = d.bolumNo || 1; d.mtGeri = Math.max(aralik(b), __sureHesapla(b) * ZORLUK.meteor.yay); } // meteorlar bölüme yayılır
   }, 250);
 
   meteorUyarisiBaslat = baslat;
@@ -450,20 +450,12 @@
   baslatKanca('sera-evre-sifirla', _ob => function () { oyunDurumu.hasarSayisi = 0; oyunDurumu.sonHasarMs = -1e9; evre = 0; if (kart) { kart.remove(); kart = null; } return _ob.apply(this, arguments); });
 })();
 
-/* ---------- 4) Fırtına bölümü (gezegenin 10. bölümü) ---------- */
-(function () {
-  baslatKanca('firtina-bolumu', _ob => function () {
-    const r = _ob.apply(this, arguments);
-    if (!window.__duel && oyunDurumu.bolumNo % 10 === 0) { try { setTimeout(() => { if (DURUM.oyunda()) toastGoster('Fırtına: meteor sık, ödül büyük', 'rose'); }, 600); } catch (e) { hataKaydi(e); } }
-    return r;
-  });
-  yasamKanca('firtina-odulu', _y => function () {
-    const d = oyunDurumu, once = d.aktifEkran === 'life';
-    const r = _y.apply(this, arguments);
-    if (!once && !window.__duel && d.bolumNo % 10 === 0) { d.altin += 60; try { toastGoster('Fırtınayı atlattın: +60 altın', 'emerald'); hudYenile(); } catch (e) { hataKaydi(e); } }
-    return r;
-  });
-})();
+/* ---------- 4) Her 10. bölümün ödülü (+60). Meteor yağmuru ve "Fırtına" uyarısı kaldırıldı: kullanıcı kararı ---------- */
+yasamKanca('onuncu-bolum-odulu', _y => function () {
+  const d = oyunDurumu, once = d.aktifEkran === 'life', r = _y.apply(this, arguments);
+  if (!once && !window.__duel && d.bolumNo % 10 === 0) { d.altin += 60; try { toastGoster(dilAl() === 'en' ? `Level ${d.bolumNo} reward: +60 gold` : `Bölüm ${d.bolumNo} ödülü: +60 altın`, 'emerald'); hudYenile(); } catch (e) { hataKaydi(e); } }
+  return r;
+});
 
 (function(){document.querySelectorAll('[data-ik]').forEach(e=>{e.outerHTML=ik(e.dataset.ik,+e.dataset.s||22);});})();
 (function(){const d=document.getElementById('ayarSes');})();

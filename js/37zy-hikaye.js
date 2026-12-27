@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (a, b) => EN() ? b : a;
-  const HK = () => { const h = v3.hk = v3.hk || { log: [], i: 0, bek: null, cagri: 0, yakit: 0, bit: 0, bild: null, v: 3 }; h.log = h.log || []; if (!h.v) tasi(h); if (h.v === 2) { h.v = 3; const n = CH.findIndex(c => c.id === 'd1'); if (h.i > n || (h.i === n && Z() >= ZORLUK.olay.deprem.gel)) h.i++; } /* v3: listeye deprem haberi eklendi */ return h; }, Z = () => Math.max(v3.zirve || 0, zEk); let zEk = 0;
+  const HK = () => { const h = v3.hk = v3.hk || { log: [], i: 0, bek: null, cagri: 0, yakit: 0, bit: 0, bild: null, v: 4 }; h.log = h.log || []; if (!h.v) tasi(h); if (h.v === 2) { h.v = 3; const n = CH.findIndex(c => c.id === 'd1') + 1; /* +1: o sürümde meteor haberi (c4) listedeydi */ if (h.i > n || (h.i === n && Z() >= ZORLUK.olay.deprem.gel)) h.i++; } /* v3: listeye deprem haberi eklendi */ if (h.v === 3) { h.v = 4; const n = CH.findIndex(c => c.id === 'g2'); if (h.i > n) h.i--; if (h.bek === 'c4') h.bek = null; h.log = h.log.filter(m => !/meteorlar sıklaşacak/.test(m.tr || '')); } /* v4: meteor yağmuru haberi (c4) kaldırıldı */ return h; }, Z = () => Math.max(v3.zirve || 0, zEk); let zEk = 0;
   /* Kod adları (takma ad): gerçek insan adı kullanılmaz. Anahtarlar kayıt uyumu için aynı kaldı. */
   const KIM = { ben: ['Sen', 'You', '#5eead4'], aren: ['Halo-7', 'Halo-7', '#f0abfc'], mira: ['Boreas-2', 'Boreas-2', '#8fd0ff'], tano: ['Rigel-9', 'Rigel-9', '#c4b5fd'], yuna: ['Flora-4', 'Flora-4', '#86efac'], sefa: ['Triton-5', 'Triton-5', '#fbbf24'], bora: ['Zephyr-1', 'Zephyr-1', '#fb923c'], leyla: ['Quasar-6', 'Quasar-6', '#67e8f9'] };
   /* b: bu bölüm bitince gelir. sart: ek koşul (fırtına yaşandı mı: js/37zy2-olay.js). sec: seçenekler {tr, en, yt: karşılık}; tr/en işlev de olabilir (sonuca göre değişen söz).
@@ -28,9 +28,6 @@
     { id: 'g1', b: 17, kim: 'mira', tr: () => `Ben Boreas-2, Buz Havzası’ndanım. Buradaki soğuk sana geliyor: 3 bölüm sonra dondurucu gece.`, en: () => 'I am Boreas-2, from the Ice Basin. Our cold is moving toward you: a freezing night in 3 levels.',
       sec: [{ tr: 'Nasıl ısınırım?', en: 'How do I stay warm?', yt: { tr: () => `Türbinini kilitle, panelin varsa ört. Ev gazını en az %${ZORLUK.olay.gece.gaz} yap, en hızlısı metan dalışı.`, en: () => `Lock your turbine, and cover your panel if you have one. Bring house gas to at least ${ZORLUK.olay.gece.gaz}%. A methane dive is the fastest way.` } },
             { tr: 'Ne kadar soğuk?', en: 'How cold?', yt: { tr: () => `Eksi 180. Boruların çatlar. Türbinini kilitle, panelin varsa ört, ev gazını en az %${ZORLUK.olay.gece.gaz} yap.`, en: () => `Minus 180. Your pipes will crack. Lock your turbine, cover your panel if you have one, and bring house gas to at least ${ZORLUK.olay.gece.gaz}%.` } }] },
-    { id: 'c4', b: 19, kim: 'sefa', tr: 'Triton-5. Gökten sana doğru taşlar geliyor, meteorlar sıklaşacak.', en: 'Triton-5. Rocks are falling your way; meteors will come more often.',
-      sec: [{ tr: 'Neyle durdururum?', en: 'How do I stop them?', yt: { tr: 'Kalkanla. Madene inmeden element dolabında üret.', en: 'With a shield. Make it at the element locker before you go down the mine.' } },
-            { tr: 'Ya tahtada taş kalırsa?', en: 'What if stones stay on the board?', yt: { tr: 'Taş eritici üret. Karbon + Klor, taşları temizler.', en: 'Make a stone melter. Carbon + Chlorine clears the stones.' } }] },
     { id: 'g2', b: 20, kim: 'mira', sart: bitti('gece', 20), tr: iyi('gece', 'Boreas-2. Gece geçti, ışıkların hâlâ yanıyor. İyi iş!', 'Boreas-2. Gece geçti ama soğuk bir yapını çatlatmış. Elementle onar.'), en: iyi('gece', 'Boreas-2. The night has passed and your lights are still on. Well done!', 'Boreas-2. The night has passed, but the cold cracked a structure. Repair it with elements.'),
       sec: [{ tr: 'Şafak-3’ü duydun mu?', en: 'Have you heard of Dawn-3?', yt: { tr: 'Duydum. 119 saniyelik bir sinyali arıyorlardı. Sonra sustular.', en: 'I have. They were looking for a 119-second signal. Then they went silent.' } },
             { tr: 'Pin’in ekibine ne oldu?', en: 'What happened to Pin’s crew?', yt: { tr: 'Şafak-3 mü? 119 saniyelik bir sinyalin peşindeydiler. Sonra sustular.', en: 'Dawn-3? They were chasing a 119-second signal. Then they went silent.' } }] },
@@ -55,7 +52,7 @@
             { tr: 'Kaç tane gerek?', en: 'How many do I need?', yt: { tr: 'On tane. 50. bölümden sonra üretirsin. Bip.', en: 'Ten. You can make them after level 50. Beep.' } }] },
     { id: 'c9', b: 46, kim: 'sefa', tr: 'Triton-5. Kalkışına az kaldı. Kapı’nın ardında ne varsa bize bildir.', en: 'Triton-5. Your launch is near. Whatever is beyond the Gate, report it to us.',
       sec: [{ tr: 'Bildireceğim.', en: 'I will report.', yt: { tr: 'Gözüm gökte, seni izliyor olacağım.', en: 'My eyes will be on the sky, watching you.' } },
-            { tr: 'Sen ne görüyorsun?', en: 'What do you see?', yt: { tr: 'Bir ışık. Ve bol meteor: madene kalkansız inme.', en: 'A light. And many meteors: do not enter the mine without a shield.' } }] },
+            { tr: 'Sen ne görüyorsun?', en: 'What do you see?', yt: { tr: 'Bir ışık. Yolun açık görünüyor.', en: 'A light. Your way looks clear.' } }] },
     { id: 'c10', b: 50, kim: 'leyla', tr: 'Quasar-6. Yakıt zamanı! Element dolabında H + N + O birleştir. On tanesi Öncü-1’i kaldırır.', en: 'Quasar-6. Fuel time! Combine H + N + O at the element locker. Ten of them will lift Pioneer-1.' },
     { id: 'c11', b: 55, kim: 'yuna', tr: 'Flora-4. Kalkışa beş bölüm kaldı. Yola aç çıkma. Ne ekersin?', en: 'Flora-4. Five levels to launch. Do not leave hungry. What will you plant?',
       sec: [{ tr: 'Pancar.', en: 'Beet.', yt: { tr: 'Potasyum + Oksijen. Yola yeter.', en: 'Potassium + Oxygen. Enough for the trip.' } },
@@ -66,7 +63,7 @@
   /* Eski kayıt (paketli sürüm, h.v yok): sıra numarası yeni listeye çevrilir. Açılmamış paketin içi sessizce oyuncuya verilir, paketli mesajlar geçmişten silinir. */
   const ESKI_B = [5, 8, 10, 11, 15, 17, 19, 23, 28, 34, 37, 40, 46, 50, 55, 60];
   function tasi(h) {
-    h.v = 3; if (!h.log.length && !h.i) return;
+    h.v = 4; if (!h.log.length && !h.i) return;
     h.log.forEach(m => { const q = m.pk; if (q && !q.al) { oyunDurumu.altin += q.altin || 0; try { const d = window.__evIc.E().dolap; Object.keys(q.el || {}).forEach(k => { d[k] = (d[k] || 0) + q.el[k]; }); } catch (e) { hataKaydi(e, 'hk-tasi'); } } });
     if (h.bek && h.bek !== 'c0') { for (let i = h.log.length - 1; i >= 0; i--) if (h.log[i].kim !== 'ben' && h.log[i].kim !== 'sis') { h.log.splice(i, 1); break; } h.bek = null; } // cevap bekleyen eski soru yeni hâliyle yeniden gelir
     h.log = h.log.filter(m => !m.pk && !/paket|kesen hazır/i.test(m.tr || '')); const b = ESKI_B[h.i]; h.i = b == null ? CH.length : CH.findIndex(c => c.b >= b); v3Yaz();

@@ -57,7 +57,7 @@ Object.assign(DIL_EN.tam, {
   '☄️ Meteor temiz indi: +25 altın, +4 maden': '☄️ Meteor landed clean: +25 gold, +4 ore', '🕳️ Meteor yutuldu: +40 altın, +6 maden': '🕳️ Meteor swallowed: +40 gold, +6 ore', 'hasarlı:': 'damaged:',
   'süre bonusu durdu': 'time bonus stopped', 'altın bonusu durdu': 'gold bonus stopped', 'Sera bozuldu: −8 sn (kolonin yok, yapı kurunca hasar yapıya gider)': 'Greenhouse broke: −8 s (no colony yet; once you build, damage goes to buildings)',
   'Denge bozuluyor: yabancı elementleri temizle': 'Balance is slipping: clear the foreign elements', 'Tehlike: sera çökerse koloni hasar alır!': 'Danger: if the greenhouse collapses, the colony takes damage!',
-  'Fırtına bölümü: meteorlar sık, ödül büyük': 'Storm level: frequent meteors, big reward', 'Fırtınayı atlattın: +60 altın': 'You survived the storm: +60 gold', '☄️ Meteor yüksek sütuna düşecek: Kalkan kur!': '☄️ Meteor will hit a high column: build a Shield!',
+  '☄️ Meteor yüksek sütuna düşecek: Kalkan kur!': '☄️ Meteor will hit a high column: build a Shield!',
   'Sera çökmek üzere: Kalkan koloniyi korur': 'Greenhouse about to collapse: the Shield protects the colony', 'Tahta tavana yaklaşıyor: Kara Delik alt 3 satırı temizler': 'Board nearing the top: the Black Hole clears the bottom 3 rows',
   'Kaydır': 'Swipe', 'Parçayı sola ya da sağa kaydır': 'Slide the piece left or right', 'Sol/Sağ düğmeleri ya da tahtada parmağını sürükle': 'Use the Left/Right buttons or drag on the board',
   'Parçayı döndür': 'Rotate the piece', 'Döndür düğmesi ya da tahtaya dokun': 'Use the Rotate button or tap the board', 'Bırak': 'Drop', 'Parçayı aşağı bırak': 'Drop the piece down', 'İndir düğmesi ya da parmağını aşağı çek': 'Use the Drop button or pull down',

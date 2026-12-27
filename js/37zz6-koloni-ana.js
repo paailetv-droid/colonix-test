@@ -37,8 +37,10 @@
 
   /* Günlük: eski alt çubuğun üç düğmesi + kurallar tek pencerede */
   window.gunlukMenu = () => {
-    const m = G('kolModal'); if (!m) return; const k = G('kilitSatir'), sira = k ? `<div class="sub" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px">${k.innerHTML}</div>` : ''; // sıradaki açılacak özellik (js/37m)
-    m.innerHTML = `<div class="card" id="gnlKart" style="width:100%;max-width:340px;margin:0;padding:16px"><div class="h2" style="margin:0 0 12px;text-align:center">${t('Günlük', 'Journal')}</div><div style="display:flex;flex-direction:column;gap:8px">${kolGunlukSatir().map(q => `<button type="button" class="btn-sec gnlB" onclick="${q.fn}">${svgIk(q.ik, 20)}<span>${q.ad}</span>${q.nokta ? '<i></i>' : ''}</button>`).join('')}<button type="button" class="btn-sec gnlB" onclick="kolModalKapat();showScreen('rules')">${window.ik('info', 20)}<span>${t('Kurallar', 'Rules')}</span></button></div>${sira}<button type="button" class="btn-sec" style="width:100%;margin-top:14px;border-color:var(--line);color:var(--mute)" onclick="kolModalKapat()">${t('Kapat', 'Close')}</button></div>`;
+    const m = G('kolModal'); if (!m) return; const k = G('kilitSatir'), sira = k ? `<div class="gnlSira">${k.innerHTML}</div>` : ''; // sıradaki açılacak özellik (js/37m)
+    const D = [['#5eead4', t('Ekibi keşfe yolla', 'Send the crew')], ['#f9a8d4', t('Uzaylı armağanları', 'Alien gifts')], ['#fcd34d', t('Vadinin öyküsü', 'The valley’s story')], ['#93c5fd', t('Nasıl oynanır', 'How to play')]];
+    const L = kolGunlukSatir().map(q => [svgIk(q.ik, 24), q.ad, q.fn, q.nokta]).concat([[window.ik('info', 24), t('Kurallar', 'Rules'), "kolModalKapat();showScreen('rules')", false]]);
+    m.innerHTML = `<div class="card" id="gnlKart"><div class="gnlUst"><b>${t('Günlük', 'Journal')}</b><button type="button" class="gnlX" aria-label="${t('Kapat', 'Close')}" onclick="kolModalKapat()">${window.ik('x', 20)}</button></div><div class="gnlIzg">${L.map((q, i) => `<button type="button" class="gnlB" style="--r:${D[i][0]}" onclick="${q[2]}"><span class="gnlIk">${q[0]}</span><b>${q[1]}</b><small>${D[i][1]}</small>${q[3] ? '<i></i>' : ''}</button>`).join('')}</div>${sira}</div>`;
     m.style.display = 'flex';
   };
   /* alt satır + üst bar tazeleme (js/25 yenile çağırır) */
@@ -58,7 +60,13 @@
 .kozmos-kasa:has(#kolEkran[style*="flex"]) #altNav #nav_ana.on{color:#C3C6F5!important;background:transparent!important}.kozmos-kasa:has(#kolEkran[style*="flex"]) #altNav #nav_ana.on::before{display:none}
 body:has(#kolEkran[style*="flex"]):not(:has(#evIc[style*="flex"],#rkIc[style*="flex"],#seraIc[style*="flex"])) #toastKutusu{bottom:154px!important}
 #kolSeri{position:relative}#kolSeri .ic{width:16px;height:16px}
-.gnlB{width:100%;height:50px!important;position:relative;justify-content:flex-start!important;gap:12px;font-size:15px!important;color:var(--star)!important;border-color:var(--line)!important}.gnlB i{position:absolute;right:14px;width:9px;height:9px;border-radius:50%;background:#f87171}
+#gnlKart{width:100%;max-width:340px;margin:0;padding:14px 14px 16px;border:1px solid rgba(148,163,220,.28)!important;border-radius:22px;background:linear-gradient(180deg,#171a3d,#0c0e26)!important;box-shadow:0 18px 50px rgba(0,0,0,.55)!important}
+.gnlUst{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px 4px}.gnlUst b{font:800 19px Unbounded,Figtree,sans-serif;color:#f1f3ff}.gnlX{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:#c9cdf2}
+.gnlIzg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gnlB{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:124px;padding:12px;text-align:left;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025));color:#f1f3ff}.gnlB b{margin-top:auto;font:800 15px Figtree,sans-serif}.gnlB small{font:500 12px/1.25 Figtree,sans-serif;color:#aab0dc}
+.gnlIk{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:var(--r);background:color-mix(in srgb,var(--r) 15%,transparent);border:1px solid color-mix(in srgb,var(--r) 38%,transparent)}.gnlIk .ic{color:var(--r)!important}
+.gnlB:active,.gnlX:active{transform:scale(.96);filter:brightness(1.35)}.gnlB i{position:absolute;right:14px;top:14px;width:10px;height:10px;border-radius:50%;background:#f87171}
+.gnlSira{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font:500 13px Figtree,sans-serif;color:#aab0dc}
 @media (max-width:350px){#kolBar #kolOyna{font-size:14px}#kolBar button{flex-basis:64px!important}}`;
   document.head.appendChild(st);
 })();
