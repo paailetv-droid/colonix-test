@@ -223,7 +223,7 @@
   DURUM.cikis('pin-bildirim', () => { bq.length = 0; const c = G('pinBild'); if (c) c.style.opacity = 0; });
   window.pinBildir = function (m, key, bekle) { // key: aynı hatırlatma 'bekle' ms içinde tekrarlanmaz
     if (!m) return; const n = Date.now(), kk = key || m; if (bKey[kk] && n - bKey[kk] < (bekle || 480000)) return; bKey[kk] = n;
-    if (bq.length > 1) bq.shift(); bq.push(m); bSira(); try { if (rb.var) soyle(m, 3600); } catch (e) { }
+    if (bq.length > 1) bq.shift(); bq.push(m); bSira(); // aynı söz Pin'in başında ikinci kez yazılmaz: yazılar üst üste binmesin
   };
   function engel() { return !!(G('pinSinema') || G('pinSor') || G('hkKart') || G('tlsEkran') || G('avSec') || document.hidden || window.__duel); }
   function hatirla() { // 30 sn'de bir: en önemli tek iş

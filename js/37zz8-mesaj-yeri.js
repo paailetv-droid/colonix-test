@@ -16,6 +16,7 @@
     { const k = G('itKart'); if (gor(k)) y = Math.max(y, k.getBoundingClientRect().bottom + 6); } // enerji/tokluk uyarısı (js/37zz9b)
     const b = KZ(); if (b && ic) { b._ust = 1; koy(b, 'top', Math.round(y) + 'px'); y += b.offsetHeight + 6; } else if (b) y = Math.max(y, 14 + b.offsetHeight + kr.top);
     if (ust && TOAST()) { tk._ust = 1; koy(tk, 'top', Math.round(y - kr.top) + 'px'); koy(tk, 'bottom', 'auto'); y += tk.offsetHeight + 6; }
+    { const c = !ic && G('olCip'), h = PIN() ? pn.offsetHeight : 0; if (h && gor(c)) { const r = c.getBoundingClientRect(); if (y + h > r.top - 4 && y < r.bottom) y = r.bottom + 6; } } // yaklaşan olay kutusu
     if (PIN()) { pn._ust = 1; koy(pn, 'top', Math.round(y) + 'px'); koy(pn, 'bottom', 'auto'); }
   };
   setInterval(() => { try { if (PIN() || TOAST() || KZ()) mesajDiz(); } catch (e) { hataKaydi(e, 'mesaj-yeri'); } }, 150); // yeni mesaj, açılan panel ya da değişen ekran

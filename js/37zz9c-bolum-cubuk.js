@@ -16,6 +16,7 @@
     const L = [], ek = (l, s) => { if (l >= n && l - n < ILERI) L.push({ l, s }); }, son = ZORLUK.sonBolum || 60;
     const pl = __kolIc.GZ(v3.kol3.cur).plots, bul = t => pl.find(p => p && p.t === t && p.born), e = __evIc.E(), Y = ZORLUK.yukselt, V = __evIc.TOHUM;
     const yuk = t => { const p = bul(t); if (p && (p.lv || 1) < 5) ek(Y[t].b[(p.lv || 1) - 1], T(`${AD[t][0]} yükseltme`, `${AD[t][1]} upgrade`)); };
+    { const z = window.olBuzBolum && olBuzBolum(); if (z) ek(z, T('Buz madeni', 'Ice mine')); }
     yuk('ev');
     ['bahce', 'panel', 'kule', 'sera'].forEach(t => { if (!bul(t)) ek(ZORLUK.kilit['yapi_' + t], T(AD[t][0], AD[t][1])); });
     { const y = __evIc.SIRA.filter(id => !e.rec[id] && (V[id].bolum <= (ZORLUK.kilit.yapi_sera || 25) || bul('sera')))[0]; if (y) ek(Math.max(n, V[y].bolum), T('Yeni sebze', 'New vegetable')); }

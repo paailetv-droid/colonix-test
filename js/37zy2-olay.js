@@ -1,44 +1,48 @@
 /* ColoniX — Koloni olayları (kullanıcı kararı): İletişim Paneli haber verir → oyuncunun 3 bölümü ve TEK işi olur → kolonide Pin radarla uyarır, tek düğme "Eve gir" → olay kahramanın gözünden izlenir (js/37zy3 sinema) → sonuç.
-   kum (haber 11, gelir 14): türbini kilitle, paneli ört • gece (17 → 20): ev gazını %50 yap • asit (23 → 26): dolapta H+Na+O üret, yapılara sür • deprem (30 → 33): önlenemez, ev ve bir yapı hasar görür; onarım elementleri önceden toplanır, arazide yaşanır.
+   kum (haber 11, gelir 14): türbini kilitle, paneli ört • gece (17 → 20): türbini kilitle, paneli ört, ev gazını %50 yap • asit (23 → 26): dolapta H+Na+O üret, yapılara sür • deprem (30 → 33): önlenemez, ev ve bir yapı hasar görür; onarım elementleri önceden toplanır, arazide yaşanır.
    Hazırsa altın; değilse en çok İKİ yapı hasar görür ve elementle onarılır (hasar: 2, js/25 kolonOnar). Altın, sebze, bölüm kaybı yok. Saate değil bölüme bağlı: oyuna girmeyen bir şey kaçırmaz.
    Kum kaskı, asit "119" yazılı kayayı ortaya çıkarır (hikâyenin sonraki sorusu: js/37zy).
    Durum: v3.olay = { kum|gece|asit: { uy (haberi görüldü), hz (hazırlanan yapılar), bit, iz (yaşandığı bölüm: arazideki iz, js/37zy4), bk (buz çözülünce hasar), son: 'tam'|'hasar'|'gec', t (hasarlı yapı), gos (sonucu gösterilecek) }, asitUr, kask, kaya }. Sayılar: ZORLUK.olay. Test: tests/olay.js */
 (function () {
   'use strict';
-  const Z = ZORLUK.olay, SIRA = ['kum', 'gece', 'asit', 'deprem'], ISLI = id => id === 'kum' || id === 'asit' /* yapıya dokunarak hazırlanılan */, G = id => document.getElementById(id), EN = () => !!(window.dilAl && dilAl() === 'en'), t = (a, b) => EN() ? b : a, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  const Z = ZORLUK.olay, SIRA = ['kum', 'gece', 'asit', 'deprem'], ISLI = id => id === 'kum' || id === 'gece' || id === 'asit' /* yapıya dokunarak hazırlanılan */, G = id => document.getElementById(id), EN = () => !!(window.dilAl && dilAl() === 'en'), t = (a, b) => EN() ? b : a, cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const yum = u => u * u * (3 - 2 * u), K = () => window.__kolIc, D = () => (v3.olay = v3.olay || {}), O = id => { const d = D(); return d[id] = d[id] || { hz: {} }; }, zr = () => v3.zirve || 0;
   const AD = { kum: ['Kum fırtınası', 'Sandstorm'], gece: ['Dondurucu gece', 'Freezing night'], asit: ['Asit yağmuru', 'Acid rain'], deprem: ['Deprem', 'Earthquake'] };
-  const HEDEF = { kum: ['bahce', 'panel'], asit: ['bahce', 'panel', 'sera', 'kule'] };
+  const HEDEF = { kum: ['bahce', 'panel'], gece: ['bahce', 'panel'], asit: ['bahce', 'panel', 'sera', 'kule'] };
   const IS = { bahce: ['Kilitle', 'Lock'], panel: ['Ört', 'Cover'], ev: ['Kapakları kapat', 'Close shutters'] }, OLDU = { bahce: ['Türbin kilitlendi', 'Turbine locked'], panel: ['Panel örtüldü', 'Panel covered'], ev: ['Ev kapandı', 'House sealed'] };
   const YAP = { ev: ['Evin', 'Your house'], bahce: ['Türbinin', 'Your turbine'], panel: ['Güneş panelin', 'Your solar panel'], sera: ['Seran', 'Your greenhouse'], kule: ['Su depon', 'Your water tank'] };
   const YUKS = { ev: 100, bahce: 118, panel: 66, sera: 92, kule: 128 }; // yapı üstündeki etiketin yüksekliği
   const ad = id => t(AD[id][0], AD[id][1]), plots = () => { try { return K().GZ(K().S().cur).plots; } catch (e) { return []; } }, yer = tur => plots().findIndex(q => q && q.t === tur && q.born), P = i => K().pos()[i];
-  const hedefler = id => { const h = (HEDEF[id] || []).filter(q => yer(q) >= 0); return h.length ? h : yer('ev') >= 0 ? ['ev'] : []; };
+  const hedefler = id => { const h = (HEDEF[id] || []).filter(q => yer(q) >= 0); return h.length || id === 'gece' ? h : yer('ev') >= 0 ? ['ev'] : []; }; // gecede yapı yoksa iş yalnız gazdır
   /* olay penceresi: haberi gelmiş, henüz yaşanmamış */
   const suan = z => { z = z == null ? zr() : z; return SIRA.find(id => z >= Z[id].haber && z < Z[id].gel && !O(id).bit) || null; };
   const vakti = z => { z = z == null ? zr() : z; return SIRA.find(id => z >= Z[id].gel && !O(id).bit && O(id).uy) || null; };
   const evMal = () => { const d = window.__evIc ? __evIc.E().dolap : {}; return ZORLUK.yukselt.ev.el.every(q => (d[q] || 0) >= Z.onarim); };
-  const hazir = id => id === 'deprem' ? evMal() : id === 'gece' ? !!O(id).hz.gaz : hedefler(id).every(q => O(id).hz[q]);
+  const hazir = id => id === 'deprem' ? evMal() : (id !== 'gece' || !!O(id).hz.gaz) && hedefler(id).every(q => O(id).hz[q]);
   const kalan = id => Z[id].gel - zr();
   /* ---- olayın izi (js/37zy4 çizer): o.iz = olayın yaşandığı bölüm. 0 yok … 1 taze. Deprem yarığı kalıcıdır ---- */
   let den = null, izT = 0, izId = null; const gecen = id => { const o = O(id); return o.iz == null ? 99 : zr() - o.iz; };
   window.olIz = id => { if (perde) return 0; if (den) return den.id === id ? 1 : 0; const o = O(id); if (!o.bit || o.son === 'gec') return 0; if (id === 'deprem') return 1; const n = gecen(id); return id === 'gece' ? (n >= Z.gece.don ? 0 : n > 0 ? .55 : 1) : Math.max(0, 1 - n / Z.iz); };
   window.olIzAcilma = () => izId === 'deprem' ? yum(cl((performance.now() - izT - 500) / 2300, 0, 1)) : 1; // yarık gözünün önünde açılır
   const donKalan = () => O('gece').bit && O('gece').son !== 'gec' ? Math.max(0, Z.gece.don - gecen('gece')) : 0;
+  /* BUZ MADENİ (kullanıcı kararı): dondurucu geceden sonraki ilk bölüm buz temasıyla oynanır; hediye, bölüm geçilince biter. Oyuncunun seçtiği tema ve sahip oldukları değişmez. */
+  const buzB = () => { const o = O('gece'); return o.bit && o.son !== 'gec' && o.iz === zr() ? o.iz + 1 : 0; };
+  window.olBuzBolum = buzB; window.olBuzMadeni = () => { try { return !window.__duel && oyunDurumu.aktifEkran === 'game' && oyunDurumu.bolumNo === buzB(); } catch (e) { return false; } };
+  baslatKanca('buz-madeni', _b => function () { const r = _b.apply(this, arguments); try { temaTahtaUygula(); if (olBuzMadeni()) pinBildir(t('Maden buz tuttu! Bu bölüm hediye tema.', 'The mine froze over! A free theme for this level.'), 'buz-madeni', 60000); } catch (e) { hataKaydi(e, 'buz-madeni'); } return r; });
   window.olDonuk = tur => tur !== 'ev' && donKalan() > 0; // ev içeriden ısınır, donmaz
   window.olDonMetin = () => { const n = donKalan(); return t(`Buz tuttu: ${n} bölüm sonra çözülür`, `Frozen: thaws in ${n} level${n > 1 ? 's' : ''}`); };
   window.olDenHasar = tur => den && den.h.includes(tur) ? 2 : 0; window.olKorumali = tur => !den && !!O('asit').hz[tur];
   const isle = () => { // haber işareti; haberi hiç görülmeden geçilmiş olay (eski kayıt) atlanır
     const z = zr(), s = suan(z); let y = 0; if (s && !O(s).uy) { O(s).uy = 1; y = 1; }
     SIRA.forEach(id => { const o = O(id); if (!o.bit && !o.uy && z >= Z[id].gel) { o.bit = 1; o.son = 'gec'; if (id === 'kum') D().kask = 1; if (id === 'asit') D().kaya = 1; y = 1; } });
-    if (s === 'gece' && !O(s).hz.gaz && window.gazDurum && v3.kol3 && gazDurum().pct >= Z.gece.gaz) { O(s).hz.gaz = 1; y = 1; if (acikMi()) pinBildir(t('Ev gazı yeterli: geceye hazırız.', 'Enough house gas: ready for the night.'), 'ol-gaz'); }
+    if (s === 'gece' && !O(s).hz.gaz && window.gazDurum && v3.kol3 && gazDurum().pct >= Z.gece.gaz) { O(s).hz.gaz = 1; y = 1; if (acikMi()) pinBildir(hazir(s) ? t('Ev gazı yeterli: geceye hazırız.', 'Enough house gas: ready for the night.') : t('Ev gazı geceye yeter.', 'Enough house gas for the night.'), 'ol-gaz'); }
     if (y) v3Yaz();
   };
   window.olBitti = id => { const o = O(id); return !!o.bit && !o.gos && !perde; };
   window.olSon = id => O(id).son;
   /* Pin'in satırı: sıradaki tek iş */
   const isMetni = id => {
-    if (hazir(id)) return ''; if (id === 'deprem') { const [a, b] = ZORLUK.yukselt.ev.el; return t(`Onarım için ${a} ve ${b} topla.`, `Collect ${a} and ${b} for repairs.`); } if (id === 'gece') { const g = window.gazDurum ? gazDurum().pct : 0; return t(`Ev gazını %${Z.gece.gaz} yap (şimdi %${g}).`, `Bring house gas to ${Z.gece.gaz}% (now ${g}%).`); }
+    if (hazir(id)) return ''; if (id === 'deprem') { const [a, b] = ZORLUK.yukselt.ev.el; return t(`Onarım için ${a} ve ${b} topla.`, `Collect ${a} and ${b} for repairs.`); } if (id === 'gece' && hedefler(id).every(h => O(id).hz[h])) { const g = window.gazDurum ? gazDurum().pct : 0; return t(`Ev gazını %${Z.gece.gaz} yap (şimdi %${g}).`, `Bring house gas to ${Z.gece.gaz}% (now ${g}%).`); }
     if (id === 'asit' && !D().asitUr) return t('Asit önleyici üret.', 'Make acid guard.'); const q = hedefler(id).find(h => !O(id).hz[h]);
     if (id === 'asit') return t('Asit önleyiciyi yapılara sür.', 'Coat your structures with acid guard.'); return { bahce: t('Türbini kilitle.', 'Lock the turbine.'), panel: t('Güneş panelini ört.', 'Cover the solar panel.'), ev: t('Evin kapaklarını kapat.', 'Close the house shutters.') }[q] || '';
   };
@@ -55,7 +59,7 @@
     const i = yer(tur); if (i < 0) return; const p = P(i); __kolGit(p.x, p.y + 20); let n = 0; const gx = p.x;
     const iv = setInterval(() => { const a = K().av(); if (++n > 150 || !acikMi() || Math.abs(a.tx - gx) > 70) return clearInterval(iv); if (Math.hypot(a.x - a.tx, a.y - a.ty) > 5) return; clearInterval(iv);
       if (O(id).hz[tur] || suan() !== id) return; O(id).hz[tur] = 1; v3Yaz(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([15, 25, 15]); } catch (e) { hataKaydi(e, 'olay-is'); }
-      toastGoster(id === 'asit' ? t('Asit önleyici sürüldü', 'Acid guard applied') : t(OLDU[tur][0], OLDU[tur][1]), 'emerald'); cip(); if (hazir(id)) pinBildir(t('Hepsi tamam. Fırtınaya hazırız.', 'All done. We are ready for the storm.'), 'ol-hazir', 1000);
+      toastGoster(id === 'asit' ? t('Asit önleyici sürüldü', 'Acid guard applied') : t(OLDU[tur][0], OLDU[tur][1]), 'emerald'); cip(); if (hazir(id)) pinBildir(id === 'gece' ? t('Hepsi tamam. Geceye hazırız.', 'All done. We are ready for the night.') : t('Hepsi tamam. Fırtınaya hazırız.', 'All done. We are ready for the storm.'), 'ol-hazir', 1000);
     }, 100);
   }
   const uretGit = () => bilDolabaGit('H+Na+O');
@@ -66,7 +70,7 @@
     const ac = !acikMi() || oyunDurumu.aktifEkran !== 'splash'; if (ac) kolonAc();
     setTimeout(() => { try { const id = suan(); if (!id || !acikMi()) return; if (hazir(id)) return toastGoster(t(`Hazırsın. ${kalan(id)} bölüm sonra geliyor.`, `You are ready. It arrives in ${kalan(id)} levels.`), 'emerald');
       if (id === 'deprem') return toastGoster(t('Madende H ve C topla: evi onaracaksın.', 'Collect H and C in the mine: you will repair the house.'), 'amber');
-      if (id === 'gece') return suAltiAc(); if (id === 'asit' && !D().asitUr) return uretGit(); const q = hedefler(id).find(h => !O(id).hz[h]), p = P(yer(q)); __kolGit(p.x - 6, p.y + 26); goster(id, q); } catch (e) { hataKaydi(e, 'olay-git'); } }, ac ? 700 : 0);
+      if (id === 'asit' && !D().asitUr) return uretGit(); const q = hedefler(id).find(h => !O(id).hz[h]); if (!q) return suAltiAc(); /* gece: yapılar tamam, sıra gazda */ const p = P(yer(q)); __kolGit(p.x - 6, p.y + 26); goster(id, q); } catch (e) { hataKaydi(e, 'olay-git'); } }, ac ? 700 : 0);
   };
   /* arazide dokunma: hazırlanacak yapı, kask, kaya */
   const KASK = { x: 336, y: 306 }, KAYA = { x: 690, y: 262 };
@@ -111,7 +115,7 @@
   window.olFaz = f => { if (!perde || perde.id !== 'gece') return f; const u = perde.u || 0, k = yum(cl(u / 2800, 0, 1)) * (1 - yum(cl((u - 10000) / 1900, 0, 1))); return (f + ((.75 - f) % 1 + 1) % 1 * k) % 1; };
   /* türbin: kilitliyken durur; fırtınada kilitsizse deli gibi döner; hasarda durur */
   let donme = null;
-  window.olTs = (tur, ts) => { if (tur !== 'bahce') return ts; if (olIz('gece') > 0) return 0; const id = perde ? perde.id : suan(); if (id === 'kum' && O('kum').hz.bahce) { if (donme == null) donme = ts; return donme; } donme = null; return perde && perde.id === 'kum' ? ts * 5 : ts; };
+  window.olTs = (tur, ts) => { if (tur !== 'bahce') return ts; if (olIz('gece') > 0) return 0; const id = perde ? perde.id : suan(); if ((id === 'kum' || id === 'gece') && O(id).hz.bahce) { if (donme == null) donme = ts; return donme; } donme = null; return perde && perde.id === 'kum' ? ts * 5 : ts; };
   { const _r = window.rkCiz; window.rkCiz = function (N, x, ts, gece, sc) { if (_r) _r.apply(this, arguments); try {
     const id = perde ? perde.id : suan(); if (id && ISLI(id)) hedefler(id).forEach(q => { const p = P(yer(q)), s = sc(p.y); if (O(id).hz[q]) N.push({ y: p.y + .5, c: () => koruCiz(x, id, q, p, s, ts) }); else if (!perde && !window.__kolEylem()) N.push({ y: 9999, c: () => etiket(x, p.x, p.y - (YUKS[q] + 12) * s, id === 'asit' ? t('Koru', 'Protect') : t(IS[q][0], IS[q][1]), ts) }); });
     if (kaskVar()) N.push({ y: KASK.y, c: () => { const g = x.createRadialGradient(KASK.x, KASK.y - 8, 3, KASK.x, KASK.y - 8, 34); g.addColorStop(0, 'rgba(255,226,150,.6)'); g.addColorStop(1, 'rgba(255,226,150,0)'); x.fillStyle = g; x.beginPath(); x.arc(KASK.x, KASK.y - 8, 34, 0, 7); x.fill(); kaskCiz(x, KASK.x, KASK.y, 1); etiket(x, KASK.x, KASK.y - 44, t('Al', 'Take'), ts); } });
@@ -145,7 +149,7 @@
   /* sonuç, sahneden ÖNCE belirlenir ve kaydedilir: oyun ortada kapansa da kaybolmaz (gos: gösterilecek) */
   function coz(id) {
     const o = O(id); o.iz = zr(); if (id === 'deprem') { const b = ['bahce', 'kule', 'panel', 'sera'].find(q => yer(q) >= 0 && !plots()[yer(q)].hasar); o.bit = o.gos = 1; o.son = 'hasar'; o.t = 'ev'; o.tl = b ? ['ev', b] : ['ev']; return v3Yaz(); }
-    const acik = id === 'gece' ? (o.hz.gaz ? [] : ['kule', 'panel', 'bahce', 'ev'].filter(q => yer(q) >= 0)) : hedefler(id).filter(q => !o.hz[q]), aday = acik.filter(q => !plots()[yer(q)].hasar);
+    const acik = id === 'gece' && !o.hz.gaz ? ['kule', 'panel', 'bahce', 'ev'].filter(q => yer(q) >= 0 && !o.hz[q]) : hedefler(id).filter(q => !o.hz[q]), aday = acik.filter(q => !plots()[yer(q)].hasar);
     o.bit = 1; o.gos = 1; if (acik.length) { o.son = 'hasar'; o.tl = (aday.length ? aday : acik).slice(0, 2); o.t = o.tl[0]; } else o.son = 'tam'; if (id === 'gece') o.bk = o.son === 'hasar' ? 1 : 2; /* buz çözülünce: 1 hasar ortaya çıkar, 2 yalnız haber */ v3Yaz();
   }
   const kir = id => { const o = O(id); if (o.son !== 'hasar' || o.bk) return; let y = 0; (o.tl || [o.t]).forEach(k => { const q = plots()[yer(k)]; if (q && !q.hasar) { q.hasar = 2; y = 1; } }); if (y) { v3Yaz(); try { __kolYenile(); } catch (e) { hataKaydi(e, 'olay-kir'); } } };
