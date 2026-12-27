@@ -24,9 +24,9 @@
     if (bolumEl[b]) return bolumEl[b];
     const onceki = (bolumEl[b - 1] && bolumEl[b - 1].cift) || [];
     const HV = b < 15 ? GERCEK_EL : TUM_EL; // kozmik elementler (119+) 15. bölümden sonra çıkar
-    const yeni = HV.filter(e => !v3.kesif.includes(e));
-    const aday = (Math.random() < 0.6 && yeni.length >= 4 ? yeni : HV).filter(e => !onceki.includes(e));
-    const k = sh(aday), cift = [k[0], k[1]], [, pay, n] = kademe(b);
+    const yeni = GERCEK_EL.filter(e => !v3.kesif.includes(e)); // hedef: önce hiç görülmemiş gerçek elementler (koleksiyon dolar), hepsi görüldüyse bütün tablo
+    const aday = (yeni.length >= 4 ? yeni : HV).filter(e => !onceki.includes(e));
+    const k = sh(aday), es = k.slice(1).find(x => !window.blokFark || blokFark(k[0], x) >= ZORLUK.yabanciRenk.fark) || k[1], cift = [k[0], es] /* iki hedefin rengi karışmaz */, [, pay, n] = kademe(b);
     const dis = sh(HV.filter(x => !cift.includes(x))).slice(0, n);
     // 20 yuvalı havuz: yabancı payı pay%, kalanı iki hedef elemente eşit bölünür
     const yab = Math.max(n, Math.round(20 * pay / 100)), hed = 20 - yab, havuz = [];

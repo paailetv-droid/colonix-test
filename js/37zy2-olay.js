@@ -87,7 +87,7 @@
     if (D().kask) return; D().kask = 1; try { __esya.ekle('kask'); } catch (e) { hataKaydi(e, 'olay-kask'); } v3Yaz(); cip();
     odulSahne({ bas: t('Eski bir kask buldun', 'You found an old helmet'), soz: t('Senin değil. Burada biri daha yaşamış.', 'It is not yours. Someone else lived here.'), liste: [{ tur: 'kask', img: kaskResim(), ad: t('Eski kask', 'Old helmet') }] });
   }
-  function kayaBak() { D().kaya = 1; v3Yaz(); kart({ resim: resim119(), bas: t('Kayada bir sayı: 119', 'A number on the rock: 119'), soz: t('Asit kabuğu soydu, altından bu çıktı.', 'The acid peeled the crust and this came out.') }); }
+  function kayaBak() { D().kaya = 1; v3Yaz(); kart({ resim: resim119(), bas: t('Taşa kazınmış: 119', 'Carved in stone: 119'), soz: t('Asit kabuğu soydu. Bu yazı çok eski.', 'The acid peeled the crust. This carving is very old.') }); }
   try { __esya.tanit('kask', 'Eski kask', 'Şafak-3 ekibinden kalma bir kask.', x => kaskCiz(x, 0, -2, .62)); if (window.DIL_EN) { DIL_EN.tam['Eski kask'] = 'Old helmet'; DIL_EN.tam['Şafak-3 ekibinden kalma bir kask.'] = 'A helmet left by the Dawn-3 crew.'; } } catch (e) { hataKaydi(e, 'olay-esya'); }
 
   /* ---------- sahne çizimleri (js/25 ekNesneler) ---------- */
@@ -96,11 +96,24 @@
     x.fillStyle = g; x.beginPath(); x.arc(0, -11, 13, 0, 7); x.fill(); x.fillStyle = '#6f675c'; x.fillRect(-10, -2, 20, 4); x.fillStyle = '#20293a'; x.beginPath(); x.ellipse(3, -11, 8.5, 7, 0, 0, 7); x.fill();
     x.strokeStyle = 'rgba(205,225,245,.75)'; x.lineWidth = 1; x.beginPath(); x.moveTo(-1, -15); x.lineTo(3, -11); x.lineTo(1, -7); x.moveTo(3, -11); x.lineTo(8, -9); x.stroke(); x.fillStyle = '#c2632f'; x.fillRect(-11, -20, 5, 3); x.restore();
   }
+  /* 119 KAYASI (kullanıcı kararı: antik, kazınmış, gizemli): yosunlu dikilitaş; sayılar keskiyle oyulmuş üçgen darbelerdir, çevresinde silinmiş işaretler ve on parçalı halkanın yarısı vardır; oyukların dibinden ağır ağır ışık sızar. */
+  const DARBE = { // [x0,y0,x1,y1]: kalın uçtan ince uca keski darbesi; 1, 1, 9
+    s: [[-13.5, -34, -13.5, -13], [-17, -29.5, -13, -34.5], [-4.5, -34, -4.5, -13], [-8, -29.5, -4, -34.5], [5, -33.5, 4.6, -24], [4, -33, 14, -33.6], [13.6, -34, 13, -12.5], [13.6, -24, 4, -23.6]],
+    i: [[-15, -7, -11, -7], [-13, -9, -13, -4.5], [-7, -9, -4, -4.5], [-3, -9, -6, -4.5], [1.5, -7, 6, -7], [3.8, -4.6, 3.8, -5.6], [9.5, -9, 9.5, -4.5], [13, -9, 11.5, -6.8], [11.5, -6.8, 13, -4.5], [-20.5, -30, -20.8, -26], [-21, -23, -21.4, -19], [20.5, -27, 21.5, -23], [21.6, -20, 22.6, -16]] };
   function kayaCiz(x, px, py, s, ts, yeni) {
-    x.save(); x.translate(px, py); x.scale(s, s); x.fillStyle = 'rgba(0,0,0,.28)'; x.beginPath(); x.ellipse(2, 1, 34, 7, 0, 0, 7); x.fill();
-    const g = x.createLinearGradient(-26, -50, 26, 0); g.addColorStop(0, '#a99b93'); g.addColorStop(1, '#4b3d3c'); x.fillStyle = g; x.beginPath(); x.moveTo(-30, 2); x.lineTo(-25, -34); x.lineTo(-8, -54); x.lineTo(15, -50); x.lineTo(27, -26); x.lineTo(31, 2); x.closePath(); x.fill();
-    x.fillStyle = 'rgba(20,14,16,.35)'; x.beginPath(); x.moveTo(15, -50); x.lineTo(27, -26); x.lineTo(31, 2); x.lineTo(16, 2); x.closePath(); x.fill();
-    x.font = '900 20px Unbounded,Figtree,sans-serif'; x.textAlign = 'center'; if (yeni) { x.shadowColor = '#7dd3fc'; x.shadowBlur = 8 + 6 * Math.sin(ts / 400); } x.fillStyle = '#e4f4ff'; x.fillText('119', -2, -18); x.restore();
+    x.save(); x.translate(px, py); x.scale(s, s); x.fillStyle = 'rgba(0,0,0,.32)'; x.beginPath(); x.ellipse(2, 1, 38, 7.5, 0, 0, 7); x.fill();
+    const govde = () => { x.beginPath(); x.moveTo(-29, 2); x.lineTo(-27, -16); x.lineTo(-28, -21); x.lineTo(-24, -44); x.lineTo(-15, -57); x.lineTo(-4, -61); x.lineTo(1, -58); x.lineTo(12, -59); x.lineTo(21, -47); x.lineTo(24, -44); x.lineTo(27, -20); x.lineTo(31, 2); x.closePath(); };
+    const g = x.createLinearGradient(-28, -58, 28, 2); g.addColorStop(0, '#8d8580'); g.addColorStop(.45, '#625a59'); g.addColorStop(1, '#2f2829'); x.fillStyle = g; govde(); x.fill(); x.save(); govde(); x.clip();
+    x.fillStyle = 'rgba(12,8,10,.38)'; x.beginPath(); x.moveTo(12, -59); x.lineTo(24, -44); x.lineTo(32, 3); x.lineTo(23, 3); x.lineTo(18.5, -40); x.closePath(); x.fill();
+    for (let i = 0; i < 46; i++) { const a = (i * 73) % 61 - 30, b = -((i * 47) % 60); x.fillStyle = i % 3 ? 'rgba(20,14,16,.22)' : 'rgba(235,220,205,.13)'; x.fillRect(a, b, 1 + i % 3 * .7, .8 + i % 2 * .5); } // taşın dokusu
+    x.strokeStyle = 'rgba(14,9,11,.6)'; x.lineWidth = .8; [[-24, -44, -17, -38, -19, -31, -25, -25], [27, -12, 19, -9, 15, -2, 16, 3], [1, -58, 3, -52, 0, -48, 2, -44]].forEach(q => { x.beginPath(); x.moveTo(q[0], q[1]); for (let i = 2; i < 8; i += 2) x.lineTo(q[i], q[i + 1]); x.stroke(); }); // çatlaklar
+    const nb = .5 + .5 * Math.sin(ts / 900), isik = yeni ? .75 + .25 * nb : .28 + .3 * nb;
+    const oy = (q, k) => { const dx = q[2] - q[0], dy = q[3] - q[1], b = Math.hypot(dx, dy) || 1, nx = -dy / b * k, ny = dx / b * k; const u = (ox, m) => { x.beginPath(); x.moveTo(q[0] + nx * m + ox, q[1] + ny * m + ox); x.lineTo(q[0] - dx / b * k * .7 * m + ox, q[1] - dy / b * k * .7 * m + ox); x.lineTo(q[0] - nx * m + ox, q[1] - ny * m + ox); x.lineTo(q[2] - nx * m * .35 + ox, q[3] - ny * m * .35 + ox); x.lineTo(q[2] + nx * m * .35 + ox, q[3] + ny * m * .35 + ox); x.closePath(); x.fill(); };
+      x.fillStyle = 'rgba(232,216,200,.5)'; u(.75, 1); x.fillStyle = '#120c10'; u(0, 1); x.fillStyle = `rgba(110,240,214,${isik})`; u(.1, .38); }; // alt kenarda ışık, içi karanlık, dibinde parıltı
+    for (let i = 0; i < 5; i++) { const a = Math.PI + (i + .14) * Math.PI / 5, c = a + Math.PI / 5 * .72; [['rgba(232,216,200,.4)', 2, .7], ['#120c10', 2, 0], [`rgba(110,240,214,${isik * (i === 3 ? 0 : .7)})`, .7, 0]].forEach(([f, w, o]) => { x.strokeStyle = f; x.lineWidth = w; x.beginPath(); x.arc(-1 + o, -38 + o, 14.5, a, c); x.stroke(); }); } // yarım halka
+    x.shadowColor = '#5eead4'; x.shadowBlur = yeni ? 7 * s : 3 * s; DARBE.s.forEach(q => oy(q, 2)); x.shadowBlur = 0; x.globalAlpha = .8; DARBE.i.forEach(q => oy(q, .75)); x.globalAlpha = 1;
+    x.fillStyle = 'rgba(122,146,74,.5)'; [[-26, -3, 9, 4], [-16, 1, 8, 3], [22, 0, 9, 4], [-23, -46, 5, 2.4]].forEach(q => { x.beginPath(); x.ellipse(q[0], q[1], q[2], q[3], -.2, 0, 7); x.fill(); }); x.restore();
+    x.strokeStyle = 'rgba(255,235,215,.28)'; x.lineWidth = 1; x.beginPath(); x.moveTo(-28, -21); x.lineTo(-24, -44); x.lineTo(-15, -57); x.lineTo(-4, -61); x.stroke(); x.restore();
   }
   const etiket = (x, px, py, m, ts) => { x.save(); x.font = '800 12px Figtree,sans-serif'; const w = x.measureText(m).width + 20, b = 2 * Math.sin(ts / 260); x.translate(px, py + b); x.fillStyle = '#ffb937'; x.beginPath(); x.roundRect(-w / 2, -11, w, 22, 11); x.fill(); x.beginPath(); x.moveTo(-5, 10); x.lineTo(5, 10); x.lineTo(0, 16); x.fill(); x.fillStyle = '#2b1702'; x.textAlign = 'center'; x.fillText(m, 0, 4.4); x.restore(); };
   function koruCiz(x, id, tur, p, s, ts) { // hazırlanmış yapının görünümü

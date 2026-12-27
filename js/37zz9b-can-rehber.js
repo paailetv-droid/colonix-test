@@ -4,7 +4,7 @@
      enerji: içecek (gerekirse dolapta üret) | duş (gerekirse su üret) | uyku
      tokluk: mutfakta "Yemek yap" (gerisini kahraman yapar) | hiçbir şey yoksa maden
    MALZEME HATIRLATMASI (kullanıcı kararı): arazide, sıradaki bölüm için elde kalmayan maden malzemesini aynı kartla hatırlatır, dolaba götürür, bitince "Bölüm N oyna" çıkar.
-     Önce kalkan (meteorlu bölüm); kalkan varsa açılmış öteki malzemelerden elementi hazır biri (taş bölümünde önce taş eritici). Bölüm başına en çok bir kalkan + bir başka hatırlatma; × ile o bölüm susar (v3.mh). Açlık/yorgunluk uyarısı önce gelir.
+     Önce kalkan (meteorlu bölüm); kalkan varsa açılmış öteki malzemelerden elementi hazır biri. Bölüm başına en çok bir kalkan + bir başka hatırlatma; × ile o bölüm susar (v3.mh). Açlık/yorgunluk uyarısı önce gelir.
    Test: tests/can_rehber.js */
 (function () {
   'use strict';
@@ -35,7 +35,7 @@
   function malzemeSec() {
     if ((window.__kademeHepsi && !window.__mlzHat) || evNo() < 0) return null; const b = siraB(), g = mh(), eksik = k => kademeAcik(MLZ.BILGI[k].kd, b) && MLZ.stok(k) <= 0;
     if (kademeAcik('meteor', b) && kalkanBilir() && eksik('kalkan')) return g.kalkan ? null : mVar('kalkan') ? 'kalkan' : 'eksik'; if (g.diger) return null;
-    const T = ZORLUK.tas, tas = b >= T.ilkBolum && (b - T.ilkBolum) % T.periyot === 0, a = MLZ.TUR.filter(k => k !== 'kalkan' && eksik(k) && mVar(k)); return tas && a.includes('erit') ? 'erit' : a.length ? a[b % a.length] : null;
+    const a = MLZ.TUR.filter(k => k !== 'kalkan' && eksik(k) && mVar(k)); return a.length ? a[b % a.length] : null;
   }
   const mSus = k => { mh()[k === 'kalkan' ? 'kalkan' : 'diger'] = 1; if (k === 'hazir') mh().kalkan = 1; v3Yaz(); };
   const KADEME = { en: [['icecek', 'dus', 'uyku']], tk: [['yemek'], ['maden']] }, son = {};

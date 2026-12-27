@@ -971,18 +971,20 @@
   /* Yükseltme YALNIZ element ister (ZORLUK.yukselt): elementler ev dolabından düşer. Açılış: yükseltmenin bölümü bitince. */
   const YK = ZORLUK.yukselt, yukB = (t, lv) => YK[t].b[lv - 1], yukAcik = (t, lv, z) => !!window.__kademeHepsi || Math.max(v3.zirve || 0, z || 0) >= yukB(t, lv);
   const elDolap = () => { try { return window.__evIc ? window.__evIc.E().dolap : {}; } catch (e) { return {}; } };
-  const elMal = (t, lv) => { const n = YK.adet[lv - 1] - (S().avatar === 5 ? 1 : 0); return YK[t].el.map(x => [x, n]); }; // lv = şimdiki seviye
+  const elMal = (t, lv) => { const n = YK.adet[lv - 1] - (S().avatar === 5 ? 1 : 0); return YK[t].els[lv - 1].map(x => [x, n]); }; // lv = şimdiki seviye
   const elEksik = (t, lv, ek) => { const d = elDolap(); return elMal(t, lv).map(([x, n]) => [x, n, Math.max(0, n - (d[x] || 0) - ((ek && ek[x]) || 0))]); };
   const yukUygun = q => !!(q && q.born && !q.bitis && !q.hasar && !donuk(q.t) && YK[q.t] && lvOf(q) < 5);
   /* hazır yükseltme: bölümü bitmiş ve elementleri tamam olan ilk yapı. ek: henüz dolaba girmemiş bölüm kazancı, z: biten bölüm */
   const yukHazir = (ek, z) => GZ(S().cur).plots.map((q, i) => ({ q, i })).filter(({ q }) => yukUygun(q) && yukAcik(q.t, lvOf(q), z) && elEksik(q.t, lvOf(q), ek).every(e => !e[2])).map(({ q, i }) => ({ i, t: q.t, lv: lvOf(q) })).sort((a, b) => yukB(a.t, a.lv) - yukB(b.t, b.lv))[0] || null;
   /* bölümün hedef çifti: 1) takvimde bu bölüme yazılı yükseltme 2) bölümü geçmiş ama elementi hâlâ eksik yükseltme (js/37y akıllı hedef) */
   window.kolonYukPlan = b => {
-    const P = GZ(S().cur).plots, bul = t => P.find(q => q && q.t === t && q.born), ver = (t, plan) => ({ t, el: YK[t].el.slice(), ad: YAPI[t].ad, plan });
-    for (const t of SIRA) { const k = YK[t].b.indexOf(b); if (k >= 0) { const q = bul(t); return q && lvOf(q) > k + 1 ? null : ver(t, 1); } }
+    const P = GZ(S().cur).plots, bul = t => P.find(q => q && q.t === t && q.born), ver = (t, plan, i) => ({ t, el: YK[t].els[i].slice(), ad: YAPI[t].ad, plan });
+    for (const t of SIRA) { const k = YK[t].b.indexOf(b); if (k >= 0) { const q = bul(t), d = elDolap(); if (q && lvOf(q) > k + 1) return null; for (let i = q ? lvOf(q) - 1 : 0; i < k; i++) if (YK[t].els[i].some(x => (d[x] || 0) < YK.adet[i])) return ver(t, 1, i); /* geride kalan önce eksik seviyesinin elementini alır */ return ver(t, 1, k); } }
     const g = P.filter(q => yukUygun(q) && yukB(q.t, lvOf(q)) < b && elEksik(q.t, lvOf(q)).some(e => e[2])).sort((x, y) => yukB(x.t, lvOf(x)) - yukB(y.t, lvOf(y)))[0];
-    return g ? ver(g.t, 0) : null;
+    return g ? ver(g.t, 0, lvOf(g) - 1) : null;
   };
+  /* Eski kayıt (27 Ara: yükseltmeler yeni element ister): açılmış ama yapılmamış yükseltmelerin yeni elementleri bir kez dolaba konur, kimse geriye düşmez. İlk koloni açılışında çalışır. */
+  window.elYeniTakvim = () => { if (v3.elY) return; const d = elDolap(); v3.elY = 1; GZ(S().cur).plots.forEach(q => { if (q && q.born && YK[q.t] && lvOf(q) < 5 && !q.bitis && (v3.zirve || 0) >= yukB(q.t, lvOf(q))) elMal(q.t, lvOf(q)).forEach(([x, n]) => { d[x] = Math.max(d[x] || 0, n); }); }); v3Yaz(); };
   window.kolonYukselt = function (gi, i) {
     const st = S(), p = st.gez[gi] && st.gez[gi].plots[i]; if (!p || !p.born || (p.bitis && p.bitis > Date.now())) return;
     const lv = lvOf(p); if (lv >= 5) return toastGoster('Bu yapı en üst seviyede', 'sky');
@@ -1645,7 +1647,7 @@
 
   /* --- ses bağlantıları --- */
   const _kk3 = window.kolonKapat; window.kolonKapat = function () { try { KolSes.cik(); } catch (e) { hataKaydi(e); } return _kk3.apply(this, arguments); };
-  const _ka3 = window.kolonAc; window.kolonAc = function () { const acikti = kolAcik(); _ka3.apply(this, arguments); if (!kolAcik() || acikti) return; try { KolSes.gir(); kolSesDurum(); } catch (e) { console.error(e); } };
+  const _ka3 = window.kolonAc; window.kolonAc = function () { const acikti = kolAcik(); try { elYeniTakvim(); } catch (e) { hataKaydi(e, 'el-takvim'); } _ka3.apply(this, arguments); if (!kolAcik() || acikti) return; try { KolSes.gir(); kolSesDurum(); } catch (e) { console.error(e); } };
   /* panel açılınca koloniyi yalnız sakla / geri getir (karşılama, ziyaret ve kayıt tekrarlanmaz) */
   window.kolonGoster = v => { const e = G('kolEkran'); if (!e) return; window.__kolGizli = v ? 0 : 1; e.style.display = v ? 'flex' : 'none'; if (!v) { try { KolSes.cik(); } catch (x) { hataKaydi(x); } return; }
     try { sigdir(); yenile(); KolSes.gir(); kolSesDurum(); } catch (x) { hataKaydi(x, 'kol-goster'); } sonTs = 0; if (!raf) raf = requestAnimationFrame(dongu); };

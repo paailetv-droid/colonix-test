@@ -90,7 +90,7 @@ Object.assign(DIL_EN.tam, { 'Neon Bloklar': 'Neon Blocks', 'Buz Bloklar': 'Ice B
   });
 DIL_EN.kalip.unshift([/^SIRA ÇARPANI x(.+)$/, 'RANK MULTIPLIER x$1'], [/^Satın alındı ve kullanımda: (.+)$/, 'Bought and in use: $1']);
 /* maden malzemeleri + düello puanı */
-Object.assign(DIL_EN.tam, { 'Eritici': 'Melter', 'Soğutucu': 'Coolant', 'Taş eritici': 'Stone melter', 'Zaman': 'Time', 'Zaman kapsülü': 'Time capsule', 'Kara delik': 'Black hole', 'Reklam izle': 'Watch ad', 'Reklam izle, bir tane daha al.': 'Watch an ad to get one more.', '+1 Kara delik': '+1 Black hole', 'KARA DELİK': 'BLACK HOLE', 'Satır': 'Line', 'Hedef element': 'Target element', 'Kombo': 'Combo' });
+Object.assign(DIL_EN.tam, { 'Soğutucu': 'Coolant', 'Zaman': 'Time', 'Zaman kapsülü': 'Time capsule', 'Kara delik': 'Black hole', 'Reklam izle': 'Watch ad', 'Reklam izle, bir tane daha al.': 'Watch an ad to get one more.', '+1 Kara delik': '+1 Black hole', 'KARA DELİK': 'BLACK HOLE', 'Satır': 'Line', 'Hedef element': 'Target element', 'Kombo': 'Combo' });
 DIL_EN.kalip.push([/^Rakip (\d+)$/, 'Rival $1'], [/^Rekor (\d+)$/, 'Record $1']);
 Object.assign(DIL_EN.tam, { 'Dolu': 'Full' });
 Object.assign(DIL_EN.tam, { 'Meteor durdur': 'Stop a meteor', '+1 Kalkan': '+1 Shield' });

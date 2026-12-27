@@ -332,12 +332,12 @@
     function meteorUyarisiBaslat() {}
     function meteorCarpisi() {}
 
-    /* Kalkan / Kara Delik sayısı = element dolabında üretilen stok (v3.ek). Stok yoksa bilgi levhası açılır (js/28b).
+    /* Kalkan / Kara Delik sayısı = element dolabında üretilen stok (v3.ek). Kalmayınca reklamla +1 (js/28b MLZ.yok).
        Düelloda stok kullanılmaz: kendi hakkı (d.kalkanHak / d.karaDelikHak) vardır, bitince reklam penceresi. */
-    const gucYok = tur => window.__duel ? hakYenileAc(tur) : MLZ.bitti(tur === 'karadelik' ? 'kara' : tur) ? 0 : mlzLevha(tur === 'karadelik' ? 'kara' : tur);
+    const gucYok = tur => window.__duel ? hakYenileAc(tur) : MLZ.yok(tur === 'karadelik' ? 'kara' : tur);
     const EK_AD = { kalkan: ['kalkanHak', 'kalkan'], karadelik: ['karaDelikHak', 'kara'] };
     function gucHak(tur) { const [h, e] = EK_AD[tur]; return Math.max(0, oyunDurumu[h] || 0) + (window.__duel ? 0 : MLZ.kalan(e)); }
-    function gucHarca(tur) { const [h, e] = EK_AD[tur]; if (oyunDurumu[h] > 0) oyunDurumu[h]--; else if (!window.__duel && v3.ek[e] > 0) MLZ.harca(e); }
+    function gucHarca(tur) { const [h, e] = EK_AD[tur]; if (oyunDurumu[h] > 0) oyunDurumu[h]--; else if (!window.__duel && MLZ.kalan(e) > 0) MLZ.harca(e); }
     /* Kalkan: bölümde BİR kez dokunulur, açık kalır; her çarpmada bir tane harcar, hak ya da stok bitince kapanır */
     function kalkanVur() { gucHarca('kalkan'); oyunDurumu.kalkanAktif = gucHak('kalkan') > 0; }
 

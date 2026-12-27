@@ -55,8 +55,8 @@
             { tr: 'Sen ne görüyorsun?', en: 'What do you see?', yt: { tr: 'Bir ışık. Yolun açık görünüyor.', en: 'A light. Your way looks clear.' } }] },
     { id: 'c10', b: 50, kim: 'leyla', tr: 'Quasar-6. Yakıt zamanı! Element dolabında H + N + O birleştir. On tanesi Öncü-1’i kaldırır.', en: 'Quasar-6. Fuel time! Combine H + N + O at the element locker. Ten of them will lift Pioneer-1.' },
     { id: 'c11', b: 55, kim: 'yuna', tr: 'Flora-4. Kalkışa beş bölüm kaldı. Yola aç çıkma. Ne ekersin?', en: 'Flora-4. Five levels to launch. Do not leave hungry. What will you plant?',
-      sec: [{ tr: 'Pancar.', en: 'Beet.', yt: { tr: 'Potasyum + Oksijen. Yola yeter.', en: 'Potassium + Oxygen. Enough for the trip.' } },
-            { tr: 'Brokoli.', en: 'Broccoli.', yt: { tr: 'Hidrojen + Klor. Yola yeter.', en: 'Hydrogen + Chlorine. Enough for the trip.' } }] },
+      sec: [{ tr: 'Pancar.', en: 'Beet.', yt: { tr: 'Sodyum + Bor. Yola yeter.', en: 'Sodium + Boron. Enough for the trip.' } },
+            { tr: 'Brokoli.', en: 'Broccoli.', yt: { tr: 'Azot + Selenyum. Yola yeter.', en: 'Nitrogen + Selenium. Enough for the trip.' } }] },
     { id: 'c12', b: 60, kim: 'mira', tr: 'Yakıtın tamamsa Öncü-1’i kaldır ve 119. Kapı’ya git. Bütün koloniler seni izliyor.', en: 'If your fuel is ready, launch Pioneer-1 and go to the 119th Gate. All the colonies are watching.',
       sec: [{ tr: 'Kalkışa hazırım.', en: 'Ready for launch.', yt: { tr: 'Yolun açık olsun, komutan.', en: 'Safe travels, commander.' } }] }
   ];
@@ -240,11 +240,12 @@
       return r;
     };
   })();
-  /* 50–60. bölümler: hedef elementler yakıt elementleri (H, N, O); yeni sebze açılan bölüm (53, 57) hariç */
+  /* 50–60. bölümler: yakıta yetmeyen H, N, O varsa en az olan ikisi hedef olur; yetiyorsa maden yeni element verir. Yeni sebze açılan bölüm (53, 57) hariç */
   const _bes = bolumElSec;
   bolumElSec = function (b) {
     const e = _bes(b); if (b < 50 || b > 60 || e._hk || e._yeni || e._yuk) return e; e._hk = 1;
-    const P = [['H', 'N'], ['N', 'O'], ['H', 'O']], c = P[(b - 50) % 3], kalan = TUM_EL.filter(x => !c.includes(x)), n = e.havuz.length, yab = Math.min(5, Math.max(3, Math.round(n * .25)));
+    const dl = __evIc.E().dolap, ger = Math.ceil((100 - (HK().yakit | 0)) / 10); if (ger <= 0 || ['H', 'N', 'O'].every(x => (dl[x] || 0) >= ger)) return e;
+    const c = ['H', 'N', 'O'].sort((x, y) => (dl[x] || 0) - (dl[y] || 0)).slice(0, 2), kalan = TUM_EL.filter(x => !c.includes(x)), n = e.havuz.length, yab = Math.min(5, Math.max(3, Math.round(n * .25)));
     e._tohum = 'yakit'; e.cift = c.slice(); const hv = []; for (let i = 0; i < n - yab; i++) hv.push(c[i % 2]); for (let i = 0; i < yab; i++) hv.push(kalan[(i * 7 + b) % kalan.length]); e.havuz = hv; return e;
   };
   window.__hkTest = { CH, HK, ilerle, bek };

@@ -18,7 +18,7 @@ const ZORLUK_VARSAYILAN = {
   dusme: { ilk2: 680, sonra: 560, dusus: 8, taban: 210, rahatCarpan: 1.3 }, // 12×16 için: 9×14'e göre ×0,875 (14/16) → parçanın dibe inme süresi aynı kalır // ms/satır: max(taban, (b≤2 ? ilk2 : sonra) - dusus·(b-1)); rahat kip ×rahatCarpan
   yabanci: [[4, 0, 0], [6, 8, 1], [9, 12, 2], [19, 18, 2], [39, 22, 3], [9999, 25, 4]], // [bölüm üst sınırı, yabancı payı %, yabancı tür sayısı] — 1-4. bölümde yabancı YOK (kademeli tanıtım)
   yabanciRenk: { son: 17, fark: 45, yakin: 20, benzer: [[29, 1], [9999, 2]] }, // yabancı rengi (kullanıcı kararı): 1-17. bölümde hedeflerden belirgin farklı (Lab renk farkı ≥ fark); sonra [bölüm üst sınırı, hedefe benzer renkte gelen yabancı türü]
-  kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 1, karaDelik: 10, ruzgar: 15, soguk: 16, erit: 19, sis: 20, zaman: 22, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
+  kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 1, karaDelik: 10, ruzgar: 15, soguk: 16, sis: 20, zaman: 22, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
   ciftlik: { // yetiştirme (ev kutusu + sera): yalnız MADEN BÖLÜMÜYLE büyür; tohum, gerçek saat, altınla büyütme YOK (js/37u). tasarim/ekonomi.md "çiftlik"
     kutuBolum: 1, seraBolum: 3, suMal: 4,         // kutu her bölümde bir ürün verir (günlük yemek); sera yatağı 3 bölümde, dikilirken 4 su verildiyse 2 bölümde (bolluk ve altın)
     uykuEsik: 75, uykuKazanc: 60, uykuSaat: 8, uykuAclik: [[30, .5], [50, .8]], // uyku: tek dokunuş, bir gece; temel kazanç × (ev seviyesi + türbin) × açlık çarpanı; enerji ≥ eşik iken uyunmaz
@@ -37,7 +37,7 @@ const ZORLUK_VARSAYILAN = {
     ilkGunAltin: 20,                             // günün ilk galibiyeti
     tamam: { taban: 36, artis: 0.5, ust: 62, hikaye: [10, 13] }, sureBolu: 8, sureUst: 25, hizli: { sn: 120, altin: 100 }, // hizli: ilk 120 sn içinde biten bölüm 100 altın (tamamlama + süre bonusunun yerine). Diğerleri: bölüm tamamlama: min(62, 36 + bölüm/2), 10. bölümden sonra +13 (kaldırılan mesaj paketlerinin altını); kalan süre: ⌊sn/8⌋ (≤25)
     koloniAltin: 4,                              // türbin ve sera: seviye başına bölüm sonu altını
-    malzemeUst: 999, malzemeBolum: 3, malzemeHedef: 5, // maden malzemesi: depo sınırsız (999), bir bölümde her türden en çok 3 kullanılır; stok 5'in altındaysa elementi hedef olabilir
+    malzemeUst: 999, malzemeBolum: 3, malzemeHedef: 5, malzemeReklam: 3 /* hak bitince reklamla +1: bölümde her türden en çok 3 */, temelAz: 8 /* temel element (H C O N P K Na Cl) bunun altına inince yeniden hedef olur; değilse maden yeni element verir */, // maden malzemesi: depo sınırsız (999), bir bölümde her türden en çok 3 kullanılır; stok 5'in altındaysa elementi hedef olabilir
     haftaAltin: 200, sandikAltin: 30,
     komboAltin: 1, komboTavan: 2,                // kombo ≥3: +1…+3 altın
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
@@ -46,13 +46,13 @@ const ZORLUK_VARSAYILAN = {
     devam: { sureSn: 60, reklam: 2 }, // canlanma (js/03b canlan) KALDIĞI YERDEN, toparlanma payıyla: tahtanın ÜST YARISI boşalır, süre en az 60 sn olur (daha çoksa aynen kalır). Hedef, puan, sera değişmez, bölümü geçirtmez; oyun başına 2 reklam hakkı. Altın ve reklam aynı sonucu verir
     sureReklam: { sn: 30, hak: 3 },              // süre kutusu: reklamla +30 sn, bölüm başına 3
   },
-  /* Yapı yükseltme: YALNIZ element (altın yok). el: iki element; b: Sv2, Sv3, Sv4, Sv5'in bölümü. O bölümde bu iki element mutlaka hedeftir, bölüm bitince yükseltme açılır.
+  /* Yapı yükseltme: YALNIZ element (altın yok). els: Sv2…Sv5'in iki elementi (kullanıcı kararı: maden hep aynı elementleri vermesin; ilkleri temel, sonrakiler gerçek kullanımına göre yeni element). el: onarımın iki elementi. b: Sv2, Sv3, Sv4, Sv5'in bölümü. O bölümde bu iki element mutlaka hedeftir, bölüm bitince yükseltme açılır.
      Bölümler yeni sebze bölümleriyle (js/37u TOHUM.bolum) çakışmamalı: tests/yukselt_element.js */
   tup: { dolu: 12, az: 4, cizgi: .7 }, // element tüpü (js/37t3): 12 tanede dolu görünür, 4'ün altı 'az'; yükseltme tüpünde çizgi yüksekliği
   yukselt: {
     adet: [4, 6, 8, 10],
-    ev: { el: ['C', 'H'], b: [10, 22, 34, 47] }, bahce: { el: ['Na', 'Cl'], b: [12, 19, 31, 43] }, panel: { el: ['K', 'P'], b: [16, 24, 35, 46] },
-    kule: { el: ['H', 'O'], b: [26, 30, 38, 44] }, sera: { el: ['N', 'O'], b: [28, 36, 42, 48] }
+    ev: { el: ['C', 'H'], els: [['C', 'H'], ['Al', 'Li'], ['Ti', 'W'], ['Au', 'Ir']], b: [10, 22, 34, 47] }, bahce: { el: ['Na', 'Cl'], els: [['Na', 'Cl'], ['Fe', 'Cu'], ['Nd', 'Co'], ['Ni', 'V']], b: [12, 19, 31, 43] }, panel: { el: ['K', 'P'], els: [['K', 'P'], ['Ag', 'Sn'], ['Ga', 'As'], ['Cd', 'Te']], b: [16, 24, 35, 46] },
+    kule: { el: ['H', 'O'], els: [['Fe', 'Cr'], ['Zn', 'Mg'], ['Zr', 'Nb'], ['Pd', 'Rh']], b: [26, 30, 38, 44] }, sera: { el: ['N', 'O'], els: [['Si', 'B'], ['Ba', 'Sr'], ['Xe', 'Hg'], ['Eu', 'Y']], b: [28, 36, 42, 48] }
   },
   sonBolum: 60, // ilk sürüm: 1 galaksi (6 gezegen × 10 bölüm). Oyuncu gelirse artırılır (harita NG'si de).
   kilit: { koloni: 1, yapi_ev: 1, yapi_bahce: 3, robot: 1, iletisim: 6, yapi_panel: 10, dus: 10, yapi_kule: 18, yapi_sera: 25, sir: 20, kolonim: 30, stil: 36, uzayli: 30, arsiv: 44, etkinlik: 52, teleskop: 1 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
@@ -67,7 +67,7 @@ const ZORLUK_VARSAYILAN = {
     puan: { satir: 100, element: 10, kombo: 75, meteor: 150 }  // temizlenen satır/sütun; içindeki her hedef element; üst üste patlatmada satır başına ek; kalkan ya da kara delikle durdurulan meteor
   },
   /* Maden malzemeleri (js/28b): yalnız element dolabında üretilir; bölüm, mağaza, sandık vermez. b: iki elementin kesin hedef olduğu ve tarifin açıldığı bölüm; düğme sonraki bölümde görünür (kademe). */
-  malzeme: { kalkan: { el: ['C', 'K'], b: 3 }, kara: { el: ['P', 'Cl'], b: 9 }, soguk: { el: ['H', 'Na'], b: 15, sn: 15, kat: 2.2 }, erit: { el: ['C', 'Cl'], b: 18 }, zaman: { el: ['O', 'Cl'], b: 21, sn: 15 } },
+  malzeme: { kalkan: { el: ['C', 'K'], b: 3 }, kara: { el: ['P', 'Cl'], b: 9 }, soguk: { el: ['H', 'Na'], b: 15, sn: 15, kat: 2.2 }, zaman: { el: ['O', 'Cl'], b: 21, sn: 15 } },
   sera: { yabanciBasina: 3 },                           // yabancı element patlayınca sera +yabanciBasina (hücre başına)
   ozel: { ilk: 15, periyot: 5, ruzgarAralik: [7, 10], ruzgarSikAralik: [4.5, 7], ruzgarSikK: 5, ruzgarUyariSn: 1.1 }, // özel bölüm: her `periyot`. bölüm (rüzgâr/sis); k ≥ ruzgarSikK'da rüzgâr sık
   tas: { ilkBolum: 25, periyot: 5, taban: 3, artisPeriyot: 5, ust: 7, altSatirMax: 5, odulAltin: 5, odulSn: 3 } // taş bölümleri: ilkBolum, sonra her `periyot`; sayı = min(ust, taban + ⌊(b-ilkBolum)/artisPeriyot⌋)

@@ -1,6 +1,6 @@
 /* ColoniX — ELEMENT DOLABI (kullanıcı kararı): her element bir cam tüp (js/37t3); toplandıkça dolar, harcandıkça iner, RAKAM YOK. Oyuncu dolu / az / boş görür.
    Altta tek liste: yapılabilenler parlak "Üret", elementi olmayanlar soluk "Üret" (dokununca satırda tek cümle: "Karbon bitti, madende topla."). Rakam yalnız üretilen üründe: "Depoda: 3".
-   Tarifler: H+O Su | C+H Gaz +%1 (asıl gaz metan dalışından) | maden malzemeleri: C+K Kalkan, P+Cl Kara delik, H+Na Soğutucu, C+Cl Taş eritici, O+Cl Zaman kapsülü (js/28b) | P+K Enerji içeceği (günde 1, minibara girer) | Na+Cl Tuz ×3 (b15) | C+H+P Yağ (b21) | C+H+O Şeker ×2 (b42) | H+N+O Roket yakıtı (b50).
+   Tarifler: H+O Su | C+H Gaz +%1 (asıl gaz metan dalışından) | maden malzemeleri: C+K Kalkan, P+Cl Kara delik, H+Na Soğutucu, O+Cl Zaman kapsülü (js/28b) | P+K Enerji içeceği (günde 1, minibara girer) | Na+Cl Tuz ×3 (b15) | C+H+P Yağ (b21) | C+H+O Şeker ×2 (b42) | H+N+O Roket yakıtı (b50).
    Tuz, yağ ve şeker yemeğe kendiliğinden girer (js/37u ogun). Tohum YOK: sebzeler kendiliğinden filizlenir. Test: tests/bilesim.js, tests/tup.js */
 (function () {
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
@@ -12,7 +12,7 @@
   const TARIF = {
     'H+O': { ad: ['Su Deposu', 'Water Tank'], yer: ['Duş • Sera', 'Shower • Greenhouse'], b: 11, dolu: () => (E().su | 0) >= (window.evSuCap ? evSuCap() : 100), f: () => { const e = E(), cap = window.evSuCap ? evSuCap() : 100; if ((e.su | 0) >= cap) return 'dolu'; e.su = Math.min(cap, (e.su | 0) + 20); } },
     'C+H': { ad: ['Ev gazı +%1', 'House gas +1%'], yer: ['Ocak • Lamba', 'Stove • Lamp'], dolu: () => IC().gaz().depo > 99 /* +%1 sığmıyorsa dolu: element boşa gitmez */, f: () => { const g = IC().gaz(); if (g.depo > 99) return 'dolu'; g.depo = Math.min(100, g.depo + 1); } },
-    'C+K': mlz('kalkan'), 'Cl+P': mlz('kara'), 'H+Na': mlz('soguk'), 'C+Cl': mlz('erit'), 'Cl+O': mlz('zaman'),
+    'C+K': mlz('kalkan'), 'Cl+P': mlz('kara'), 'H+Na': mlz('soguk'), 'Cl+O': mlz('zaman'),
     'K+P': { ad: ['Enerji içeceği', 'Energy drink'], yer: ['Minibar', 'Minibar'], mal: 1, sende: () => E().icS | 0, f: () => { const e = E(); if (e.icecek === gunNo()) return 'bugun'; e.icS = (e.icS | 0) + 1; e.icecek = gunNo(); } },
     'Cl+Na': { ad: ['Tuz', 'Salt'], yer: ['Mutfak', 'Kitchen'], b: 15, f: () => { const e = E(); e.tuz = (e.tuz || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
     'C+H+P': { ad: ['Yağ', 'Oil'], yer: ['Mutfak', 'Kitchen'], b: 21, f: () => { const e = E(); e.yag = (e.yag || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
@@ -70,7 +70,7 @@
   /* Kart düğmesi: koloni → ev → element dolabı (varsa sorulan tarif gösterilir) */
   window.bilDolabaGit = k => { try { kolonAc(); setTimeout(() => { try { const K = window.__kolIc, g = K.GZ(K.S().cur), i = g.plots.findIndex(q => q && q.t === 'ev' && q.born); if (i >= 0 && window.evIcAc) { evIcAc(i); setTimeout(() => { try { evDolapAc(k); } catch (x) { hataKaydi(x, 'bil-dolap'); } }, 700); } } catch (x) { hataKaydi(x, 'bil-dolap'); } }, 500); } catch (x) { hataKaydi(x, 'bil-dolap'); } };
 
-  /* Akıllı hedef: 4. bölümden itibaren (her 4. bölüm hariç) hedef çifti, dolapta en az olan elementlerden seçilir → tüpler dengeli dolar. Yeni sebzenin açıldığı bölümde hedef onun iki elementidir (js/37u TOHUM.mal) */
+  /* Akıllı hedef: 4. bölümden itibaren dolapta AZALAN temel element (ZORLUK.ekonomi.temelAz) hedef olur; azalan yoksa yeni bir element çifti gelir. Yeni sebzenin açıldığı bölümde hedef onun iki elementidir (js/37u TOHUM.mal) */
   (function () {
     const _b = bolumElSec;
     bolumElSec = function (b) {
@@ -84,15 +84,15 @@
         if (b < 4) return e;
         /* yükseltme takvimi (ZORLUK.yukselt): yazılı bölümde çift kesin gelir; kaçırılan/harcanan çift sonraki bölümlerde tamamlanır (art arda aynı çift gelmez) */
         const yp = window.kolonYukPlan ? kolonYukPlan(b) : null, onc = (bolumEl[b - 1] || {}).cift || [], SEB = Object.entries(IC().TOHUM), sebzeB = SEB.some(([, T]) => T.bolum === b);
-        if (yp && (yp.plan || (!sebzeB && !yp.el.every(x => onc.includes(x)) && (b < 50 || b % 3 === 1)))) { koy(e.cift, yp.el); e._tohum = 'yapi'; e._yuk = yp; return e; }
+        if (yp && (yp.plan || (!sebzeB && !yp.el.every(x => onc.includes(x)) && (b < 50 || b % 3 !== 0)))) { koy(e.cift, yp.el); e._tohum = 'yapi'; e._yuk = yp; return e; }
         const d = E().dolap, adaylar = [], ys = SEB.find(([, T]) => T.bolum === b);
-        if (ys) { adaylar.push({ el: ys[1].mal.slice(), T: { tohum: ys[0] }, az: -1 }); e._yeni = 1; } else if (b % 4 === 0) return e;
-        SEB.forEach(([, T]) => { if (b >= T.bolum) adaylar.push({ el: T.mal.slice(), T: { tohum: 'el' }, az: Math.min(d[T.mal[0]] || 0, d[T.mal[1]] || 0) }); });
-        Object.entries(TARIF).forEach(([k, T]) => { const el = k.split('+'); if (el.length === 2 && (k === 'Cl+Na' || (T.mlz && MLZ.stok(T.mlz) < ZORLUK.ekonomi.malzemeHedef)) && b >= kilit(T)) adaylar.push({ el, T: T.mlz ? { tohum: 'mlz', mlz: T.mlz } : { tohum: 'tuz' }, az: Math.min(d[el[0]] || 0, d[el[1]] || 0) }); });
+        if (ys) { koy(e.cift, ys[1].mal.slice()); e._tohum = ys[0]; e._yeni = 1; return e; }
+        /* Çeşitlilik (kullanıcı kararı): temel elementi bol olan oyuncuya aynı çift yeniden verilmez; maden yeni bir element çifti çıkarır (js/19). Yalnız azalan temel element hedef olur. */
+        Object.entries(TARIF).forEach(([k, T]) => { const el = k.split('+'); if (el.length === 2 && (k === 'Cl+Na' || k === 'C+H' || (T.mlz && MLZ.stok(T.mlz) < ZORLUK.ekonomi.malzemeHedef)) && b >= kilit(T)) adaylar.push({ el, T: T.mlz ? { tohum: 'mlz', mlz: T.mlz } : { tohum: k === 'C+H' ? 'el' : 'tuz' }, az: Math.min(d[el[0]] || 0, d[el[1]] || 0) }); });
         const az2 = el => Math.min(...el.map(x => d[x] || 0));
         Object.entries(TARIF).forEach(([k, T]) => { const el = k.split('+'); if (b < kilit(T) || T.gizli) return; if (k === 'H+O') adaylar.push({ el, T: { tohum: 'su' }, az: az2(el) }); else if (el.length === 3) { const iki = el.slice().sort((x, y) => (d[x] || 0) - (d[y] || 0)).slice(0, 2); adaylar.push({ el: iki, T: { tohum: k === 'C+H+O' ? 'seker' : 'yag' }, az: az2(iki) }); } });  // su, şeker, yağ
-        if (!adaylar.length) return e;
-        const en = Math.min(...adaylar.map(a => a.az)), enler = adaylar.filter(a => a.az === en), sec = enler[b % enler.length];
+        const azlar = adaylar.filter(a => a.az < ZORLUK.ekonomi.temelAz && !a.el.every(x => onc.includes(x))); if (!azlar.length) { e._kesif = 1; return e; }
+        const en = Math.min(...azlar.map(a => a.az)), enler = azlar.filter(a => a.az === en), sec = enler[b % enler.length];
         const eski = e.cift, yeni = sec.el; if (yeni.every(x => eski.includes(x))) return e;
         koy(eski, yeni); e._tohum = sec.T.tohum; e._mlz = sec.T.mlz;
       } catch (x) { hataKaydi(x, 'akilli-hedef'); }

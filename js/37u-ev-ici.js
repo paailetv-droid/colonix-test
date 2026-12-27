@@ -16,17 +16,17 @@
     turp: { sebze: 'Turp', mal: ['C', 'P'], bolum: 8, tok: 12 },
     salatalik: { sebze: 'Salatalık', mal: ['H', 'K'], bolum: 11, tok: 18 },
     fasulye: { sebze: 'Fasulye', mal: ['N', 'P'], bolum: 14, tok: 22 },
-    isik: { sebze: 'Domates', mal: ['K', 'N'], bolum: 17, tok: 20 },
-    misir: { sebze: 'Mısır', mal: ['C', 'N'], bolum: 20, tok: 25 },
-    golet: { sebze: 'Marul', mal: ['N', 'O'], bolum: 23, tok: 24 },
-    patates: { sebze: 'Patates', mal: ['O', 'P'], bolum: 29, tok: 30 },
-    patlican: { sebze: 'Patlıcan', mal: ['N', 'Na'], bolum: 33, tok: 32 },
-    sogan: { sebze: 'Soğan', mal: ['K', 'Na'], bolum: 37, tok: 28 },
-    kabak: { sebze: 'Kabak', mal: ['H', 'P'], bolum: 41, tok: 35 },
-    acibiber: { sebze: 'Biber', mal: ['K', 'Cl'], bolum: 45, tok: 34 },
-    brokoli: { sebze: 'Brokoli', mal: ['H', 'Cl'], bolum: 49, tok: 38 },
-    pancar: { sebze: 'Pancar', mal: ['K', 'O'], bolum: 53, tok: 40 },
-    bezelye: { sebze: 'Bezelye', mal: ['C', 'Na'], bolum: 57, tok: 42 }
+    isik: { sebze: 'Domates', mal: ['K', 'Ca'], bolum: 17, tok: 20 },
+    misir: { sebze: 'Mısır', mal: ['C', 'Zn'], bolum: 20, tok: 25 },
+    golet: { sebze: 'Marul', mal: ['O', 'Mo'], bolum: 23, tok: 24 },
+    patates: { sebze: 'Patates', mal: ['N', 'Mg'], bolum: 29, tok: 30 },
+    patlican: { sebze: 'Patlıcan', mal: ['C', 'Cu'], bolum: 33, tok: 32 },
+    sogan: { sebze: 'Soğan', mal: ['P', 'S'], bolum: 37, tok: 28 },
+    kabak: { sebze: 'Kabak', mal: ['K', 'Mn'], bolum: 41, tok: 35 },
+    acibiber: { sebze: 'Biber', mal: ['Cl', 'Ca'], bolum: 45, tok: 34 },
+    brokoli: { sebze: 'Brokoli', mal: ['N', 'Se'], bolum: 49, tok: 38 },
+    pancar: { sebze: 'Pancar', mal: ['Na', 'B'], bolum: 53, tok: 40 },
+    bezelye: { sebze: 'Bezelye', mal: ['H', 'Ni'], bolum: 57, tok: 42 }
   };
   const ESKI_ID = { yaprak: 'filiz', temel: 'filiz', domates: 'golet', biber: 'isik', havuc: 'isik' };
   const C = ZORLUK.ciftlik; Object.keys(TOHUM).forEach(k => { TOHUM[k].n = C.bitki[k].n || 3; TOHUM[k].altin = C.bitki[k].altin; });
