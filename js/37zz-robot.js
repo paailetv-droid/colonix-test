@@ -73,15 +73,16 @@
   function pinCiz(x, px, py, s, ts, o) {
     o = o || {}; const ac = o.ac == null ? 1 : o.ac, yur = o.yur || 0, yon = o.yon || 1, led = o.led == null ? 1 : o.led;
     x.save(); x.translate(px, py); x.scale(s * yon, s);
-    x.fillStyle = 'rgba(0,0,0,.32)'; x.beginPath(); x.ellipse(0, 1, 15 + 3 * ac, 3.4, 0, 0, 7); x.fill();
+    x.fillStyle = 'rgba(12,4,2,.34)'; x.beginPath(); x.ellipse(yon * 5, 1.2, 19 + 3 * ac, 3.8, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(12,4,2,.4)'; x.beginPath(); x.ellipse(0, .6, 15 + 2 * ac, 2.4, 0, 0, 7); x.fill();
     const n = 4, w = 7.2, gap = .25 + 1.1 * ac, tot = n * w + (n - 1) * gap, H = 33 + 4 * ac; let sx = -tot / 2;
     for (let i = 0; i < n; i++) {
       const ph = yur ? Math.sin(yur * 9 + (i % 2) * Math.PI) : 0, lift = Math.max(0, ph) * 3.6 * ac, top = -H - lift * .3, bot = -lift;
-      const g = x.createLinearGradient(sx, 0, sx + w, 0); g.addColorStop(0, '#6b7686'); g.addColorStop(.25, '#4b5563'); g.addColorStop(1, '#1f2733');
+      const g = x.createLinearGradient(sx, 0, sx + w, 0); g.addColorStop(0, '#39424e'); g.addColorStop(.12, '#a3adb9'); g.addColorStop(.3, '#66717f'); g.addColorStop(.72, '#323b47'); g.addColorStop(.93, '#161c25'); g.addColorStop(1, '#2c3440');
       x.fillStyle = g; x.beginPath(); x.roundRect ? x.roundRect(sx, top, w, bot - top, 1.4) : x.rect(sx, top, w, bot - top); x.fill();
       x.fillStyle = 'rgba(255,255,255,.22)'; x.fillRect(sx + .4, top + 1, .9, bot - top - 2);               // kenar parlaması
       x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(sx + w - 1, top + 1, 1, bot - top - 2);
       x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(sx, top + H * .34, w, .7); x.fillRect(sx, top + H * .72, w, .7);   // panel çizgileri
+      /* fırçalanmış metal: üstte gök ışığı, altta kızıl toz, civatalar */ { const d = x.createLinearGradient(0, top, 0, bot); d.addColorStop(0, 'rgba(255,238,224,.22)'); d.addColorStop(.3, 'rgba(255,238,224,0)'); d.addColorStop(.68, 'rgba(120,48,24,0)'); d.addColorStop(1, 'rgba(150,66,34,.5)'); x.fillStyle = d; x.beginPath(); x.roundRect ? x.roundRect(sx, top, w, bot - top, 1.4) : x.rect(sx, top, w, bot - top); x.fill(); x.fillStyle = 'rgba(10,14,20,.6)'; for (const q of [.31, .69]) { x.beginPath(); x.arc(sx + 1.8, top + H * q, .42, 0, 7); x.arc(sx + w - 1.8, top + H * q, .42, 0, 7); x.fill(); } }
       sx += w + gap;
     }
     x.fillStyle = '#2b3340'; x.fillRect(-tot / 2 - .6, -H - 2.2, tot + 1.2, 2.4); x.fillRect(-tot / 2 - .6, -1.6, tot + 1.2, 2);           // üst ve alt eklem plakaları

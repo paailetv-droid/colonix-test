@@ -77,7 +77,8 @@
   window.rkCiz = function (N, x, ts, gece, sc) {
     const p = konum(); if (!p) return; F.x = p.x; F.y = p.y; const s = sc(p.y);
     N.push({ y: p.y, c: () => {
-      const o = onbellek('oncu1', 160, 230, 80, 214, govde); x.save(); x.translate(p.x, p.y); x.scale(s, s);
+      x.save(); x.translate(p.x, p.y); x.scale(s, s); if (window.K3 && K3.ciz(x, 'roket')) { const n = K3.gece(), pu = .8 + .2 * Math.sin(ts / 520); x.save(); x.globalCompositeOperation = 'lighter'; if (n > .05) { K3.hale(x, 12, -50, 58, [255, 160, 70], .5 * n); K3.hale(x, 30, -8, 44, [60, 240, 190], .3 * n * pu); K3.hale(x, 0, -166, 30, [60, 130, 255], .45 * n); } [[-24.5, -100, [255, 60, 40], 0], [24.5, -100, [60, 255, 140], 1]].forEach(([a, b, c, q]) => { if ((Math.floor(ts / 700) + q) % 2) K3.hale(x, a, b, 8, c, .85); }); x.restore(); for (let i = 0; i < 4; i++) { const u = (ts / 4200 + i / 4) % 1, r = 4 + 13 * u, X = -16 + i * 3 - u * 22, Y = -11 - u * 7, g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, `rgba(236,226,222,${.13 * Math.sin(u * 3.14) * (.4 + .6 * K3.isik())})`); g.addColorStop(1, 'rgba(236,226,222,0)'); x.fillStyle = g; x.fillRect(X - r, Y - r, 2 * r, 2 * r); } }
+      else { const o = onbellek('oncu1', 160, 230, 80, 214, govde);
       x.fillStyle = 'rgba(0,0,0,.34)'; x.beginPath(); x.ellipse(8, 3, 64, 9, 0, 0, 7); x.fill();
       // ısınan motorlardan gelen turuncu ışıltı + yere temas
       const pu = .6 + .4 * Math.sin(ts / 700); x.fillStyle = rad(x, 0, -10, 2, 34, [[0, `rgba(255,120,40,${.34 * pu})`], [1, 'rgba(255,120,40,0)']]); x.beginPath(); x.ellipse(0, -10, 34, 20, 0, 0, 7); x.fill();
@@ -88,7 +89,7 @@
       x.fillStyle = '#34d399'; x.globalAlpha = .55 + .35 * Math.sin(ts / 500); x.fillRect(28, 0, 30, 1.3); x.globalAlpha = 1;
       // LED'ler
       LED.forEach(l => { const on = ((Math.floor(ts / 420) + l[3]) % 3) !== 0; x.fillStyle = on ? l[2] : '#1f2937'; x.beginPath(); x.arc(l[0], l[1], 1.7, 0, 7); x.fill(); if (on) { x.fillStyle = rad(x, l[0], l[1], 0, 9, [[0, l[2] + 'aa'], [1, l[2] + '00']]); x.beginPath(); x.arc(l[0], l[1], 9, 0, 7); x.fill(); } });
-      if (gece) { x.fillStyle = rad(x, 0, -100, 4, 120, [[0, 'rgba(120,180,255,.10)'], [1, 'rgba(120,180,255,0)']]); x.fillRect(-120, -220, 240, 240); }
+      if (gece) { x.fillStyle = rad(x, 0, -100, 4, 120, [[0, 'rgba(120,180,255,.10)'], [1, 'rgba(120,180,255,0)']]); x.fillRect(-120, -220, 240, 240); } }
       // "Rokete Gir" etiketi
       x.font = '800 11px Figtree,system-ui,sans-serif'; x.textAlign = 'center'; const bkl = !!(window.hkBekle && hkBekle()), et = bkl ? '📡 ÖNCÜ-1' : 'ÖNCÜ-1', m = x.measureText(et).width + 18, py = -214 - 4 * Math.sin(ts / 600), bp = .6 + .4 * Math.sin(ts / 260);
       if (bkl) { x.save(); x.strokeStyle = `rgba(251,191,36,${.25 + .5 * bp})`; x.lineWidth = 3; rr(x, -m / 2 - 4, py - 15, m + 8, 30, 15); x.stroke(); x.restore(); }

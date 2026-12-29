@@ -278,6 +278,7 @@
   window.arsGolEtiket = () => '🤿 Dalış yap';
   window.arsGolTikla = function () { const d = golDurum(); arsivAc(); if (E && E.mod === 'hub') dalisBasla(d.cur, !d.dal); }; // hakkın bitse bile "Dal": serbest dalış (yaratık izleme)
   window.arsGolCiz = function (x, px, py, rx, ry, ts, yakin, su, gece, cur) {
+    if (window.K3 && K3.hazirMi()) { const gd = window.gazDurum ? gazDurum() : null; K3.gol(x, px, py, rx, ry, ts, { yakin, dus: gd && gd.seviye !== 'normal', altin: cur && golDurum().dal ? (gunNo() % 5) - 2 || .4 : 0 }); return; }
     // Gezegenin kendi göleti: simetrik değil, uzunlamasına dağınık, koyu ve gizemli. Mavi değil; parıltısı gezegen paletinden süzülür.
     const t = ts / 1000, r = rng(11), tin = su.map(v => Math.round(v * .35 + 18));
     const blob = (k, oy) => { x.beginPath(); for (let i = 0; i <= 56; i++) { const th = i / 56 * 6.2832, f = 1 + .2 * Math.sin(3 * th + 1.1) + .13 * Math.sin(5 * th + 2.3) + .07 * Math.sin(9 * th + .4), g = 1 + .3 * Math.sin(2 * th + .4) + .16 * Math.sin(4 * th + 1) + .08 * Math.sin(7 * th), X = Math.cos(th) * rx * f * k + Math.sin(th) * ry * .9, Y = Math.sin(th) * ry * g * k + (oy || 0) + Math.cos(th * 2) * 1.2; i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.closePath(); };

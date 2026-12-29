@@ -51,7 +51,7 @@
     D.forEach(([id, g]) => {
       if (id === 'asit' && window.olKorumali && olKorumali(tur)) return;
       if (id === 'gece' || tur !== 'bahce') {
-        const c = siluet([id, tur, s.toFixed(3), gece ? 1 : 0, g.toFixed(2)].join(), y => __kolYapi.ciz(y, tur, TX, TY, s, gece, 0, pal, 1), (y, sl, yeni) => {
+        const c = siluet([id, tur, window.K3 && K3.al(tur + Math.min(5, __kolYapi.lv(tur))) ? 'k' + __kolYapi.lv(tur) : '', s.toFixed(3), gece ? 1 : 0, g.toFixed(2)].join(), y => __kolYapi.ciz(y, tur, TX, TY, s, gece, 0, pal, 1), (y, sl, yeni) => {
           y.drawImage(sl, 0, 0); y.globalCompositeOperation = 'source-in'; const a = y.createLinearGradient(0, 0, 0, H * OL);
           if (id === 'gece') { a.addColorStop(0, 'rgba(226,244,255,.80)'); a.addColorStop(.6, 'rgba(150,204,244,.56)'); a.addColorStop(1, 'rgba(222,242,255,.86)'); } else if (id === 'kum') { a.addColorStop(0, 'rgba(226,168,104,.18)'); a.addColorStop(.86, 'rgba(214,150,86,.62)'); a.addColorStop(1, 'rgba(214,150,86,.7)'); } else { a.addColorStop(0, 'rgba(120,140,30,.38)'); a.addColorStop(1, 'rgba(70,72,20,.32)'); }
           y.fillStyle = a; y.fillRect(0, 0, W * OL, H * OL); y.globalCompositeOperation = 'source-atop'; y.lineCap = 'round';

@@ -18,7 +18,7 @@
 
   /* ---------- 1) Bayrak + marş ---------- */
   const FL = { x: 735, y: 258 };
-  const RENK = [['#ef4444', '#fde68a'], ['#3b82f6', '#ffffff'], ['#10b981', '#fef08a'], ['#a855f7', '#fde68a'], ['#f59e0b', '#1e293b'], ['#06b6d4', '#ffffff'], ['#ec4899', '#ffffff'], ['#64748b', '#fde68a']];
+  const RENK = [['#c4541d', '#f3ead8'], ['#3b82f6', '#ffffff'], ['#10b981', '#fef08a'], ['#a855f7', '#fde68a'], ['#f59e0b', '#1e293b'], ['#06b6d4', '#ffffff'], ['#ec4899', '#ffffff'], ['#64748b', '#fde68a']];
   const AMBLEM = ['yildiz', 'daire', 'elmas', 'serit', 'ucgen', 'ay', 'hac', 'dalga'];
   const MARS = [[['Güneş Marşı', 'Sun Anthem'], [262, 330, 392, 523, 392, 330, 392, 523]], [['Gece Türküsü', 'Night Song'], [220, 262, 330, 294, 262, 220, 196, 220]], [['Yolcu Havası', "Traveller's Air"], [330, 392, 440, 392, 330, 294, 330, 392]], [['Su Altı Uvertürü', 'Undersea Overture'], [196, 247, 294, 392, 349, 294, 247, 294]]];
   function emblem(x, e, r) {
@@ -33,9 +33,10 @@
   function bayrakCiz(x, px, py, s, ts, bi) {
     const [a, b] = RENK[bi % RENK.length], w = 30 + 0, h = 20; x.save(); x.translate(px, py); x.scale(s, s);
     x.fillStyle = 'rgba(0,0,0,.22)'; x.beginPath(); x.ellipse(0, 2, 8, 2.4, 0, 0, 7); x.fill();
-    x.fillStyle = '#d6d3d1'; x.fillRect(-1, -54, 2.4, 56); x.fillStyle = '#fde68a'; x.beginPath(); x.arc(0, -55, 2.4, 0, 7); x.fill();
+    { const m = x.createLinearGradient(-1.2, 0, 1.6, 0); m.addColorStop(0, '#7d828a'); m.addColorStop(.35, '#f1f3f5'); m.addColorStop(1, '#4d535c'); x.fillStyle = m; x.fillRect(-1, -54, 2.2, 56); x.fillStyle = '#3c4149'; x.fillRect(-2.6, -1, 5.4, 3); } x.fillStyle = '#c9ccd1'; x.beginPath(); x.arc(0, -55, 2.4, 0, 7); x.fill();
     x.beginPath(); x.moveTo(1.5, -52); for (let i = 0; i <= 10; i++) x.lineTo(1.5 + i * w / 10, -52 + Math.sin(ts / 260 + i * .6) * 2.2 * (i / 10)); for (let i = 10; i >= 0; i--) x.lineTo(1.5 + i * w / 10, -52 + h + Math.sin(ts / 260 + i * .6) * 2.2 * (i / 10)); x.closePath(); x.fillStyle = a; x.fill();
-    x.save(); x.translate(1.5 + w / 2, -52 + h / 2); x.fillStyle = b; emblem(x, AMBLEM[bi % AMBLEM.length], 6.5); x.restore(); x.restore();
+    x.save(); x.translate(1.5 + w / 2, -52 + h / 2); x.fillStyle = b; emblem(x, AMBLEM[bi % AMBLEM.length], 6.5); x.restore();
+    /* kumaş kıvrımı: dalgayla birlikte kayan ışık ve gölge */ x.beginPath(); x.moveTo(1.5, -52); for (let i = 0; i <= 10; i++) x.lineTo(1.5 + i * w / 10, -52 + Math.sin(ts / 260 + i * .6) * 2.2 * (i / 10)); for (let i = 10; i >= 0; i--) x.lineTo(1.5 + i * w / 10, -52 + h + Math.sin(ts / 260 + i * .6) * 2.2 * (i / 10)); x.closePath(); const kv = x.createLinearGradient(1.5, 0, 1.5 + w, 0); for (let i = 0; i <= 10; i++) { const d = Math.cos(ts / 260 + i * .6) * (.35 + i * .065); kv.addColorStop(i / 10, d > 0 ? `rgba(20,8,4,${(.38 * d).toFixed(3)})` : `rgba(255,246,232,${(-.24 * d).toFixed(3)})`); } x.fillStyle = kv; x.fill(); x.restore();
   }
   const bayrakSvg = (bi, px) => { const [a, b] = RENK[bi % RENK.length]; const c = document.createElement('canvas'); c.width = c.height = px * 2; const x = c.getContext('2d'); x.scale(2, 2); x.fillStyle = a; x.beginPath(); x.roundRect ? x.roundRect(2, px * .2, px - 4, px * .6, 5) : x.rect(2, px * .2, px - 4, px * .6); x.fill(); x.translate(px / 2, px / 2); x.fillStyle = b; emblem(x, AMBLEM[bi % AMBLEM.length], px * .2); return `<img src="${c.toDataURL()}" width="${px}" height="${px}" alt="">`; };
   let aud = null;

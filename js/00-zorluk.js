@@ -20,13 +20,14 @@ const ZORLUK_VARSAYILAN = {
   yabanciRenk: { son: 17, fark: 45, yakin: 20, benzer: [[29, 1], [9999, 2]] }, // yabancı rengi (kullanıcı kararı): 1-17. bölümde hedeflerden belirgin farklı (Lab renk farkı ≥ fark); sonra [bölüm üst sınırı, hedefe benzer renkte gelen yabancı türü]
   kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 1, karaDelik: 10, ruzgar: 15, soguk: 16, sis: 20, zaman: 22, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
   ciftlik: { // yetiştirme (ev kutusu + sera): yalnız MADEN BÖLÜMÜYLE büyür; tohum, gerçek saat, altınla büyütme YOK (js/37u). tasarim/ekonomi.md "çiftlik"
-    kutuBolum: 1, seraBolum: 3, suMal: 4,         // kutu her bölümde bir ürün verir (günlük yemek); sera yatağı 3 bölümde, dikilirken 4 su verildiyse 2 bölümde (bolluk ve altın)
+    kutuBolum: 1, seraBolum: 3, suMal: 4,         // kutu her bölümde bir ürün verir (günlük yemek); seradaki koza 3 bölümde, ekilirken 4 su verildiyse 2 bölümde çatlar
+    tohum: { nadir: .3, efsane: .08, nadirLv: .04, efsaneLv: .02, guvence: 8, altin: [10, 20, 50, 119], tekrar: .3, gelir: [1, 1, 2, 5], havaKat: 2, kese: 6, ipucu: [5, 10] }, // ELEMENT TOHUMU (js/37v0): nadirlik olasılığı + sera seviyesi başına artış; guvence: bu kadar tohumda Efsane çıkmadıysa kesin çıkar; altin: kabuk açılınca [Sıradan, Nadir, Efsane, 119]; tekrar: rafta olan tür yeniden çıkarsa altın çarpanı; gelir: rafta yaşayan her türün bölüm sonu altını; havaKat: buz/altın kum/parlayan çarpanı; kese: en çok tohum; ipucu: 119 Çiçeği'nin elementlerini açan iz sayısı
     uykuEsik: 75, uykuKazanc: 60, uykuSaat: 8, uykuAclik: [[30, .5], [50, .8]], // uyku: tek dokunuş, bir gece; temel kazanç × (ev seviyesi + türbin) × açlık çarpanı; enerji ≥ eşik iken uyunmaz
     zindelik: { bolumTok: 4, bolumEn: 5, madenEn: 6, tokDk: 28, enDk: 36, dusEng: 15, uykuTok: 1 }, // tokluk/enerji düşüşü: bölüm başına puan, madenden en çok geri gelen enerji, kaç gerçek dakikada 1 puan, oyunda yokken en çok düşüş, uykuda saat başına tokluk (24 Ara: kullanıcı isteğiyle yavaşladı)
     gaz: { lambaSaat: 1.4, pisir: 3 }, // ev gazı: oyun saati başına lamba yüzdesi (eskiden 4,2: depo 1 oyun gününde bitiyordu, şimdi 3), bir yemeğin harcadığı (eskiden 5)
     yuru: { esik: 20, biri: .4, ikisi: .28, alarmSn: 60 }, // enerji ya da tokluk esik altındaysa yürüyüş hızı çarpanı; alarm kaç sn'de bir tekrarlanır
-    kutuAltin: 3, seraLv: [0.16, 0.176, 0.192, 0.208, 0.224], // hasat altını: kutu sabit 3; sera = bitki.altin × seviye çarpanı (eski çarpanın 0,4'ü: ürün artık daha sık çıkar, günlük gelir aynı kalır)
-    bitki: { ispanak: { altin: 4, n: 3 }, filiz: { altin: 9, n: 3 }, turp: { altin: 12, n: 3 }, salatalik: { altin: 30, n: 4 }, fasulye: { altin: 45, n: 4 }, isik: { altin: 46, n: 4 }, misir: { altin: 52, n: 4 }, golet: { altin: 58, n: 4 }, patates: { altin: 70, n: 5 }, patlican: { altin: 78, n: 5 }, sogan: { altin: 85, n: 5 }, kabak: { altin: 95, n: 5 }, acibiber: { altin: 100, n: 5 }, brokoli: { altin: 115, n: 5 }, pancar: { altin: 122, n: 5 }, bezelye: { altin: 130, n: 5 } }, // açılış sırasıyla (bölümler js/37u TOHUM.bolum). altin: sera hasadının temeli, n: kutu hasadında sebze adedi (sera +1, sera sv4 +1)
+    kutuAltin: 3, // kutu hasadının altını (sera altını: tohum.altin, tohum.gelir)
+    bitki: { ispanak: { n: 3 }, filiz: { n: 3 }, turp: { n: 3 }, salatalik: { n: 4 }, fasulye: { n: 4 }, isik: { n: 4 }, misir: { n: 4 }, golet: { n: 4 }, patates: { n: 5 }, patlican: { n: 5 }, sogan: { n: 5 }, kabak: { n: 5 }, acibiber: { n: 5 }, brokoli: { n: 5 }, pancar: { n: 5 }, bezelye: { n: 5 } }, // açılış sırasıyla (bölümler js/37u TOHUM.bolum). n: kutu hasadında sebze adedi
   },
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
     kur: { ev: 26, bahce: 150, panel: 400, kule: 500, sera: 600 }, // yapı kurma (altın). Kural: yapı, açıldığı bölümde alınabilir (önce 600'lük bir görünüm alınmış olsa bile). Ölçü: ilk 3 bölümün ölçülen geliri 285 (ek ödülsüz) → türbin açıldığı an alınabilmeli (tasarim/ekonomi.md)
@@ -51,7 +52,7 @@ const ZORLUK_VARSAYILAN = {
   tup: { dolu: 12, az: 4, cizgi: .7 }, // element tüpü (js/37t3): 12 tanede dolu görünür, 4'ün altı 'az'; yükseltme tüpünde çizgi yüksekliği
   yukselt: {
     adet: [4, 6, 8, 10],
-    ev: { el: ['C', 'H'], els: [['C', 'H'], ['Al', 'Li'], ['Ti', 'W'], ['Au', 'Ir']], b: [10, 22, 34, 47] }, bahce: { el: ['Na', 'Cl'], els: [['Na', 'Cl'], ['Fe', 'Cu'], ['Nd', 'Co'], ['Ni', 'V']], b: [12, 19, 31, 43] }, panel: { el: ['K', 'P'], els: [['K', 'P'], ['Ag', 'Sn'], ['Ga', 'As'], ['Cd', 'Te']], b: [16, 24, 35, 46] },
+    ev: { el: ['C', 'H'], els: [['C', 'Si'], ['Al', 'Li'], ['Ti', 'W'], ['Au', 'Ir']], b: [10, 22, 34, 47] }, bahce: { el: ['Na', 'Cl'], els: [['Na', 'Cu'], ['Fe', 'Cu'], ['Nd', 'Co'], ['Ni', 'V']], b: [12, 19, 31, 43] }, panel: { el: ['K', 'P'], els: [['K', 'B'], ['Ag', 'Sn'], ['Ga', 'As'], ['Cd', 'Te']], b: [16, 24, 35, 46] },
     kule: { el: ['H', 'O'], els: [['Fe', 'Cr'], ['Zn', 'Mg'], ['Zr', 'Nb'], ['Pd', 'Rh']], b: [26, 30, 38, 44] }, sera: { el: ['N', 'O'], els: [['Si', 'B'], ['Ba', 'Sr'], ['Xe', 'Hg'], ['Eu', 'Y']], b: [28, 36, 42, 48] }
   },
   sonBolum: 60, // ilk sürüm: 1 galaksi (6 gezegen × 10 bölüm). Oyuncu gelirse artırılır (harita NG'si de).

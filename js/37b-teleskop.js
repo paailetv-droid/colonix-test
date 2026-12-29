@@ -271,6 +271,7 @@
     x.fillStyle = 'rgba(0,0,0,.2)'; x.beginPath(); x.ellipse(0, 2, 30, 8, 0, 0, 7); x.fill();
     const pu = .5 + .5 * Math.sin(ts / 380);
     x.strokeStyle = yakin ? `rgba(94,234,212,${.55 + .4 * pu})` : 'rgba(94,234,212,.28)'; x.lineWidth = yakin ? 2 : 1.2; x.setLineDash([5, 5]); x.lineDashOffset = -ts / 90; x.beginPath(); x.ellipse(0, 1, 34, 9, 0, 0, 7); x.stroke(); x.setLineDash([]);
+    if (window.K3 && K3.ciz(x, 'teleskop')) { x.save(); x.globalCompositeOperation = 'lighter'; K3.hale(x, 29, -63, 16 + 6 * pu, [90, 190, 255], (yakin ? .8 : .3) + .3 * K3.gece()); x.restore(); x.restore(); return; }
     x.strokeStyle = '#7b8499'; x.lineWidth = 3.4; x.lineCap = 'round'; x.beginPath(); [[-24, 2], [24, 2], [0, 5]].forEach(([a, b]) => { x.moveTo(0, -42); x.lineTo(a, b); }); x.stroke();
     const sal = Math.sin(ts / 2600) * .05, aci = (yakin ? -52 : -36) * Math.PI / 180 + sal;
     x.save(); x.translate(0, -42); x.rotate(aci);

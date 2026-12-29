@@ -31,10 +31,15 @@
     s('dusus', () => `Her bölümde tokluk ${ZN.bolumTok}, enerji ${ZN.bolumEn} azalır; zamanla da yavaşça düşer. Madende patlattığın satırlar enerjinin çoğunu geri verir.`, () => `Each level takes ${ZN.bolumTok} fullness and ${ZN.bolumEn} energy; both also drop slowly over time. Rows you clear in the mine give most of the energy back.`, 'tokluk|enerji|uyku', 'Neden azalıyor?', 'Why does it drop?'),
     s('uyku_verim', 'En iyi uyku tokken olur: tokluk 50 altındaysa enerji daha az dolar. Ev seviyesi ve türbin uykuyu güçlendirir.', 'Sleep works best when fed: below 50 fullness you gain less. House level and the turbine improve it.', 'uyku|tokluk|gun_ev', 'İyi uyku', 'Good sleep'),
     /* ekim */
-    s('hasat', 'Kutudaki ürün yemek yaparken toplanır. Serada Topla’ya bas: kahramanın hepsini toplar, yenisini diker. Sebze minibara girer, altın kazanırsın.', 'The box is picked when you cook. In the greenhouse tap Harvest: your hero picks everything and replants. Vegetables go to the minibar and you earn gold.', 'tohum|minibar|kutu', 'Hasat', 'Harvest'),
-    s('buyut', 'Sebzeler maden bölümü bitirdikçe büyür. Serada sulanan bitki 1 bölüm erken hazır olur. Altınla hızlandırma yok.', 'Vegetables grow as you finish mine levels. Watered greenhouse plants are ready 1 level sooner. There is no gold speed-up.', 'hasat|sulama|uyku', 'Hızlı büyütmek', 'Grow faster'),
+    s('hasat', 'Kutudaki sebze yemek yaparken kendiliğinden toplanır ve yenisi dikilir. Seradaki bitki toplanmaz: keşfedilir, rafta yaşar ve her bölüm altın verir.', 'The box is picked when you cook and replanted. Greenhouse plants are not harvested: you discover them, they live on the shelf and earn gold every level.', 'tohum|minibar|el_tohum', 'Hasat', 'Harvest'),
+    s('buyut', 'Sebzeler maden bölümü bitirdikçe büyür. Serada sulanan tohum 1 bölüm erken çatlar. Altınla hızlandırma yok.', 'Vegetables grow as you finish mine levels. Watered greenhouse seeds crack 1 level sooner. There is no gold speed-up.', 'hasat|sulama|uyku', 'Hızlı büyütmek', 'Grow faster'),
     s('sulama', () => `Sulama kendiliğinden olur: su deposunda su varsa kahramanın dikerken sular. Bitki başına ${C.suMal} su gider, 1 bölüm erken büyür.`, () => `Watering is automatic: if the tank has water, your hero waters while planting. It uses ${C.suMal} water per plant and saves 1 level.`, 'su|depo|sera', 'Sulama', 'Watering'),
-    s('sera_sv', 'Sera 3 yatakla açılır; 3. ve 5. seviyede birer yatak daha gelir. Seviye arttıkça hasat altını da artar.', 'The greenhouse opens with 3 beds; levels 3 and 5 add one more each. Harvest gold also grows with its level.', 'sera|yukselt|hasat', 'Sera seviyesi', 'Greenhouse level'),
+    s('sera_sv', 'Sera 3 yatakla açılır; 3. ve 5. seviyede birer yatak daha gelir. Seviye arttıkça Nadir ve Efsane bitki çıkma şansı da artar.', 'The greenhouse opens with 3 beds; levels 3 and 5 add one more each. Each level also raises the chance of Rare and Legendary plants.', 'sera|yukselt|el_tohum', 'Sera seviyesi', 'Greenhouse level'),
+    ['el_tohum', '!element tohum|!koza|!kabuk|!kabugu|!element seed|!serada ne cik', 'Her bölümün iki hedef elementi birleşip bir tohum olur; dolabından element gitmez. Serada ek, 3 bölüm sonra kabuğu aç. Ne çıkacağını açana dek kimse bilmez.', 'The two target elements of a level join into a seed; your locker is not used. Plant it in the greenhouse and open the shell 3 levels later. Nobody knows what is inside.', 'sera|kesif_defter|nadirlik', 'Element tohumu', 'Element seed'],
+    ['kesif_defter', '!kesif defter|!kac tur bitki|!discovery book', 'Keşif defteri seradadır: bulduğun bitkiler açık, bulmadıkların gölge olarak durur. Toplam 13 tür var. Bulduğun her tür rafta yaşar.', 'The discovery book is in the greenhouse: found plants are shown, the rest are shadows. There are 13 species. Each one you find lives on the shelf.', 'el_tohum|nadirlik|cicek119', 'Keşif defteri', 'Discovery book'],
+    ['nadirlik', '!nadir bitki|!efsane bitki|!altin kum|!rare plant', () => `Sıradan ${C.tohum.altin[0]}, Nadir ${C.tohum.altin[1]}, Efsane ${C.tohum.altin[2]} altın verir. Rüzgârlı, sisli ya da soğutuculu bölümün tohumundan özel renkli bitki çıkar; altını iki kat.`, () => `Common gives ${C.tohum.altin[0]}, Rare ${C.tohum.altin[1]}, Legendary ${C.tohum.altin[2]} gold. Seeds from windy, foggy or cooled levels grow special colours worth double.`, 'el_tohum|kesif_defter|altin', 'Nadir bitkiler', 'Rare plants'],
+    ['cicek119', '!119 cicek|!119 cicegi|!119 flower', '119 Çiçeği tek bir gizli karışımdan doğar. İki elementini Vael’in izleri açar: ilki 5. izde, ikincisi 10. izde. Gerisini ben de merak ediyorum.', 'The 119 Flower grows from one secret mix. Vael’s traces reveal its two elements: the first at trace 5, the second at trace 10. The rest makes me curious too.', 'el_tohum|kesif_defter|cx_anahtar', '119 Çiçeği', 'The 119 Flower'],
+    ['tum_element', '!tum element|!butun element|!all elements|!diger element', 'Element dolabında önce iş gören tüpler durur. Altındaki “Tüm elementler” düğmesi geri kalan rafları açar; tüpe dokununca nerede kullanıldığını söyler.', 'The locker shows the useful tubes first. The “All elements” button opens the other racks; tap a tube to see where it is used.', 'dolap|el_nerede|lab', 'Tüm elementler', 'All elements'],
     /* koloni */
     s('yapi_tasi', 'Yapılar kurulduğu yerde kalır; taşınmaz ve silinmez. Yalnız tabelayı sürükleyip taşıyabilirsin.', 'Structures stay where they are built; they cannot be moved or removed. Only the sign can be dragged.', 'kur|tabela', 'Yapı taşınır mı?', 'Move a structure?'),
     s('ol_gece', () => `Dondurucu gece ${ZORLUK.olay.gece.gel}. bölümden sonra gelir. Türbini kilitle, güneş panelini ört, ev gazını en az %${ZORLUK.olay.gece.gaz} yap; metan dalışı en hızlısı. Yoksa soğuk bir yapını çatlatır.`, () => `The freezing night comes after level ${ZORLUK.olay.gece.gel}. Lock the turbine, cover the solar panel and bring house gas to at least ${ZORLUK.olay.gece.gaz}%; a methane dive is fastest. Otherwise the cold cracks a structure.`, 'dalis_nasil|onar', 'Dondurucu gece', 'Freezing night'),
@@ -126,6 +131,16 @@ ev_yukselt|ev /evi /evin /evim & seviye/yuksel & kac altin/ne ver/kazan/ne oluyo
 yukselt|yapi /yapilar/yapiy/yapim /yapin /yapimi/bina & yukselt & nasil/ne/kac/lazim/gerek/iste
 yukselt|yukselt & nasil/ne lazim/kac element/neden/gerek/iste
 yukselt|yukselt & yapam/yukseltem/olmuyor
+cicek119|119 & cicek/cicegi/flower
+el_tohum|element tohum/elementin tohumu/koza/kabuk/kabugu/element seed
+el_tohum|iki element & tohum/sera
+el_tohum|sera/serada & ne cik/cikacak/surpriz/bilinmeyen/ne yetis
+kesif_defter|kesif defter/bitki defter/bitki koleksiyon/kac tur/discovery book
+kesif_defter|kac & tur /turu & bitki /bitkisi
+el_tohum|element & tohum & nedir/ne/nasil/kac
+nadirlik|nadir/efsane/siradan/rare/legendary & bitki/tohum/nedir/ne/sans/cik
+nadirlik|buz/altin kum/parlayan & bitki/tohum/cicek
+tum_element|tum element/butun element/diger element/all elements & ${NS}/nerede/dolap/gor
 sera_sv|sera & seviye/yuksel
 sera_sv|sera/seraya/serada & kac & ek/bitki
 sera_sv|sera/seraya/serada & kac & yer/bitki/tohum/yatak/saksi
