@@ -1,6 +1,7 @@
 /* ColoniX — Yarım kalan oyunu kaydet / kaldığın yerden devam et (standart mobil oyun davranışı).
    Uygulama kapanır, telefon belleği temizler ya da sayfa yenilenirse tahta, hedef ilerlemesi, süre, haklar ve parçalar geri gelir.
-   Kayıt: localStorage 'kozmos_devam' (3 sn'de bir + arka plana giderken). Ana menüye çıkınca KALIR (Oyna → "kaldığın yerden"); kazanınca ya da kara deliğe düşünce silinir. */
+   Kayıt: localStorage 'kozmos_devam' (3 sn'de bir + arka plana giderken). Ana menüye çıkınca, kazanınca ya da yanınca SİLİNİR.
+   ÇIKIŞ SORUSU (kullanıcı kararı): molada ve kayıp kartında "Ana menü" → "Çıkmak istiyor musun? Bölüm baştan başlayacak." Çıkıp malzeme alarak aynı tahtaya dönülmez. Test: tests/cikis.js */
 (function () {
   const ANAHTAR = 'kozmos_devam', G = id => document.getElementById(id), T = s => (window.dilCevir ? window.dilCevir(s) : s);
   const EK = ['kalkanAktif', 'sogukSn', 'zamanSn', 'devam', 'devamAlt', 'sureRek', 'mtGeri', 'mtSay', 'maxKombo', 'hasarSayisi', 'mlzKul', 'mlzRek', 'mlzRekN']; // harcanan malzeme ve haklar da geri gelir
@@ -14,7 +15,7 @@
   };
   window.devamKaydiVar = () => { const k = oku(); return !!k && Date.now() - k.t < 7 * 864e5; };
   setInterval(devamKaydiYaz, 3000);
-  DURUM.cikis('devam-kaydi', yeni => { if (yeni === 'splash') devamKaydiYaz(); else if (!DURUM.duello()) sil(); });
+  DURUM.cikis('devam-kaydi', () => { if (!DURUM.duello()) sil(); });
   const hemen = () => { if (document.hidden || oyunDurumu.aktifEkran === 'game') devamKaydiYaz(); };
   document.addEventListener('visibilitychange', hemen); window.addEventListener('pagehide', () => devamKaydiYaz());
 
@@ -39,6 +40,19 @@
     G('dvDevam').onclick = () => { el.remove(); _b.apply(ctx); uygula(k); };
     G('dvYeni').onclick = () => { el.remove(); sil(); _b.apply(ctx); };
   }
+  { const c = document.createElement('style'); c.textContent = 'body:has(#cikisSor) :is(#toastKutusu,#pinBild,#kzBar,#ipucuSerit),body:has(#ekranKaraDelik.katman-acik) :is(#pinBild,#kzBar,#ipucuSerit){visibility:hidden!important}body:has(#ekranKaraDelik.katman-acik) #toastKutusu{top:58px!important;bottom:auto!important}'; document.head.appendChild(c); } // bildirim düğmelerin üstüne binmesin
+  window.cikisSor = function () {
+    if (!['game', 'blackhole'].includes(oyunDurumu.aktifEkran)) return ekranGecis('splash'); if (G('cikisSor')) return;
+    const en = window.dilAl && dilAl() === 'en', t = (a, b) => en ? b : a, el = document.createElement('div'); el.id = 'cikisSor'; el.dataset.noemoji = '1'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-modal', 'true');
+    el.style.cssText = 'position:absolute;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,3,16,.88)';
+    el.innerHTML = `<div style="width:100%;max-width:320px;border-radius:24px;padding:24px 18px 18px;text-align:center;background:linear-gradient(180deg,#2a2478,#15123f);border:2px solid #6C63FF">
+      <div style="font:800 20px/1.25 'Unbounded';color:#fff">${t('Çıkmak istiyor musun?', 'Do you want to leave?')}</div>
+      <div style="font:600 16px/1.4 'Figtree';color:#ffd45e;margin:10px 0 18px">${DURUM.duello() ? t('Düello biter.', 'The duel will end.') : t('Bölüm baştan başlayacak.', 'The level will start over.')}</div>
+      <button id="ckKal" type="button" class="lingo-btn lingo-yesil" style="width:100%;min-height:52px;border-radius:16px;font-weight:900;font-size:17px">${t('Vazgeç', 'Stay')}</button>
+      <button id="ckCik" type="button" class="lingo-btn lingo-cam" style="width:100%;min-height:48px;margin-top:10px;border-radius:16px;font-weight:800;font-size:16px">${t('Çık', 'Leave')}</button></div>`;
+    G('kozmosKasa').appendChild(el); const ses = () => { try { muzikMotoru.efektCal('kaydir'); } catch (x) { hataKaydi(x, 'cikis-ses'); } }; ses();
+    G('ckKal').onclick = () => { ses(); el.remove(); }; G('ckCik').onclick = () => { ses(); el.remove(); if (!DURUM.duello()) sil(); ekranGecis('splash'); };
+  };
   baslatKanca('devam-kaydi', _b => function () {
     const k = oku();
     if (k && oyunDurumu.aktifEkran !== 'game' && !window.__duel && Date.now() - k.t < 7 * 864e5 && k.bolumNo === oyunDurumu.bolumNo && k.izgara && k.aktifParca) { if (!G('devamSor')) sor(k, _b, this); return; }
