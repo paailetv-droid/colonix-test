@@ -19,7 +19,7 @@
     const c = T ? T.c : document.createElement('canvas'), x = c.getContext('2d'); if (!T) { c.width = im.width; c.height = im.height; } x.globalCompositeOperation = 'copy'; x.drawImage(im, 0, 0);
     if (ek && ek.pus) { const g = x.createLinearGradient(0, 0, 0, c.height); g.addColorStop(0, css(ek.pus, ek.a)); g.addColorStop(1, css(ek.pus, ek.b)); x.globalCompositeOperation = 'multiply'; x.fillStyle = css(renk); x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); }
     else if (I < 1 || B) { x.globalCompositeOperation = 'multiply'; x.fillStyle = css(renk); x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0); }
-    if (on && geceK > .02) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = geceK; x.drawImage(on, 0, 0); x.globalAlpha = 1; }
+    if (on && geceK > .02) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = geceK; x.drawImage(on, 0, 0, c.width, c.height); /* ışık resmi daha küçük olabilir */ x.globalAlpha = 1; }
     x.globalCompositeOperation = 'source-over'; ton[ad] = { c, k }; return c;
   }
   function ciz(x, ad, olc) { const c = boyali(ad); if (!c) return false; const f = CER[tur(ad)], o = olc || 1; x.drawImage(c, f[0] * o, -f[2] * o, (f[1] - f[0]) * o, (f[2] + f[3]) * o); return true; }

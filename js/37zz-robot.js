@@ -133,7 +133,7 @@
     const dt = Math.min(.05, rb.ts ? (ts - rb.ts) / 1000 : .016); rb.ts = ts;
     /* Pin kahramanı takip ETMEZ: evinin yanında durur, ara sıra küçük adımlar atar; kahraman yaklaşırsa ona döner */
     let ev = -1; try { ev = K.GZ(K.S().cur).plots.findIndex(q => q && q.t === 'ev' && q.born); } catch (e) { }
-    const P = ev >= 0 && K.pos ? K.pos()[ev] : null, ox = P ? P.x + 100 : rb.x0 != null ? rb.x0 : av.x - 58, oy = P ? P.y + 12 : rb.y0 != null ? rb.y0 : av.y;
+    const P = ev >= 0 && K.pos ? K.pos()[ev] : null, ox = P ? P.x + 162 : rb.x0 != null ? rb.x0 : av.x - 58, oy = P ? P.y + 14 : rb.y0 != null ? rb.y0 : av.y;
     if (!rb.var) { rb.x0 = ox; rb.y0 = oy; rb.x = ox; rb.y = oy; rb.var = true; }
     const rr0 = R(), tk = !!rr0.tk && !rr0.sarj; let hx = ox - 8 + 10 * Math.sin(ts / 7000), hy = oy, kk = 1.2;
     if (!tk && rb.dur) { hx = rb.dur.x; hy = rb.dur.y; }                                                   // takibi bıraktığı yerde durur

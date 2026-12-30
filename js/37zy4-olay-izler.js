@@ -43,7 +43,7 @@
     if (iz('deprem') > 0) yarik(x, ts, isik);
   };
   /* ---- yapı üstü: yapının kendi siluetinden buz, toz ve akıntı ---- */
-  const bel = {}, W = 176, H = 190, TX = W / 2, TY = H - 26, OL = 3;
+  const bel = {}, W = 176, H = 190, TX = W / 2, TY = H - 26, OL = 4;
   function siluet(anahtar, ciz, boya) { let c = bel[anahtar]; if (c) return c; if (Object.keys(bel).length > 24) Object.keys(bel).forEach(k => delete bel[k]); const yeni = () => { const q = document.createElement('canvas'); q.width = W * OL; q.height = H * OL; return q; }; c = yeni(); const x = c.getContext('2d'), s = yeni(), y = s.getContext('2d'); y.scale(OL, OL); ciz(y); boya(x, s, yeni); return bel[anahtar] = c; }
   const kenar = (x, s, yeni, dy, renk) => { const q = yeni(), y = q.getContext('2d'); y.drawImage(s, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = renk; y.fillRect(0, 0, q.width, q.height); y.globalCompositeOperation = 'destination-out'; y.drawImage(s, 0, dy * OL); x.drawImage(q, 0, 0); }; // siluetin üst (dy>0) kenarında ince şerit
   window.olKapla = function (x, tur, px, py, s, gece, pal) {
@@ -51,7 +51,7 @@
     D.forEach(([id, g]) => {
       if (id === 'asit' && window.olKorumali && olKorumali(tur)) return;
       if (id === 'gece' || tur !== 'bahce') {
-        const c = siluet([id, tur, window.K3 && K3.al(tur + Math.min(5, __kolYapi.lv(tur))) ? 'k' + __kolYapi.lv(tur) : '', s.toFixed(3), gece ? 1 : 0, g.toFixed(2)].join(), y => __kolYapi.ciz(y, tur, TX, TY, s, gece, 0, pal, 1), (y, sl, yeni) => {
+        const c = siluet([id, tur, /* 1 boyda çizilir, sahnede yapının boyuna büyütülür */ window.K3 && K3.al(tur + Math.min(5, __kolYapi.lv(tur))) ? 'k' + __kolYapi.lv(tur) : '', gece ? 1 : 0, g.toFixed(2)].join(), y => __kolYapi.ciz(y, tur, TX, TY, 1, gece, 0, pal, 1), (y, sl, yeni) => {
           y.drawImage(sl, 0, 0); y.globalCompositeOperation = 'source-in'; const a = y.createLinearGradient(0, 0, 0, H * OL);
           if (id === 'gece') { a.addColorStop(0, 'rgba(226,244,255,.80)'); a.addColorStop(.6, 'rgba(150,204,244,.56)'); a.addColorStop(1, 'rgba(222,242,255,.86)'); } else if (id === 'kum') { a.addColorStop(0, 'rgba(226,168,104,.18)'); a.addColorStop(.86, 'rgba(214,150,86,.62)'); a.addColorStop(1, 'rgba(214,150,86,.7)'); } else { a.addColorStop(0, 'rgba(120,140,30,.38)'); a.addColorStop(1, 'rgba(70,72,20,.32)'); }
           y.fillStyle = a; y.fillRect(0, 0, W * OL, H * OL); y.globalCompositeOperation = 'source-atop'; y.lineCap = 'round';
@@ -59,7 +59,7 @@
           if (id === 'asit') for (let i = 0; i < 40; i++) { const bx = r01(i) * W * OL, by = (.1 + .7 * r01(i + 20)) * H * OL, u = (14 + 34 * r01(i + 40)) * OL; const q = y.createLinearGradient(0, by, 0, by + u); q.addColorStop(0, 'rgba(206,236,70,0)'); q.addColorStop(1, 'rgba(172,210,40,.85)'); y.strokeStyle = q; y.lineWidth = 2 + 4 * r01(i + 60); y.beginPath(); y.moveTo(bx, by); y.lineTo(bx + 2, by + u); y.stroke(); y.fillStyle = 'rgba(38,24,8,.7)'; y.beginPath(); y.ellipse(bx, by, 3 + 6 * r01(i + 80), 2 + 4 * r01(i + 81), 0, 0, 7); y.fill(); }
           y.globalCompositeOperation = 'source-over'; if (id === 'gece') kenar(y, sl, yeni, 4.2, 'rgba(255,255,255,.96)'); if (id === 'kum') kenar(y, sl, yeni, 2.6, 'rgba(240,190,126,.95)');
         });
-        x.save(); x.globalAlpha *= id === 'gece' ? .45 + .55 * g : g; x.drawImage(c, px - TX, py - TY, W, H); x.restore();
+        x.save(); x.globalAlpha *= id === 'gece' ? .45 + .55 * g : g; x.drawImage(c, px - TX * s, py - TY * s, W * s, H * s); x.restore();
       }
       x.save(); x.translate(px, py); x.scale(s, s);
       if (id === 'gece') { const n = tur === 'bahce' ? 3 : 9, ust = { ev: -66, panel: -10, sera: -8, kule: -72, bahce: -70 }[tur] || -40, gn = tur === 'kule' ? 26 : tur === 'bahce' ? 5 : gen * .9; for (let i = 0; i < n; i++) { const kx = -gn + i / Math.max(1, n - 1) * gn * 2, b = (6 + 11 * r01(i + 3)) * (.4 + .6 * g), q = x.createLinearGradient(0, ust, 0, ust + b); q.addColorStop(0, 'rgba(240,250,255,.95)'); q.addColorStop(1, 'rgba(160,214,250,.6)'); x.fillStyle = q; x.beginPath(); x.moveTo(kx - 2, ust); x.lineTo(kx + 2, ust); x.lineTo(kx, ust + b); x.fill(); } }

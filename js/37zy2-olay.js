@@ -64,7 +64,7 @@
   }
   const uretGit = () => bilDolabaGit('H+Na+O');
   const eylemler = (id, tur) => { const i = yer(tur), L = id === 'asit' && !D().asitUr ? [[t('Asit önleyici üret', 'Make acid guard'), uretGit]] : [[id === 'asit' ? t('Asit önleyici sür', 'Apply acid guard') : t(IS[tur][0], IS[tur][1]), () => yap(id, tur)]]; L.push(tur === 'ev' ? [t('Eve gir', 'Enter house'), () => evGir(i)] : [t('Yönet', 'Manage'), () => yapiAc(i)]); return L; };
-  const goster = (id, tur) => { const p = P(yer(tur)); kolEylemGoster(p.x, p.y - (YUKS[tur] + 14) * __kolSc(p.y), eylemler(id, tur)); };
+  const goster = (id, tur) => { const p = P(yer(tur)); kolEylemGoster(p.x, p.y - (YUKS[tur] + 14) * __kolSc(p.y) * __yapiBoy(tur), eylemler(id, tur)); };
   /* Hazırlan: sıradaki işin yanına götürür */
   window.olGit = () => {
     const ac = !acikMi() || oyunDurumu.aktifEkran !== 'splash'; if (ac) kolonAc();
@@ -80,7 +80,7 @@
     if (kaskVar() && Math.abs(wx - KASK.x) < 26 && Math.abs(vy - KASK.y + 8) < 26) { yuru(KASK.x - 14, KASK.y + 4, kaskAl); return true; }
     if (kayaVar() && Math.abs(wx - KAYA.x) < 34 && vy > KAYA.y - 62 && vy < KAYA.y + 10) { yuru(KAYA.x, KAYA.y + 20, kayaBak); return true; }
     const id = suan(); if (!id || !ISLI(id)) return false;
-    const q = hedefler(id).find(h => { if (O(id).hz[h]) return false; const p = P(yer(h)), s = __kolSc(p.y); return Math.abs(wx - p.x) < 46 * s && vy > p.y - (YUKS[h] + 26) * s && vy < p.y + 12; }); if (!q) return false; goster(id, q); return true;
+    const q = hedefler(id).find(h => { if (O(id).hz[h]) return false; const p = P(yer(h)), s = __kolSc(p.y) * __yapiBoy(h); return Math.abs(wx - p.x) < 46 * s && vy > p.y - (YUKS[h] + 26) * s && vy < p.y + 12; }); if (!q) return false; goster(id, q); return true;
   };
   const kaskResim = () => { const c = document.createElement('canvas'); c.width = c.height = 220; kaskCiz(c.getContext('2d'), 104, 184, 6.4); return c.toDataURL(); };
   function kaskAl() {
@@ -130,7 +130,7 @@
   let donme = null;
   window.olTs = (tur, ts) => { if (tur !== 'bahce') return ts; if (olIz('gece') > 0) return 0; const id = perde ? perde.id : suan(); if ((id === 'kum' || id === 'gece') && O(id).hz.bahce) { if (donme == null) donme = ts; return donme; } donme = null; return perde && perde.id === 'kum' ? ts * 5 : ts; };
   { const _r = window.rkCiz; window.rkCiz = function (N, x, ts, gece, sc) { if (_r) _r.apply(this, arguments); try {
-    const id = perde ? perde.id : suan(); if (id && ISLI(id)) hedefler(id).forEach(q => { const p = P(yer(q)), s = sc(p.y); if (O(id).hz[q]) N.push({ y: p.y + .5, c: () => koruCiz(x, id, q, p, s, ts) }); else if (!perde && !window.__kolEylem()) N.push({ y: 9999, c: () => etiket(x, p.x, p.y - (YUKS[q] + 12) * s, id === 'asit' ? t('Koru', 'Protect') : t(IS[q][0], IS[q][1]), ts) }); });
+    const id = perde ? perde.id : suan(); if (id && ISLI(id)) hedefler(id).forEach(q => { const p = P(yer(q)), s = sc(p.y) * __yapiBoy(q); if (O(id).hz[q]) N.push({ y: p.y + .5, c: () => koruCiz(x, id, q, p, s, ts) }); else if (!perde && !window.__kolEylem()) N.push({ y: 9999, c: () => etiket(x, p.x, p.y - (YUKS[q] + 12) * s, id === 'asit' ? t('Koru', 'Protect') : t(IS[q][0], IS[q][1]), ts) }); });
     if (kaskVar()) N.push({ y: KASK.y, c: () => { const g = x.createRadialGradient(KASK.x, KASK.y - 8, 3, KASK.x, KASK.y - 8, 34); g.addColorStop(0, 'rgba(255,226,150,.6)'); g.addColorStop(1, 'rgba(255,226,150,0)'); x.fillStyle = g; x.beginPath(); x.arc(KASK.x, KASK.y - 8, 34, 0, 7); x.fill(); kaskCiz(x, KASK.x, KASK.y, 1); etiket(x, KASK.x, KASK.y - 44, t('Al', 'Take'), ts); } });
     if (kayaVar()) N.push({ y: KAYA.y, c: () => { kayaCiz(x, KAYA.x, KAYA.y, sc(KAYA.y), ts, !D().kaya); if (!D().kaya) etiket(x, KAYA.x, KAYA.y - 78, t('Bak', 'Look'), ts); } });
   } catch (e) { hataKaydi(e, 'olay-ciz'); } }; }

@@ -26,7 +26,8 @@
   /* ================= DIŞ SAHNE ================= */
   const F = { x: 0, y: 0 }; // roketin dünya konumu (her karede evin yanına göre)
   window.rkKonum = () => konum();
-  function konum() { const b = bil(); if (!b.ev || !b.evPos) return null; return { x: b.evPos.x + 215, y: b.evPos.y - 26 }; }
+  const BOY = 1.45; window.rkBoy = BOY; // kapısı kahramanın boyunda
+  function konum() { const b = bil(); if (!b.ev || !b.evPos) return null; return { x: b.evPos.x + (window.__roketX || 300), y: b.evPos.y - 26 }; }
   function govde(g) {
     const W = 23; g.lineCap = 'round';
     // arka bacaklar + dişli teleskopik destekler
@@ -74,8 +75,9 @@
     [[-1], [1]].forEach(([d]) => { g.strokeStyle = '#1b2026'; g.lineWidth = 6.5; g.beginPath(); g.moveTo(d * 9, -52); g.lineTo(d * 34, -1); g.stroke(); g.strokeStyle = '#97a2b4'; g.lineWidth = 2; g.beginPath(); g.moveTo(d * 9 - 1, -52); g.lineTo(d * 34 - 1, -1); g.stroke(); g.fillStyle = '#12161b'; g.beginPath(); g.ellipse(d * 34, 0, 11, 3.6, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.16)'; g.beginPath(); g.ellipse(d * 34 - 1.5, -1.1, 6, 1.1, 0, 0, 7); g.fill(); });
   }
   const LED = [[-17, -140, '#34d399', 0], [17, -132, '#fbbf24', 1], [-17, -96, '#60a5fa', 2], [17, -92, '#34d399', 3], [14, -66, '#fbbf24', 4]];
+  let usT = 0, usV = -999; const ustSinir = () => { const n = performance.now(); if (n - usT > 1000) { usT = n; try { const r = document.getElementById('kolCv').getBoundingClientRect(), h = document.getElementById('kolHud').getBoundingClientRect(), o = __kolOy(); usV = (h.bottom - r.top) / r.height * o.VHD - o.OY + 20; } catch (e) { usV = -999; } } return usV; };
   window.rkCiz = function (N, x, ts, gece, sc) {
-    const p = konum(); if (!p) return; F.x = p.x; F.y = p.y; const s = sc(p.y);
+    const p = konum(); if (!p) return; F.x = p.x; F.y = p.y; const s = sc(p.y) * BOY;
     N.push({ y: p.y, c: () => {
       x.save(); x.translate(p.x, p.y); x.scale(s, s); if (window.K3 && K3.ciz(x, 'roket')) { const n = K3.gece(), pu = .8 + .2 * Math.sin(ts / 520); x.save(); x.globalCompositeOperation = 'lighter'; if (n > .05) { K3.hale(x, 12, -50, 58, [255, 160, 70], .5 * n); K3.hale(x, 30, -8, 44, [60, 240, 190], .3 * n * pu); K3.hale(x, 0, -166, 30, [60, 130, 255], .45 * n); } [[-24.5, -100, [255, 60, 40], 0], [24.5, -100, [60, 255, 140], 1]].forEach(([a, b, c, q]) => { if ((Math.floor(ts / 700) + q) % 2) K3.hale(x, a, b, 8, c, .85); }); x.restore(); for (let i = 0; i < 4; i++) { const u = (ts / 4200 + i / 4) % 1, r = 4 + 13 * u, X = -16 + i * 3 - u * 22, Y = -11 - u * 7, g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, `rgba(236,226,222,${.13 * Math.sin(u * 3.14) * (.4 + .6 * K3.isik())})`); g.addColorStop(1, 'rgba(236,226,222,0)'); x.fillStyle = g; x.fillRect(X - r, Y - r, 2 * r, 2 * r); } }
       else { const o = onbellek('oncu1', 160, 230, 80, 214, govde);
@@ -91,7 +93,7 @@
       LED.forEach(l => { const on = ((Math.floor(ts / 420) + l[3]) % 3) !== 0; x.fillStyle = on ? l[2] : '#1f2937'; x.beginPath(); x.arc(l[0], l[1], 1.7, 0, 7); x.fill(); if (on) { x.fillStyle = rad(x, l[0], l[1], 0, 9, [[0, l[2] + 'aa'], [1, l[2] + '00']]); x.beginPath(); x.arc(l[0], l[1], 9, 0, 7); x.fill(); } });
       if (gece) { x.fillStyle = rad(x, 0, -100, 4, 120, [[0, 'rgba(120,180,255,.10)'], [1, 'rgba(120,180,255,0)']]); x.fillRect(-120, -220, 240, 240); } }
       // "Rokete Gir" etiketi
-      x.font = '800 11px Figtree,system-ui,sans-serif'; x.textAlign = 'center'; const bkl = !!(window.hkBekle && hkBekle()), et = bkl ? '📡 ÖNCÜ-1' : 'ÖNCÜ-1', m = x.measureText(et).width + 18, py = -214 - 4 * Math.sin(ts / 600), bp = .6 + .4 * Math.sin(ts / 260);
+      x.font = '800 11px Figtree,system-ui,sans-serif'; x.textAlign = 'center'; const bkl = !!(window.hkBekle && hkBekle()), et = bkl ? '📡 ÖNCÜ-1' : 'ÖNCÜ-1', m = x.measureText(et).width + 18, py = Math.max(-214 - 4 * Math.sin(ts / 600), (ustSinir() - p.y) / s) /* kısa ekranda üst barın altında kalmaz */, bp = .6 + .4 * Math.sin(ts / 260);
       if (bkl) { x.save(); x.strokeStyle = `rgba(251,191,36,${.25 + .5 * bp})`; x.lineWidth = 3; rr(x, -m / 2 - 4, py - 15, m + 8, 30, 15); x.stroke(); x.restore(); }
       x.fillStyle = 'rgba(8,14,30,.82)'; x.strokeStyle = bkl ? `rgba(251,191,36,${.6 + .4 * bp})` : 'rgba(94,234,212,.75)'; x.lineWidth = 1.2; rr(x, -m / 2, py - 11, m, 22, 11); x.fill(); x.stroke(); x.fillStyle = bkl ? '#fde68a' : '#99f6e4'; x.fillText(et, 0, py + 4);
       if (bkl) { x.fillStyle = `rgba(239,68,68,${.7 + .3 * bp})`; x.beginPath(); x.arc(m / 2 + 4, py - 10, 8 + 1.5 * bp, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '900 11px Figtree,system-ui'; x.fillText('!', m / 2 + 4, py - 6); }
@@ -99,13 +101,13 @@
     } });
   };
   window.rkTikla = function (wx, vy) {
-    const p = konum(); if (!p || bil().yapi < 1) return false; const s = (window.__kolSc ? __kolSc(p.y) : 1);
-    if (wx > p.x - 70 && wx < p.x + 74 && vy > p.y - 250 * s && vy < p.y + 14) { if (window.kolEylemGoster) kolEylemGoster(p.x, p.y - 232 * s, [[t('ÖNCÜ-1’e gir', 'Enter ÖNCÜ-1'), rokeGir]]); else rokeGir(); return true; } return false;
+    const p = konum(); if (!p || bil().yapi < 1) return false; const s = (window.__kolSc ? __kolSc(p.y) : 1) * BOY;
+    if (wx > p.x - 62 * s && wx < p.x + 68 * s && vy > p.y - 250 * s && vy < p.y + 14) { if (window.kolEylemGoster) kolEylemGoster(p.x, p.y - 232 * s, [[t('ÖNCÜ-1’e gir', 'Enter ÖNCÜ-1'), rokeGir]]); else rokeGir(); return true; } return false;
   };
   function rokeGir() {
     const p = konum(); if (!p) return; if (!window.__kolRoketGir) return;
     try { toastGoster(t('Rokete giriliyor…', 'Boarding…'), 'sky'); } catch (e) { hataKaydi(e, 'rk-toast'); }
-    window.__kolRoketGir(p.x + 44, p.y + 8, () => { icAc(); });
+    window.__kolRoketGir(p.x + 60, p.y + 18, () => { icAc(); });
   }
   window.rkGir = rokeGir;
 
