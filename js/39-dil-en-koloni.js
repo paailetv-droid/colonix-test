@@ -8,7 +8,7 @@ Object.assign(DIL_EN.tam, {
   'Ne kuralım?': 'What shall we build?', 'Kapat': 'Close', '🏠 Eve gir': '🏠 Enter house', 'Boş arsaya dokun: yapı kur.': 'Tap an empty plot: build.', 'Tüm arsalar dolu.': 'All plots are full.', ' Yapıya dokun: yükselt.': ' Tap a structure: upgrade.',
   'Bu arsaya bir yapı seç. Karakterin gidip kurar. Elinde: ': 'Pick a structure for this plot. Your character will go and build it. You have: ',
   'Arazideki ➕ işaretine dokun, bir yapı seç; karakterin gidip kurar. Ekrana dokunarak yürüyebilirsin.': 'Tap a ➕ on the land, pick a structure; your character will go and build it. Tap the screen to walk.',
-  '🤿 Dal': '🤿 Dive', '🤿 Dalış yap': '🤿 Dive', '🏺 Arşiv': '🏺 Archive',
+ 
   'Teleskoba dokun': 'Tap the telescope', '🔭 Uzaya bak': '🔭 Look into space', 'Teleskop': 'Telescope',
   '119. Kapı: “Kapıyı aç. Biz bekliyoruz.”': '119th Door: “Open the door. We are waiting.”',
   'Gölet': 'Pond', 'Rüzgâr türbini': 'Wind turbine', 'Demir, Bakır gibi metaller topla': 'Collect metals like iron and copper', 'Güneş paneli': 'Solar panel', 'Kızıl Vadi': 'Red Valley', 'Turkuaz Kıyı': 'Turquoise Shore', 'Mor Çöl': 'Purple Desert', 'Altın Kum': 'Golden Sands', 'Buz Havzası': 'Ice Basin',

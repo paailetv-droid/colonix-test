@@ -20,7 +20,6 @@
   const UNVAN = [[0, 'Çaylak Kozmonot'], [10, 'Yıldız Gezgini'], [25, 'Element Avcısı'], [45, 'Gezegen Kaşifi'], [70, 'Galaksi Kaptanı'], [100, 'Kozmik Usta'], [118, 'Periyodik Efsane']];
   const unvan = n => UNVAN.filter(u => n >= u[0]).pop()[1];
   const plotSay = () => { try { let n = 0; Object.values(v3.kol3.gez).forEach(g => g.plots.forEach(p => { if (p && p.born) n++; })); return n; } catch (e) { return 0; } };
-  const canSay = () => { try { return Object.values(v3.ars || {}).reduce((n, a) => n + (a && a.canlar ? Object.keys(a.canlar).length : 0), 0); } catch (e) { return 0; } };
   kasaEl.insertAdjacentHTML('beforeend', '<div id="profilEkran" data-noemoji="1" class="katman-kapali absolute inset-0 z-[57] flex-col p-4 overflow-y-auto" style="background:radial-gradient(circle at 50% 10%,#2a1b6b,#04030d)"></div>');
   const dk = s => s >= 3600 ? Math.floor(s / 3600) + ' sa ' + Math.floor(s % 3600 / 60) + ' dk' : Math.floor(s / 60) + ' dk';
   function ciz(hata) {
@@ -36,7 +35,7 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
         ${k('🧪 Keşfedilen element', n + '/' + TUM_EL.length)}${k('🏆 Rekor puan', st.rekPuan || 0)}${k('🪐 En yüksek bölüm', st.rekBolum || 1)}${k('🔥 En uzun kombo', 'x' + (st.rekKombo || 0))}
         ${k('🎮 Oynanan oyun', st.oyun || 0)}${k('✅ Kazanılan', st.kazan || 0)}${k('⏱ Toplam süre', dk(st.sn || 0))}${k('🪙 Altın', (oyunDurumu.altin || 0).toLocaleString('tr'))}
-        ${k('🏗 Koloni yapısı', plotSay())}${k('🌊 Keşfedilen canlı', canSay())}</div>
+        ${k('🏗 Koloni yapısı', plotSay())}</div>
       <div style="display:flex;gap:8px;margin-top:12px"><button class="btn-sec" style="flex:1;height:44px" onclick="profilKapat();istatAc()">📊 Tüm istatistikler</button><button class="btn-sec" style="flex:1;height:44px" onclick="profilKapat()">Kapat</button></div>`;
   }
   window.profilAc = function () { ciz(); $('profilEkran').classList.replace('katman-kapali', 'katman-acik'); };

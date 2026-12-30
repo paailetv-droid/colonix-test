@@ -8,7 +8,7 @@
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
   const $ = id => document.getElementById(id);
-  const AD = { robot: ['Robot dostu Pin', 'Robot friend Pin'], dus: ['Duşakabin', 'Shower'], koloni: ['Koloni', 'Colony'], yapi_ev: ['Ev', 'House'], yapi_bahce: ['Rüzgâr türbini', 'Wind turbine'], sir: ['Bugünün Sırrı', "Today's Secret"], yapi_panel: ['Güneş paneli', 'Solar panel'], kolonim: ['Bayrak ve fotoğraf', 'Flag and photo'], iletisim: ['İletişim Paneli', 'Comms Panel'], uzayli: ['Uzaylı ziyaretçiler', 'Alien visitors'], stil: ['Stil', 'Style'], arsiv: ['Su altı arşivi', 'Undersea archive'], etkinlik: ['Gökyüzü etkinliği', 'Sky events'], yapi_kule: ['Su deposu', 'Water tank'], yapi_sera: ['Sera', 'Greenhouse'], teleskop: ['Teleskop', 'Telescope'] };
+  const AD = { robot: ['Robot dostu Pin', 'Robot friend Pin'], dus: ['Duşakabin', 'Shower'], koloni: ['Koloni', 'Colony'], yapi_ev: ['Ev', 'House'], yapi_bahce: ['Rüzgâr türbini', 'Wind turbine'], sir: ['Bugünün Sırrı', "Today's Secret"], yapi_panel: ['Güneş paneli', 'Solar panel'], kolonim: ['Bayrak ve fotoğraf', 'Flag and photo'], iletisim: ['İletişim Paneli', 'Comms Panel'], uzayli: ['Uzaylı ziyaretçiler', 'Alien visitors'], stil: ['Stil', 'Style'], etkinlik: ['Gökyüzü etkinliği', 'Sky events'], yapi_kule: ['Su deposu', 'Water tank'], yapi_sera: ['Sera', 'Greenhouse'], teleskop: ['Teleskop', 'Telescope'] };
   const ad = k => t(AD[k][0], AD[k][1]);
   const zirve = () => v3.zirve || 0;
   const acik = k => kilitAcik(k);

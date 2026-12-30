@@ -38,7 +38,7 @@
   /* yapılacak bir iş var mı → Bölüm düğmesi görünmez, ekranda yalnız o işin düğmesi kalır */
   const panelIs = () => [...document.querySelectorAll('#evSheet .evB:not([disabled]):not(.rcSoluk)')].some(b => b.offsetWidth > 0);
   const YER = {
-    evIc: { is: () => { const s = G('evSheet'); return !!(s && s.querySelector('.evAdim,#evYap')) || (evAdim('genel') || {}).id !== 'oyna' || (window.__evSahne && __evSahne()); }, oyna: () => evOyna() },
+    evIc: { is: () => { const s = G('evSheet'), e_ = G('evIc'); /* dolap, minibar, laboratuvar tam ekran: Bölüm düğmesi yer kaplamaz */ return e_.classList.contains('dlAcik') || !!(s && s.querySelector('.evAdim,#evYap')) || (evAdim('genel') || {}).id !== 'oyna' || (window.__evSahne && __evSahne()); }, oyna: () => evOyna() },
     seraIc: { is: () => !!G('seraTop') || __seraDurum().top, oyna: () => seraOyna() },
     rkIc: { is: () => !!(window.hkBekle && hkBekle()) || !!(window.cxIs && cxIs()), oyna: () => { rkIcKapat(); if (__rkTest.durum().acik) return; kolonKapat(); oynaBasla(); } }
   };

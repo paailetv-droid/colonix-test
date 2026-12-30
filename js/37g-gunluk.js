@@ -70,14 +70,14 @@
     ['Zephyr-1', 'Gök gürültüsü gibi bir ses duyuldu; sonra kapının üstündeki işaretler yandı. Anlamlarını çözemedim.', 'A thunder-like sound, then the marks above the door lit up. I could not read them.'],
     ['Zil', 'Bizim dilimizde 119 "uyuyan"  demek. Kapı uyuyor, ama uyku sonsuz değil.', 'In our tongue 119 means "sleeper". The door sleeps, but not forever.'],
     ['Orru', 'Kapı yalnızca dört kişi aynı anda hatırladığında görünür. Şimdi kaç kişisiniz?', 'The door shows only when four remember it at once. How many of you are there now?'],
-    ['Vael', 'Arşivdeki ilk mektup bir uyarıydı: "Kapıyı açma; ama yok sayma da." İkisini de yapamazsın.', 'The first letter in the Archive was a warning: "Don\'t open the door; don\'t ignore it either."'],
-    ['Arşiv', 'Göletin dibindeki eski kayıt, kapının koloniden önce burada olduğunu söylüyor. Koloniyi o çağırmış.', 'The old record at the bottom of the pond says the door was here before the colony. It called you.'],
+    ['Vael', 'Bulunan ilk kayıt bir uyarıydı: "Kapıyı açma; ama yok sayma da." İkisini de yapamazsın.', 'The first record ever found was a warning: "Don\'t open the door; don\'t ignore it either."'],
+    ['Eski kayıt', 'Göletin dibindeki eski kayıt, kapının koloniden önce burada olduğunu söylüyor. Koloniyi o çağırmış.', 'The old record at the bottom of the pond says the door was here before the colony. It called you.'],
     ['Boreas-2', 'Sekiz sesin ortak cümlesi: "Kapı tek başına açılmaz." Bizi bir araya o getirdi.', 'The shared sentence of eight voices: "The door does not open alone." It brought us together.'],
     ['Hepsi', 'Son parça: 119. Kapı bir tehdit değil, bir davet. Kapıyı açma kararı senin; ama artık yalnız değilsin.', 'Final piece: Door 119 is not a threat but an invitation. Opening it is up to you, but you are no longer alone.']
   ];
   function sirKonum(gi) { const gn = gunNo(); const i = hs('sir' + gn + ':' + gi) % ADAY.length; return { x: ADAY[i][0], y: ADAY[i][1] }; }
   const kpSay = () => { const s = SR(); s.kp = s.kp || []; s.kapi = s.kp.filter(Boolean).length; return s.kapi; };
-  // Kapı parçası ver (günlük sır, telsiz karakteri ya da Arşiv). Yeni ise true; 12'ye ulaşınca ödül.
+  // Kapı parçası ver (günlük sır ya da karakter). Yeni ise true; 12'ye ulaşınca ödül.
   function kpVer(i, kim) {
     const s = SR(); kpSay(); if (s.kp[i]) return false; s.kp[i] = 1; kpSay();
     s.defter.push({ gun: gunNo(), ad: t('Kapı parçası', 'Door piece') + ' ' + (i + 1) + '/12', m: t(KAPI[i][1], KAPI[i][2]), kim: kim || KAPI[i][0], kapi: true });
@@ -90,10 +90,8 @@
     if (b < 3 || (SR().kp || [])[i]) return null; kpVer(i, KAPI[i][0]);
     return t('Sana bir şey anlatmalıyım, 119. Kapı hakkında: ', 'I should tell you something about Door 119: ') + t(KAPI[i][1], KAPI[i][2]);
   };
-  function kpSenkron() { const a = v3.ars || {}; if (a.arsivci) kpVer(8, 'Vael'); if ((a.muhur || 0) > 0) kpVer(9, t('Arşiv', 'Archive')); }
-  window.kpSenkron = kpSenkron;
   function sirDurum() {
-    const s = SR(), n = gunNo(); kpSenkron();
+    const s = SR(), n = gunNo();
     const kapi = kpSay() < KAPI.length && (hs('kp' + n) % 3 === 0); // ~her 3. gün bir Kapı parçası
     let no = hs('bl' + n) % BULGU.length; if (kapi) { no = (s.kp || []).findIndex((v, i) => !v && i < 11); if (no < 0) no = (s.kp || [])[11] ? 0 : 11; }
     return { bulundu: s.gun === n && s.al, kapi, no, n };
@@ -128,7 +126,7 @@
     try { window.__kolYenile && window.__kolYenile(); } catch (e) { hataKaydi(e, 'gk-yenile'); }
   };
   window.sirDefteri = function () {
-    kpSenkron(); const s = SR(), k = kpSay();
+    const s = SR(), k = kpSay();
     const sat = s.defter.slice().reverse().map(e => `<div style="padding:8px 0;border-bottom:1px solid var(--line);${e.kapi ? 'color:#ddd6fe' : ''}"><b>${e.ad}</b>${e.kim ? ` <span class="sub">• ${e.kim}</span>` : ''}<div class="sub">${e.m}</div></div>`).join('') || `<div class="sub">${t('Henüz bir şey bulmadın. Koloni arazisinde parlayan nesneyi ara.', 'Nothing yet. Look for the glowing object on the colony terrain.')}</div>`;
     kutu('sirDef', `<div class="card" style="width:100%;max-width:360px;margin:0;max-height:82vh;overflow:auto"><div class="h2" style="margin:0 0 4px;text-align:center">${t('Sır Defteri', 'Secret Journal')}</div><div class="sub" style="text-align:center;margin-bottom:8px">${t('Kapı parçaları', 'Door pieces')}: <b>${k}/12</b>${k >= 12 ? ' • ' + t('Kapı Bekçisi', 'Door Keeper') : ''}</div>${sat}<button class="btn" style="width:100%;margin-top:10px" onclick="document.getElementById('sirDef').remove()">${t('Kapat', 'Close')}</button></div>`);
   };

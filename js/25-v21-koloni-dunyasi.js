@@ -51,6 +51,7 @@
     return en || { x: tx, y: ty };
   };
   window.__kolYol = { it: (px, py) => yasakIt(px, py, true), nokta: (px, py, tx, ty) => yolNokta(px, py, tx, ty, true), engeller: () => engeller(), golde: (px, py) => Math.hypot((px - GOL.x) / GOL.rx, (py - GOL.y) / (GOL.ry * 1.1)) < 1 };
+  /* gölette tek seçenek: Metan Dalışı (gaz azaldıysa oranı da yazar) */ const golAd = () => { const g = window.gazDurum ? gazDurum() : null; return g && g.seviye !== 'normal' ? t(`Metan Dalışı • %${g.pct} → %100`, `Methane Dive • ${g.pct}% → 100%`) : t('Metan Dalışı', 'Methane Dive'); };
   const TEL = { x: 150, y: 256 }, GOL = { x: 2560, y: 290, rx: 210, ry: 80 }; let telYakin = false, golYakin = false, golSecili = 0;
   const ZVX = 990; // kapı ışığı ve Vael'in durduğu yer
   const KESIF = [{ x: 90, y: 292 }, { x: 960, y: 246 }, { x: 1610, y: 292 }, { x: 2230, y: 300 }, { x: 2960, y: 240 }];
@@ -489,9 +490,9 @@
     }
     if (eylem) { const el = G('kolEylem'); if (Date.now() > eylem.bit) window.kolEylemKapat(); else if (el) { el.style.left = Math.max(22, Math.min(78, (eylem.wx - cam) / VW * 100)) + '%'; el.style.top = Math.max(8, (eylem.wy + OY) / VHD * 100) + '%'; } }
     telYakin = KA('teleskop') && son && !avGizli && Math.hypot(av.x - TEL.x, (av.y - TEL.y) * 1.6) < 50;
-    golYakin = KA('arsiv') && son && !avGizli && (((av.x - GOL.x) / (GOL.rx * 1.3 + 30)) ** 2 + ((av.y - GOL.y) / (GOL.ry + 26)) ** 2) < 1;
+    golYakin = !!window.suAltiAc && son && !avGizli && (((av.x - GOL.x) / (GOL.rx * 1.3 + 30)) ** 2 + ((av.y - GOL.y) / (GOL.ry + 26)) ** 2) < 1;
     if (golSecili && (!son || Date.now() > golSecili)) golSecili = 0; const golGoster = golYakin || !!golSecili;
-    { const b = G('kolGolBtn'); if (b) { const g = golGoster && !eylem && (!G('kolModal') || G('kolModal').style.display === 'none') ? '1' : '0'; if (b.dataset.g !== g) { b.dataset.g = g; b.style.display = g === '1' ? 'flex' : 'none'; } if (g === '1') { const et = window.arsGolEtiket ? window.arsGolEtiket() : '🏺 Arşiv'; if (b.dataset.e !== et) { b.dataset.e = et; (b.firstElementChild || b).textContent = et; } b.style.left = Math.max(18, Math.min(82, (GOL.x - cam) / VW * 100)) + '%'; b.style.top = Math.max(2, (GOL.y - 70 + OY) / VHD * 100) + '%'; } } }
+    { const b = G('kolGolBtn'); if (b) { const g = golGoster && !eylem && (!G('kolModal') || G('kolModal').style.display === 'none') ? '1' : '0'; if (b.dataset.g !== g) { b.dataset.g = g; b.style.display = g === '1' ? 'flex' : 'none'; } if (g === '1') { const et = golAd(); if (b.dataset.e !== et) { b.dataset.e = et; (b.firstElementChild || b).textContent = et; } b.style.left = Math.max(18, Math.min(82, (GOL.x - cam) / VW * 100)) + '%'; b.style.top = Math.max(2, (GOL.y - 70 + OY) / VHD * 100) + '%'; } } }
     { const b = G('kolTelBtn'); if (b) { const g = telYakin && (!G('kolModal') || G('kolModal').style.display === 'none') ? '1' : '0'; if (b.dataset.g !== g) { b.dataset.g = g; b.style.display = g === '1' ? 'flex' : 'none'; } if (g === '1') { b.style.left = Math.max(18, Math.min(82, (TEL.x - cam) / VW * 100)) + '%'; b.style.top = Math.max(2, (TEL.y - 118 * sc(TEL.y) + OY) / VHD * 100) + '%'; } } }
     cam += ((son ? kamPos() : 0) - cam) * Math.min(1, dt * 6);
     const f = window.olFaz ? olFaz(faz()) : faz(), isik = gunIsik(f), gece = isik < .35;
@@ -631,7 +632,7 @@
   window.__kolAv = () => av; window.__kolGit = (gx, gy) => { av.tx = cl(gx, 24, WW - 24); av.ty = cl(gy, YT, YB); av.hedefPlot = -1; av.ins = 0; };
   window.__kolOy = () => ({ OY, VHD, YB });
   window.__tbP = () => tbP(GZ(S().cur).tabela); window.__kolTest = { plotAcik: plotAcikMi, ekran: (wx, wy) => { const r = G('kolCv').getBoundingClientRect(); return [r.left + (wx - cam) / VW * r.width, r.top + (wy + OY) / VHD * r.height]; }, turDolu, bosHak, insaatDk, hizlaAltin, bosPlotAcik, av: () => av, TEL, GOL, yakin: () => telYakin, golYakin: () => golYakin, golSecili: () => !!golSecili, plotTik: (i) => plotAc(i), yapiTik: (i) => yapiAc(i) };
-  window.__kolBilgi = () => { const g = GZ(S().cur); return { cur: S().cur, ad: ad(S().cur), kol: (g.tabela && g.tabela.m) || '', yapi: yapiSay(), gece: geceMi(), ev: g.plots.some(q => q && q.born && q.t === 'ev'), evPos: (i => i >= 0 ? { x: POS[i].x, y: POS[i].y } : null)(g.plots.findIndex(q => q && q.born && q.t === 'ev')) }; }; // arşiv/teleskop gibi dış modüller için
+  window.__kolBilgi = () => { const g = GZ(S().cur); return { cur: S().cur, ad: ad(S().cur), kol: (g.tabela && g.tabela.m) || '', yapi: yapiSay(), gece: geceMi(), ev: g.plots.some(q => q && q.born && q.t === 'ev'), evPos: (i => i >= 0 ? { x: POS[i].x, y: POS[i].y } : null)(g.plots.findIndex(q => q && q.born && q.t === 'ev')) }; }; // teleskop gibi dış modüller için
   function altinGoster() { const q = G('kolAltin'); if (q) { const v = '🪙 ' + Math.floor(oyunDurumu.altin || 0); if (q.textContent !== v) q.textContent = v; } }
   setInterval(() => { try { altinGoster(); } catch (e) { hataKaydi(e, 'kol-altin'); } }, 500);
   function yenile() {
@@ -674,7 +675,7 @@
         <button class="hb" onclick="avatarSec(true)" aria-label="Karakter" style="padding:0 6px;display:none"><canvas id="kolAvKucuk" width="44" height="44" style="width:30px;height:30px;display:block"></canvas></button><button id="kolSeri" class="hb" onclick="v11SeriAc()" aria-label="Seri"></button></div>
       <div id="kolRes"></div>
       <div id="kolEylem"></div>
-      <button id="kolGolBtn" data-g="0" onclick="arsGolTikla()"><span>Dalış yap</span></button>
+      <button id="kolGolBtn" data-g="0" onclick="suAltiAc()"><span>Metan Dalışı</span></button>
       <button id="kolTelBtn" data-g="0" onclick="teleskopAc()" aria-label="Teleskoptan bak"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Uzaya bak</span></button>
       <div id="kolTam" style="display:none;position:absolute;inset:0;z-index:40;background:rgba(6,6,26,.86);align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;padding:16px"><div class="kt-ad h2" style="margin:0"></div><div class="sub">Gelişim hedefi tamam. +50 altın. Yeni gezegen, yeni arsa açar.</div><button class="btn-pri" style="height:50px;padding:0 20px;font-size:16px" onclick="this.parentNode.style.display='none'">Devam</button></div>
       <div id="kolBant" role="button" onclick="kolCekmeceAc()"><span id="kolIp"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></div>
@@ -709,7 +710,7 @@
       const r = cv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * VW, vy = (e.clientY - r.top) / r.height * VHD - OY, wx = vx + cam;
       if (view !== S().cur) return; const gez = GZ(view); if (eylem) window.kolEylemKapat(); av.gir = false;
       if (tabelaTikla(wx, vy, e) || (window.uzTikla && window.uzTikla(wx, vy)) || (window.rbTikla && window.rbTikla(wx, vy)) || (window.olTikla && window.olTikla(wx, vy)) || anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy)) || (window.cxTikla && window.cxTikla(wx, vy))) return;
-      if (Math.abs(wx - GOL.x) < GOL.rx * 1.25 && Math.abs(vy - GOL.y) < GOL.ry * 1.45) { const q = golIt(cl(wx, 24, WW - 24), cl(vy, YT, YB), 1.04); av.tx = q.x; av.ty = q.y; av.hedefPlot = -1; av.ins = 0; window.kolEylemGoster(GOL.x - 70, GOL.y - 20, [[(() => { const g = window.gazDurum ? gazDurum() : null; return g && g.seviye !== 'normal' ? t(`Metan Dalışı • %${g.pct} → %100`, `Methane Dive • ${g.pct}% → 100%`) : t('Metan Dalışı', 'Methane Dive'); })(), () => (window.suAltiAc ? window.suAltiAc() : window.arsGolTikla())]]); return; } // su birikintisi: kıyıya yürü, üstünde seçenek
+      if (Math.abs(wx - GOL.x) < GOL.rx * 1.25 && Math.abs(vy - GOL.y) < GOL.ry * 1.45) { const q = golIt(cl(wx, 24, WW - 24), cl(vy, YT, YB), 1.04); av.tx = q.x; av.ty = q.y; av.hedefPlot = -1; av.ins = 0; window.kolEylemGoster(GOL.x - 70, GOL.y - 20, [[golAd(), () => suAltiAc()]]); return; } // su birikintisi: kıyıya yürü, üstünde seçenek
       if (Math.abs(wx - TEL.x) < 30 && vy > TEL.y - 85 * sc(TEL.y) && vy < TEL.y + 12) { if (telYakin) { teleskopKisayol(); return; } av.tx = TEL.x - 34; av.ty = TEL.y; av.hedefPlot = -1; av.ins = 0; return; } // teleskoba yürü
       if (vy < 130 && geceMi() && yapiSay() >= 3) { gokAc(); return; }
       if (zvBekle() && Math.abs(wx - ZVX) < 34 && vy > 120 && vy < 270) { zvIzAl(); return; }
@@ -799,7 +800,7 @@
   const YENI = { // ZORLUK.kilit anahtarı: [[ad, EN], [ne işe yarar, EN]]
     dus: [['Duşakabin', 'Shower'], ['Eve gir, duş al.', 'Go inside, take a shower.']], sir: [['Bugünün Sırrı', 'Today’s Secret'], ['Arazide parlayan nesneyi bul.', 'Find the glowing object outside.']],
     kolonim: [['Bayrak ve fotoğraf', 'Flag and photo'], ['Bayrağını seç, fotoğraf çek.', 'Pick your flag, take a photo.']], uzayli: [['Uzaylı ziyaretçiler', 'Alien visitors'], ['Artık kolonine uğrayabilirler.', 'They may now visit your colony.']],
-    stil: [['Stil', 'Style'], ['Görünüşünü değiştir.', 'Change your look.']], arsiv: [['Su altı arşivi', 'Undersea archive'], ['Gölete dal, kayıtları bul.', 'Dive in the pond, find records.']], etkinlik: [['Gökyüzü etkinliği', 'Sky events'], ['Düşen parıltılara dokun, altın topla.', 'Tap falling sparkles for gold.']]
+    stil: [['Stil', 'Style'], ['Görünüşünü değiştir.', 'Change your look.']], etkinlik: [['Gökyüzü etkinliği', 'Sky events'], ['Düşen parıltılara dokun, altın topla.', 'Tap falling sparkles for gold.']]
   };
   const YAPI_VAAT = { ev: ['Kolonin burada başlıyor.', 'Your colony starts here.'], bahce: ['Evine elektrik gelsin.', 'Bring power to your home.'], panel: ['Evine sıcak su gelsin.', 'Bring hot water to your home.'], sera: ['Elementlerinden bilinmeyen bitkiler doğsun.', 'Grow unknown plants from your elements.'], kule: ['Suyun biriksin, seran susuz kalmasın.', 'Store water, keep the greenhouse alive.'] };
   const YUK_BAS = { ev: ['Evi yükselt', 'Upgrade your house'], bahce: ['Türbini yükselt', 'Upgrade the turbine'], panel: ['Güneş panelini yükselt', 'Upgrade the solar panel'], sera: ['Serayı yükselt', 'Upgrade the greenhouse'], kule: ['Su deposunu yükselt', 'Upgrade the water tank'] };
@@ -953,7 +954,7 @@ if (se && se.cx) { const g = ETB.gizli(); return { yeni: 1, bas: t('119 Çiçeğ
     { b: 22, el: 'N', m: ['Yapıların yerleri önceden belliydi. Birileri burayı kurmaya başlamıştı.', 'The building plots were set long ago. Someone had begun to build here.'] },
     { b: 27, el: 'P', m: ['Boş hücrenin adı CX. Tablodaki son element.', 'The empty cell is named CX. The last element of the table.'] },
     { b: 33, el: 'K', m: ['CX doğada yok. Yalnız yaşayan bir kolonide oluşur.', 'CX is not found in nature. It forms only in a living colony.'] },
-    { b: 38, el: 'Na', m: ['Sırrın yarısı göletin altında, mühürlü arşivde.', 'Half of the secret lies under the pond, in the sealed archive.'] },
+    { b: 38, el: 'Na', m: ['Sırrın yarısı göletin altında uyuyor.', 'Half of the secret sleeps under the pond.'] },
     { b: 43, el: 'Cl', m: ['Titreşim bir adres. Gökteki 119. Kapı’yı gösteriyor.', 'The pulse is an address. It points to the 119th Gate in the sky.'] },
     { b: 48, el: 'H', m: ['Kapı’ya Öncü-1 gider. Yakıtı: H, N ve O.', 'Pioneer-1 can reach the Gate. Its fuel: H, N and O.'] },
     { b: 53, el: 'O', m: ['Son hücreyi dolduran sensin. Kapı seni bekliyordu.', 'You are the one who fills the last cell. The Gate was waiting for you.'] }
@@ -1399,7 +1400,7 @@ if (se && se.cx) { const g = ETB.gizli(); return { yeni: 1, bas: t('119 Çiçeğ
   function ekNesneler(N, x, ts, gece, pal) {
     const st = S(), gi = view;
     { const tb = GZ(gi).tabela; if (tb) N.push({ y: tbP(tb).y, c: () => tabelaCiz(x, tb, ts, gece) }); }
-    if (window.arsGolCiz) N.push({ y: -5, c: () => window.arsGolCiz(x, GOL.x, GOL.y, GOL.rx, GOL.ry, ts, golYakin && gi === st.cur, pal.su, gece, gi === st.cur) });
+    if (window.golCiz) N.push({ y: -5, c: () => window.golCiz(x, GOL.x, GOL.y, GOL.rx, GOL.ry, ts, golYakin && gi === st.cur, pal.su, gece, gi === st.cur) });
     if (window.telSahneCiz && KA('teleskop')) N.push({ y: TEL.y, c: () => window.telSahneCiz(x, TEL.x, TEL.y, sc(TEL.y), ts, telYakin && gi === st.cur, gece) });
     if (window.zyCiz && gi === st.cur) { try { window.zyCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }
     if (window.uzCiz && gi === st.cur) { try { window.uzCiz(N, x, ts, gece, sc); } catch (er) { console.error(er); } }

@@ -3,7 +3,7 @@
       Koloni adı/sloganı mevcut tabeladır (js/25).
    2) Fotoğraf modu: arazi görüntüsü + çerçeve (koloni adı, gezegen, tarih, bayrak) → paylaş/indir.
    3) Hediyeler: bir telsiz karakteriyle bağ 3/6/9'a ulaşınca onun hediyesi arazide kalıcı bir nesne olur (Flora-4'ün ağacı vb.); bağ arttıkça büyür.
-   4) Yaratık gezintisi: arşivde (js/37c) keşfedilen su altı yaratıkları arazide süzülür.
+   4) Arazi çizimi: bayrak ve hediyeler.
    5) Karakterler birbirini bilir: telsiz sohbeti açılışında (günde 1) bağı ≥3 olan komşu karakterden söz eder.
    Durum: v3.kim = { bayrak, marsi }. Test: __khTest. */
 (function () {
@@ -106,25 +106,22 @@
   window.khTikla = function (wx, vy) {
     if (!acik()) return false;
     for (const k of Object.keys(HED)) { const h = HED[k]; if (hedAcik(k) && Math.abs(wx - h.x) < 18 && vy > h.y - 40 && vy < h.y + 8) { toastGoster(t(h.ad[0], h.ad[1]) + ' • ' + t('bağ', 'bond') + ' ' + bag(k) + '/10', 'amber'); return true; } }
-    const kb = window.__kan && window.__kan.canlar(); void kb; return false;
+    return false;
   };
-  function yaratikAd(k) { const e = window.__kan && window.__kan.KAN[k]; return e ? t(e.tr, e.en) : k; }
 
-  /* ---------- 4) Yaratık gezintisi + arazi çizimi ---------- */
+  /* ---------- 4) Arazi çizimi ---------- */
   window.khCiz = function (N, x, ts, gece, sc) {
     if (!acik()) return;
     { const tn = window.stilTema && window.stilTema(); if (tn) N.push({ y: 9999, c: () => { x.save(); x.fillStyle = tn; x.fillRect(0, 0, 3400, 1200); x.restore(); } }); }
     N.push({ y: FL.y, c: () => bayrakCiz(x, FL.x, FL.y, sc(FL.y), ts, KM().bayrak) });
     Object.keys(HED).forEach(k => { if (hedAcik(k)) N.push({ y: HED[k].y, c: () => hedCiz(x, k, HED[k], ts) }); });
-    const K = window.__kan; if (!K || window.__lite) return; const L = K.canlar().slice(0, 12);
-    L.forEach((k, i) => { const T = ts / 1000, a = i * 2.1 + T * (.05 + (i % 4) * .02), px = 150 + (i * 263) % 3000 + Math.cos(a) * 60, py = 120 + (i % 3) * 22 + Math.sin(a * 1.3) * 14, ne = K.NEON[(i * 3 + 1) % K.NEON.length]; N.push({ y: 400, c: () => K.ciz(x, k, px, py, 7 + (i % 3) * 2, T, ne, Math.cos(a) > 0 ? 1 : -1, i, null, gece ? 1 : .75) }); });
   };
 
   /* ---------- Kart (liste) ---------- */
   window.khKart = function () {
     if (!acik()) return '';
-    const k = KM(), n = (window.__kan ? window.__kan.canlar().length : 0), hs = Object.keys(HED).filter(hedAcik).length;
-    return `<div class="card" style="margin-top:6px" data-noemoji="1"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="display:flex;gap:8px;align-items:center;min-width:0"><span style="flex:none;display:flex">${bayrakSvg(k.bayrak, 34)}</span><div style="min-width:0"><b>${t('Kolonim', 'My colony')}</b><div class="sub">${t('Hediye', 'Gifts')} ${hs}/${Object.keys(HED).length} • ${t('Yaratık', 'Creatures')} ${n}</div></div></div><div style="display:flex;gap:6px"><button class="btn" onclick="kimlikAc()">${t('Kimlik', 'Identity')}</button>${kilitAcik('stil') ? `<button class="btn" onclick="stilAc()">${t('Stil', 'Style')}</button>` : ''}<button class="btn" onclick="kolFoto()">${t('Foto', 'Photo')}</button></div></div></div>`;
+    const k = KM(), hs = Object.keys(HED).filter(hedAcik).length;
+    return `<div class="card" style="margin-top:6px" data-noemoji="1"><div class="rowx" style="justify-content:space-between;gap:8px"><div style="display:flex;gap:8px;align-items:center;min-width:0"><span style="flex:none;display:flex">${bayrakSvg(k.bayrak, 34)}</span><div style="min-width:0"><b>${t('Kolonim', 'My colony')}</b><div class="sub">${t('Hediye', 'Gifts')} ${hs}/${Object.keys(HED).length}</div></div></div><div style="display:flex;gap:6px"><button class="btn" onclick="kimlikAc()">${t('Kimlik', 'Identity')}</button>${kilitAcik('stil') ? `<button class="btn" onclick="stilAc()">${t('Stil', 'Style')}</button>` : ''}<button class="btn" onclick="kolFoto()">${t('Foto', 'Photo')}</button></div></div></div>`;
   };
 
   /* ---------- 5) Karakterler birbirini bilir ---------- */

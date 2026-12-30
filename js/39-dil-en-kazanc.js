@@ -18,7 +18,7 @@ Object.assign(DIL_EN.tam, { 'Teleskop': 'Telescope' });
 Object.assign(DIL_EN.tam, {
   'Hatıralar': 'Keepsakes', 'Arazideki ➕ işaretine dokun, yapı seç. Karakteri tutup sürükleyerek yürüt.': 'Tap a ➕ on the land to build. Drag your character to walk.',
   'Aşağıdan onar.': 'Repair below.', 'Arsalar dolu. Yapıları yükselt, sefere çık.': 'All plots full. Upgrade buildings, go on expeditions.', 'Kaynağın yeter: ➕ işaretine dokun, yapı kur.': 'You have enough: tap a ➕ to build.',
-  'Bu koloni tamamlandı.': 'This colony is complete.', '🤿 Dalış yap': '🤿 Dive'
+  'Bu koloni tamamlandı.': 'This colony is complete.',
 });
 DIL_EN.kalip.push([/^Hasarlı yapı var \((\d+)\)\. Aşağıdan onar\.$/, 'Damaged building ($1). Repair below.'], [/^Kaynak için bölüm oyna\. Dolaş, keşif noktalarını bul \((\d+)\/5\)\.$/, 'Play a level for resources. Explore, find discovery spots ($1/5).'],
   [/^Eksik malzemeyi altınla al ya da reklam izle \(bugün (\d+) hak\)\.$/, 'Buy missing materials with gold or watch an ad ($1 left today).']);

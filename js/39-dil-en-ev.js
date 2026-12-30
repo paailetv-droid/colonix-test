@@ -32,7 +32,7 @@ Object.assign(DIL_EN.tam, {
   'Zemine dokun: yürü. Eve dokun: içeri gir.': 'Tap the ground to walk. Tap the house to go inside.',
   'Tüm arsalar dolu. Yapıları yükselt, sefer düzenle.': 'All plots are built. Upgrade structures or plan an expedition.',
   'Kaynak yeterli: boş arsaya dokunup yapı kur.': 'Enough resources: tap an empty plot to build.',
-  'Durum ve görevler': 'Status and tasks', 'Kapat': 'Close', 'Kısa yollar': 'Shortcuts', 'Dinçlik': 'Condition', 'Bonus yok': 'No bonus', 'Uzaya bak': 'Look up', 'Dalış yap': 'Dive',
+  'Durum ve görevler': 'Status and tasks', 'Kapat': 'Close', 'Kısa yollar': 'Shortcuts', 'Dinçlik': 'Condition', 'Bonus yok': 'No bonus', 'Uzaya bak': 'Look up',
   'Bu gezegendeki kurulum tamamlandı. +50 altın.': 'Setup on this planet is complete. +50 gold.', 'Yeni gezegene geç': 'Move to the new planet',
   'Enerji ve tokluk 40 ve üzerindeyse her biri +8 sn verir.': 'Each of energy and fullness at 40 or above gives +8 s.'
 });
