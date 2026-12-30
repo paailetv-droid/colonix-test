@@ -1,5 +1,5 @@
 /* ColoniX — MADEN MALZEMELERİ: Kalkan, Kara delik, Soğutucu, Zaman kapsülü.
-   Madende kendiliğinden çıkmaz, satılmaz: kolonide element dolabında üretilir; tek istisna meteorlu bölümde kaybedince reklamla 1 kalkan (js/37zz9) (tarif: ZORLUK.malzeme, js/37y TARIF). Stok: v3.ek[tür], sınırsız depo. Bir bölümde her türden en çok ZORLUK.ekonomi.malzemeBolum (3) kullanılır (d.mlzKul). Düğmedeki sayı bu bölümde kullanılabilecek olandır. Kalkana bir kez dokunulur: açık kalır, her meteorda bir tane harcanır.
+   Madende kendiliğinden çıkmaz, mağazada satılmaz: kolonide element dolabında üretilir; element yetmezse aynı satırdan 3'lü paket alınır, 40 altın ya da 1 reklam (js/37y bilPaket) (tarif: ZORLUK.malzeme, js/37y TARIF). Stok: v3.ek[tür], sınırsız depo. Bir bölümde her türden en çok ZORLUK.ekonomi.malzemeBolum (3) kullanılır (d.mlzKul). Düğmedeki sayı bu bölümde kullanılabilecek olandır. Kalkana bir kez dokunulur: açık kalır, her meteorda bir tane harcanır.
    Malzeme ilk açıldığında kısa bilgi levhası çıkar (oyun durur). Stok ya da bölüm hakkı bitince düğme reklamla +1 verir (d.mlzRek; bölümde her türden en çok ZORLUK.ekonomi.malzemeReklam). Reklamla gelen o bölümde kullanılır, depoya girmez. Düello kendi kurallarıyla sürer (js/22): bu dosya karışmaz.
    Klasik betik: ortak kapsam. Test: tests/malzeme.js */
 (function () {

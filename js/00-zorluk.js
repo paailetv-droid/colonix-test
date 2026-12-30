@@ -38,7 +38,7 @@ const ZORLUK_VARSAYILAN = {
     ilkGunAltin: 20,                             // günün ilk galibiyeti
     tamam: { taban: 36, artis: 0.5, ust: 62, hikaye: [10, 13] }, sureBolu: 8, sureUst: 25, hizli: { sn: 120, altin: 100 }, // hizli: ilk 120 sn içinde biten bölüm 100 altın (tamamlama + süre bonusunun yerine). Diğerleri: bölüm tamamlama: min(62, 36 + bölüm/2), 10. bölümden sonra +13 (kaldırılan mesaj paketlerinin altını); kalan süre: ⌊sn/8⌋ (≤25)
     koloniAltin: 4,                              // türbin ve sera: seviye başına bölüm sonu altını
-    malzemeUst: 999, malzemeBolum: 3, malzemeHedef: 5, malzemeReklam: 3 /* hak bitince reklamla +1: bölümde her türden en çok 3 */, temelAz: 8 /* temel element (H C O N P K Na Cl) bunun altına inince yeniden hedef olur; değilse maden yeni element verir */, // maden malzemesi: depo sınırsız (999), bir bölümde her türden en çok 3 kullanılır; stok 5'in altındaysa elementi hedef olabilir
+    malzemeUst: 999, malzemeBolum: 3, malzemePaket: { n: 3, altin: 40 } /* element yetmeyince dolapta: 40 altın ya da 1 reklam = 3 tane */, malzemeHedef: 5, malzemeReklam: 3 /* hak bitince reklamla +1: bölümde her türden en çok 3 */, temelAz: 8 /* temel element (H C O N P K Na Cl) bunun altına inince yeniden hedef olur; değilse maden yeni element verir */, // maden malzemesi: depo sınırsız (999), bir bölümde her türden en çok 3 kullanılır; stok 5'in altındaysa elementi hedef olabilir
     haftaAltin: 200, sandikAltin: 30,
     komboAltin: 1, komboTavan: 2,                // kombo ≥3: +1…+3 altın
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2

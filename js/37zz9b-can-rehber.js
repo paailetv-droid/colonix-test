@@ -30,7 +30,8 @@
   const oyna = () => ({ f: () => { if (I().icinde()) evOyna(); else oynaBasla(); } }), oynaY = () => t(`Bölüm ${siraB()} oyna`, `Play level ${siraB()}`);
   MLZ.TUR.forEach(k => { YOL[k] = { tur: k, ad: () => k === 'kalkan' ? t(`Bölüm ${siraB()}: meteor var. Kalkanını oluştur.`, `Level ${siraB()} has a meteor. Make your shield.`) : MLZ.is(k), dg: () => k === 'kalkan' ? t('Kalkan üret', 'Make a shield') : t('Üret', 'Make it'),
     adim: () => MLZ.stok(k) < MLZ.ust && mVar(k) ? { yer: 'dolap', q: recete(mEl(k).slice().sort().join('+')), y: t('Üret’e dokun.', 'Tap Make.') } : null }; });
-  YOL.eksik = { tur: 'kalkan', ad: () => elYokYazi(ZORLUK.malzeme.kalkan.el.map(q => [q, E().dolap[q] || 0])), dg: oynaY, adim: () => MLZ.stok('kalkan') <= 0 && !mVar('kalkan') ? oyna() : null };
+  /* element yok: dolaptaki 3'lü pakete götürür (altın yetmiyorsa reklam düğmesi parlar) */
+  YOL.eksik = { tur: 'kalkan', ad: () => t(`Bölüm ${siraB()}: meteor var. Kalkan al.`, `Level ${siraB()} has a meteor. Get a shield.`), dg: () => t('Kalkan al', 'Get a shield'), adim: () => MLZ.stok('kalkan') > 0 || mVar('kalkan') ? null : G('pkAltin') ? { yer: 'dolap', q: oyunDurumu.altin >= ZORLUK.ekonomi.malzemePaket.altin ? '.rcSat[data-k="C+K"] #pkAltin' : '.rcSat[data-k="C+K"] #pkReklam', y: t('3 kalkan al.', 'Get 3 shields.') } : { yer: 'dolap', q: recete('C+K'), y: t('Üret’e dokun.', 'Tap Make.') } };
   YOL.hazir = { tur: 'hazir', ad: () => t('Madende kullan.', 'Use it in the mine.'), dg: oynaY, adim: oyna };
   function malzemeSec() {
     if ((window.__kademeHepsi && !window.__mlzHat) || evNo() < 0) return null; const b = siraB(), g = mh(), eksik = k => kademeAcik(MLZ.BILGI[k].kd, b) && MLZ.stok(k) <= 0;

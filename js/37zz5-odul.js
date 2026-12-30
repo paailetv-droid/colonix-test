@@ -20,6 +20,9 @@
     tokluk: () => levha('#fdba74', '#c2410c', '<path d="M24 50H76C76 67 65 77 50 77S24 67 24 50Z" fill="#fff7ed" stroke="#5c1d05" stroke-width="4"/><path d="M39 42C35 36 43 34 39 27M52 42C48 36 56 34 52 27" stroke="#fff7ed" stroke-width="4.5" fill="none" stroke-linecap="round"/>'),
     yakit: () => levha('#fca5a5', '#b91c1c', '<rect x="31" y="27" width="38" height="50" rx="8" fill="#fff1f2" stroke="#4c0519" stroke-width="4"/><rect x="42" y="19" width="16" height="9" rx="3" fill="#4c0519"/><path d="M50 38C58 49 61 53 61 59A11 11 0 0 1 39 59C39 53 42 49 50 38Z" fill="#dc2626"/>'),
     kalkan: () => levha('#99f6e4', '#0f766e', '<path d="M50 19L76 29V50C76 67 64 77 50 83C36 77 24 67 24 50V29Z" fill="#e6fffa" stroke="#053b37" stroke-width="4" stroke-linejoin="round"/><path d="M50 27L68 34V50C68 62 60 70 50 74Z" fill="#2dd4bf"/>'),
+    kara: () => levha('#c4b5fd', '#3b1a8f', '<ellipse cx="50" cy="51" rx="33" ry="11" fill="none" stroke="#ffb35c" stroke-width="6" transform="rotate(-16 50 51)"/><circle cx="50" cy="50" r="17" fill="#05030f" stroke="#ffe2b0" stroke-width="3"/><path d="M19 60Q48 68 81 42" fill="none" stroke="#ffd08a" stroke-width="5" stroke-linecap="round"/>'),
+    soguk: () => levha('#bae6fd', '#0b5fa8', '<g stroke="#f4fbff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M50 21V79M25 35L75 65M75 35L25 65"/><path d="M42 27L50 34L58 27M42 73L50 66L58 73" stroke-width="4"/></g>'),
+    zaman: () => levha('#fde68a', '#0f766e', '<rect x="33" y="19" width="34" height="62" rx="17" fill="#e9fffb" stroke="#04302c" stroke-width="4"/><circle cx="50" cy="50" r="12" fill="#0f766e"/><path d="M50 43V50L55 54" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round"/>'),
     muzik: () => levha('#f0abfc', '#7e22ce', '<path d="M40 66V31L68 25V59" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><ellipse cx="33" cy="67" rx="9" ry="7" fill="#fff"/><ellipse cx="61" cy="60" rx="9" ry="7" fill="#fff"/>'),
     gecis: () => levha('#fde68a', '#a16207', '<path d="M22 36H78V46A6 6 0 0 0 78 58V68H22V58A6 6 0 0 0 22 46Z" fill="#fffbeb" stroke="#4a2606" stroke-width="4" stroke-linejoin="round"/><path d="M50 42L53 49L60 50L55 55L56 62L50 58L44 62L45 55L40 50L47 49Z" fill="#d97706"/>'),
     kask: () => levha('#bae6fd', '#334155', '<circle cx="50" cy="50" r="28" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/><path d="M29 47Q50 32 71 47Q71 66 50 68Q29 66 29 47Z" fill="#0f2742"/><path d="M36 48Q44 41 54 42" stroke="#7dd3fc" stroke-width="4" fill="none" stroke-linecap="round"/>'),
@@ -39,7 +42,7 @@
     if (o.tur === 'roket') return window.aracSvg ? aracSvg(o.k, 96) : R.hediye();
     return (R[o.tur] || R.hediye)();
   }
-  const adi = o => o.ad || (o.tur === 'el' ? (ELEMENTLER[o.k] || {}).ad || o.k : ADE[o.tur] ? t(ADE[o.tur][0], ADE[o.tur][1]) : '');
+  const adi = o => o.ad || (MLZ.BILGI[o.tur] ? MLZ.ad(o.tur) : '') || (o.tur === 'el' ? (ELEMENTLER[o.k] || {}).ad || o.k : ADE[o.tur] ? t(ADE[o.tur][0], ADE[o.tur][1]) : '');
   const adet = o => o.n == null ? '' : o.tur === 'el' ? '' : '+' + o.n + (o.tur === 'sure' ? t(' sn', ' s') : '');
 
   /* ---- sahne ---- */
@@ -78,6 +81,7 @@
     const L = []; if (y.a > x.a) L.push({ tur: 'altin', n: y.a - x.a });
     Object.keys(y.el).forEach(k => { const n = (y.el[k] || 0) - (x.el[k] || 0); if (n > 0 && ELEMENTLER[k]) L.push({ tur: 'el', k, n }); });
     ['sure', 'radar', 'boost'].forEach(k => { const n = (y.ek[k] || 0) - (x.ek[k] || 0); if (n > 0) L.push({ tur: k, n }); });
+    MLZ.TUR.forEach(k => { const n = (y.ek[k] || 0) - (x.ek[k] || 0); if (n > 0) L.push({ tur: k, n }); });
     if (y.f > x.f) L.push({ tur: 'koruma', n: y.f - x.f });
     y.sh.filter(a => !x.sh.includes(a)).forEach(a => { const g = (typeof GOR !== 'undefined' ? GOR : []).find(q => q[1] === a); if (g) L.push({ tur: g[0], k: g[3], ad: window.dilCevir ? sus(dilCevir(a)) : sus(a) }); });
     y.st.filter(a => !x.st.includes(a)).forEach(a => L.push({ tur: 'hediye', ad: a[0] === 't' ? t('Koloni teması', 'Colony theme') : t('Uzaylı gemisi', 'Alien ship') }));
