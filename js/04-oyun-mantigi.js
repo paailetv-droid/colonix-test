@@ -254,7 +254,7 @@
         if (yabanciElementler.length > 0) {
           const yabanciAdet = yabanciElementler.reduce((acc, el) => acc + (sayim[el] || 0), 0);
           oyunDurumu.farkliPatlamaSayisi += yabanciElementler.length;
-          { const s0 = oyunDurumu.sera; oyunDurumu.sera = Math.min(100, oyunDurumu.sera + yabanciAdet * ZORLUK.sera.yabanciBasina); if (window.seraBozuldu) seraBozuldu(Math.round(oyunDurumu.sera - s0)); }
+          { const s0 = oyunDurumu.sera, kr = window.bitkiKoru ? bitkiKoru() : { kat: 1, ust: 100 }; oyunDurumu.sera = Math.min(kr.ust, oyunDurumu.sera + yabanciAdet * ZORLUK.sera.yabanciBasina * kr.kat); if (window.seraBozuldu) seraBozuldu(Math.round(oyunDurumu.sera - s0)); }
 
           muzikMotoru.efektCal('alarm');
           muzikMotoru.titret([25, 20]);

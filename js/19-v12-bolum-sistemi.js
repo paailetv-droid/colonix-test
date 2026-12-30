@@ -54,7 +54,7 @@
     const now = performance.now(), dt = Math.min(1, (now - son) / 1000); son = now;
     const d = oyunDurumu; if (!d || d.aktifEkran !== 'game' || d.duraklatildi) return;
     let f; try { f = yabanciSay().f; } catch (e) { return; }
-    const taban = Math.min(100, f * 5);
+    const kr = window.bitkiKoru ? bitkiKoru() : { kat: 1, ust: 100 }, taban = Math.min(kr.ust, f * 5 * kr.kat); /* seradaki bitkiler korur (js/37v0) */
     const eski = d.sera;
     if (d.sera > taban) d.sera = Math.max(taban, d.sera - 3 * dt); else d.sera = taban;
     const al = d.sera >= 65;

@@ -52,6 +52,8 @@
   const bak = i => { const x = BX(), q = x.y[i]; if (!hazir(q)) return null; if (q.v) return { q, altin: altin(q), n: I.hasatN(q.v) * C.labKat, gelir: 0 }; const v = x.k[q.id], yeni = !v; return { q, yeni, hy: !!q.h && !(v && v.hv.includes(q.h)), altin: altin(q), gelir: yeni ? Z.gelir[TUR[q.id].n] : 0 }; };
   function ac(i) { const x = BX(), r = bak(i); if (!r) return null; if (r.q.v) { const e = I.E(), id = r.q.v; e.sebze[id] = (e.sebze[id] || 0) + r.n; e.sonSeb = id; oyunDurumu.altin += r.altin; x.y[i] = null; return r; } const q = r.q, v = x.k[q.id] || (x.k[q.id] = { n: 0, hv: [] }); v.n++; if (r.hy) v.hv.push(q.h); if (r.yeni || q.h || !v.h) { v.a = q.a; v.b = q.b; v.h = q.h || null; } oyunDurumu.altin += r.altin; x.y[i] = null; return r; }
   const gelir = () => { try { const x = K.S().bx; return x ? Math.ceil(SIRA.reduce((s, q) => s + (x.k[q] ? Z.gelir[TUR[q].n] : 0), 0)) : 0; } catch (e) { return 0; } };
+  /* BİTKİNİN İŞİ (kullanıcı onayı 30 Ara): bitki havayı temizler → madende sera dengesi daha yavaş bozulur. Seçim ve düğme yok, bulmak yeter. Düelloda etkisiz. */
+  window.bitkiKoru = () => { try { const k = !window.__duel && K.S().bx && K.S().bx.k; if (!k) return { n: 0, kat: 1, ust: 100 }; const n = SIRA.filter(q => k[q]).length; return { n, kat: 1 - Z.koru * n, ust: k.cx ? Z.koruUst : 100 }; } catch (e) { return { n: 0, kat: 1, ust: 100 }; } };
   const sayi = () => SIRA.filter(q => BX().k[q]).length;
 
   /* ===================== ÇİZİM: her tür, iki elementinin renklerinden doğar ===================== */
