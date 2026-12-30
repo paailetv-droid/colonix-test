@@ -17,7 +17,7 @@
     'K+P': { ad: ['Enerji içeceği', 'Energy drink'], yer: ['Minibar', 'Minibar'], mal: 1, sende: () => E().icS | 0, kac: () => 1, f: () => { const e = E(); if (e.icecek === gunNo()) return 'bugun'; e.icS = (e.icS | 0) + 1; e.icecek = gunNo(); } },
     'Cl+Na': { ad: ['Tuz', 'Salt'], yer: ['Mutfak', 'Kitchen'], b: 15, f: () => { const e = E(); e.tuz = (e.tuz || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
     'C+H+P': { ad: ['Yağ', 'Oil'], yer: ['Mutfak', 'Kitchen'], b: 21, f: () => { const e = E(); e.yag = (e.yag || 0) + (window.dgVerim ? Math.max(1, Math.round(3 * dgVerim())) : 3); } },
-    'H+N+O': { ad: ['Roket yakıtı', 'Rocket fuel'], yer: ['Öncü-1', 'Pioneer-1'], b: 50, dolu: () => ((v3.hk || {}).yakit | 0) >= 100, kac: () => Math.ceil((100 - ((v3.hk || {}).yakit | 0)) / 10), f: () => window.hkYakitEkle ? hkYakitEkle(10) : 'dolu' },
+    'H+N+O': { lab: 1, /* yakıt laboratuvarda yapılır (js/37v2-lab.js); dolap listesinde görünmez */ ad: ['Roket yakıtı', 'Rocket fuel'], yer: ['Öncü-1', 'Pioneer-1'], b: 50, dolu: () => ((v3.hk || {}).yakit | 0) >= 100, kac: () => Math.ceil((100 - ((v3.hk || {}).yakit | 0)) / 10), f: () => window.hkYakitEkle ? hkYakitEkle(10) : 'dolu' },
     'C+H+O': { ad: ['Şeker', 'Sugar'], yer: ['Mutfak', 'Kitchen'], b: 42, f: () => { const e = E(); e.seker = (e.seker || 0) + (window.dgVerim ? Math.max(1, Math.round(2 * dgVerim())) : 2); } }
   };
   const seraVar = () => { try { const K = window.__kolIc; return K.GZ(K.S().cur).plots.some(p => p && p.t === 'sera' && p.born); } catch (e) { return false; } };
@@ -46,7 +46,7 @@
   window.bilKalkanOyna = () => { if (Date.now() - kalkanOy < 500) return; kalkanOy = 0; evOyna(); }; // çift dokunma bölümü başlatmasın
   const kalkanDg = () => `<div class="rcOyna"><button type="button" class="evB" id="kalkanOyna" onclick="bilKalkanOyna()">${t(`Bölüm ${siradakiB()} oyna`, `Play level ${siradakiB()}`)}</button></div>`;
   function receteKart() {
-    const acikMi = T => window.__kademeHepsi || bolum() >= kilit(T), hepsi = Object.entries(TARIF).map(([k, T]) => ({ k, T, el: k.split('+'), ac: acikMi(T), ek: eksik(k, T) })).filter(r => !(r.T.gizli && r.T.gizli()));
+    const acikMi = T => window.__kademeHepsi || bolum() >= kilit(T), hepsi = Object.entries(TARIF).map(([k, T]) => ({ k, T, el: k.split('+'), ac: acikMi(T), ek: eksik(k, T) })).filter(r => !r.T.lab && !(r.T.gizli && r.T.gizli()));
     const ac = hepsi.filter(r => r.ac).sort((a, b) => !!b.T.gizli - !!a.T.gizli || !b.ek.length - !a.ek.length); if (sira) { const y = r => { const i = sira.indexOf(r.k); return i < 0 ? 99 : i; }; ac.sort((a, b) => y(a) - y(b)); } sira = ac.map(r => r.k);
     const kl = hepsi.filter(r => !r.ac).sort((a, b) => kilit(a.T) - kilit(b.T)).slice(0, 2);
     const satir = r => { const dl = !!(r.T.dolu && r.T.dolu()), hz = !r.ek.length, al = !!r.T.mlz && !hz && !dl, pa = al && pk === r.k, uy = uyari === r.k && !hz, acik = !!adet && adet.k === r.k && hz && !dl;

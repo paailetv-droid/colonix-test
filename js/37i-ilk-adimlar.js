@@ -1,6 +1,6 @@
 /* ColoniX — İlk Adımlar: yeni oyuncuyu sırayla tanıştıran 3 adımlık rehber (hepsi birden açılıp bunaltmasın).
    Adımlar (açıldıkça listelenir, takvim js/00 ZORLUK.kilit): ilk yapı (5) → Bugünün Sırrı (7) → İletişim Paneli'nde ilk konuşma.
-   Her adımın küçük altın ödülü var; 3'ü bitince "Kaşif" rozeti + 150 altın.
+   Her adımın küçük altın ödülü var; 3'ü bitince "Kaşif" rozeti + 40 altın.
    Ana hikâye: 12 Kapı parçası (js/37g) — Telsiz karakterleri, Vael/Arşiv ve günlük sır aynı hikâyeyi besler.
    Durum: v3.ia = { a:[0/1×3], bitti }. Test: __iaTest. */
 (function () {
@@ -8,7 +8,7 @@
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
   const IA = () => { const a = (v3.ia = v3.ia || {}); a.a = a.a || [0, 0, 0]; if (a.a.length > 3) a.a.splice(1, 1); /* eski kayıt: kaldırılan 2. adım */ return a; };
   const bilgi = () => { try { return window.__kolBilgi(); } catch (e) { return { yapi: 0 }; } };
-  const ODUL = [30, 40, 50], BITIS = 150;
+  const ODUL = [10, 15, 20], BITIS = 40;
   const AC = ['koloni', 'sir', 'iletisim']; // adımın açıldığı özellik (js/00 ZORLUK.kilit): adım yalnız açılınca listelenir
   const durum = () => {
     let bag = 0; try { const c = __tls.S().c; bag = Object.keys(c).reduce((a, k) => a + (c[k].bag || 0), 0); } catch (e) { /* eski kayıt yok */ }

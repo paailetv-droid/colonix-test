@@ -26,7 +26,7 @@
   const kay = () => { try { kaydet(); } catch (e) { v3Yaz(); } };
 
   /* ---------- Görev havuzu ---------- */
-  const HAV = { play: ['3 oyun başlat', 3, 25], win: ['1 bölümü bitir', 1, 35], lines: ['20 satır veya sütun temizle', 20, 30], combo: ['3\'lü kombo yap', 1, 35], ad: ['1 ödüllü reklam izle', 1, 25], elem: ['1 yeni element keşfet', 1, 35] };
+  const HAV = { play: ['3 oyun başlat', 3, 10], win: ['1 bölümü bitir', 1, 10], lines: ['20 satır veya sütun temizle', 20, 10], combo: ['3\'lü kombo yap', 1, 10], ad: ['1 ödüllü reklam izle', 1, 10], elem: ['1 yeni element keşfet', 1, 10] };
   function gunGorevleri() {
     const seed = parseInt(iso().replace(/-/g, ''), 10); const idler = ['play', 'lines', 'combo', 'elem']; /* reklam görevi yok: sandık reklama bağlı olmasın */ const a = [];
     a.push({ id: 'win', have: 0, claimed: 0 });
@@ -44,7 +44,7 @@
   function navRozet() { const b = $id('nav_gorev'); if (!b) return; const var_ = b.querySelector('.dot'); if (v11Rozet() && !var_) b.insertAdjacentHTML('beforeend', '<i class="dot"></i>'); if (!v11Rozet() && var_) var_.remove(); }
 
   /* ---------- Sezon ---------- */
-  const SZ_F = [30, 30, 40, 40, 60, 50, 50, 60, 60, 150];
+  const SZ_F = [10, 10, 15, 15, 20, 20, 20, 25, 25, 50];
   const SZ_P = [['radar', 1], ['sure', 30], ['sure', 30], ['radar', 1], ['boost', 1], ['radar', 2], ['sure', 60], ['sure', 60], ['boost', 2], ['altin', 400]];
   const PAD = { sure: 'Süre', radar: 'Radar', boost: 'Çift element', altin: 'Altın' };
   const pAd = ([k, n]) => k === 'sure' ? `+${n} sn` : k === 'altin' ? `${n} altın` : `${PAD[k]} +${n}`;
@@ -57,7 +57,7 @@
   };
 
   /* ---------- Koleksiyon bonusları ---------- */
-  const SETS = [['Soy gazlar', ['He', 'Ne', 'Ar', 'Kr', 'Xe', 'Rn'], 200], ['Alkali metaller', ['Li', 'Na', 'K', 'Rb', 'Cs'], 150], ['Halojenler', ['F', 'Cl', 'Br', 'I'], 150], ['Toprak alkaliler', ['Be', 'Mg', 'Ca', 'Sr', 'Ba'], 150]];
+  const SETS = [['Soy gazlar', ['He', 'Ne', 'Ar', 'Kr', 'Xe', 'Rn'], 60], ['Alkali metaller', ['Li', 'Na', 'K', 'Rb', 'Cs'], 50], ['Halojenler', ['F', 'Cl', 'Br', 'I'], 50], ['Toprak alkaliler', ['Be', 'Mg', 'Ca', 'Sr', 'Ba'], 50]];
   window.setEksik = () => SETS.flatMap((s, i) => V().sets.includes(i) ? [] : s[1].filter(e => !v3.kesif.includes(e)));
   window.setAl = function (i) { const v = V(), s = SETS[i]; if (v.sets.includes(i)) return toastGoster('Bu koleksiyon ödülünü zaten aldın', 'amber'); if (!s[1].every(e => v3.kesif.includes(e))) return toastGoster(`Önce ${s[1].filter(e => !v3.kesif.includes(e)).length} elementi daha keşfet`, 'amber'); v.sets.push(i); oyunDurumu.altin += s[2]; v11Xp(40); toastGoster(s[0] + ' tamamlandı: +' + s[2] + ' altın'); kay(); gorevYenile(); };
 

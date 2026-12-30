@@ -1,7 +1,7 @@
 /* Pin: koloni robot dostu. Modüler blok gövde (insansı yüz yok): işlev, dayanıklılık, diyalog ritmi.
    - Bölüm 1'den itibaren koloni arazisinde.
    - İlk koloni girişinde sinematik tanışma (pinGiris); alt barın başında "PIN" rozeti: görevler Pin'in ağzından.
-   - Günde 1 küçük hediye (+5 altın), isteğe bağlı. */
+   - Günde 1 küçük hediye (+3 altın), isteğe bağlı. */
 (function () {
   const G = id => document.getElementById(id), t = (a, b) => (window.t ? window.t(a, b) : a);
   const KA = k => { try { return window.__kademeHepsi || kilitAcik(k); } catch (e) { return false; } };
@@ -124,7 +124,7 @@
     try { navigator.vibrate && navigator.vibrate(15); } catch (e) { }
     const r = R(); pilGuncelle();
     if (r.sarj) { pinMenu(); return true; }
-    if (!r.hd && r.pil >= 20) { r.hd = 1; oyunDurumu.altin += 5; try { hudYenile(); } catch (e) { } v3Yaz(); soyle('+5 ' + t('altın', 'gold'), 2600); try { toastGoster('Pin: ' + t('Hediye', 'Gift') + ' +5 ' + t('altın', 'gold'), 'emerald'); } catch (e) { } }
+    if (!r.hd && r.pil >= 20) { r.hd = 1; oyunDurumu.altin += 3; try { hudYenile(); } catch (e) { } v3Yaz(); soyle('+3 ' + t('altın', 'gold'), 2600); try { toastGoster('Pin: ' + t('Hediye', 'Gift') + ' +3 ' + t('altın', 'gold'), 'emerald'); } catch (e) { } }
     else pinMenu();
     return true;
   };

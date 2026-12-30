@@ -21,28 +21,29 @@ const ZORLUK_VARSAYILAN = {
   kademe: { meteor: 4, kalkan: 4, yabanci: 5, sera: 5, koloni: 1, karaDelik: 10, ruzgar: 15, soguk: 16, sis: 20, zaman: 22, tas: 25 }, // mekanik/özellik ilk açıldığı bölüm (js/37-mekanik-kartlari.js)
   ciftlik: { // yetiştirme (ev kutusu + sera): yalnız MADEN BÖLÜMÜYLE büyür; tohum, gerçek saat, altınla büyütme YOK (js/37u). tasarim/ekonomi.md "çiftlik"
     kutuBolum: 1, seraBolum: 3, suMal: 4,         // kutu her bölümde bir ürün verir (günlük yemek); seradaki koza 3 bölümde, ekilirken 4 su verildiyse 2 bölümde çatlar
-    tohum: { nadir: .3, efsane: .08, nadirLv: .04, efsaneLv: .02, guvence: 8, altin: [10, 20, 50, 119], tekrar: .3, gelir: [1, 1, 2, 5], havaKat: 2, kese: 6, ipucu: [5, 10] }, // ELEMENT TOHUMU (js/37v0): nadirlik olasılığı + sera seviyesi başına artış; guvence: bu kadar tohumda Efsane çıkmadıysa kesin çıkar; altin: kabuk açılınca [Sıradan, Nadir, Efsane, 119]; tekrar: rafta olan tür yeniden çıkarsa altın çarpanı; gelir: rafta yaşayan her türün bölüm sonu altını; havaKat: buz/altın kum/parlayan çarpanı; kese: en çok tohum; ipucu: 119 Çiçeği'nin elementlerini açan iz sayısı
+    tohum: { nadir: .3, efsane: .08, nadirLv: .04, efsaneLv: .02, guvence: 8, altin: [5, 10, 25, 119], tekrar: .4, gelir: [.25, .25, .5, 2], havaKat: 2, kese: 6, ipucu: [5, 10] }, // ELEMENT TOHUMU (js/37v0): nadirlik olasılığı + sera seviyesi başına artış; guvence: bu kadar tohumda Efsane çıkmadıysa kesin çıkar; altin: kabuk açılınca [Sıradan, Nadir, Efsane, 119]; tekrar: rafta olan tür yeniden çıkarsa altın çarpanı; gelir: rafta yaşayan her türün bölüm sonu altını; havaKat: buz/altın kum/parlayan çarpanı; kese: en çok tohum; ipucu: 119 Çiçeği'nin elementlerini açan iz sayısı
     uykuEsik: 75, uykuKazanc: 60, uykuSaat: 8, uykuAclik: [[30, .5], [50, .8]], // uyku: tek dokunuş, bir gece; temel kazanç × (ev seviyesi + türbin) × açlık çarpanı; enerji ≥ eşik iken uyunmaz
     zindelik: { bolumTok: 4, bolumEn: 5, madenEn: 6, tokDk: 28, enDk: 36, dusEng: 15, uykuTok: 1 }, // tokluk/enerji düşüşü: bölüm başına puan, madenden en çok geri gelen enerji, kaç gerçek dakikada 1 puan, oyunda yokken en çok düşüş, uykuda saat başına tokluk (24 Ara: kullanıcı isteğiyle yavaşladı)
     gaz: { lambaSaat: 1.4, pisir: 3 }, // ev gazı: oyun saati başına lamba yüzdesi (eskiden 4,2: depo 1 oyun gününde bitiyordu, şimdi 3), bir yemeğin harcadığı (eskiden 5)
     yuru: { esik: 20, biri: .4, ikisi: .28, alarmSn: 60 }, // enerji ya da tokluk esik altındaysa yürüyüş hızı çarpanı; alarm kaç sn'de bir tekrarlanır
-    kutuAltin: 3, // kutu hasadının altını (sera altını: tohum.altin, tohum.gelir)
+    labKat: 2, sebzeAltin: 5, // laboratuvarda yapılan tohum: iki kat ürün; seradaki sebze hasadının altını
+    kutuAltin: 1, // kutu hasadının altını (sera altını: tohum.altin, tohum.gelir)
     bitki: { ispanak: { n: 3 }, filiz: { n: 3 }, turp: { n: 3 }, salatalik: { n: 4 }, fasulye: { n: 4 }, isik: { n: 4 }, misir: { n: 4 }, golet: { n: 4 }, patates: { n: 5 }, patlican: { n: 5 }, sogan: { n: 5 }, kabak: { n: 5 }, acibiber: { n: 5 }, brokoli: { n: 5 }, pancar: { n: 5 }, bezelye: { n: 5 } }, // açılış sırasıyla (bölümler js/37u TOHUM.bolum). n: kutu hasadında sebze adedi
   },
   ekonomi: { // altın ve inşaat dengesi (tasarim/ekonomi.md)
-    kur: { ev: 26, bahce: 150, panel: 400, kule: 500, sera: 600 }, // yapı kurma (altın). Kural: yapı, açıldığı bölümde alınabilir (önce 600'lük bir görünüm alınmış olsa bile). Ölçü: ilk 3 bölümün ölçülen geliri 285 (ek ödülsüz) → türbin açıldığı an alınabilmeli (tasarim/ekonomi.md)
-    reklamAltin: 100, reklamGun: 5, tasmaBol: 5,
+    kur: { ev: 26, bahce: 130, panel: 260, kule: 350, sera: 450 }, // yapı kurma (altın). Kural: yapı, açıldığı bölümde alınabilir (önce 600'lük bir görünüm alınmış olsa bile). Ölçü: ilk 3 bölümün ölçülen geliri 285 (ek ödülsüz) → türbin açıldığı an alınabilmeli (tasarim/ekonomi.md)
+    reklamAltin: 40, reklamGun: 5, tasmaBol: 5,
     insaatDk: [4, 8, 15, 30, 55, 90, 150, 240], // n. yapının inşaat süresi (dk)
     hizK: 2.2, hizUs: 0.9,                       // altınla hızlandırma: ceil(hizK × dk^hizUs); ücretsiz kısım yok
     bolumMin: 1, bolumK: 0.25, bolumMax: 4,      // bölüm sonu: her inşaattan clamp(1 + 0.25 × element, 1, 4) dk düşer
-    ilkGunAltin: 20,                             // günün ilk galibiyeti
-    tamam: { taban: 36, artis: 0.5, ust: 62, hikaye: [10, 13] }, sureBolu: 8, sureUst: 25, hizli: { sn: 120, altin: 100 }, // hizli: ilk 120 sn içinde biten bölüm 100 altın (tamamlama + süre bonusunun yerine). Diğerleri: bölüm tamamlama: min(62, 36 + bölüm/2), 10. bölümden sonra +13 (kaldırılan mesaj paketlerinin altını); kalan süre: ⌊sn/8⌋ (≤25)
-    koloniAltin: 4,                              // türbin ve sera: seviye başına bölüm sonu altını
+    ilkGunAltin: 10,                             // günün ilk galibiyeti
+    tamam: { taban: 16, artis: 0.2, ust: 26 }, sureBolu: 25, sureUst: 4, hizli: { sn: 120, altin: 32 }, // hizli: ilk 120 sn içinde biten bölüm 32 altın (tamamlama + süre bonusunun yerine). Diğerleri: bölüm tamamlama: min(26, 16 + bölüm/5); kalan süre: ⌊sn/25⌋ (≤4). 30 Ara: bütün altın kaynakları yaklaşık yarıya indi (tasarim/ekonomi.md)
+    koloniAltin: 1,                              // türbin ve sera: seviye başına bölüm sonu altını
     malzemeUst: 999, malzemeBolum: 3, malzemePaket: { n: 3, altin: 40 } /* element yetmeyince dolapta: 40 altın ya da 1 reklam = 3 tane */, malzemeHedef: 5, malzemeReklam: 3 /* hak bitince reklamla +1: bölümde her türden en çok 3 */, temelAz: 8 /* temel element (H C O N P K Na Cl) bunun altına inince yeniden hedef olur; değilse maden yeni element verir */, // maden malzemesi: depo sınırsız (999), bir bölümde her türden en çok 3 kullanılır; stok 5'in altındaysa elementi hedef olabilir
-    haftaAltin: 200, sandikAltin: 30,
-    komboAltin: 1, komboTavan: 2,                // kombo ≥3: +1…+3 altın
+    haftaAltin: 60, sandikAltin: 10, buyukAltin: 15, // buyukAltin: her 10. bölümde iki ayrı satır (js/27 ve js/37g)
+    komboAltin: 1, komboTavan: 1,                // kombo ≥3: +1 altın
     ikinciYapi: 20,                              // bu bölümden sonra her yapı türünden gezegen başına 2
-    hedefAltin: 1, seri: [10, 15, 20, 25, 30, 40, 75],
+    hedefAltin: 1, hedefHer: 5 /* hedef toplanan her 5 satırda +1 */, seri: [5, 5, 10, 10, 15, 15, 30],
     devamAltin: [100, 200, 300], // altınla devam: 1.=100, 2.=200, sonra hep 300 (sınırsız); devam etmek bölüm ödülünü düşürmez
     devam: { sureSn: 60, reklam: 2 }, // canlanma (js/03b canlan) KALDIĞI YERDEN, toparlanma payıyla: tahtanın ÜST YARISI boşalır, süre en az 60 sn olur (daha çoksa aynen kalır). Hedef, puan, sera değişmez, bölümü geçirtmez; oyun başına 2 reklam hakkı. Altın ve reklam aynı sonucu verir
     sureReklam: { sn: 30, hak: 3 },              // süre kutusu: reklamla +30 sn, bölüm başına 3
@@ -58,7 +59,7 @@ const ZORLUK_VARSAYILAN = {
   sonBolum: 60, // ilk sürüm: 1 galaksi (6 gezegen × 10 bölüm). Oyuncu gelirse artırılır (harita NG'si de).
   kilit: { koloni: 1, yapi_ev: 1, yapi_bahce: 3, robot: 1, iletisim: 6, yapi_panel: 10, dus: 10, yapi_kule: 18, yapi_sera: 25, sir: 20, kolonim: 30, stil: 36, uzayli: 30, arsiv: 44, etkinlik: 52, teleskop: 1 }, // özellik/yapı açılışı: bu bölümü BİTİRİNCE (v3.zirve) açılır
   meteor: { ilk: 4, sakin: [7, 9], /* meteorsuz bölümler: hemen öncesinde Öncü-1 çağrısı var (js/37zy c0, c1), aynı anda kalkan görevi çıkmasın */ bas: 70, azalis: 2.5, taban: 25, yabanciK: 1.2, uyari: 3, ilkBekle: [0, 0, 0, 0, 40, 50], tekBolum: 6, ikiBolum: 14, enCok: 3, yay: .22 }, // aralık: max(taban, bas-azalis·(b-ilk)) sn; yabancı gelince ×yabanciK (b<9); uyarı (sn) titreme süresi; ilkBekle[b]: ilk meteora kadar sn; b≤tekBolum 1, b≤ikiBolum 2, sonra enCok meteor (kalkan hakkıyla aynı: her meteorun kalkanı var), araları en az bölüm süresi × yay; b≤tekBolum bölümde en çok 1 meteor
-  olay: { kum: { haber: 11, gel: 14, altin: 100 }, gece: { haber: 17, gel: 20, altin: 100, gaz: 50, don: 2 }, asit: { haber: 23, gel: 26, altin: 150 }, deprem: { haber: 30, gel: 33, altin: 150 }, onarim: 2, iz: 3 }, // koloni olayları (js/37zy2): haber bölümü, geldiği bölüm, hazırlanana altın; gaz: gereken ev gazı %; onarim: hasarlı yapıya iki elementten kaçar
+  olay: { kum: { haber: 11, gel: 14, altin: 40 }, gece: { haber: 17, gel: 20, altin: 40, gaz: 50, don: 2 }, asit: { haber: 23, gel: 26, altin: 60 }, deprem: { haber: 30, gel: 33, altin: 60 }, onarim: 2, iz: 3 }, // koloni olayları (js/37zy2): haber bölümü, geldiği bölüm, hazırlanana altın; gaz: gereken ev gazı %; onarim: hasarlı yapıya iki elementten kaçar
   duello: { // düello (js/22): altın yok, yalnız puan: süre sınırı yok, zorluk geçen süreyle artar
     asama: [[0, 2, 1, 8], [2.5, 2, 2, 12], [5, 3, 2, 14], [6, 3, 3, 17], [9, 4, 3, 20], [10, 4, 4, 23], [12, 4, 5, 27], [15, 4, 6, 32]], // [dakika, hedef element sayısı, yabancı tür sayısı, yabancı payı %]
     hiz: [[0, 490], [5, 490], [10, 370], [15, 250], [20, 180]], // [dakika, ms/satır]: aradaki dakikalarda doğrusal; son değer taban
@@ -71,7 +72,7 @@ const ZORLUK_VARSAYILAN = {
   malzeme: { kalkan: { el: ['C', 'K'], b: 3 }, kara: { el: ['P', 'Cl'], b: 9 }, soguk: { el: ['H', 'Na'], b: 15, sn: 15, kat: 2.2 }, zaman: { el: ['O', 'Cl'], b: 21, sn: 15 } },
   sera: { yabanciBasina: 3 },                           // yabancı element patlayınca sera +yabanciBasina (hücre başına)
   ozel: { ilk: 15, periyot: 5, ruzgarAralik: [7, 10], ruzgarSikAralik: [4.5, 7], ruzgarSikK: 5, ruzgarUyariSn: 1.1 }, // özel bölüm: her `periyot`. bölüm (rüzgâr/sis); k ≥ ruzgarSikK'da rüzgâr sık
-  tas: { ilkBolum: 25, periyot: 5, taban: 3, artisPeriyot: 5, ust: 7, altSatirMax: 5, odulAltin: 5, odulSn: 3 } // taş bölümleri: ilkBolum, sonra her `periyot`; sayı = min(ust, taban + ⌊(b-ilkBolum)/artisPeriyot⌋)
+  tas: { ilkBolum: 25, periyot: 5, taban: 3, artisPeriyot: 5, ust: 7, altSatirMax: 5, odulAltin: 2, odulSn: 3 } // taş bölümleri: ilkBolum, sonra her `periyot`; sayı = min(ust, taban + ⌊(b-ilkBolum)/artisPeriyot⌋)
 };
 const ZORLUK = JSON.parse(JSON.stringify(ZORLUK_VARSAYILAN));
 /* Bulmacada kazanılan altın buradan geçer: düelloda altın KAZANILMAZ. Eklenen miktarı döndürür. */

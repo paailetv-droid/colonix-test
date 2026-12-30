@@ -47,7 +47,7 @@
       sec: [{ tr: 'Ne zaman bulur?', en: 'When will it find it?', yt: { tr: 'Yakında. Sen o zamana kadar yapılarını yükselt.', en: 'Soon. Until then, upgrade your structures.' } },
             { tr: 'Başka yol yok mu?', en: 'Is there no other way?', yt: { tr: 'Yok. Kapı o kadar yüksekte ki yalnız Öncü-1 çıkabilir.', en: 'No. The Gate is so high that only Pioneer-1 can climb to it.' } }] },
     { id: 'c7b', b: 37, kim: 'aren', tr: 'Halo-7. Yerim netleşti: Kelen’in ikinci uydusu, kuzey krateri. Kapı’ya giderken beni de al.', en: 'Halo-7 here. My position is clear: Kelen’s second moon, north crater. Pick me up on your way to the Gate.' },
-    { id: 'c8', b: 40, kim: 'tano', tr: 'Rigel-9. Formülü buldum: Hidrojen + Azot + Oksijen. Element dolabında birleşir, her biri %10 yakıt. Bip!', en: 'Rigel-9. I found the formula: Hydrogen + Nitrogen + Oxygen. Combine them at the element locker, 10% fuel each. Beep!',
+    { id: 'c8', b: 40, kim: 'tano', tr: 'Rigel-9. Formülü buldum: Hidrojen + Azot + Oksijen. Laboratuvarda birleşir, her biri %10 yakıt. Bip!', en: 'Rigel-9. I found the formula: Hydrogen + Nitrogen + Oxygen. Combine them in the lab, 10% fuel each. Beep!',
       sec: [{ tr: 'Hemen üreteyim mi?', en: 'Should I make it now?', yt: { tr: 'Daha değil. 50. bölümden sonra bu elementler bollaşır. Bip.', en: 'Not yet. After level 50 these elements become plentiful. Beep.' } },
             { tr: 'Kaç tane gerek?', en: 'How many do I need?', yt: { tr: 'On tane. 50. bölümden sonra üretirsin. Bip.', en: 'Ten. You can make them after level 50. Beep.' } }] },
     { id: 'c9', b: 46, kim: 'sefa', tr: 'Triton-5. Kalkışına az kaldı. Kapı’nın ardında ne varsa bize bildir.', en: 'Triton-5. Your launch is near. Whatever is beyond the Gate, report it to us.',

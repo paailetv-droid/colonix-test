@@ -74,12 +74,12 @@
     const d = cxDurum(zr); if (d === 'bitti') return null; const ic = (r, m) => `<div style="width:84px;height:84px;margin:0 auto">${r}</div><span>${m}</span>`;
     if (zr < 60) { if (d === 'iz' || zv().tak || gor.cx) return null; gor.cx = 1; v3Yaz(); return { yeni: 1, bas: t('Anahtar sende', 'You hold the key'), ic: ic(cxSvg(), t('CX’i Öncü-1’e tak.', 'Fit CX into Pioneer-1.')), dg: t('Öncü-1’e git', 'Go to Pioneer-1'), is: 'cxGit()' }; }
     if (d === 'iz') return { yeni: 1, ana: 1, bas: t('Vael seni bekliyor', 'Vael is waiting'), ic: ic(vaelLevha(zv().iz || 0, -1), t('Kapı’nın son izlerini getirdi.', 'They brought the last traces of the Gate.')), dg: t('Koloniye git', 'Go to colony'), is: 'kolonAc()' };
-    if (d === 'yakit') return { yeni: 1, ana: 1, bas: t('Kapı seni bekliyor', 'The Gate is waiting'), ic: ic(cxSvg(), t(`Öncü-1’in yakıtı %${HK().yakit || 0}.`, `Pioneer-1’s fuel is at ${HK().yakit || 0}%.`)), dg: t('Yakıt üret', 'Make fuel'), is: "bilDolabaGit('H+N+O')" };
+    if (d === 'yakit') return { yeni: 1, ana: 1, bas: t('Kapı seni bekliyor', 'The Gate is waiting'), ic: ic(cxSvg(), t(`Öncü-1’in yakıtı %${HK().yakit || 0}.`, `Pioneer-1’s fuel is at ${HK().yakit || 0}%.`)), dg: t('Yakıt üret', 'Make fuel'), is: "labGit('yakit')" };
     return { yeni: 1, ana: 1, bas: t('Kapı seni bekliyor', 'The Gate is waiting'), ic: ic(cxSvg(), t('Öncü-1 kalkışa hazır.', 'Pioneer-1 is ready to launch.')), dg: t('Öncü-1’e git', 'Go to Pioneer-1'), is: 'cxGit()' };
   };
 
   /* --- arazide CX anıtı --- */
-  const AN = { x: 665, y: 258 }; let par = 0;
+  const AN = { x: 1870, y: 258 }; let par = 0;
   function anit(x, ts) {
     const P = (L, f) => { x.beginPath(); L.forEach((q, i) => x[i ? 'lineTo' : 'moveTo'](q[0], q[1])); x.closePath(); x.fillStyle = f; x.fill(); }, pu = .5 + .5 * Math.sin(ts / 700);
     x.fillStyle = 'rgba(0,0,0,.3)'; x.beginPath(); x.ellipse(0, 1, 30, 7, 0, 0, 7); x.fill();

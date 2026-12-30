@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   const G = id => document.getElementById(id), EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
-  const SH = { x: 930, y: 252 }, VP = { x: 1062, y: 272 };
+  const SH = { x: 2010, y: 252 }, VP = { x: 2142, y: 272 };
   const SUR = { in: 3000, kapi: 900, yuru: 1500, git: 1300, kalk: 2400 };
   const UZ = () => { v3.uz = v3.uz || {}; const z = v3.uz; z.g = z.g || []; return z; };
   const ez = u => 1 - Math.pow(1 - Math.min(1, Math.max(0, u)), 3);
@@ -14,22 +14,22 @@
   const LIST = [
     { id: 'pumbu', b: 30, ad: 'Pümbü', gl: '◔ ⌇ ⟟',
       sat: [['Işığını uzaktan gördük.', 'We saw your light from afar.'], ['Kulaklarım titredi. Burası canlı.', 'My ears trembled. This place is alive.'], ['Al: bizim kökten bir armağan.', 'Take this gift from our roots.']],
-      hed: [['altin', 100], ['H', 4], ['O', 4], ['C', 4]] },
+      hed: [['altin', 40], ['H', 4], ['O', 4], ['C', 4]] },
     { id: 'zirik', b: 35, ad: 'Zırık', gl: '⍜ ⌁ ⟁',
       sat: [['Sayıyorum: bir kapı, bir ışık, bir sen.', 'I count: one gate, one light, one you.'], ['Kapı beni korkutuyor, seni değil.', 'The gate scares me, not you.'], ['Bunu sakla. Gerekecek.', 'Keep this. You will need it.']],
-      hed: [['altin', 60], ['N', 6], ['P', 6], ['K', 6]] },
+      hed: [['altin', 30], ['N', 6], ['P', 6], ['K', 6]] },
     { id: 'mograt', b: 40, ad: 'Mograt', gl: '⌬ ⍟ ⌇',
       sat: [['Pırıltı seviyorum. Sende çok var.', 'I love sparkle. You have plenty.'], ['Takas istemem. Dostluk yeter.', 'No trade. Friendship is enough.'], ['Cebimden bir şey düştü: senin olsun.', 'Something fell from my pocket: it is yours.']],
-      hed: [['altin', 80], ['Na', 8], ['Cl', 8]] },
+      hed: [['altin', 30], ['Na', 8], ['Cl', 8]] },
     { id: 'selu', b: 45, ad: 'Selü', gl: '≈ ◌ ≈', dus: 1,
       sat: [['Sudan geldim. Buranın suyu şarkı söylüyor.', 'I came from water. Your water sings.'], ['Dinlersen kalbin yavaşlar.', 'Listen, and your heart slows.'], ['Sana dinlenme bırakıyorum.', 'I leave you rest.']],
-      hed: [['altin', 80], ['enerji', 100], ['tokluk', 100]] },
+      hed: [['altin', 30], ['enerji', 100], ['tokluk', 100]] },
     { id: 'brogo', b: 50, ad: 'Brogo', gl: '▤ ▥ ▤',
       sat: [['Ben yürüyen dağım. Yavaşım, unutmam.', 'I am a walking mountain. Slow, but I never forget.'], ['Sen çabuksun. Birlikte iyi oluruz.', 'You are quick. We make a good pair.'], ['Bu taş yolda sana yakıt olsun.', 'May this stone fuel your road.']],
-      hed: [['altin', 100], ['yakit', 20]] },
+      hed: [['altin', 40], ['yakit', 20]] },
     { id: 'ahsa', b: 55, ad: 'Ahşa', gl: '✦ ᛟ ✦', dus: 1,
       sat: [['Çok eski bir ışığın kızıyım.', 'I am the daughter of a very old light.'], ['Kapının öbür yanını gördüm.', 'I have seen the other side of the gate.'], ['Senin için son bir armağan.', 'One last gift for you.']],
-      hed: [['altin', 500], ['H', 10], ['C', 10], ['O', 10], ['N', 10]] }
+      hed: [['altin', 200], ['H', 10], ['C', 10], ['O', 10], ['N', 10]] }
   ];
   const BY = {}; LIST.forEach(a => BY[a.id] = a);
   /* ---------- Çizim: her biri farklı, garip fiziksel özellikli ---------- */

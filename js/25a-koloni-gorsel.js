@@ -34,14 +34,14 @@
     return true;
   }
   /* ---------- arazi ---------- */
-  const W0 = 2200, ZY = 186, ZH = 440;
+  const EK = 200, W0 = 2200, ZY = 186, ZH = 440;
   function hazirMi() { return !!(al('zemin') && al('dag1') && al('dag2')); }
   function daglar(x, cam, ga) { // iki dağ katmanı, uzaklaştıkça havaya karışır
     const p = (ad, w, h, dip, par, a, b) => { const c = boyali(ad, { k: 'p', pus: ga, a, b }); if (c) x.drawImage(c, -8 - cam * par, dip - h, w, h); };
-    p('dag1', 1000, 174, 216, .24, .34, .74); p('dag2', 1200, 108, 216, .4, .16, .5);
+    p('dag1', 1000, 174, 216, .19, .34, .74); p('dag2', 1200, 108, 216, .26, .16, .5);
   }
   function zemin(x, cam, VB, VW, ga) {
-    const z = al('zemin'), k = Math.max(1, (VB - ZY) / ZH); x.save(); x.drawImage(z, -cam, ZY, W0, ZH * k);
+    const z = al('zemin'), k = Math.max(1, (VB - ZY) / ZH); x.save(); if (cam < W0) x.drawImage(z, -cam, ZY, W0, ZH * k); if (cam + VW > W0 - EK) { /* arazinin devamı: aynı doku, ilk 200 birimi yumuşak geçişle */ const q = z.width / W0, X = W0 - EK - cam; if (!zemin.g) { const c = zemin.g = document.createElement('canvas'), g = c.getContext('2d'); c.width = Math.round(EK * q); c.height = z.height; g.drawImage(z, 0, 0); const a = g.createLinearGradient(0, 0, c.width, 0); a.addColorStop(0, 'rgba(0,0,0,0)'); a.addColorStop(1, '#000'); g.globalCompositeOperation = 'destination-in'; g.fillStyle = a; g.fillRect(0, 0, c.width, c.height); } x.drawImage(zemin.g, X, ZY, EK, ZH * k); x.drawImage(z, zemin.g.width, 0, z.width - zemin.g.width, z.height, X + EK, ZY, W0 - EK, ZH * k); }
     if (I < 1 || B) { x.globalCompositeOperation = 'multiply'; { const mg = x.createLinearGradient(0, ZY + 4, 0, ZY + 24); mg.addColorStop(0, '#fff'); mg.addColorStop(1, css(renk)); x.fillStyle = mg; } x.fillRect(0, ZY, VW, VB - ZY); x.globalCompositeOperation = 'source-over'; }
     const h = x.createLinearGradient(0, ZY - 5, 0, ZY + 58); h.addColorStop(0, css(ga, 0)); h.addColorStop(.25, css(ga, .34)); h.addColorStop(1, css(ga, 0)); x.fillStyle = h; x.fillRect(0, ZY - 5, VW, 63);
     const d = x.createLinearGradient(0, 330, 0, VB); d.addColorStop(0, 'rgba(24,8,4,0)'); d.addColorStop(1, 'rgba(24,8,4,.34)'); x.fillStyle = d; x.fillRect(0, 330, VW, VB - 330); x.restore();
@@ -58,14 +58,15 @@
   }
   /* ---------- kahraman: 21 kare (0–15 yürüyüş, 16 duruş, 17–20 çalışma), üç katman; kıyafet ve vurgu rengi oyuncunun ---------- */
   const AF = [200, 310], AK = 7, avOn = {};
-  function adam(su, acc, disari) {
-    const t = al('av_t'), s = al('av_s'), a = al('av_a'); if (!t || !s || !a) return null; const r = disari ? renk : [255, 255, 255], k = su + acc, tk = disari ? anahtar : '14|0', T = avOn[k + (disari ? 'd' : '')]; if (T && (T.k === tk || butce <= 0)) return T.c; if (T) butce--;
+  function adam(su, acc, disari, arka) {
+    const u = arka ? 'b' : '', t = al('av_t' + u), s = al('av_s' + u), a = al('av_a' + u); if (!t || !s || !a) return null; const r = disari ? renk : [255, 255, 255], k = su + acc + u, tk = disari ? anahtar : '14|0', T = avOn[k + (disari ? 'd' : '')]; if (T && (T.k === tk || butce <= 0)) return T.c; if (T) butce--;
     const c = T ? T.c : document.createElement('canvas'), x = c.getContext('2d'), y = adam.y || (adam.y = document.createElement('canvas')), g = y.getContext('2d'); c.width = y.width = t.width; c.height = y.height = t.height;
     const kat = (im, renk2) => { g.globalCompositeOperation = 'copy'; g.drawImage(im, 0, 0); if (renk2) { g.globalCompositeOperation = 'multiply'; g.fillStyle = renk2; g.fillRect(0, 0, y.width, y.height); g.globalCompositeOperation = 'destination-in'; g.drawImage(im, 0, 0); } x.globalCompositeOperation = 'lighter'; x.drawImage(y, 0, 0); };
     kat(t); kat(s, su); kat(a, acc); if (tk !== '14|0') { x.globalCompositeOperation = 'multiply'; x.fillStyle = css(mix(r, [255, 255, 255], .14)); x.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'copy'; g.drawImage(t, 0, 0); g.globalCompositeOperation = 'source-over'; g.drawImage(s, 0, 0); g.drawImage(a, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(y, 0, 0); }
     const an = Object.keys(avOn); if (an.length > 8) delete avOn[an[0]]; avOn[k + (disari ? 'd' : '')] = { c, k: tk }; return c;
   }
-  function kahraman(x, su, acc, yur, ts, calis, disari) { // (0,0) = ayak ucu, sağa bakar
+  function kahraman(x, su, acc, yur, ts, calis, disari, arka) { // (0,0) = ayak ucu, sağa bakar; arka: sırtı bize dönük çalışır (4 kare)
+    if (arka) { const b = adam(su, acc, disari, true); if (b) { const f = calis ? Math.floor(ts / 150) % 4 : 0; x.drawImage(b, f * AF[0], 0, AF[0], AF[1], -20, -54, 40, 62); return true; } }
     const c = adam(su, acc, disari); if (!c) return false; const f = calis ? 17 + Math.floor(ts / 110) % 4 : yur ? Math.floor((yur * 9 / 6.2832 % 1) * 16) % 16 : 16, nef = yur || calis ? 0 : Math.sin(ts / 700) * .3;
     x.drawImage(c, (f % AK) * AF[0], Math.floor(f / AK) * AF[1], AF[0], AF[1], -20, -54 - nef, 40, 62 + nef); return true;
   }
@@ -101,7 +102,7 @@
     /* yüzeyde sürünen metan sisi */ for (let i = 0; i < 4; i++) { const w = rx * 2.4, X = ((t * (5 + i * 1.6) + i * w * .27) % w) - w / 2, a = .13 * Math.cos(X / w * Math.PI); x.save(); x.translate(X, (-.55 + i * .36) * ry); x.scale(1, .2); hale(x, 0, 0, rx * .42, mix([190, 205, 215], [255, 200, 170], I * .5), a); x.restore(); }
     x.restore();
   }
-  function onden() { ['zemin', 'dag1', 'dag2', 'bulut', 'gezegen', 'uydu', 'av_t', 'av_s', 'av_a', 'roket', 'roket_i', 'lamba', 'lamba_i', 'rotor', 'ev1', 'ev1_i', 'bahce1', 'bahce1_i', 'kristal1', 'kristal2', 'kristal3', 'kristal1_i', 'kristal2_i', 'kristal3_i'].forEach(al); for (let i = 1; i < 10; i++) al('kaya' + i); }
+  function onden() { ['zemin', 'dag1', 'dag2', 'bulut', 'gezegen', 'uydu', 'av_t', 'av_s', 'av_a', 'av_tb', 'av_sb', 'av_ab', 'roket', 'roket_i', 'lamba', 'lamba_i', 'rotor', 'ev1', 'ev1_i', 'bahce1', 'bahce1_i', 'kristal1', 'kristal2', 'kristal3', 'kristal1_i', 'kristal2_i', 'kristal3_i'].forEach(al); for (let i = 1; i < 10; i++) al('kaya' + i); }
   setTimeout(onden, 900);
   window.K3 = { al, gun, ciz, yapi, daglar, zemin, gol, bulutlar, gokCisim, ruzgar, kahraman, izler, gunGolge, hale, hazirMi, onden, gece: () => geceK, isik: () => I, CER, renkle: c => c.map((v, i) => v * renk[i] / 255) };
 })();

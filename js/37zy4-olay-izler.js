@@ -8,7 +8,7 @@
   const K = () => window.__kolIc, plots = () => K().GZ(K().S().cur).plots, iz = id => window.olIz ? olIz(id) : 0, isikli = (c, k, a) => `rgba(${c.map(v => Math.round(v * k)).join()},${a == null ? 1 : a})`;
   /* ---- yarık ---- */
   const YR = 172, N = 26, OMURGA = Array.from({ length: N + 1 }, (_, i) => { const u = i / N * 2 - 1, g = Math.pow(1 - u * u, .62); return { x: u * YR, y: ((r01(i) - .5) * 11 + 3 * Math.sin(i * 1.9)) * g + 5 * Math.sin(u * 3.1), a: (8.5 + 7 * r01(i + 40)) * g, b: (8 + 6 * r01(i + 80)) * g }; });
-  window.olYarikYer = () => { const i = plots().findIndex(q => q && q.t === 'ev' && q.born), yb = K().yb(); return { x: (i >= 0 ? K().pos()[i].x : 260) + 98, y: cl(yb - 36, 324, 352) }; };
+  window.olYarikYer = () => { const i = plots().findIndex(q => q && q.t === 'ev' && q.born), yb = K().yb(); return { x: (i >= 0 ? K().pos()[i].x : 380) + 98, y: cl(yb - 36, 324, 352) }; };
   const acma = () => window.olIzAcilma ? olIzAcilma() : 1;
   window.olBos = d => { if (!(iz('deprem') > 0)) return false; const c = olYarikYer(); return Math.hypot((d.x - c.x) / (YR + 14), (d.y - c.y) / 32) < 1; };
   function yarik(x, ts, isik) {

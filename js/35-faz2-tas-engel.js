@@ -3,7 +3,7 @@
 /* Kurallar
    - Bölüm başında alt satırlara n taş konur: n = min(7, 3 + ⌊(b-7)/5⌋). İlk 5 taş alt satırda ayrı sütunlarda, fazlası taşın üstünde (hep desteklenir).
    - Taş dolu hücre sayılır: parça içinden geçemez, satır/sütun tamamlanmasına yardım eder; hedef/yabancı sayımına, sera hasarına, tepkimeye GİRMEZ.
-   - Tamamlanan satır/sütun taşı kırar: taş başına +5 altın ve +3 sn. Kara delik taşı yutmaz; yardımcı meteor taşa dokunmaz.
+   - Tamamlanan satır/sütun taşı kırar: taş başına +2 altın ve +3 sn. Kara delik taşı yutmaz; yardımcı meteor taşa dokunmaz.
    - Düello ve öğreticide yok. */
 (function () {
   'use strict';

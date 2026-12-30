@@ -34,18 +34,18 @@
   /* BÜYÜME: k = { id, buy, gerek } bölüm sayısıyla; kutu[0] = deneme kutusu (tek saksı). Boş yer kalmaz: toplanan yere hemen yenisi dikilir. */
   const seraLvN = () => { let lv = 0; try { K.GZ(K.S().cur).plots.forEach(p => { if (p && p.t === 'sera' && p.born) lv = Math.max(lv, K.lvOf(p)); }); } catch (e) { hataKaydi(e, 'seralv'); } return lv; };
   const kalan = k => Math.max(0, k.gerek - k.buy), hazirMi = k => !!k && k.buy >= k.gerek;
-  const hasatN = id => TOHUM[id].n;
+  const hasatN = id => TOHUM[id].n, hasatK = k => hasatN(k.id) * (k.lab ? C.labKat : 1); // laboratuvar tohumu iki kat ürün verir
   function dik(e, i, id) { const k = { id, buy: 0, gerek: C.kutuBolum }; if (!e.rec[id] && id !== ILK) k.yeni = 1; e.rec[id] = 1; e.kutu[i] = k; return k; }
   /* dikilecek sebzeyi oyun seçer: minibarda en az olan, başka yerde dikili olmayan; eşitse daha doyurucu */
   function secBitki(e, i) { const L = SIRA.filter(id => (id === ILK || e.rec[id]) && acik(id)), dk = id => e.kutu.some((k, j) => k && j !== i && k.id === id) ? 1 : 0, sb = e.sebze || {}; return L.sort((a, b) => dk(a) - dk(b) || (sb[a] || 0) - (sb[b] || 0) || TOHUM[b].tok - TOHUM[a].tok)[0] || ILK; }
   function senk() { const e = E(), n = kutuSayi(); for (let i = 0; i < n; i++) if (!e.kutu[i]) dik(e, i, secBitki(e, i)); }
   /* topla: ürün minibara, altın kasaya, yerine yenisi. Dönen: { id, n, altin, eski } */
-  function topla1(e, i) { const k = e.kutu[i]; if (!hazirMi(k)) return null; const n = hasatN(k.id), altin = C.kutuAltin; e.sebze[k.id] = (e.sebze[k.id] || 0) + n; oyunDurumu.altin += altin; e.sonSeb = k.id; e.kutu[i] = null; dik(e, i, secBitki(e, i)); return { id: k.id, n, altin, eski: k }; }
+  function topla1(e, i) { const k = e.kutu[i]; if (!hazirMi(k)) return null; const n = hasatK(k), altin = C.kutuAltin; e.sebze[k.id] = (e.sebze[k.id] || 0) + n; oyunDurumu.altin += altin; e.sonSeb = k.id; e.kutu[i] = null; dik(e, i, secBitki(e, i)); return { id: k.id, n, altin, eski: k }; }
   /* bölüm sonu: her bitki bir bölüm büyür; açılan yeni sebze filizlenir. Bölüm başına bir kez hesaplanır (js/25 kartı ve js/37r kazanç kartı aynı sonucu gösterir) */
   window.evBuyume = d => { if (window.__duel) return null; if (d.bitki) return d.bitki; const e = E(), zr = Math.max(v3.zirve || 0, d.bolumNo || 1), ol = [], o = { ol, yeni: null }; senk();
-    e.kutu.slice(0, kutuSayi()).forEach((k, i) => { if (!k || hazirMi(k)) return; k.buy++; if (k.yeni && hazirMi(k)) k.yeni = 0; if (hazirMi(k)) ol.push({ id: k.id, n: hasatN(k.id) }); });
-    const y = SIRA.find(id => !e.rec[id] && TOHUM[id].bolum <= zr);
-    if (y) { topla1(e, 0); dik(e, 0, y); o.yeni = y; }
+    e.kutu.slice(0, kutuSayi()).forEach((k, i) => { if (!k || hazirMi(k)) return; k.buy++; if (k.yeni && hazirMi(k)) k.yeni = 0; if (hazirMi(k)) ol.push({ id: k.id, n: hasatK(k) }); });
+    /* yeni sebze: yalnız FORMÜLÜ açılır; oyuncu laboratuvarda birleştirip eker (js/37v2-lab.js) */ const f = e.frm = e.frm || {}, y = SIRA.find(id => id !== ILK && !e.rec[id] && !f[id] && TOHUM[id].bolum <= zr);
+    if (y) { f[y] = 1; o.yeni = y; }
     if (window.ETB) { try { o.sera = ETB.bolumSonu(d); } catch (x) { hataKaydi(x, 'tohum-bolum'); } } // sera: yeni tohum + çatlayan kozalar
     return d.bitki = o; };
   const bolumNo = () => (v3.zirve || 0) + 1, acik = id => !!window.__kademeHepsi || (v3.zirve || 0) >= (TOHUM[id] && TOHUM[id].bolum > 1 ? TOHUM[id].bolum : 0);
@@ -71,7 +71,7 @@
   const topla = o => Object.values(o).reduce((a, b) => a + b, 0);
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   function zamanDus() { const e = E(), dk = (Date.now() - (e.t || Date.now())) / 6e4; e.t = Date.now(); e.enerji = cl(e.enerji - Math.min(C.zindelik.dusEng, dk / C.zindelik.enDk), 0, 100); e.tokluk = cl(e.tokluk - Math.min(C.zindelik.dusEng, dk / C.zindelik.tokDk), 0, 100); }
-  window.__evIc = { acik, bolumNo, gaz, TOHUM, SIRA, E, kutuSayi, evLv, seraN, topla, cl, C, senk, kalan, hazirMi, hasatN, seraLvN, topla1, secBitki, av: () => A && A.av };
+  window.__evIc = { acik, bolumNo, gaz, TOHUM, SIRA, E, kutuSayi, evLv, seraN, topla, cl, C, senk, kalan, hazirMi, hasatN, dik, seraLvN, topla1, secBitki, av: () => A && A.av };
   window.__evDurum = () => ({ ev: E(), lv: evLv(), kutu: kutuSayi() });
 
   /* ---------- bölüm kancaları: dolap dolar, açlık/yorgunluk, filiz büyür, süre bonusu ---------- */
@@ -293,7 +293,7 @@
     // avatar ve laboratuvar tezgâhı (derinlik sırası)
     { const hk = '' + (dusGor() ? 1 : 0) + (dusKur() ? 1 : 0); if (A.hk !== hk) { A.hk = hk; hsKur(); parlat(); } } // duş sonradan görünür olunca dokunma düğmesi de oluşsun
     const avCiz = () => { if (uy || A.yeme || (A.dus && performance.now() - A.dus < DUS_MS)) return; const a = A.av, sc = AV_OL * (1 + (a.y - 264) / 128 * .14); golge(x, a.x, a.y + 1, 15 * sc, 4 * sc, .3);
-      window.__avPijama = !!E().pijama; try { K.cizAvatar(x, K.S().avatar, a.x, a.y, sc, a.dir, a.yur, ts, !!(A.pisir || A.hazir)); } finally { window.__avPijama = false; } if (A.yer === 'dolap' && !A.yol.length) receteElde(x, a, sc); if (A.tasi) tasiCiz(x, a, sc, t); };
+      window.__avPijama = !!E().pijama; window.__avArka = !!A.arka && !a.yur; /* arka duvardaki işte sırtı bize dönük */ try { K.cizAvatar(x, K.S().avatar, a.x, a.y, sc, a.dir, a.yur, ts, !!(A.pisir || A.hazir)); } finally { window.__avPijama = false; window.__avArka = false; } if (A.yer === 'dolap' && !A.yol.length) receteElde(x, a, sc); if (A.tasi) tasiCiz(x, a, sc, t); };
     const masaCiz = () => { const tx = 344, tb = 346, TOP = 307, ye = A.yeme, d = ye && ye.d, kal = ye ? Math.max(0, 1 - (ts - ye.t0) / YE_MS) : 1;
       // sandalye masanın KARŞISINDA (arkada), oturan kahramanın yüzü oyuncuya dönük
       const u0 = (ts / 950) % 1, kas = { ye: u0 < .5 ? u0 * 2 : (1 - u0) * 2, asagi: u0 >= .5 }, otur = b => { window.__avPijama = !!E().pijama; try { K.cizOturan(x, K.S().avatar, tx, 318, 2.05, ts, kas, b); } finally { window.__avPijama = false; } };
@@ -420,18 +420,19 @@
       uyku: e.enerji < 40 && { m: Y('Yorgunsun. Biraz uyu.', 'You are tired. Get some sleep.'), b: Y('Yatağa git', 'Go to bed'), k: 'yatak' },
       yemek: ac && og && pis(Y('Karnın acıktı.', 'You are hungry.')),
       pisir: hz0 && og && e.tokluk < (yer === 'pencere' ? 95 : 80) && pis(Y(`${sebAd(k0.id)} hazır.`, `${sebAd(k0.id)} is ready.`)),
-      sera: hzS && { m: Y('Serada bir koza çatlıyor.', 'A pod is cracking in the greenhouse.'), b: Y('Seraya git', 'Go to greenhouse'), f: 'evSeraya()' },
+      lab: window.labIs && labIs() && { m: labIs().t ? Y(`${sebAd(labIs().t)} tohumu ekilmedi.`, `The ${sebAd(labIs().t)} seed is not planted.`) : Y(`Yeni formül: ${sebAd(labIs().y)}.`, `New formula: ${sebAd(labIs().y)}.`), b: Y('Laboratuvara git', 'Go to the lab'), k: 'lab' },
+      sera: hzS && { m: ETB.hazirSeb() ? Y(`Serada ${sebAd(ETB.hazirSeb()).toLocaleLowerCase('tr')} hazır.`, `${sebAd(ETB.hazirSeb())} is ready in the greenhouse.`) : Y('Serada bir koza çatlıyor.', 'A pod is cracking in the greenhouse.'), b: Y('Seraya git', 'Go to greenhouse'), f: 'evSeraya()' },
       gaz: !gz && { m: Y('Ocağın gazı bitti.', 'The stove is out of gas.'), b: Y('Metan dalışına git', 'Go methane diving'), f: 'evGazDoldur()' },
       dus: !(e.su >= DUS_SU) ? { m: Y('Su bitti.', 'Out of water.'), b: Y('Su üret', 'Make water'), k: 'dolap' } : !panelVar() && gaz().depo < DUS_GAZ && { m: Y('Suyu ısıtacak gaz yok.', 'No gas to heat the water.'), b: Y('Metan dalışına git', 'Go methane diving'), f: 'evGazDoldur()' },
       oyna: {} // iş yok: kart çıkmaz, alttaki Bölüm düğmesi parlar (js/37zz9c)
     };
-    const SR = { genel: 'icecek yemek uyku sera pisir gaz oyna', pencere: 'yemek pisir oyna', mutfak: gz ? '' : 'gaz', dus: dusKur() ? 'dus' : '' }[yer];
+    const SR = { genel: 'icecek yemek uyku lab sera pisir gaz oyna', pencere: 'yemek pisir oyna', mutfak: gz ? '' : 'gaz', dus: dusKur() ? 'dus' : '' }[yer];
     if (!SR) return null; const s = SR.split(' ').find(q => S1[q] && S1[q].k !== yer); return s ? Object.assign({ id: s }, S1[s]) : null;
   }
   const adimHtml = d => d && d.m ? `<div class="evK evAdim" data-adim="${d.id}"><span>${d.m}</span><button class="evB" onclick="${d.k ? `git('${d.k}')` : d.f}">${d.b} ›</button></div>` : '';
   window.evDolapAc = q => { if (!A) return; if (q) A.secT = q; git('dolap'); };
   function parlat(ac = true) { try { const d = ac && adim(A.yer || 'genel'), s = G('evSahne'); s.querySelectorAll('.evHs').forEach(b => b.classList.toggle('evIsik', !!(d && (d.k || d.isik) && b.getAttribute('aria-label') === ETKT[d.k || d.isik]))); } catch (x) { hataKaydi(x, 'ev-parlat'); } }
-  function adimBas(yer) { const sh = G('evSheet'); if (!A || !sh) return; const o = sh.querySelector('.evAdim'); if (o) o.remove(); A.yer = yer; G('evIc').classList.toggle('dlAcik', /^(dolap|minibar)$/.test(yer)); const bas = sh.querySelector('.evBas'), h = adimHtml(adim(yer));
+  function adimBas(yer) { const sh = G('evSheet'); if (!A || !sh) return; const o = sh.querySelector('.evAdim'); if (o) o.remove(); A.yer = yer; G('evIc').classList.toggle('dlAcik', /^(dolap|minibar|lab)$/.test(yer)); const bas = sh.querySelector('.evBas'), h = adimHtml(adim(yer));
     if (bas) bas.insertAdjacentHTML('afterend', h); else sh.insertAdjacentHTML('afterbegin', h); parlat(); }
   window.evOyna = () => { if (!A) return; kapat(); if (A) return; try { kolonKapat(); } catch (x) { hataKaydi(x, 'ev-oyna'); } oynaBasla(); };
   window.evSeraya = () => { const i = K.GZ(K.S().cur).plots.findIndex(p => p && p.t === 'sera' && p.born); if (i < 0) return toastGoster(Y('Önce sera kur.', 'Build a greenhouse first.'), 'amber'); kapat(); if (!A) seraGir(i); };
@@ -450,10 +451,10 @@
       sheet(`<div class="evK"><b>Erzak rafı</b><div class="sub" style="margin:4px 0 0;color:#b9b4f5">Dünya'dan gelen konserveler: ${e.erzak}/${ERZAK_BASLA}. Sebze kalmayınca yenir.</div></div>`);
     } else if (k === 'dolap') {
       if (A.secT) { const q = A.secT; A.secT = null; bilTarif(q); } else bilTam();
-    } else if (k === 'lab') labPanel();
+    } else if (k === 'lab') window.labPanel();
     else if (k === 'pencere') kutuPanel();
   }
-  /* ---------- laboratuvar tezgâhı: sebze listesi (hangisi nerede yetişiyor, sıradakiler hangi bölümde) ---------- */
+  /* ---------- sebze resimleri ---------- */
   const SEB_SVG = {
     pancar: '<path d="M32 25c13 0 19 8 17 17-2 9-11 11-14 13l-3 7-3-7c-3-2-12-4-14-13-2-9 4-17 17-17z" fill="#7d1b45"/><path d="M21 35c2-4 6-5 9-5" stroke="#c4587f" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M20 45c7 4 17 4 24 0" stroke="#a83763" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M30 26C26 17 20 12 13 11M32 26c0-9 1-15 3-20M34 26c3-8 9-12 17-13" stroke="#4f9d4a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M30 26C26 17 20 12 13 11M32 26c0-9 1-15 3-20M34 26c3-8 9-12 17-13" stroke="#b03060" stroke-width="2" stroke-linecap="round" fill="none"/>',
     bezelye: '<path d="M7 27c4 21 30 31 49 11 2-2 1-5-2-5-17 3-31-1-42-10-3-2-6 0-5 4z" fill="#3f8a3c"/><path d="M12 28c11 10 26 14 41 9-14 11-34 8-41-9z" fill="#a5dc7c"/><g fill="#6cbf4a" stroke="#3f8a3c" stroke-width="1.200"><circle cx="21" cy="35" r="5"/><circle cx="31" cy="39" r="5.500"/><circle cx="42" cy="40" r="5"/></g><path d="M9 23c-1-5-4-7-6-8M9 23c3-3 5-4 9-4" stroke="#4f9d4a" stroke-width="3" stroke-linecap="round" fill="none"/>',
@@ -464,13 +465,7 @@
     acibiber: '<path d="M44 20c5 14-4 32-28 37 9-8 12-15 14-25 1-9 9-16 14-12z" fill="#d92b2b"/><path d="M41 25c1 9-3 18-11 25" stroke="#ff9a8a" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M30 24c1-7 13-10 17-3-5 1-11 1-17 3z" fill="#4f9d4a"/><path d="M40 18c0-5 3-8 7-9" stroke="#3d7d3a" stroke-width="4" stroke-linecap="round" fill="none"/>',
     brokoli: '<path d="M27 36h10l3 20H24z" fill="#9ccc65"/><path d="M27 42l-9-6M37 42l9-6" stroke="#9ccc65" stroke-width="6" stroke-linecap="round"/><g fill="#3f8f3f"><circle cx="17" cy="29" r="9"/><circle cx="47" cy="29" r="9"/><circle cx="32" cy="19" r="12"/><circle cx="24" cy="27" r="9"/><circle cx="40" cy="27" r="9"/></g><g fill="#6cbf5c"><circle cx="28" cy="15" r="3"/><circle cx="37" cy="19" r="3"/><circle cx="17" cy="26" r="2.500"/><circle cx="46" cy="26" r="2.500"/></g>'
   };
-  function labPanel() {
-    senk(); const e = E(), sv = seraN() > 0, sb = ZORLUK.kilit.yapi_sera || 25, sAcik = window.__kademeHepsi || kilitAcik('yapi_sera'), n = kutuSayi();
-    const durum = sv ? `<button class="evS" onclick="evSeraya()">${Y('Seraya git', 'Go to greenhouse')} ›</button>` : sAcik ? `<button class="evS" onclick="evIcKapat();yapiKurGit('sera')">${Y('Sera kur', 'Build greenhouse')} ›</button>` : `<span class="tzKl">${svgIk('lock', 13)} ${Y('Sera: Bölüm', 'Greenhouse: Level')} ${sb}</span>`;
-    const nerede = id => { const i = e.kutu.slice(0, n).findIndex(k => k && k.id === id); return i === 0 ? Y('Kutuda', 'In the box') : (e.sebze[id] || 0) > 0 ? Y(`Minibarda: ${e.sebze[id]}`, `Minibar: ${e.sebze[id]}`) : ''; };
-    sheet(`<div class="evK tzBas"><div><b>${Y('Sebzelerin', 'Your vegetables')}</b><div class="sub" style="color:#b9b4f5">${Y('Maden bölümleriyle yenileri filizlenir.', 'New ones sprout as you mine.')}</div></div>${durum}</div><div class="tzIz">${SIRA.map(id => { const ac = acik(id);
-      return `<div class="evK tzKart" data-id="${id}" data-kilit="${ac ? 0 : 1}"><svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">${SEB_SVG[id]}</svg><b>${sebAd(id)}</b>${ac ? `<small>${nerede(id)}</small>` : `<span class="tzKl">${svgIk('lock', 13)} ${Y('Bölüm', 'Level')} ${TOHUM[id].bolum}</span>`}</div>`; }).join('')}</div>`);
-  }
+  window.__sebSvg = id => SEB_SVG[id] || ''; // laboratuvar paneli: js/37v2-lab.js
   /* ---------- sebze kutusu: yalnız kısa bilgi; toplama "Yemek yap" sahnesinde kahramanın işidir ---------- */
   const hazirYazi = k => hazirMi(k) ? (tokMu() ? Y('Hazır. Acıkınca pişir.', 'Ready. Cook it when hungry.') : Y('Hazır', 'Ready')) : Y(`${kalan(k)} bölüm sonra hazır`, `Ready in ${kalan(k)} level${kalan(k) > 1 ? 's' : ''}`);
   function kutuPanel() { senk(); const k = E().kutu[0]; sheet(basHtml(Y('Sebze kutusu', 'Vegetable box')) + satirHtml(sebIk(k.id), sebAd(k.id) + (k.yeni ? ` <em class="evYeni">${Y('Yeni', 'New')}</em>` : ''), hazirYazi(k))); }
@@ -513,7 +508,7 @@
   const SALATA = ['turp', 'salatalik', 'golet']; // tek başına pişmez: salata olur (ocak yanmaz, gaz gitmez)
   function ogun(al) {
     const e = E(), gz = gaz().depo >= PIS_GAZ, k0 = e.kutu[0], hz = hazirMi(k0), q = { sebze: Object.assign({}, e.sebze), tuz: e.tuz, seker: e.seker, yag: e.yag }, o = { ad: '', id: '', sebze: [], tok: 0, en: 0, altin: 0, gz, hasat: null, konserve: false };
-    if (hz) q.sebze[k0.id] = (q.sebze[k0.id] || 0) + hasatN(k0.id); let tk = e.tokluk;
+    if (hz) q.sebze[k0.id] = (q.sebze[k0.id] || 0) + hasatK(k0); let tk = e.tokluk;
     const ekle = id => { if (o.sebze.length < 3 && !o.sebze.includes(id)) o.sebze.push(id); };
     const sonY = hz ? k0.id : (q.sebze[e.sonSeb] || 0) > 0 && TOHUM[e.sonSeb] ? e.sonSeb : SIRA.slice().reverse().find(id => (q.sebze[id] || 0) > 0);
     for (let n = 0; n < 24 && tk < 99; n++) {
@@ -531,9 +526,9 @@
   window.evYemekYap = () => {
     if (!A || mesgul()) return; senk(); const e = E(); if (tokMu()) return toastGoster(Y('Karnın tok.', 'You are full.'), 'sky'); const tk0 = e.tokluk, k0 = e.kutu[0], o = ogun(true); if (!o) return panel('mutfak');
     try { muzikMotoru.efektCal('kaydir'); muzikMotoru.titret(12); } catch (x) { hataKaydi(x, 'ev-ses'); } if (window.analitik) analitik('yemek', { id: o.id }); A.hud = { tk: tk0 }; if (o.hasat) A.eskiK = k0; const L = A.L, h = o.hasat, ses = () => { try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (x) { hataKaydi(x, 'ev-ses'); } };
-    const al = h ? { y: Y(`${sebAd(h.id)} topluyor…`, `Picking ${sebAd(h.id).toLowerCase()}…`), git: [L.pencere.ax, L.pencere.ay], ms: 1300, bas: () => { A.av.dir = 1; }, son: () => { A.eskiK = null; A.tasi = [h.id]; ses(); toastGoster(`+${h.n} ${sebAd(h.id)}`, 'emerald'); } }
-      : o.konserve ? { y: Y('Konserve alıyor…', 'Grabbing a can…'), git: [L.raf.ax, L.raf.ay], ms: 700, son: () => { A.tasi = ['erzak']; ses(); } } : { y: Y(`Minibardan ${o.sebze.map(k => sebAd(k).toLocaleLowerCase('tr')).join(', ')} alıyor…`, `Getting ${o.sebze.map(k => sebAd(k).toLowerCase()).join(', ')} from the minibar…`), git: [L.minibar.ax, L.minibar.ay], ms: 900, son: () => { A.tasi = o.sebze; ses(); } };
-    sahne([al, { y: o.gz && !o.sal ? Y(`${o.ad} pişiyor…`, `Cooking ${o.ad.toLowerCase()}…`) : Y(`${o.ad} hazırlanıyor…`, `Preparing ${o.ad.toLowerCase()}…`), git: [L.mutfak.ax, L.mutfak.ay], ms: o.gz && !o.sal ? 3600 : 1500, bas: () => { A.av.dir = 1; A.tasi = null; A.pisir = o.gz && !o.sal; A.hazir = !A.pisir; try { muzikMotoru.efektCal('kaydir'); } catch (x) { hataKaydi(x, 'ev-ses'); } }, son: () => { A.pisir = false; A.hazir = false; } },
+    const al = h ? { y: Y(`${sebAd(h.id)} topluyor…`, `Picking ${sebAd(h.id).toLowerCase()}…`), git: [L.pencere.ax, L.pencere.ay], ms: 1300, bas: () => { A.av.dir = 1; A.arka = true; }, son: () => { A.arka = false; A.eskiK = null; A.tasi = [h.id]; ses(); toastGoster(`+${h.n} ${sebAd(h.id)}`, 'emerald'); } }
+      : o.konserve ? { y: Y('Konserve alıyor…', 'Grabbing a can…'), git: [L.raf.ax, L.raf.ay], ms: 700, bas: () => { A.arka = true; }, son: () => { A.arka = false; A.tasi = ['erzak']; ses(); } } : { y: Y(`Minibardan ${o.sebze.map(k => sebAd(k).toLocaleLowerCase('tr')).join(', ')} alıyor…`, `Getting ${o.sebze.map(k => sebAd(k).toLowerCase()).join(', ')} from the minibar…`), git: [L.minibar.ax, L.minibar.ay], ms: 900, bas: () => { A.arka = true; }, son: () => { A.arka = false; A.tasi = o.sebze; ses(); } };
+    sahne([al, { y: o.gz && !o.sal ? Y(`${o.ad} pişiyor…`, `Cooking ${o.ad.toLowerCase()}…`) : Y(`${o.ad} hazırlanıyor…`, `Preparing ${o.ad.toLowerCase()}…`), git: [L.mutfak.ax - 6, 266], ms: o.gz && !o.sal ? 3600 : 1500, bas: () => { A.av.dir = 1; A.arka = true; A.tasi = null; A.pisir = o.gz && !o.sal; A.hazir = !A.pisir; try { muzikMotoru.efektCal('kaydir'); } catch (x) { hataKaydi(x, 'ev-ses'); } }, son: () => { A.pisir = false; A.hazir = false; A.arka = false; } },
       { y: Y('Afiyet olsun…', 'Enjoy your meal…'), git: [L.masa.ax, L.masa.ay], ms: YE_MS, bas: () => { A.av.dir = 1; A.yeme = { t0: performance.now(), d: { id: o.id } }; }, her: p => { A.hud.tk = tk0 + o.tok * p; }, son: () => { A.yeme = null; } }],
     () => { ses(); toastGoster(Y(`Karnın doydu: +${o.tok} tokluk`, `You ate well: +${o.tok} fullness`), 'emerald'); genelSheet(); });
   };

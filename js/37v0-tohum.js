@@ -1,5 +1,5 @@
 /* ColoniX — ELEMENT TOHUMU (kullanıcı kararı 29 Ara): madende toplanan İKİ element karışır, seranın toprağında bilinmeyen bir bitkiye dönüşür.
-   • Biten her bölüm bir tohum verir: o bölümün iki hedef elementi. Stoktan element harcanmaz. Ne çıkacağı kabuk çatlayana dek bilinmez; boş sonuç yoktur.
+   • Tohum evdeki laboratuvarda yapılır (js/37v2-lab.js): oyuncu iki element seçip birleştirir, dolaptan 1+1 element gider. Formülü olan çift sebze tohumudur (q.v), olmayan çift bilinmeyen bitki. Ne çıkacağı kabuk çatlayana dek bilinmez; boş sonuç yoktur.
    • Tür oyuncuya özeldir (bx.r): aynı karışım aynı oyuncuda hep aynı türe eğilimlidir; bulunmamış türler öne geçer, uzun süre Efsane çıkmazsa güvence vardır.
    • Doğa olayı: rüzgârlı bölüm → altın kum, sisli bölüm → parlayan, Soğutucu kullanılan bölüm → buz.
    • Her yeni tür rafta yaşar ve her bölüm sonunda altın verir. 119 Çiçeği'nin iki elementini Vael'in izleri açar.
@@ -24,7 +24,7 @@
   const gizli = () => { const r = BX().r, L = GIZ.slice().sort((a, b) => karma(r + a) - karma(r + b)), a = L[0]; return [a, L.slice(1).find(e => !window.blokFark || blokFark(a, e) >= 60) || L[1]]; };
   const izN = () => { try { return vaelDurum().iz || 0; } catch (e) { return 0; } }, ipucu = () => { const n = izN(), g = gizli(), v = !!BX().k.cx; return [v || n >= Z.ipucu[0] ? g[0] : null, v || n >= Z.ipucu[1] ? g[1] : null]; };
   const gizliAyni = (a, b) => { const g = gizli(); return g.includes(a) && g.includes(b) && a !== b; };
-  window.tohumGizliHedef = b => { try { const x = BX(); if (!var_() || x.k.cx || izN() < Z.ipucu[1] || b <= (v3.zirve || 0) - 0 || x.t.concat(x.y).some(q => q && q.id === 'cx')) return null; return gizli(); } catch (e) { return null; } };
+  window.tohumGizliHedef = b => { try { const x = BX(); if (!var_() || x.k.cx || izN() < Z.ipucu[1] || b <= (v3.zirve || 0) - 0 || x.t.concat(x.y).some(q => q && q.id === 'cx') || gizli().every(s => (I.E().dolap[s] || 0) > 0)) return null; return gizli(); } catch (e) { return null; } };
   /* tür seçimi */
   function tur(x, a, b) {
     if (izN() >= Z.ipucu[1] && !x.k.cx && gizliAyni(a, b)) return 'cx';
@@ -34,24 +34,24 @@
     return L.sort((p, q) => karma(x.r + im + p) - karma(x.r + im + q))[0];
   }
   const hava = (d, b) => { const o = window.__ozelBolum && __ozelBolum(b); if (d && d.mlzKul && d.mlzKul.soguk) return 'buz'; if (window.olBuzBolum && olBuzBolum() === b) return 'buz'; return o ? (o.sis ? 'parlak' : 'kum') : null; };
-  function tohumVer(a, b, h) { const x = BX(), q = { a, b, id: tur(x, a, b) }; if (h) q.h = h; x.t.push(q); if (x.t.length > Z.kese) { const i = x.t.findIndex(s => s.id !== 'cx' && !TUR[s.id].n); x.t.splice(i < 0 ? 0 : i, 1); } return q; }
-  /* sera yeni kurulduysa (ya da eski kayıtta): son üç bölümün karışımları tohum olarak hazır bekler */
-  function basla() { const x = BX(); if (x.bas || !var_()) return x; x.bas = 1; const L = (x.son || []).slice(-3), Y = [['Fe', 'C'], ['Si', 'K'], ['O', 'Mg']]; while (L.length < 3) L.push(Y[L.length]); L.forEach(q => tohumVer(q[0], q[1], q[2])); v3Yaz(); return x; }
+  function tohumVer(a, b, h) { const x = BX(), q = { a, b, id: tur(x, a, b) }; if (h) q.h = h; x.t.push(q); if (x.t.length > Z.kese) { const i = x.t.findIndex(s => !s.v && s.id !== 'cx' && !TUR[s.id].n); x.t.splice(i < 0 ? 0 : i, 1); } return q; }
+  function basla() { return BX(); }
   /* bölüm sonu (js/37u evBuyume içinden, bölüm başına bir kez) */
   function bolumSonu(d) {
-    const x = BX(), b = d.bolumNo || 1, el = Object.keys(d.ilerleme || {}).filter(s => ELEMENTLER[s]).slice(0, 2), o = { tohum: null, hazir: [] }; if (el.length === 2) { x.son = (x.son || []).concat([[el[0], el[1], hava(d, b)]]).slice(-3); }
-    if (!var_()) return o; basla();
+    const x = BX(), o = { hazir: [] }, h = hava(d, d.bolumNo || 1); if (!var_()) return o; if (h) x.hav = h; // bu bölümün havası sıradaki bilinmeyen tohumu boyar
     x.y.slice(0, yatak()).forEach(k => { if (!k || hazir(k)) return; k.buy++; if (hazir(k)) o.hazir.push(k); });
-    if (el.length === 2) o.tohum = tohumVer(el[0], el[1], hava(d, b)); return o;
+    if (izN() >= Z.ipucu[1] && !x.k.cx && !x.cxH && !x.t.concat(x.y).some(q => q && q.id === 'cx')) { const D = I.E().dolap, L = d.ilerleme || {}; if (gizli().every(s => (D[s] || 0) + (L[s] || 0) > 0)) { x.cxH = 1; o.cx = 1; } }
+    return o;
   }
+  /* sebze tohumu (laboratuvar) */ const sebzeTohum = id => { const m = I.TOHUM[id].mal, q = { a: m[0], b: m[1], id: 'sebze', v: id }; BX().t.push(q); return q; };
   const bosYatak = () => { const x = BX(), L = []; for (let i = 0; i < yatak(); i++) if (!x.y[i]) L.push(i); return L; };
   /* ek: boş yataklara en yeni tohumlar; su varsa bir bölüm erken */
-  function ek(i) { const x = BX(), e = I.E(); if (x.y[i] || !x.t.length) return null; let j = x.t.findIndex(q => q.id === 'cx'); if (j < 0) j = x.t.length - 1; const q = x.t.splice(j, 1)[0]; q.buy = 0; q.gerek = C.seraBolum; if ((e.su | 0) >= C.suMal && (window.__kademeHepsi || evSuDepo())) { e.su -= C.suMal; q.gerek--; q.s = 1; } x.y[i] = q; return q; }
-  const altin = q => { const v = BX().k[q.id]; return Math.max(3, Math.round(Z.altin[TUR[q.id].n] * (q.h ? Z.havaKat : 1) * (v && !(q.h && !v.hv.includes(q.h)) ? Z.tekrar : 1))); };
+  function ek(i) { const x = BX(), e = I.E(); if (x.y[i] || !x.t.length) return null; let j = x.t.findIndex(q => q.id === 'cx'); if (j < 0) j = x.t.findIndex(q => q.v); if (j < 0) j = x.t.length - 1; const q = x.t.splice(j, 1)[0]; q.buy = 0; q.gerek = C.seraBolum; if ((e.su | 0) >= C.suMal && (window.__kademeHepsi || evSuDepo())) { e.su -= C.suMal; q.gerek--; q.s = 1; } x.y[i] = q; return q; }
+  const altin = q => { if (q.v) return C.sebzeAltin; const v = BX().k[q.id]; return Math.max(3, Math.round(Z.altin[TUR[q.id].n] * (q.h ? Z.havaKat : 1) * (v && !(q.h && !v.hv.includes(q.h)) ? Z.tekrar : 1))); };
   /* bak: kabukta ne var (hiçbir şey değişmez). ac: bitki tam büyüdüğü an kayda geçer; altın da o an gelir, sürpriz bozulmaz */
-  const bak = i => { const x = BX(), q = x.y[i]; if (!hazir(q)) return null; const v = x.k[q.id], yeni = !v; return { q, yeni, hy: !!q.h && !(v && v.hv.includes(q.h)), altin: altin(q), gelir: yeni ? Z.gelir[TUR[q.id].n] : 0 }; };
-  function ac(i) { const x = BX(), r = bak(i); if (!r) return null; const q = r.q, v = x.k[q.id] || (x.k[q.id] = { n: 0, hv: [] }); v.n++; if (r.hy) v.hv.push(q.h); if (r.yeni || q.h || !v.h) { v.a = q.a; v.b = q.b; v.h = q.h || null; } oyunDurumu.altin += r.altin; x.y[i] = null; return r; }
-  const gelir = () => { try { const x = K.S().bx; return x ? SIRA.reduce((s, q) => s + (x.k[q] ? Z.gelir[TUR[q].n] : 0), 0) : 0; } catch (e) { return 0; } };
+  const bak = i => { const x = BX(), q = x.y[i]; if (!hazir(q)) return null; if (q.v) return { q, altin: altin(q), n: I.hasatN(q.v) * C.labKat, gelir: 0 }; const v = x.k[q.id], yeni = !v; return { q, yeni, hy: !!q.h && !(v && v.hv.includes(q.h)), altin: altin(q), gelir: yeni ? Z.gelir[TUR[q.id].n] : 0 }; };
+  function ac(i) { const x = BX(), r = bak(i); if (!r) return null; if (r.q.v) { const e = I.E(), id = r.q.v; e.sebze[id] = (e.sebze[id] || 0) + r.n; e.sonSeb = id; oyunDurumu.altin += r.altin; x.y[i] = null; return r; } const q = r.q, v = x.k[q.id] || (x.k[q.id] = { n: 0, hv: [] }); v.n++; if (r.hy) v.hv.push(q.h); if (r.yeni || q.h || !v.h) { v.a = q.a; v.b = q.b; v.h = q.h || null; } oyunDurumu.altin += r.altin; x.y[i] = null; return r; }
+  const gelir = () => { try { const x = K.S().bx; return x ? Math.ceil(SIRA.reduce((s, q) => s + (x.k[q] ? Z.gelir[TUR[q].n] : 0), 0)) : 0; } catch (e) { return 0; } };
   const sayi = () => SIRA.filter(q => BX().k[q]).length;
 
   /* ===================== ÇİZİM: her tür, iki elementinin renklerinden doğar ===================== */
@@ -134,6 +134,6 @@
   const kozaUrl = q => { const c = document.createElement('canvas'); c.width = 180; c.height = 200; const x = c.getContext('2d'); x.scale(2, 2); x.translate(45, 94); koza(x, q, 1, .7, 900); return c.toDataURL(); };
 
   I.senkSera = basla;
-  window.ETB = { TUR, SIRA, NAD, RENK, HAVA, Z, BX, lv, yatak, hazir, kalan, basla, bolumSonu, bosYatak, ek, bak, ac, altin, gelir, sayi, gizli, ipucu, tohumVer, ciz, koza, tohumCiz, resim, siluet, tohumUrl, kozaUrl, isi, sf, ad: id => TUR[id].ad[en() ? 1 : 0], nad: id => NAD[TUR[id].n][en() ? 1 : 0], renk: id => RENK[TUR[id].n], hv: h => HAVA[h][en() ? 1 : 0],
+  window.ETB = { sebzeTohum, hazirSeb: () => { const L = BX().y.slice(0, yatak()).filter(hazir); return L.length && L.every(q => q.v) ? L[0].v : null; }, TUR, SIRA, NAD, RENK, HAVA, Z, BX, lv, yatak, hazir, kalan, basla, bolumSonu, bosYatak, ek, bak, ac, altin, gelir, sayi, gizli, ipucu, tohumVer, ciz, koza, tohumCiz, resim, siluet, tohumUrl, kozaUrl, isi, sf, ad: id => TUR[id].ad[en() ? 1 : 0], nad: id => NAD[TUR[id].n][en() ? 1 : 0], renk: id => RENK[TUR[id].n], hv: h => HAVA[h][en() ? 1 : 0],
     hazirN: () => { try { return var_() ? BX().y.slice(0, yatak()).filter(hazir).length : 0; } catch (e) { return 0; } }, ekN: () => { try { return var_() ? Math.min(bosYatak().length, basla().t.length) : 0; } catch (e) { return 0; } }, enYakin: () => { const L = BX().y.slice(0, yatak()).filter(k => k && !hazir(k)).map(kalan); return L.length ? Math.min(...L) : 0; } };
 })();

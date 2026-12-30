@@ -18,7 +18,7 @@
     ['Cu', 'Sn', 'Bronz', 'puan', 300, '+300 puan'],
     ['Fe', 'C', 'Çelik', 'sn', 6, '+6 saniye'],
     ['Mg', 'O', 'Magnezya', 'puan', 300, '+300 puan'],
-    ['Au', 'Ag', 'Elektrum', 'altin', 40, '+40 altın']
+    ['Au', 'Ag', 'Elektrum', 'altin', 15, '+15 altın']
   ];
   window.__TEP = TEP;
   /* ---- Aile tepkimeleri: sabit TEP listesinde olmayan çiftler için kimya kurallarına dayalı genel tepkimeler.

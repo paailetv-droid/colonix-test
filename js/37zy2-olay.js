@@ -73,7 +73,7 @@
       if (id === 'asit' && !D().asitUr) return uretGit(); const q = hedefler(id).find(h => !O(id).hz[h]); if (!q) return suAltiAc(); /* gece: yapılar tamam, sıra gazda */ const p = P(yer(q)); __kolGit(p.x - 6, p.y + 26); goster(id, q); } catch (e) { hataKaydi(e, 'olay-git'); } }, ac ? 700 : 0);
   };
   /* arazide dokunma: hazırlanacak yapı, kask, kaya */
-  const KASK = { x: 336, y: 306 }, KAYA = { x: 690, y: 262 };
+  const KASK = { x: 456, y: 306 }, KAYA = { x: 1612, y: 258 };
   const kaskVar = () => O('kum').bit && !O('kum').gos && !D().kask && !perde, kayaVar = () => O('asit').bit && O('asit').son !== 'gec' && !O('asit').gos && !perde;
   const yuru = (x, y, cb) => { __kolGit(x, y); const a0 = K().av(), hx = a0.tx, hy = a0.ty; let n = 0; const iv = setInterval(() => { const a = K().av(); if (++n > 150 || !acikMi() || Math.hypot(a.tx - hx, a.ty - hy) > 70) return clearInterval(iv); if (Math.hypot(a.x - a.tx, a.y - a.ty) < 5) { clearInterval(iv); cb(); } }, 100); };
   window.olTikla = (wx, vy) => {

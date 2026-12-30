@@ -12,7 +12,7 @@
   const TEMA = { varsayilan: [['Gün Batımı', 'Sunset'], 0, null], buz: [['Buz Mavisi', 'Ice Blue'], 400, 'rgba(120,190,255,.17)'], orman: [['Orman', 'Forest'], 400, 'rgba(70,200,120,.15)'], neon: [['Neon Gece', 'Neon Night'], 600, 'rgba(190,70,255,.2)'], kehribar: [['Kehribar', 'Amber'], 400, 'rgba(255,165,50,.17)'] };
   const MEKIK = { varsayilan: [['Klasik', 'Classic'], 0, null], altin: [['Altın', 'Gold'], 300, ['#fff3c4', '#e0b44a', '#b8892b']], mercan: [['Mercan', 'Coral'], 300, ['#ffe4e6', '#fb7185', '#be123c']], zumrut: [['Zümrüt', 'Emerald'], 300, ['#d1fae5', '#34d399', '#047857']] };
   const KASKF = { 8: 250, 9: 250, 10: 250, 11: 250 };
-  const PAS = [[3, { altin: 80 }], [7, { altin: 150 }], [12, { mekik: 'mercan' }], [18, { altin: 300 }], [25, { kask: 12 }]];
+  const PAS = [[3, { altin: 30 }], [7, { altin: 50 }], [12, { mekik: 'mercan' }], [18, { altin: 100 }], [25, { kask: 12 }]];
   const gunNo = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
   const ayAnahtar = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
   const altin = n => { oyunDurumu.altin += n; try { v3Yaz(); } catch (e) { hataKaydi(e, 'stil-yaz'); } };

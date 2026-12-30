@@ -19,13 +19,13 @@
     { const z = window.olBuzBolum && olBuzBolum(); if (z) ek(z, T('Buz madeni', 'Ice mine')); }
     yuk('ev');
     ['bahce', 'panel', 'kule', 'sera'].forEach(t => { if (!bul(t)) ek(ZORLUK.kilit['yapi_' + t], T(AD[t][0], AD[t][1])); });
-    { const y = __evIc.SIRA.filter(id => !e.rec[id])[0]; if (y) ek(Math.max(n, V[y].bolum), T('Yeni sebze', 'New vegetable')); }
+    { const y = __evIc.SIRA.filter(id => !e.rec[id] && !(e.frm || {})[id])[0]; if (y) ek(Math.max(n, V[y].bolum), T('Yeni formül', 'New formula')); }
     ['bahce', 'panel', 'kule', 'sera'].forEach(yuk);
     Object.keys(ZORLUK.malzeme).forEach(k => ek(ZORLUK.malzeme[k].b, MLZ.ad(k)));
     Object.keys(OZEL).forEach(k => ek(ZORLUK.kilit[k], T(OZEL[k][0], OZEL[k][1])));
     { const g = Math.ceil(n / 10) * 10; if (g < son) ek(g, T('Yeni gezegen', 'New planet')); }
     if ((v3.zirve || 0) < son && !(v3.hk || {}).bit) ek(son, T('119. Kapı', 'The 119th Gate'));
-    if (window.ETB && bul('sera')) { const q = ETB.enYakin(); if (q) ek(n + q - 1, T('Koza çatlar', 'A pod cracks')); }
+    if (window.ETB && bul('sera')) { const q = ETB.enYakin(), v = q && ETB.BX().y.some(k => k && k.v && ETB.kalan(k) === q); if (q) ek(n + q - 1, v ? T('Sera hasadı', 'Greenhouse harvest') : T('Koza çatlar', 'A pod cracks')); }
     { const k = e.kutu && e.kutu[0], q = k ? k.gerek - k.buy : 0; if (q > 0) ek(n + q - 1, T(`${V[k.id].sebze} hazır olur`, `${(window.DIL_EN && DIL_EN.tam[V[k.id].sebze]) || V[k.id].sebze} is ready`)); }
     return L.filter(q => q.l <= son).sort((a, b) => a.l - b.l)[0] || null; // sort kararlı: eşitlikte liste sırası
   }

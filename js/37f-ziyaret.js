@@ -1,12 +1,12 @@
 /* ColoniX — Mekik ziyaretleri: oyuncu 2-4 bölüm oynayıp koloniye girince, gökyüzünden bir uzay mekiği iner; başka bir koloniden
    (kurmaca) bir ziyaretçi çıkar. Karşılayınca yüz yüze sohbet (js/37e motoru) başlar; vedalaşınca mekik kalkar.
    • Zamanlama: bölüm sayacına göre (v3.zy.need = 2-4 bölüm), günde en çok 2 ziyaret, en az 1 yapı şart. Son 2 ziyaretçi tekrar gelmez.
-   • Mekik/ziyaretçi arazide çizilir (js/25 ekNesneler kancası), dokununca/“Karşıla” ile yürünür. Ödül: +25 altın (+bağ 1).
+   • Mekik/ziyaretçi arazide çizilir (js/25 ekNesneler kancası), dokununca/“Karşıla” ile yürünür. Ödül: +10 altın (+bağ 1).
    • Durum: v3.zy = { son, need, gun, n, bek:{k,gun}, onc:[k,k] }. Test: __zyTest.spawn(k), __zyDurum(). */
 (function () {
   'use strict';
   const EN = () => window.dilAl && window.dilAl() === 'en', t = (tr, en) => EN() ? en : tr;
-  const SH = { x: 930, y: 252 }, VP = { x: 1062, y: 272 }, GIR = { x: 1016, y: 276 };
+  const SH = { x: 2010, y: 252 }, VP = { x: 2142, y: 272 }, GIR = { x: 2096, y: 276 };
   const ZY = () => { v3.zy = v3.zy || {}; const z = v3.zy; if (!(z.need >= 2)) z.need = 3; z.onc = z.onc || []; /* her 3 bölümde bir */ return z; };
   const bugun = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   let A = null; // canlı animasyon: { k, ph:'in'|'kapi'|'yuru'|'bekle'|'git'|'kalk', t0 }
@@ -39,8 +39,8 @@
   function ac() { if (!A || A.ph !== 'bekle' || document.getElementById('tlsEkran')) return; A.soh = 1; window.zyBalonSifirla(); api().sohbetAc(A.k, { ziyaret: true }); }
   window.zyKarsila = function () { if (!A || A.ph !== 'bekle') return; karsila = true; try { window.__kolGit(GIR.x, GIR.y); } catch (e) { hataKaydi(e, 'zy-git'); } if (hizli) ac(); };
   window.zyBitir = function (k) { window.zyBalonSifirla(); if (A) A.soh = 0; // sohbet vedayla bitti: ödül, mekik kalkar
-    const z = ZY(), s = api().S().c[k]; s.bag = Math.min(10, s.bag + 1); s.zyGor = 0; oyunDurumu.altin += 25; z.son = oyunDurumu.bolumNo || 1; z.need = 2 + Math.floor(Math.random() * 2); z.hedVer = 0; z.n = (z.n || 0) + 1; z.onc = [k].concat(z.onc).slice(0, 2); z.bek = null; v3Yaz(); try { hudYenile(); } catch (e) { hataKaydi(e, 'zy-hud'); }
-    try { toastGoster(t(`${api().KIM[k].ad} ayrıldı: +25 altın, bağ +1`, `${api().KIM[k].ad} left: +25 gold, bond +1`), 'emerald'); } catch (e) { hataKaydi(e, 'zy-t'); }
+    const z = ZY(), s = api().S().c[k]; s.bag = Math.min(10, s.bag + 1); s.zyGor = 0; oyunDurumu.altin += 10; z.son = oyunDurumu.bolumNo || 1; z.need = 2 + Math.floor(Math.random() * 2); z.hedVer = 0; z.n = (z.n || 0) + 1; z.onc = [k].concat(z.onc).slice(0, 2); z.bek = null; v3Yaz(); try { hudYenile(); } catch (e) { hataKaydi(e, 'zy-hud'); }
+    try { toastGoster(t(`${api().KIM[k].ad} ayrıldı: +10 altın, bağ +1`, `${api().KIM[k].ad} left: +10 gold, bond +1`), 'emerald'); } catch (e) { hataKaydi(e, 'zy-t'); }
     try { window.hatiraVer && window.hatiraVer(k); } catch (e) { hataKaydi(e, 'zy-hatira'); }
     if (A) { A.ph = hizli ? 'bitti' : 'git'; A.t0 = performance.now(); } try { window.__kolYenile && window.__kolYenile(); } catch (e) { hataKaydi(e, 'zy-y4'); }
   };

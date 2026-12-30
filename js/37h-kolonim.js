@@ -17,7 +17,7 @@
   const acik = () => bilgi().yapi >= 1 && kilitAcik('kolonim');
 
   /* ---------- 1) Bayrak + marş ---------- */
-  const FL = { x: 735, y: 258 };
+  const FL = { x: 1305, y: 258 };
   const RENK = [['#c4541d', '#f3ead8'], ['#3b82f6', '#ffffff'], ['#10b981', '#fef08a'], ['#a855f7', '#fde68a'], ['#f59e0b', '#1e293b'], ['#06b6d4', '#ffffff'], ['#ec4899', '#ffffff'], ['#64748b', '#fde68a']];
   const AMBLEM = ['yildiz', 'daire', 'elmas', 'serit', 'ucgen', 'ay', 'hac', 'dalga'];
   const MARS = [[['Güneş Marşı', 'Sun Anthem'], [262, 330, 392, 523, 392, 330, 392, 523]], [['Gece Türküsü', 'Night Song'], [220, 262, 330, 294, 262, 220, 196, 220]], [['Yolcu Havası', "Traveller's Air"], [330, 392, 440, 392, 330, 294, 330, 392]], [['Su Altı Uvertürü', 'Undersea Overture'], [196, 247, 294, 392, 349, 294, 247, 294]]];
@@ -85,10 +85,10 @@
 
   /* ---------- 3) Hediyeler (kalıcı arazi nesneleri) ---------- */
   const HED = {
-    mira: { x: 100, y: 292, ad: ['Boreas-2\'nin feneri', "Boreas-2's lantern"], c: '#fbbf24' }, tano: { x: 350, y: 290, ad: ['Rigel-9\'un küçük robotu', "Rigel-9's little robot"], c: '#94a3b8' },
-    sefa: { x: 640, y: 236, ad: ['Triton-5\'in pusulası', "Triton-5's compass post"], c: '#38bdf8' }, yuna: { x: 700, y: 290, ad: ['Flora-4\'ün ağacı', "Flora-4's tree"], c: '#4ade80' },
-    bora: { x: 990, y: 236, ad: ['Zephyr-1\'in paratoneri', "Zephyr-1's lightning rod"], c: '#facc15' },
-    zil: { x: 200, y: 212, ad: ['Zil\'in kristali', "Zil's crystal"], c: '#a78bfa' }, orru: { x: 580, y: 212, ad: ['Orru\'nun totemi', "Orru's totem"], c: '#fb923c' }
+    mira: { x: 125, y: 292, ad: ['Boreas-2\'nin feneri', "Boreas-2's lantern"], c: '#fbbf24' }, tano: { x: 672, y: 290, ad: ['Rigel-9\'un küçük robotu', "Rigel-9's little robot"], c: '#94a3b8' },
+    sefa: { x: 1010, y: 236, ad: ['Triton-5\'in pusulası', "Triton-5's compass post"], c: '#38bdf8' }, yuna: { x: 1345, y: 290, ad: ['Flora-4\'ün ağacı', "Flora-4's tree"], c: '#4ade80' },
+    bora: { x: 1705, y: 236, ad: ['Zephyr-1\'in paratoneri', "Zephyr-1's lightning rod"], c: '#facc15' },
+    zil: { x: 250, y: 212, ad: ['Zil\'in kristali', "Zil's crystal"], c: '#a78bfa' }, orru: { x: 1164, y: 212, ad: ['Orru\'nun totemi', "Orru's totem"], c: '#fb923c' }
   };
   const bag = k => { try { return __tls.S().c[k].bag || 0; } catch (e) { return 0; } };
   const hedAcik = k => acik() && bag(k) >= 3;
@@ -113,11 +113,11 @@
   /* ---------- 4) Yaratık gezintisi + arazi çizimi ---------- */
   window.khCiz = function (N, x, ts, gece, sc) {
     if (!acik()) return;
-    { const tn = window.stilTema && window.stilTema(); if (tn) N.push({ y: 9999, c: () => { x.save(); x.fillStyle = tn; x.fillRect(0, 0, 1500, 320); x.restore(); } }); }
+    { const tn = window.stilTema && window.stilTema(); if (tn) N.push({ y: 9999, c: () => { x.save(); x.fillStyle = tn; x.fillRect(0, 0, 3400, 1200); x.restore(); } }); }
     N.push({ y: FL.y, c: () => bayrakCiz(x, FL.x, FL.y, sc(FL.y), ts, KM().bayrak) });
     Object.keys(HED).forEach(k => { if (hedAcik(k)) N.push({ y: HED[k].y, c: () => hedCiz(x, k, HED[k], ts) }); });
     const K = window.__kan; if (!K || window.__lite) return; const L = K.canlar().slice(0, 12);
-    L.forEach((k, i) => { const T = ts / 1000, a = i * 2.1 + T * (.05 + (i % 4) * .02), px = 150 + (i * 97) % 1000 + Math.cos(a) * 60, py = 120 + (i % 3) * 22 + Math.sin(a * 1.3) * 14, ne = K.NEON[(i * 3 + 1) % K.NEON.length]; N.push({ y: 400, c: () => K.ciz(x, k, px, py, 7 + (i % 3) * 2, T, ne, Math.cos(a) > 0 ? 1 : -1, i, null, gece ? 1 : .75) }); });
+    L.forEach((k, i) => { const T = ts / 1000, a = i * 2.1 + T * (.05 + (i % 4) * .02), px = 150 + (i * 263) % 3000 + Math.cos(a) * 60, py = 120 + (i % 3) * 22 + Math.sin(a * 1.3) * 14, ne = K.NEON[(i * 3 + 1) % K.NEON.length]; N.push({ y: 400, c: () => K.ciz(x, k, px, py, 7 + (i % 3) * 2, T, ne, Math.cos(a) > 0 ? 1 : -1, i, null, gece ? 1 : .75) }); });
   };
 
   /* ---------- Kart (liste) ---------- */

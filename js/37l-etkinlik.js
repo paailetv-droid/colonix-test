@@ -12,7 +12,7 @@
     { id: 'polen', ad: ['Polen Mevsimi', 'Pollen Season'], renk: [255, 160, 220], not: ['Havada uçuşan polenlere dokun.', 'Tap the drifting pollen.'] },
     { id: 'kristal', ad: ['Kristal Sağanağı', 'Crystal Shower'], renk: [150, 200, 255], not: ['Yağan kristalleri yakala.', 'Catch the falling crystals.'] }
   ];
-  const DONGU = 7, SURE = 3, GUNLUK = 8, ODUL = 8;
+  const DONGU = 7, SURE = 3, GUNLUK = 8, ODUL = 3;
   const durum = () => { const g = gunNo(), c = Math.floor(g / DONGU), k = g % DONGU; return { aktif: k < SURE, e: EV[c % EV.length], kalan: SURE - k, sonraki: k < SURE ? 0 : DONGU - k, snE: EV[(c + 1) % EV.length] }; };
   const ES = () => { const e = (v3.ev = v3.ev || {}); if (e.gun !== gunNo()) { e.gun = gunNo(); e.n = 0; } e.top = e.top || 0; return e; };
   const bilgi = () => { try { const b = window.__kolBilgi(); return kilitAcik('etkinlik') ? b : { yapi: 0 }; } catch (e) { return { yapi: 0 }; } };

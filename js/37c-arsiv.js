@@ -3,7 +3,7 @@
    • HER GEZEGEN FARKLI: gezegen indeksine göre 6 uygarlık temasından biri (malzeme, renk, hikâye) ve gezegene özgü yıllar/hasarlı mandallar.
    • Dalış: 50 sn, kazı noktalarını basılı tutup fırçala. Günde gezegen başına 2 dalış; dalış başına 1 mandal (kalanlar eşya/altın).
    • Zaman İpi: 6 mandalı eskiden yeniye diz. 2 mandalın yılı silik ("??"): notundaki ipucundan sıralanır.
-   • Ödül: mandal +5, tamamlama +100 altın (+ mühür). Arşivci sorusu (merak/saygı/hatıra) küçük bir fark yaratır.
+   • Ödül: mandal +5, tamamlama +30 altın (+ mühür). Arşivci sorusu (merak/saygı/hatıra) küçük bir fark yaratır.
    • Metinler iki dilli ({tr,en}) tutulur; sözlük motoruna ihtiyaç duymaz. Durum: v3.ars. */
 (function () {
   'use strict';
@@ -81,7 +81,7 @@
     const b = bilgi(), I = icerik(b.cur), g = GZ(b.cur), el = E.el; E.mod = 'hub'; bos();
     const TURAD = { gezegen_o: ['Okyanus dünyası', 'an ocean world'], sinyal: ['Bilinmeyen sinyal', 'the unknown signal'], pulsar: ['Pulsar', 'a pulsar'], bulutsu_y: ['Yansıma bulutsusu', 'a reflection nebula'] };
     const dg = I.tm.dog, telGoz = !!(dg && v3.tel && v3.tel.tur && v3.tel.tur[dg.tur]); let dogMsj = '';
-    if (dg && g.bul.includes(dg.m) && telGoz && !g.dog[dg.m]) { g.dog[dg.m] = 1; oyunDurumu.altin += 10; kaydet(); dogMsj = t('🔭 Teleskop doğruladı! +10 altın', '🔭 The telescope confirmed it! +10 gold'); }
+    if (dg && g.bul.includes(dg.m) && telGoz && !g.dog[dg.m]) { g.dog[dg.m] = 1; oyunDurumu.altin += 5; kaydet(); dogMsj = t('🔭 Teleskop doğruladı! +5 altın', '🔭 The telescope confirmed it! +5 gold'); }
     const bulundu = I.mandal.filter(m => g.bul.includes(m.id));
     const kalanDal = Math.max(0, 2 - g.dal.n), bitti = bulundu.length === I.mandal.length;
     el.insertAdjacentHTML('beforeend', `<div class="ust"><button id="arsGeri">← ${t('Geri', 'Back')}</button><b>🏺 ${t('Sualtı Arşivi', 'Underwater Archive')}<br><span style="font-weight:600;color:#93c5fd">${b.ad} • ${L(I.tm.ad)}</span></b></div><div class="gov" id="arsGov"></div>`);
@@ -111,9 +111,9 @@
     E.el.querySelectorAll('#arsIp .slot').forEach((s, k) => { s.classList.add(dz[k] === k ? 'dogru' : 'yanlis'); });
     if (dogru === I.mandal.length) {
       if (g.tam) return toast(t('Bu arşiv zaten tamamlandı.', 'This archive is already complete.'));
-      g.tam = 1; oyunDurumu.altin += 100; A().muhur++; let mk = ''; if (A().muhur <= 4) mk = `<div style="margin-top:6px;color:#c4b5fd">✉️ ${t('Vael\'in Mektubu\'ndan yeni bir dize açıldı:', 'A new verse of Vael\'s Letter opened:')} <i>“${L(MEKTUP[A().muhur - 1])}”</i></div>`; if (A().muhur >= 4 && !A().kapi) { A().kapi = 1; oyunDurumu.altin += 300; mk += `<div style="margin-top:6px;color:#fcd34d"><b>“${L(SON)}”</b> — ${t('119. Kapı açıldı! +300 altın', 'The 119th Door opened! +300 gold')}</div>`; } kaydet();
+      g.tam = 1; oyunDurumu.altin += 30; A().muhur++; let mk = ''; if (A().muhur <= 4) mk = `<div style="margin-top:6px;color:#c4b5fd">✉️ ${t('Vael\'in Mektubu\'ndan yeni bir dize açıldı:', 'A new verse of Vael\'s Letter opened:')} <i>“${L(MEKTUP[A().muhur - 1])}”</i></div>`; if (A().muhur >= 4 && !A().kapi) { A().kapi = 1; oyunDurumu.altin += 100; mk += `<div style="margin-top:6px;color:#fcd34d"><b>“${L(SON)}”</b> — ${t('119. Kapı açıldı! +100 altın', 'The 119th Door opened! +100 gold')}</div>`; } kaydet();
       const veda = A().arsivci === 'hatira' ? `<div style="margin-top:6px;font-style:italic;color:#fcd34d">“${t('Suyun altında kalan, unutulmaz.', 'What stays beneath the water is never forgotten.')}”</div>` : '';
-      toast(`<b style="color:#86efac">${t('Tamam! Zaman İpi doğru.', 'Complete! The timeline is correct.')}</b> +100 ${t('altın', 'gold')} • ${t('Arşiv mührü', 'Archive seal')}: ${A().muhur}<div style="margin-top:6px">${I.mandal.map(m => `<div>• <b>${t('Yıl ', 'Year ') + m.yil}:</b> ${L(m.olay)}</div>`).join('')}</div>${mk}${veda}`);
+      toast(`<b style="color:#86efac">${t('Tamam! Zaman İpi doğru.', 'Complete! The timeline is correct.')}</b> +30 ${t('altın', 'gold')} • ${t('Arşiv mührü', 'Archive seal')}: ${A().muhur}<div style="margin-top:6px">${I.mandal.map(m => `<div>• <b>${t('Yıl ', 'Year ') + m.yil}:</b> ${L(m.olay)}</div>`).join('')}</div>${mk}${veda}`);
       try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([30, 30, 60]); } catch (e) { hataKaydi(e, 'ars-ses'); }
     } else toast(t(`${dogru}/${I.mandal.length} mandal doğru yerde. Silik mandalların notlarına dikkat et.`, `${dogru}/${I.mandal.length} pegs are in the right place. Pay attention to the notes on faded pegs.`));
   }

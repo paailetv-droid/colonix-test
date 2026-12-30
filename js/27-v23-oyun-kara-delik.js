@@ -340,10 +340,10 @@
       toastGoster('🛡️ Kalkan meteoru durdurdu' + dp, 'emerald');
     } else if (h <= GUVENLI) {                                    // temiz iniş
       sil();
-      const ka = oyunAltin(10); v3Yaz();
+      const ka = oyunAltin(4); v3Yaz();
       d.sera = Math.max(0, d.sera - 15);
       try { parcacikUret((c + 0.5) * cw, (SATIR - 0.7) * ch, '#4ADE80', 26); } catch (e) { hataKaydi(e); }
-      toastGoster('☄️ Meteor temiz indi' + (ka ? ': +10 altın' : ''), 'emerald');
+      toastGoster('☄️ Meteor temiz indi' + (ka ? ': +4 altın' : ''), 'emerald');
     } else {                                               // çarpma
       const yok = sil();
       muzikMotoru.titret([60, 30, 80]);
@@ -358,8 +358,8 @@
     const c = mw.sutun, L = Math.max(0, Math.min(SATIR - 1, ustSatir(c) - 1));
     if (c < c0 || c >= c0 + 6 || L < r0 || L >= r0 + 6) return false; // etki alanı 6×6 (BS)
     meteorKapat();
-    const ka = oyunAltin(15); v3Yaz();
-    toastGoster('🕳️ Meteor yutuldu' + (ka ? ': +15 altın' : duelPuan()), 'violet'); try { hudYenile(); } catch (e) { hataKaydi(e); }
+    const ka = oyunAltin(5); v3Yaz();
+    toastGoster('🕳️ Meteor yutuldu' + (ka ? ': +5 altın' : duelPuan()), 'violet'); try { hudYenile(); } catch (e) { hataKaydi(e); }
     d.mtGeri = aralik(d.bolumNo || 1);
     return true;
   };
@@ -453,7 +453,7 @@
 /* ---------- 4) Her 10. bölümün ödülü (+60). Meteor yağmuru ve "Fırtına" uyarısı kaldırıldı: kullanıcı kararı ---------- */
 yasamKanca('onuncu-bolum-odulu', _y => function () {
   const d = oyunDurumu, once = d.aktifEkran === 'life', r = _y.apply(this, arguments);
-  if (!once && !window.__duel && d.bolumNo % 10 === 0) { d.altin += 60; try { toastGoster(dilAl() === 'en' ? `Level ${d.bolumNo} reward: +60 gold` : `Bölüm ${d.bolumNo} ödülü: +60 altın`, 'emerald'); hudYenile(); } catch (e) { hataKaydi(e); } }
+  if (!once && !window.__duel && d.bolumNo % 10 === 0) { d.altin += ZORLUK.ekonomi.buyukAltin; try { toastGoster(dilAl() === 'en' ? `Level ${d.bolumNo} reward: +${ZORLUK.ekonomi.buyukAltin} gold` : `Bölüm ${d.bolumNo} ödülü: +${ZORLUK.ekonomi.buyukAltin} altın`, 'emerald'); hudYenile(); } catch (e) { hataKaydi(e); } }
   return r;
 });
 

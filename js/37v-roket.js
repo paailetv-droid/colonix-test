@@ -26,7 +26,7 @@
   /* ================= DIŞ SAHNE ================= */
   const F = { x: 0, y: 0 }; // roketin dünya konumu (her karede evin yanına göre)
   window.rkKonum = () => konum();
-  function konum() { const b = bil(); if (!b.ev || !b.evPos) return null; return { x: b.evPos.x + 30, y: b.evPos.y - 64 }; }
+  function konum() { const b = bil(); if (!b.ev || !b.evPos) return null; return { x: b.evPos.x + 215, y: b.evPos.y - 26 }; }
   function govde(g) {
     const W = 23; g.lineCap = 'round';
     // arka bacaklar + dişli teleskopik destekler
@@ -433,7 +433,7 @@
   window.rkTaraBasla = () => { if (!A || RK().tarGun === gunNo()) return; G('rkMd').style.display = 'none'; A.modal = 0; A.tara = 3.2; try { muzikMotoru.efektCal('saf'); } catch (e) { hataKaydi(e, 'rk-ses'); } };
   function taraBitir() { return window.odulAl ? odulAl(taraVer, { bas: t('Yörüngede bulundu', 'Found in orbit') }) : taraVer(); }
   function taraVer() {
-    const R = RK(), D = dolap(), n = Math.max(1, Math.round((2 + Math.floor((v3.zirve || 0) / 10)) * (window.dgVerim ? dgVerim() : 1))), sec = EL6.slice().sort(() => Math.random() - .5).slice(0, 3), alt = 15;
+    const R = RK(), D = dolap(), n = Math.max(1, Math.round((2 + Math.floor((v3.zirve || 0) / 10)) * (window.dgVerim ? dgVerim() : 1))), sec = EL6.slice().sort(() => Math.random() - .5).slice(0, 3), alt = 8;
     sec.forEach(s => { D[s] = (D[s] || 0) + n; }); oyunDurumu.altin += alt; R.tarGun = gunNo(); R.n = (R.n || 0) + 1; try { v3Yaz(); hudYenile(); toastGoster(`${sec.map(elAd).join(', ')} • +${alt} ${t('altın', 'gold')}`, 'emerald'); } catch (e) { hataKaydi(e, 'rk-tara'); }
   }
   const panelYazi = () => t('İletişim Paneli', 'Comms Panel') + ((window.hkBekle && hkBekle()) || (window.hkGorev && hkGorev()) ? '<i class="rkNokta"></i>' : ''); // kırmızı nokta: okunmamış mesaj ya da yapılacak çağrı/cevap

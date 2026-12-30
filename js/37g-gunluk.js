@@ -17,7 +17,7 @@
   const altinEkle = n => { oyunDurumu.altin += n; try { v3Yaz(); } catch (e) { hataKaydi(e, 'gk-altin'); } };
 
   /* ======================= 1) BUGÜNÜN SIRRI ======================= */
-  const ADAY = [[60, 270], [190, 246], [300, 224], [480, 284], [650, 252], [820, 230], [1180, 236], [1230, 284]];
+  const ADAY = [[60, 280], [240, 236], [700, 236], [990, 288], [1300, 252], [1610, 236], [2240, 240], [2860, 290]];
   // 16 sıradan bulgu + 12 Kapı parçası (ana hikâye: 119. Kapı)
   const BULGU = [
     ['Parlayan taş', 'Glowing stone', 'Toprağın altından ılık bir taş çıktı. Gezegenin kalp atışı gibi hafifçe titriyor.', 'A warm stone rose from the ground. It trembles like the planet\'s heartbeat.'],
@@ -81,7 +81,7 @@
   function kpVer(i, kim) {
     const s = SR(); kpSay(); if (s.kp[i]) return false; s.kp[i] = 1; kpSay();
     s.defter.push({ gun: gunNo(), ad: t('Kapı parçası', 'Door piece') + ' ' + (i + 1) + '/12', m: t(KAPI[i][1], KAPI[i][2]), kim: kim || KAPI[i][0], kapi: true });
-    if (s.kapi === KAPI.length) { altinEkle(300); s.bekci = 1; try { toastGoster(t('12 Kapı parçası tamam: Kapı Bekçisi! +300 altın', 'All 12 Door pieces: Door Keeper! +300 gold'), 'amber'); } catch (e) { hataKaydi(e, 'gk-kp'); } }
+    if (s.kapi === KAPI.length) { altinEkle(100); s.bekci = 1; try { toastGoster(t('12 Kapı parçası tamam: Kapı Bekçisi! +100 altın', 'All 12 Door pieces: Door Keeper! +100 gold'), 'amber'); } catch (e) { hataKaydi(e, 'gk-kp'); } }
     try { v3Yaz(); } catch (e) { hataKaydi(e, 'gk-kp-yaz'); } return true;
   }
   const KARAKTER = ['mira', 'tano', 'sefa', 'yuna', 'leyla', 'bora', 'zil', 'orru'];
@@ -119,8 +119,8 @@
   window.sirBul = function () {
     const s = SR(), d = sirDurum(); if (d.bulundu) return;
     const kayit = d.kapi ? { kapi: true, no: d.no, ad: t('Kapı parçası', 'Door piece') + ' ' + (d.no + 1) + '/12', kim: KAPI[d.no][0], m: t(KAPI[d.no][1], KAPI[d.no][2]) } : { ad: t(BULGU[d.no][0], BULGU[d.no][1]), m: t(BULGU[d.no][2], BULGU[d.no][3]) };
-    s.gun = d.n; s.al = 1; const odul = d.kapi ? 40 : 20 + 5 * (d.no % 5); let ek = '';
-    if (d.kapi) { kpVer(d.no, KAPI[d.no][0]); if (s.bekci) ek = `<div class="sub" style="color:#c4b5fd;margin-top:6px">${t('12 parçanın hepsi bir araya geldi: Kapı Bekçisi unvanı + 300 altın!', 'All 12 pieces joined: Door Keeper title + 300 gold!')}</div>`; }
+    s.gun = d.n; s.al = 1; const odul = d.kapi ? 20 : 10; let ek = '';
+    if (d.kapi) { kpVer(d.no, KAPI[d.no][0]); if (s.bekci) ek = `<div class="sub" style="color:#c4b5fd;margin-top:6px">${t('12 parçanın hepsi bir araya geldi: Kapı Bekçisi unvanı + 100 altın!', 'All 12 pieces joined: Door Keeper title + 100 gold!')}</div>`; }
     else { s.defter.push({ gun: d.n, ad: kayit.ad, m: kayit.m, kim: '', kapi: false }); if (s.defter.length > 80) s.defter.shift(); if (BCIZ[d.no]) { sirEsya(); ek = `<div class="sub" style="margin-top:6px">${t('Evdeki rafa koyabilirsin.', 'You can put it on the shelf at home.')}</div>`; } }
     altinEkle(odul);
     try { muzikMotoru.efektCal('saf'); muzikMotoru.titret([20, 40, 20]); } catch (e) { hataKaydi(e, 'gk-ses'); }
@@ -138,7 +138,7 @@
     const once = oyunDurumu.aktifEkran === 'life', d = oyunDurumu;
     _y.apply(this, arguments); if (once || window.__duel) return;
     try {
-      d.bossAltin = 0; if (d.bolumNo % 10 !== 0) return; GK().boss++; d.bossAltin = 50; altinEkle(50); v3Yaz(); // kazanç kartında ayrı satır (js/37r)
+      d.bossAltin = 0; if (d.bolumNo % 10 !== 0) return; GK().boss++; d.bossAltin = ZORLUK.ekonomi.buyukAltin; altinEkle(d.bossAltin); v3Yaz(); // kazanç kartında ayrı satır (js/37r)
     } catch (e) { hataKaydi(e, 'gk-boss'); }
   });
   window.__gkTest = { kpVer, kpSay, sirKonum: gi => sirKonum(gi), sirDurum, sirBul: () => window.sirBul(), KAPI, BULGU, gunNo };

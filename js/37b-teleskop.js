@@ -2,7 +2,7 @@
    Klasik betik. Giriş: koloni ARAZİSİNDEKİ teleskop (telSahneCiz): avatar yanına gidince "Uzaya bak" düğmesi → teleskopAc().
    • Her gün (takvim günü tohumuyla) yeni bir "gökyüzü alanı" üretilir: aynı gün aynı alan, ertesi gün yeni nesneler.
    • Sürükle = kaydır, sıkıştır / +− = yakınlaştır, nesneye dokun = incele (1,1 sn tarama). Kara delik ve sinyal için yakınlaştırma (≥2,2×) gerekir.
-   • Ödül: günlük nesne başına +3 altın; her yeni TÜR ilk kez +15; kara delik +40; sinyal parçası sayılır (ileride bulmaca/mesaj zincirine bağlanır).
+   • Ödül: günlük nesne başına +2 altın; her yeni TÜR ilk kez +8; kara delik +20; sinyal parçası sayılır (ileride bulmaca/mesaj zincirine bağlanır).
    • Durum: v3.tel = { g:{gun, bak:[id]}, tur:{turId:adet}, sinyal:n }. */
 (function () {
   'use strict';
@@ -135,8 +135,8 @@
   function gozlem(o) {
     const t = T(), tur = TUR[o.tur]; if (!tur) return; let odul = [];
     if (!t.g.bak.includes(o.id)) {
-      t.g.bak.push(o.id); oyunDurumu.altin += 3; odul.push('+3 altın');
-      if (!t.tur[o.tur]) { oyunDurumu.altin += o.tur === 'karadelik' ? 40 : o.tur === 'karanlik_madde' ? 25 : 15; odul.push(`İLK KEZ: ${tur.ad} • +${o.tur === 'karadelik' ? 40 : o.tur === 'karanlik_madde' ? 25 : 15} altın`); }
+      t.g.bak.push(o.id); oyunDurumu.altin += 2; odul.push('+2 altın');
+      if (!t.tur[o.tur]) { oyunDurumu.altin += o.tur === 'karadelik' ? 20 : o.tur === 'karanlik_madde' ? 12 : 8; odul.push(`İLK KEZ: ${tur.ad} • +${o.tur === 'karadelik' ? 20 : o.tur === 'karanlik_madde' ? 12 : 8} altın`); }
       t.tur[o.tur] = (t.tur[o.tur] || 0) + 1;
       if (o.tur === 'sinyal') { t.sinyal++; odul.push(`Sinyal parçası ${t.sinyal}`); }
       kaydet(); try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(25); } catch (e) { hataKaydi(e, 'tel-ses'); }
