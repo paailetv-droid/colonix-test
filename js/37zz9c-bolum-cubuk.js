@@ -50,7 +50,7 @@
         const e = G(id); if (!acikMi(e)) continue; let c = e.querySelector('.blCub');
         if (!c) { c = document.createElement('div'); c.className = 'blCub'; c.innerHTML = `<button type="button" class="blB" data-noemoji="1" onclick="bolumBas('${id}')"></button>`; e.appendChild(c); }
         const b = c.firstChild, h = bolumDugmeIc(); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; }
-        c.hidden = !!(kartVar() || G('kalkanOyna') || YER[id].is() || (id === 'evIc' && panelIs())); // tek düğme: yapılacak iş varken Bölüm düğmesi çekilir
+        c.hidden = !!(kartVar() || (G('kalkanOyna') || {}).offsetWidth || YER[id].is() || (id === 'evIc' && panelIs())); // tek düğme: yapılacak iş varken Bölüm düğmesi çekilir
       }
     } catch (x) { hataKaydi(x, 'bolum-cubuk'); }
   }

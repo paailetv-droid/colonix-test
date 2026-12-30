@@ -204,7 +204,8 @@
     const cz = () => { try {
       const goster = !window.__duel /* düelloda altın yok */ && !G('hkKalkis') && !(G('ekranIntro') && G('ekranIntro').getClientRects().length && +getComputedStyle(G('ekranIntro')).opacity > .05) && !KENDI.some(ustte);
       c.style.display = goster ? 'flex' : 'none'; if (!goster) return;
-      const k = G('kozmosKasa'), r = k ? k.getBoundingClientRect() : { top: 0, right: innerWidth }; c.style.top = Math.max(10, r.top + 10) + (dolu() ? 50 : 0) + 'px'; c.style.right = Math.max(10, innerWidth - r.right + 10) + 'px';
+      const k = G('kozmosKasa'), r = k ? k.getBoundingClientRect() : { top: 0, right: innerWidth }; c.style.top = Math.max(10, r.top + 10) + (dolu() ? 50 : 0) + 'px'; c.style.right = Math.max(10, innerWidth - r.right + 10) + 'px'; c.style.width = '';
+      { const e = G('kmEl') && G('evAl') && G('evAl').parentElement, q = e && e.getClientRects().length && e.getBoundingClientRect(); if (q) Object.assign(c.style, { top: q.top + 'px', right: innerWidth - q.right + 'px', width: q.width + 'px', boxSizing: 'border-box', justifyContent: 'center', padding: '0' }); else Object.assign(c.style, { boxSizing: '', justifyContent: '', padding: '0 14px 0 11px' }); } /* karartmada evin altını örtülür: göstergesi tam onun üstüne oturur, Tokluk'a binmez */
       if (oyunDurumu.altin !== son) { son = oyunDurumu.altin; const y = Math.floor(son || 0).toLocaleString('tr'); c.querySelector('b').textContent = y; c.setAttribute('aria-label', y + ' ' + t('altın', 'gold')); }
     } catch (e) { hataKaydi(e, 'altin-cip'); } };
     setInterval(cz, 200); cz();

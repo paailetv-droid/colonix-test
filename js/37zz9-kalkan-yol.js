@@ -1,6 +1,6 @@
 /* ColoniX — Kalkana yönlendirme (kullanıcı kararı).
    A) İLK METEORDAN ÖNCE: bölüm 3 biter bitmez (ya da meteorlu bölüme ilk girişte) tam ekran "Meteor geliyor" uyarısı; geçme düğmesi yok. Tek düğme elinden tutar:
-      element dolabı → yalnız "Üret" parlar → yalnız "Bölüm N oyna" parlar. Kalkan üretilince (v3.kyOgr) bir daha çıkmaz. Ev yoksa önce ev kurdurur; elementi ya da altını yetmeyen oyuncu durdurulmaz (kalkansıza meteor zaten gelmez).
+      element dolabı → yalnız "Üret" parlar → kalkan üretilince karartma kalkar: "Bölüm N oyna" ya da "Kolonide dolaş". Kalkan üretilince (v3.kyOgr) bir daha çıkmaz. Ev yoksa önce ev kurdurur; elementi ya da altını yetmeyen oyuncu durdurulmaz (kalkansıza meteor zaten gelmez).
    Kaybedince kalkan kutusu KALDIRILDI (kullanıcı kararı): kalkansız kalan oyuncuya madende düğmedeki + (reklam) ve kolonideki hatırlatma yeter. Test: tests/meteor_kart.js */
 (function () {
   'use strict';
@@ -39,11 +39,11 @@
     const T0 = Date.now(), kr = o.querySelectorAll('u'), hl = o.querySelector('i'), y = o.querySelector('div'); let gor = 0, sonG = Date.now(), y0 = -1;
     const yer = (q, l, a, w, h) => { q.style.cssText = `left:${l}px;top:${a}px;width:${Math.max(0, w)}px;height:${Math.max(0, h)}px`; };
     el = { o, iv: setInterval(() => {
-      if (d().aktifEkran === 'game' || Date.now() - T0 > 180000) return birak();
-      const oyna = G('kalkanOyna'), b = oyna || document.querySelector('.rcSat[data-k="C+K"] .evB:not(.rcSoluk)'), ust = odulAcik() || G('adEkran') || G('avSec'); if (!b || !b.offsetWidth || ust) { o.className = ust || gor ? 'yok' : 'yol'; if (!gor && !ust) y.textContent = t('Element dolabına gidiyoruz…', 'Going to the element locker…'); if (gor && !ust && Date.now() - sonG > 2500 || !gor && Date.now() - T0 > 15000) birak(); return; } // panel kapandı ya da açılmadı: oyuncu serbest
-      if (!gor) { gor = 1; } sonG = Date.now(); const ad = b.closest('.rcAdet'), hd = ad || b, sat = oyna && b.closest('.rcSat'); let r = hd.getBoundingClientRect(); if (r.bottom > innerHeight - 70 || r.top < 60) { hd.scrollIntoView({ block: 'center' }); r = hd.getBoundingClientRect(); } o.className = Math.abs(r.top - y0) > 2 ? 'bek' : 'ac'; y0 = r.top; // panel kayarken bekle
-      const p = 7, kutu = q => [q.left - p, q.top - p, q.width + p * 2, q.height + p * 2], [l, a, w, h] = kutu(sat ? sat.getBoundingClientRect() : r); /* kalkan hazırken bütün satır açık: daha çok kalkan da üretilebilir */ yer(kr[0], 0, 0, innerWidth, a); yer(kr[1], 0, a + h, innerWidth, innerHeight - a - h); yer(kr[2], 0, a, l, h); yer(kr[3], l + w, a, innerWidth - l - w, h); yer(hl, ...kutu(r));
-      const yz = oyna ? t('Kalkanın hazır. Şimdi bölüme dön!', 'Your shield is ready. Back to the level!') : ad ? t('Kaç tane? Seç, Üret’e dokun', 'How many? Pick, then tap Make') : t('Üret’e dokun', 'Tap Make'); if (y.textContent !== yz) y.textContent = yz; y.style.top = Math.max(8, a - (sat ? 72 : 122)) + 'px';
+      if (d().aktifEkran === 'game' || Date.now() - T0 > 180000 || (G('kalkanOyna') || {}).offsetWidth) return birak(); /* kalkan üretildi: oyuncu serbest, bölüme döner ya da kolonide dolaşır (kullanıcı kararı) */
+      const b = document.querySelector('.rcSat[data-k="C+K"] .evB:not(.rcSoluk)'), ust = odulAcik() || G('adEkran') || G('avSec'); if (!b || !b.offsetWidth || ust) { o.className = ust || gor ? 'yok' : 'yol'; if (!gor && !ust) y.textContent = t('Element dolabına gidiyoruz…', 'Going to the element locker…'); if (gor && !ust && Date.now() - sonG > 2500 || !gor && Date.now() - T0 > 15000) birak(); return; } // panel kapandı ya da açılmadı: oyuncu serbest
+      if (!gor) { gor = 1; } sonG = Date.now(); const ad = b.closest('.rcAdet'), hd = ad || b; let r = hd.getBoundingClientRect(); if (r.bottom > innerHeight - 70 || r.top < 60) { hd.scrollIntoView({ block: 'center' }); r = hd.getBoundingClientRect(); } o.className = Math.abs(r.top - y0) > 2 ? 'bek' : 'ac'; y0 = r.top; // panel kayarken bekle
+      const p = 7, kutu = q => [q.left - p, q.top - p, q.width + p * 2, q.height + p * 2], [l, a, w, h] = kutu(r); yer(kr[0], 0, 0, innerWidth, a); yer(kr[1], 0, a + h, innerWidth, innerHeight - a - h); yer(kr[2], 0, a, l, h); yer(kr[3], l + w, a, innerWidth - l - w, h); yer(hl, ...kutu(r));
+      const yz = ad ? t('Kaç tane? Seç, Üret’e dokun', 'How many? Pick, then tap Make') : t('Üret’e dokun', 'Tap Make'); if (y.textContent !== yz) y.textContent = yz; y.style.top = Math.max(8, a - 122) + 'px';
     }, 100) };
   }
   function birak() { if (!el) return; clearInterval(el.iv); el.o.remove(); el = null; }
