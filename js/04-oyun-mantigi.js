@@ -360,12 +360,13 @@
 
     function karaDelikSatirSil() {} // sürüklenen 6×6 kara delik: js/27
 
-    /* Oyun içi reklam teklifi: TEK pencere (+süre; düelloda kara delik ve kalkan). Reklam yalnız "Reklam izle" düğmesiyle başlar. */
+    /* Oyun içi reklam teklifi: TEK pencere (+süre; düelloda kara delik ve kalkan). Reklam yalnız "Reklam izle" düğmesiyle başlar. t.altin verilirse ve altın yetiyorsa altınla alma düğmesi de çıkar; yetmiyorsa yalnız reklam. */
     let teklif = null;
     function reklamTeklif(t) {
       const p = document.getElementById('hakYenilePencere'); if (!p || !DURUM.oyunda() || oyunDurumu.duraklatildi) return;
       teklif = t; DURUM.durakla('teklif');
       document.getElementById('yenileBaslik').textContent = t.baslik; document.getElementById('yenileMetin').textContent = t.metin;
+      { const a = document.getElementById('yenileAltin'); a.hidden = !(t.altin > 0 && oyunDurumu.altin >= t.altin); a.textContent = `🪙 ${t.altin} ${dilAl() === 'en' ? 'gold' : 'altın'}`; a.style.display = a.hidden ? 'none' : ''; }
       p.classList.remove('katman-kapali'); p.classList.add('katman-acik');
     }
     function hakYenileAc(tur) { if (tur === 'kalkan') return reklamTeklif({ baslik: '+1 Kalkan', metin: 'Hakkın bitti.', reklam: 'KALKAN', odul() { oyunDurumu.kalkanHak += 1; toastGoster('+1 Kalkan', 'emerald'); } }); reklamTeklif({ baslik: '+1 Kara delik', metin: 'Hakkın bitti.', reklam: 'KARA DELİK', odul() { oyunDurumu.karaDelikHak += 1; toastGoster('+1 Kara delik', 'emerald'); } }); }
@@ -376,6 +377,10 @@
     function odulluReklamAc() {
       const t = teklif; if (!t) return;
       reklamGoster(t.reklam, () => { if (teklif !== t || !DURUM.oyunda()) return; t.odul(); hakYenileKapat(); hudYenile(); }, 5);
+    }
+    function teklifAltin() {
+      const t = teklif; if (!t || !(t.altin > 0) || oyunDurumu.altin < t.altin || !DURUM.oyunda()) return;
+      oyunDurumu.altin -= t.altin; ayarlariYaz(muzikMotoru.ayarlar); t.odul(); muzikMotoru.efektCal('saf'); hakYenileKapat(); hudYenile(); if (window.devamKaydiYaz) devamKaydiYaz(); // alınan hak, uygulama kapansa da kaybolmaz
     }
     DURUM.cikis('reklam-teklifi', hakYenileKapat);
 

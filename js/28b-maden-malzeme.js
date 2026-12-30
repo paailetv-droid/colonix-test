@@ -1,6 +1,6 @@
 /* ColoniX — MADEN MALZEMELERİ: Kalkan, Kara delik, Soğutucu, Zaman kapsülü.
    Madende kendiliğinden çıkmaz, mağazada satılmaz: kolonide element dolabında üretilir; element yetmezse aynı satırdan 3'lü paket alınır, 40 altın ya da 1 reklam (js/37y bilPaket) (tarif: ZORLUK.malzeme, js/37y TARIF). Stok: v3.ek[tür], sınırsız depo. Bir bölümde her türden en çok ZORLUK.ekonomi.malzemeBolum (3) kullanılır (d.mlzKul). Düğmedeki sayı bu bölümde kullanılabilecek olandır. Kalkana bir kez dokunulur: açık kalır, her meteorda bir tane harcanır.
-   Malzeme ilk açıldığında kısa bilgi levhası çıkar (oyun durur). Stok ya da bölüm hakkı bitince düğme reklamla +1 verir (d.mlzRek; bölümde her türden en çok ZORLUK.ekonomi.malzemeReklam). Reklamla gelen o bölümde kullanılır, depoya girmez. Düello kendi kurallarıyla sürer (js/22): bu dosya karışmaz.
+   Malzeme ilk açıldığında kısa bilgi levhası çıkar (oyun durur). Stok ya da bölüm hakkı bitince düğme altınla (ZORLUK.ekonomi.malzemeTek) ya da reklamla +1 verir; altın yetmezse yalnız reklam çıkar (d.mlzRek; bölümde her türden en çok ZORLUK.ekonomi.malzemeReklam). Reklamla gelen o bölümde kullanılır, depoya girmez. Düello kendi kurallarıyla sürer (js/22): bu dosya karışmaz.
    Klasik betik: ortak kapsam. Test: tests/malzeme.js */
 (function () {
   'use strict';
@@ -15,9 +15,9 @@
   window.MLZ = { BILGI, TUR, stok, ust: ZORLUK.ekonomi.malzemeUst, hak: ZORLUK.ekonomi.malzemeBolum, kul: k => (oyunDurumu.mlzKul || {})[k] || 0, rek: k => (oyunDurumu.mlzRek || {})[k] || 0, kalan: k => Math.max(0, Math.min(stok(k), MLZ.hak - MLZ.kul(k))) + MLZ.rek(k),
     harca: k => { const d = oyunDurumu; if (MLZ.rek(k) > 0) { d.mlzRek[k]--; return; } v3.ek[k]--; (d.mlzKul = d.mlzKul || {})[k] = MLZ.kul(k) + 1; v3Yaz(); }, // depodan 1 düşer, bölüm hakkına sayılır
     rekVar: k => ((oyunDurumu.mlzRekN || {})[k] || 0) < ZORLUK.ekonomi.malzemeReklam,
-    /* elde kullanılacak kalmadı: reklamla +1 (gönüllü). Reklam hakkı da bittiyse neden bittiği yazar */
+    /* elde kullanılacak kalmadı: altınla ya da reklamla +1 (gönüllü). Bu hak da bittiyse neden bittiği yazar */
     yok: k => { const d = oyunDurumu, A = MLZ.ad(k); if (!MLZ.rekVar(k)) return stok(k) <= 0 ? mlzLevha(k) : void toastGoster(t(`Bu bölümde ${A} hakkın bitti.`, `No more ${A} this level.`), 'amber');
-      reklamTeklif({ baslik: '+1 ' + A, metin: MLZ.is(k), reklam: '+1 ' + A.toLocaleUpperCase(EN() ? 'en' : 'tr'), odul() { (d.mlzRek = d.mlzRek || {})[k] = MLZ.rek(k) + 1; (d.mlzRekN = d.mlzRekN || {})[k] = ((d.mlzRekN || {})[k] || 0) + 1; toastGoster('+1 ' + A, 'emerald'); } }); }, ad: k => BILGI[k].ad[EN() ? 1 : 0], is: k => BILGI[k].is[EN() ? 1 : 0] };
+      reklamTeklif({ baslik: '+1 ' + A, metin: MLZ.is(k), altin: ZORLUK.ekonomi.malzemeTek, reklam: '+1 ' + A.toLocaleUpperCase(EN() ? 'en' : 'tr'), odul() { (d.mlzRek = d.mlzRek || {})[k] = MLZ.rek(k) + 1; (d.mlzRekN = d.mlzRekN || {})[k] = ((d.mlzRekN || {})[k] || 0) + 1; toastGoster('+1 ' + A, 'emerald'); } }); }, ad: k => BILGI[k].ad[EN() ? 1 : 0], is: k => BILGI[k].is[EN() ? 1 : 0] };
   const oyunda = () => d().aktifEkran === 'game' && !d().duraklatildi && !window.__duel;
 
   /* ---------- bilgi levhası ---------- */
@@ -58,7 +58,7 @@
     TUR.forEach(k => {
       const e = G(BILGI[k].btn); if (!e) return; const acik = k === 'kalkan' ? d().kalkanAktif : d()[k + 'Sn'] > 0, sn = Math.ceil(d()[k + 'Sn'] || 0);
       const n = window.__duel ? (k === 'kalkan' || k === 'kara' ? gucHak(k === 'kara' ? 'karadelik' : k) : 0) : MLZ.kalan(k), rz = e.querySelector('.pwN'), rk = !window.__duel && !acik && n <= 0 && MLZ.rekVar(k), yz = acik ? (sn ? sn + '' : '✓' + (k === 'kalkan' && n ? n : '')) : rk ? '+' : n + '';
-      if (rz && rz.textContent !== yz) rz.textContent = yz; e.dataset.yok = !acik && n <= 0 ? 1 : 0; e.dataset.rek = rk ? 1 : 0; e.dataset.acik = acik ? 1 : 0; e.setAttribute('aria-label', MLZ.ad(k) + ' ' + (rk ? t('reklamla 1 tane', 'one for an ad') : yz));
+      if (rz && rz.textContent !== yz) rz.textContent = yz; e.dataset.yok = !acik && n <= 0 ? 1 : 0; e.dataset.rek = rk ? 1 : 0; e.dataset.acik = acik ? 1 : 0; e.setAttribute('aria-label', MLZ.ad(k) + ' ' + (rk ? t('1 tane al', 'get one') : yz));
       if (window.__duel && !['kalkan', 'kara'].includes(k)) e.style.display = 'none';
     });
     const c = G('tahtaCerceve'); if (c) c.classList.toggle('mlzSoguk', d().sogukSn > 0); const s = G('hudSure'); if (s) s.classList.toggle('mlzDonuk', d().zamanSn > 0);
