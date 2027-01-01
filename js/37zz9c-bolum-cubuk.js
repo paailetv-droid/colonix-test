@@ -39,7 +39,7 @@
   const panelIs = () => [...document.querySelectorAll('#evSheet .evB:not([disabled]):not(.rcSoluk):not(.evSoluk)')].some(b => b.offsetWidth > 0);
   const YER = {
     evIc: { is: () => { const s = G('evSheet'), e_ = G('evIc'); /* dolap, minibar, laboratuvar tam ekran: Bölüm düğmesi yer kaplamaz */ return e_.classList.contains('dlAcik') || !!(s && s.querySelector('.evAdim,#evYap')) || (evAdim('genel') || {}).id !== 'oyna' || (window.__evSahne && __evSahne()); }, oyna: () => evOyna() },
-    seraIc: { is: () => !!G('seraTop') || __seraDurum().top, oyna: () => seraOyna() },
+    seraIc: { is: () => !!G('seraTop') || !!G('seraSu') || __seraDurum().top, oyna: () => seraOyna() },
     rkIc: { is: () => !!(window.hkBekle && hkBekle()) || !!(window.cxIs && cxIs()), oyna: () => { rkIcKapat(); if (__rkTest.durum().acik) return; kolonKapat(); oynaBasla(); } }
   };
   const kartVar = () => { const k = G('itKart'); return !!k && k.offsetWidth > 0; }, acikMi = e => !!e && e.style.display === 'flex';
