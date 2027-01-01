@@ -105,7 +105,7 @@
 #evIc .evSheet>.evK:last-child{margin-bottom:0}#evIc .evSheet{flex:1;min-height:0;overflow-y:auto;padding:10px 14px 6px}#evIc .evK{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;margin-bottom:8px}
 #evIc .evB{height:42px;padding:0 16px;border-radius:12px;border:0;background:linear-gradient(#ffd25c,#f0a02c);color:#3a2605;font:800 14px Figtree;cursor:pointer;box-shadow:0 3px 0 #a8681a}#evIc .evB[disabled]{opacity:.4;box-shadow:none}
 #evIc .evS{height:34px;padding:0 12px;border-radius:10px;border:1px solid #3b4a9a;background:#141a44;color:#fde68a;font:800 12px Figtree;cursor:pointer}
-#evIc .evAdim{display:flex;align-items:center;gap:10px;background:#12343a;border:1.5px solid #2dd4bf}#evIc .evAdim span{flex:1;min-width:0;font:700 14px/1.3 Figtree,system-ui;color:#d9fffa}#evIc .evAdim .evB{flex:none;background:linear-gradient(#5eead4,#14b8a6);color:#04201c;box-shadow:0 3px 0 #0b6b60;padding:0 12px}#evIc .evTek{display:block;width:100%;height:50px;font-size:17px}#evIc .evYeni{font:800 11px Figtree,system-ui;padding:2px 8px;border-radius:9px;background:#ffd45e;color:#3a2605}#evIc .evSoz{padding:8px 4px 12px;font:700 16px/1.35 Figtree,system-ui;color:#fff;text-align:center}#evIc.dlAcik .evSahne{height:0!important;margin:0;overflow:hidden}#evIc.dlAcik .evSheet{position:relative;z-index:2;background:#0a0718;border-top:1px solid rgba(255,255,255,.12)}
+#evIc .evAdim{display:flex;align-items:center;gap:10px;background:#12343a;border:1.5px solid #2dd4bf}#evIc .evAdim span{flex:1;min-width:0;font:700 14px/1.3 Figtree,system-ui;color:#d9fffa}#evIc .evAdim .evB{flex:none;background:linear-gradient(#5eead4,#14b8a6);color:#04201c;box-shadow:0 3px 0 #0b6b60;padding:0 12px}#evIc .evSoluk{opacity:.45}#evIc .evKar{margin:10px 0 4px}#evIc .evTek{display:block;width:100%;height:50px;font-size:17px}#evIc .evYeni{font:800 11px Figtree,system-ui;padding:2px 8px;border-radius:9px;background:#ffd45e;color:#3a2605}#evIc .evSoz{padding:8px 4px 12px;font:700 16px/1.35 Figtree,system-ui;color:#fff;text-align:center}#evIc.dlAcik .evSahne{height:0!important;margin:0;overflow:hidden}#evIc.dlAcik .evSheet{position:relative;z-index:2;background:#0a0718;border-top:1px solid rgba(255,255,255,.12)}
 #evIc .evBas{position:sticky;top:-10px;z-index:4;display:flex;align-items:center;gap:10px;margin:-10px -14px 8px;padding:8px 14px;background:#0a0718;border-bottom:1px solid rgba(255,255,255,.12)}#evIc .evBas b{font:800 18px Figtree,system-ui;color:#fff}#evIc .evBas span{flex:1;min-width:0;text-align:right;font:700 13px Figtree,system-ui;color:#b9b4f5}#evIc .evX{flex:none;width:44px;height:44px;margin:-4px -8px -4px 0;border:0;border-radius:22px;background:transparent;color:#fde68a;font:700 22px Figtree,system-ui;cursor:pointer}#evIc .evX:active{background:rgba(253,230,138,.18)}
 #evIc .evSt{display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)}#evIc .evSt:last-child{border-bottom:0}#evIc .evIk{flex:none;display:flex;justify-content:center;width:56px}#evIc .evIk svg{width:36px;height:36px;flex:none}#evIc .evIk.iki svg{width:30px;height:30px;margin:0 -2px}#evIc .evIk svg[data-yok="1"]{opacity:.28;filter:grayscale(1)}#evIc .evAd{flex:1;min-width:0;font:800 15px/1.25 Figtree,system-ui;color:#fff}#evIc .evAd small{display:block;margin-top:2px;font:600 13px/1.25 Figtree,system-ui;color:#b9b4f5}#evIc .evSt .evB{flex:none;min-width:84px;height:44px;padding:0 14px}#evIc .evSt[data-yok="1"] .evAd{color:#a9a5cf}#evIc .evSt[data-yok="1"] small{color:#fbbf24}#evIc .evTum{width:100%;height:44px;margin-top:8px;font-size:14px}
 #evIc .tzBas{display:flex;align-items:center;gap:10px}#evIc .tzBas>div{flex:1;min-width:0}#evIc .tzBas .evS{flex:none;height:40px}#evIc .tzIz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#evIc .tzKart{margin:0;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}#evIc .tzKart small{font:700 12px Figtree,system-ui;color:#b9b4f5}#evIc .tzKart .evB{width:100%;height:40px;margin-top:auto}#evIc .tzEs{display:flex;align-items:center;gap:5px}#evIc .tzEs em{font:800 13px Figtree,system-ui;color:#fff}#evIc .tzEl{display:block;width:26px;height:26px;border-radius:6px}#evIc .tzEl[data-yok="1"]{opacity:.35}#evIc .tzKl{flex:none;display:inline-flex;align-items:center;gap:5px;font:800 12px Figtree,system-ui;color:#fde68a}#evIc .tzKart[data-kilit="1"]{background:rgba(255,255,255,.03);border-style:dashed}#evIc .tzKart[data-kilit="1"]>svg:first-child{filter:brightness(.62) saturate(.55);opacity:.8}#evIc .tzKart[data-kilit="1"]>b{color:#a9a5cf}
@@ -445,7 +445,7 @@
   const adimHtml = d => d && d.m ? `<div class="evK evAdim" data-adim="${d.id}"><span>${d.m}</span><button class="evB" onclick="${d.k ? `git('${d.k}')` : d.f}">${d.b} ›</button></div>` : '';
   window.evDolapAc = q => { if (!A) return; if (q) A.secT = q; git('dolap'); };
   function parlat(ac = true) { try { const d = ac && adim(A.yer || 'genel'), s = G('evSahne'); s.querySelectorAll('.evHs').forEach(b => b.classList.toggle('evIsik', !!(d && (d.k || d.isik) && b.getAttribute('aria-label') === ETKT[d.k || d.isik]))); } catch (x) { hataKaydi(x, 'ev-parlat'); } }
-  function adimBas(yer) { const sh = G('evSheet'); if (!A || !sh) return; const o = sh.querySelector('.evAdim'); if (o) o.remove(); A.yer = yer; G('evIc').classList.toggle('dlAcik', /^(dolap|minibar|lab)$/.test(yer)); const bas = sh.querySelector('.evBas'), h = adimHtml(adim(yer));
+  function adimBas(yer) { const sh = G('evSheet'); if (!A || !sh) return; const o = sh.querySelector('.evAdim'); if (o) o.remove(); A.yer = yer; G('evIc').classList.toggle('dlAcik', /^(dolap|minibar|lab)$/.test(yer) || /^(mutfak|masa)$/.test(yer) && !tokMu() && sh.querySelectorAll('.evSt').length > 2); const bas = sh.querySelector('.evBas'), h = adimHtml(adim(yer));
     if (bas) bas.insertAdjacentHTML('afterend', h); else sh.insertAdjacentHTML('afterbegin', h); parlat(); }
   window.evOyna = () => { if (!A) return; kapat(); if (A) return; try { kolonKapat(); } catch (x) { hataKaydi(x, 'ev-oyna'); } oynaBasla(); };
   window.evSeraya = () => { const i = K.GZ(K.S().cur).plots.findIndex(p => p && p.t === 'sera' && p.born); if (i < 0) return toastGoster(Y('Önce sera kur.', 'Build a greenhouse first.'), 'amber'); kapat(); if (!A) seraGir(i); };
@@ -502,8 +502,14 @@
     sote: { ad: 'Brokoli biber sote', mal: { brokoli: 1, acibiber: 1 }, yagli: 1 },
     pancar: { ad: 'Pancar çorbası', mal: { pancar: 1 }, tuz: 1 },
     bezelye: { ad: 'Havuçlu bezelye', mal: { bezelye: 1, filiz: 1 }, tuz: 1, yagli: 1 },
+    domates: { ad: 'Domates çorbası', mal: { isik: 1 }, tuz: 1 },
+    patates: { ad: 'Patates güveç', mal: { patates: 1 }, tuz: 1, yagli: 1 },
+    brokoli: { ad: 'Brokoli çorbası', mal: { brokoli: 1 }, tuz: 1 },
+    bezelyeli: { ad: 'Bezelye yemeği', mal: { bezelye: 1 }, tuz: 1, yagli: 1 },
     guvec: { ad: 'Güveç', herhangi: 3, tuz: 1, yagli: 1 }
   };
+  /* her sebzenin kendi yemeği (kullanıcı kararı 1 Oca): ocakta eldeki her sebze için bu adla bir seçenek çıkar */
+  const TEK_AD = { ispanak: ['Ispanak sote', 'Sautéed spinach'], filiz: ['Haşlanmış havuç', 'Boiled carrot'], turp: ['Turp salatası', 'Radish salad'], salatalik: ['Salatalık salatası', 'Cucumber salad'], fasulye: ['Kuru fasulye', 'Bean stew'], isik: ['Domates çorbası', 'Tomato soup'], misir: ['Közlenmiş mısır', 'Roasted corn'], golet: ['Marul salatası', 'Lettuce salad'], patates: ['Patates güveç', 'Potato stew'], patlican: ['Patlıcan kızartma', 'Fried eggplant'], sogan: ['Soğan çorbası', 'Onion soup'], kabak: ['Kabak çorbası', 'Pumpkin soup'], acibiber: ['Biber kızartma', 'Fried pepper'], brokoli: ['Brokoli çorbası', 'Broccoli soup'], pancar: ['Pancar çorbası', 'Beet soup'], bezelye: ['Bezelye yemeği', 'Pea stew'] };
   const yemekAcik = id => { const y = YEMEK[id]; return y.herhangi ? acik('misir') : Object.keys(y.mal).every(acik) && (!y.tuz || bolumNo() >= 15) && (!y.seker || bolumNo() >= 42); };
   function yemekHesap(id, e) {
     const y = YEMEK[id], sb = e.sebze || {}; let mal = y.mal;
@@ -516,28 +522,37 @@
   Object.assign(window.__evIc, { YEMEK, yemekAcik, dusGor }); // tests/fayda.js
   /* ---------- YEMEK: tek dokunuş ----------
      ogun(): o an yapılacak en iyi yemek; doyana kadar sebze harcar. EN SON YETİŞTİRİLEN sebze pişer (kutuda hazırsa o, değilse son toplanan e.sonSeb); o bitince kalan minibardan tamamlanır. Gaz varsa pişer (tam tokluk; önce en doyurucu tarif, tuz/şeker/yağ varsa kendiliğinden girer),
+     sec: oyuncunun ocakta seçtiği → sebze adı (yalnız o sebze pişer) ya da 'hepsi' (sırayla her sebzeden: Güveç). secenek(): eldeki sebzeler, son yetiştirilen önde.
      gaz yoksa salata ya da çiğ (yarısı). Hiç sebze yoksa konserve. Hiçbiri yoksa null. al: true → harcanır ve kutudaki ürün toplanır. */
   const CIG = 0.5, PIS_GAZ = C.gaz.pisir, tokMu = () => E().tokluk >= 95, YE_MS = 3900;
   const SALATA = ['turp', 'salatalik', 'golet']; // tek başına pişmez: salata olur (ocak yanmaz, gaz gitmez)
-  function ogun(al) {
-    const e = E(), gz = gaz().depo >= PIS_GAZ, k0 = e.kutu[0], hz = hazirMi(k0), q = { sebze: Object.assign({}, e.sebze), tuz: e.tuz, seker: e.seker, yag: e.yag }, o = { ad: '', id: '', sebze: [], tok: 0, en: 0, altin: 0, gz, hasat: null, konserve: false };
-    if (hz) q.sebze[k0.id] = (q.sebze[k0.id] || 0) + hasatK(k0); let tk = e.tokluk;
+  function secenek() { const e = E(), k0 = e.kutu[0], sb = Object.assign({}, e.sebze), son = hazirMi(k0) ? k0.id : e.sonSeb; if (hazirMi(k0)) sb[k0.id] = (sb[k0.id] || 0) + hasatK(k0); return SIRA.filter(id => sb[id] > 0).sort((a, b) => (b === son) - (a === son) || TOHUM[b].tok - TOHUM[a].tok); }
+  function ogun(al, sec) {
+    const e = E(), gz = gaz().depo >= PIS_GAZ, k0 = e.kutu[0], hz = hazirMi(k0) && (!sec || sec === 'hepsi' || sec === k0.id), q = { sebze: Object.assign({}, e.sebze), tuz: e.tuz, seker: e.seker, yag: e.yag }, o = { ad: '', id: '', sebze: [], tok: 0, en: 0, altin: 0, gz, hasat: null, konserve: false };
+    if (hz) q.sebze[k0.id] = (q.sebze[k0.id] || 0) + hasatK(k0); let tk = sec && !al && tokMu() ? 0 : e.tokluk; // tokken de yemeğin adı görünür
     const ekle = id => { if (o.sebze.length < 3 && !o.sebze.includes(id)) o.sebze.push(id); };
-    const sonY = hz ? k0.id : (q.sebze[e.sonSeb] || 0) > 0 && TOHUM[e.sonSeb] ? e.sonSeb : SIRA.slice().reverse().find(id => (q.sebze[id] || 0) > 0);
-    for (let n = 0; n < 24 && tk < 99; n++) {
+    if (sec === 'hepsi') { /* güveç: her turda her sebzeden bir tane; her üç sebzeye bir tuz ve bir yağ girer */
+      o.id = 'guvec'; o.ad = gz ? yemekAd('guvec') : Y('Karışık salata', 'Mixed salad'); let n = 0, kat = 1;
+      for (let L; tk < 99 && (L = SIRA.filter(id => q.sebze[id] > 0).sort((a, b) => q.sebze[b] - q.sebze[a])).length;) for (const id of L) {
+        if (tk >= 99) break; if (gz && n % 3 === 0) { kat = 1; if (bolumNo() >= 15 && q.tuz > 0) { q.tuz--; kat += .25; } if (bolumNo() >= 21 && q.yag > 0) { q.yag--; kat += .25; } } n++; q.sebze[id]--; ekle(id); tk += TOHUM[id].tok * (gz ? kat : CIG); }
+    }
+    const sonY = sec ? sec : hz ? k0.id : (q.sebze[e.sonSeb] || 0) > 0 && TOHUM[e.sonSeb] ? e.sonSeb : SIRA.slice().reverse().find(id => (q.sebze[id] || 0) > 0);
+    for (let n = 0; sec !== 'hepsi' && n < 24 && tk < 99; n++) {
+      if (sec && !(q.sebze[sec] > 0)) break; // seçilen sebze bitti: başkası karışmaz
       const tz = (q.sebze[sonY] || 0) > 0 ? sonY : null; // son yetiştirilen bitene kadar yemek onunla yapılır
-      const r = Object.keys(YEMEK).filter(id => !!YEMEK[id].cig === !gz && yemekAcik(id)).map(id => Object.assign({ id }, yemekHesap(id, q))).filter(a => a.tamam && (!tz || a.mal[tz])).sort((a, b) => b.tok - a.tok)[0];
+      const r = Object.keys(YEMEK).filter(id => !!YEMEK[id].cig === !gz && yemekAcik(id)).map(id => Object.assign({ id }, yemekHesap(id, q))).filter(a => a.tamam && (sec ? Object.keys(a.mal).join() === sec : !tz || a.mal[tz])).sort((a, b) => b.tok - a.tok)[0];
       if (r) { Object.entries(r.mal).forEach(([id, a]) => { q.sebze[id] -= a; ekle(id); }); if (r.y.tuz) q.tuz--; if (r.y.seker) q.seker--; if (r.yag) q.yag--; tk += r.tok; o.en += r.y.enerji || 0; o.altin += r.y.altin || 0; if (!o.id) { o.id = r.id; o.ad = yemekAd(r.id); } continue; }
       const t = tz || Object.keys(q.sebze).filter(id => q.sebze[id] > 0 && TOHUM[id]).sort((a, b) => TOHUM[b].tok - TOHUM[a].tok)[0]; if (!t) break;
       q.sebze[t]--; ekle(t); tk += TOHUM[t].tok * (gz ? 1 : CIG); if (!o.id) { o.id = 'tek'; o.sal = gz && SALATA.includes(t); o.ad = o.sal ? Y(`${sebAd(t)} salatası`, `${sebAd(t)} salad`) : gz ? Y(`${sebAd(t)} çorbası`, `${sebAd(t)} soup`) : Y(`Çiğ ${sebAd(t).toLocaleLowerCase('tr')}`, `Raw ${sebAd(t).toLowerCase()}`); }
     }
+    if (sec && sec !== 'hepsi') { o.sal = gz && SALATA.includes(sec); o.ad = !gz ? Y(`Çiğ ${sebAd(sec).toLocaleLowerCase('tr')}`, `Raw ${sebAd(sec).toLowerCase()}`) : o.id === 'tatli' ? yemekAd('tatli') : Y(...TEK_AD[sec]); }
     if (!o.id) { if (!((e.erzak | 0) > 0)) return null; o.konserve = true; o.id = 'erzak'; o.ad = Y('Konserve', 'Canned food'); o.sebze = ['erzak']; tk = e.tokluk + 40; }
     o.tok = Math.max(1, Math.round(Math.min(100, tk) - e.tokluk)); if (!al) return o;
     if (hz) o.hasat = topla1(e, 0); e.sebze = Object.assign({}, e.sebze, q.sebze); ['tuz', 'seker', 'yag'].forEach(m => { if (q[m] != null) e[m] = q[m]; }); if (o.konserve) e.erzak--; if (gz && !o.sal) gaz().depo = Math.max(0, gaz().depo - PIS_GAZ);
     e.tokluk = cl(e.tokluk + o.tok, 0, 100); if (o.en) e.enerji = cl(e.enerji + o.en, 0, 100); if (o.altin) oyunDurumu.altin += o.altin; saatEkle(40); v3Yaz(); return o;
   }
-  window.evYemekYap = () => {
-    if (!A || mesgul()) return; senk(); const e = E(); if (tokMu()) return toastGoster(Y('Karnın tok.', 'You are full.'), 'sky'); const tk0 = e.tokluk, k0 = e.kutu[0], o = ogun(true); if (!o) return panel('mutfak');
+  window.evYemekYap = sec => { // seçim yoksa: tek sebze varsa o pişer, birden çoksa ocakta seçilir
+    if (!A || mesgul()) return; senk(); const e = E(); if (tokMu()) return toastGoster(Y('Karnın tok.', 'You are full.'), 'sky'); const tk0 = e.tokluk, k0 = e.kutu[0], SC = secenek(); if (!sec && SC.length > 1) return git('mutfak'); const o = ogun(true, sec || SC[0]); if (!o) return panel('mutfak');
     try { muzikMotoru.efektCal('kaydir'); muzikMotoru.titret(12); } catch (x) { hataKaydi(x, 'ev-ses'); } if (window.analitik) analitik('yemek', { id: o.id }); A.hud = { tk: tk0 }; if (o.hasat) A.eskiK = k0; const L = A.L, h = o.hasat, ses = () => { try { muzikMotoru.efektCal('saf'); muzikMotoru.titret(20); } catch (x) { hataKaydi(x, 'ev-ses'); } };
     const al = h ? { y: Y(`${sebAd(h.id)} topluyor…`, `Picking ${sebAd(h.id).toLowerCase()}…`), git: [L.pencere.ax, L.pencere.ay], ms: 1300, bas: () => { A.av.dir = 1; A.arka = true; }, son: () => { A.arka = false; A.eskiK = null; A.tasi = [h.id]; ses(); toastGoster(`+${h.n} ${sebAd(h.id)}`, 'emerald'); } }
       : o.konserve ? { y: Y('Konserve alıyor…', 'Grabbing a can…'), git: [L.raf.ax, L.raf.ay], ms: 700, bas: () => { A.arka = true; }, son: () => { A.arka = false; A.tasi = ['erzak']; ses(); } } : { y: Y(`Minibardan ${o.sebze.map(k => sebAd(k).toLocaleLowerCase('tr')).join(', ')} alıyor…`, `Getting ${o.sebze.map(k => sebAd(k).toLowerCase()).join(', ')} from the minibar…`), git: [L.minibar.ax, L.minibar.ay], ms: 900, bas: () => { A.arka = true; }, son: () => { A.arka = false; A.tasi = o.sebze; ses(); } };
@@ -591,15 +606,18 @@
   window.bitkiSvg = (id, buyu) => `<svg class="btk${buyu ? ' btkBuyu' : ''}" viewBox="0 0 64 76" aria-hidden="true"><g class="btkF"><path d="M32 56V38" stroke="#3f9a55" stroke-width="4" stroke-linecap="round"/><path d="M32 42c-3-9-11-11-17-10 1 8 8 13 17 10zM32 38c2-9 10-13 17-12 0 9-8 14-17 12z" fill="#6ee07f"/></g>${buyu ? `<g class="btkO"><path d="M32 58C20 54 12 44 10 32M32 58c12-4 20-14 22-26M32 58V34" stroke="#4fae5c" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(8 2) scale(.75)">${SEB_SVG[id] || ''}</g></g>` : ''}<path d="M14 54h36l-4 20H18z" fill="#a4603a"/><rect x="11" y="50" width="42" height="8" rx="3" fill="#c47a4c"/></svg>`;
   const yemekAd = id => { const a = YEMEK[id].ad; try { return window.DIL_EN && dilAl() === 'en' ? (DIL_EN.tam[a] || a) : a; } catch (x) { return a; } };
   const icecekSatir = e => (e.icS | 0) > 0 ? satirHtml(sebIk('icecek'), `${Y('Enerji içeceği', 'Energy drink')} ×${e.icS}`, e.enerji >= 99 ? Y('Enerji dolu', 'Energy is full') : Y('Enerjiyi doldurur', 'Refills energy'), `<button class="evB" onclick="evIcecekIc()" ${e.enerji >= 99 ? 'disabled' : ''}>${Y('İç', 'Drink')}</button>`) : '';
-  /* minibar: yalnız içecek ve "Yemek yap"; sebze listesi ve sayısı gösterilmez (kullanıcı kararı 1 Oca: dokununca bir şey olmayan bilgi gereksiz) */
+  /* minibar: sebzeler burada saklanır, adetleri yazar (kullanıcı kararı 1 Oca); buzdolabının üstünde sayı yok */
   function minibarPanel() {
-    const e = E(), sb = e.sebze || {}, var_ = topla(sb) > 0, ic = icecekSatir(e);
-    sheet(basHtml('Minibar', var_ || ic ? '' : Y('Minibar boş', 'Minibar is empty')) + ic + (!var_ ? '' : tokMu() ? `<div class="evSoz">${Y('Sebzen var. Acıkınca pişir.', 'You have vegetables. Cook when hungry.')}</div>` : `<button class="evB evTek" style="margin-top:10px" onclick="evYemekYap()">${Y('Yemek yap', 'Cook a meal')}</button>`));
+    const e = E(), sb = e.sebze || {}, L = SIRA.filter(id => sb[id] > 0), var_ = L.length > 0, ic = icecekSatir(e);
+    sheet(basHtml('Minibar', var_ || ic ? '' : Y('Minibar boş', 'Minibar is empty')) + ic + L.map(id => satirHtml(sebIk(id), sebAd(id), '', `<b class="evAdet" style="font-size:18px;color:#fff;white-space:nowrap">${sb[id]}</b>`)).join('') + (!var_ || tokMu() ? '' : `<button class="evB evTek" style="margin-top:10px" onclick="evYemekYap()">${Y('Yemek yap', 'Cook a meal')}</button>`));
   }
-  /* ocak ve masa: TEK düğme */
+  /* ocak ve masa: eldeki her sebzenin kendi yemeği + "Tüm sebzeleri karıştır" (güveç). Tokken seçenekler görünür, düğmeler soluktur. */
   function mutfakPanel() {
     senk(); const g = gaz().depo, gz = g >= PIS_GAZ, o = ogun(), bas = basHtml(Y('Mutfak', 'Kitchen'), `<span style="color:${gz ? '#5eead4' : '#fca5a5'}">${Y(`Gaz %${Math.round(g)}`, `Gas ${Math.round(g)}%`)}</span>`);
-    if (tokMu()) return sheet(bas + `<div class="evSoz">${Y('Karnın tok.', 'You are full.')}</div>`);
+    const SC = secenek(), tok = tokMu(), dg = (s, ad, k = '') => `<button class="evB ${k}${tok ? ' evSoluk' : ''}" onclick="evYemekYap('${s}')">${ad}</button>`, pisir = gz ? Y('Pişir', 'Cook') : Y('Ye', 'Eat');
+    if (SC.length) { const S = SC.map((id, i) => { const y = ogun(false, id), b = dg(id, SALATA.includes(id) ? Y('Yap', 'Make') : pisir); return satirHtml(sebIk(id), y.ad, tok ? '' : Y(`+${y.tok} tokluk`, `+${y.tok} fullness`), !i && !tok ? b.replace('<button', '<button id="evYap"') : b); }).join('');
+      return sheet(bas + (tok ? `<div class="evSoz">${Y('Karnın tok. Acıkınca pişir.', 'You are full. Cook when hungry.')}</div>` : gz ? '' : `<div class="evSoz">${Y('Gaz yok: çiğ yemek az doyurur.', 'No gas: raw food fills less.')}</div>`) + (SC.length > 1 ? dg('hepsi', gz ? Y('Tüm sebzeleri karıştır: Güveç', 'Mix all vegetables: Stew') : Y('Tüm sebzeleri karıştır', 'Mix all vegetables'), 'evTek evKar') : '') + S); }
+    if (tok) return sheet(bas + `<div class="evSoz">${Y('Karnın tok.', 'You are full.')}</div>`);
     if (!o && !kutuSayi()) { const q = sebYol(); return sheet(bas + (q && !q.m ? `<div class="evSoz">${sebBekle(q)}</div>` : '')); }
     if (!o) { const n = kalan(E().kutu[0]) || 1; return sheet(bas + `<div class="evSoz">${Y(`Sebze büyüyor, ${n} bölüm oyna.`, `Vegetables are growing. Play ${n} level${n > 1 ? 's' : ''}.`)}</div>`); }
     sheet(bas + satirHtml(o.sebze.slice(0, 2).map(id => sebIk(id)).join(''), o.ad, Y(`+${o.tok} tokluk`, `+${o.tok} fullness`) + (gz || o.konserve ? '' : Y(' • gaz olsa daha çok doyurur', ' • gas would fill you more'))) + `<button class="evB evTek" id="evYap" style="margin-top:8px" onclick="evYemekYap()">${Y('Yemek yap', 'Cook a meal')}</button>`);
@@ -631,7 +649,7 @@
   G('evCik').onclick = () => kapat();
   window.evIcKapat = () => kapat();
   /* js/37zz9b (can rehberi): evin o anki durumu */
-  Object.assign(window.__evIc, { DUS_SU, DUS_GAZ, DUS_FIYAT, PIS_GAZ, dusKur, panelVar, yemekHesap, sebIk: id => sebIk(id), ogun: () => ogun(), uykuKazanc: () => uykuKazanc(E()), dusKazanc: () => 12 + 3 * (Math.max(1, panelLv()) - 1), icinde: () => !!A, mesgul: () => mesgul() });
+  Object.assign(window.__evIc, { DUS_SU, DUS_GAZ, DUS_FIYAT, PIS_GAZ, dusKur, panelVar, yemekHesap, sebIk: id => sebIk(id), ogun: () => ogun(), uykuKazanc: () => uykuKazanc(E()), secenek, ogunSec: s => ogun(false, s), dusKazanc: () => 12 + 3 * (Math.max(1, panelLv()) - 1), icinde: () => !!A, mesgul: () => mesgul() });
   window.__evSahne = () => A && A.sahne ? { i: A.sahne.i, n: A.sahne.L.length, yeme: !!A.yeme, pisir: !!A.pisir, uyku: !!A.uyku, tasi: A.tasi, hud: A.hud } : null;
   window.__evPanel = k => { if (A) panel(k); };
 

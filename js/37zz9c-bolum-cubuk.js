@@ -36,7 +36,7 @@
   window.bolumDugmeIc = () => { const n = siradakiBolum(); return `${ik('play', 22)}<span class="blY"><b>${T(`Bölüm ${n} Oyna`, `Play Level ${n}`)}</b><small>${bolumNeden(n)}</small></span>`; };
 
   /* yapılacak bir iş var mı → Bölüm düğmesi görünmez, ekranda yalnız o işin düğmesi kalır */
-  const panelIs = () => [...document.querySelectorAll('#evSheet .evB:not([disabled]):not(.rcSoluk)')].some(b => b.offsetWidth > 0);
+  const panelIs = () => [...document.querySelectorAll('#evSheet .evB:not([disabled]):not(.rcSoluk):not(.evSoluk)')].some(b => b.offsetWidth > 0);
   const YER = {
     evIc: { is: () => { const s = G('evSheet'), e_ = G('evIc'); /* dolap, minibar, laboratuvar tam ekran: Bölüm düğmesi yer kaplamaz */ return e_.classList.contains('dlAcik') || !!(s && s.querySelector('.evAdim,#evYap')) || (evAdim('genel') || {}).id !== 'oyna' || (window.__evSahne && __evSahne()); }, oyna: () => evOyna() },
     seraIc: { is: () => !!G('seraTop') || __seraDurum().top, oyna: () => seraOyna() },

@@ -21,7 +21,7 @@
       if ((e.su | 0) < i.DUS_SU) return el('H') > 0 && el('O') > 0 ? { yer: 'dolap', q: recete('H+O'), y: t('Önce su üret.', 'Make water first.') } : null;
       return i.dusKur() ? { yer: 'dus', y: t('Duşa gidiyor.', 'Heading to the shower.') } : { yer: 'dus', q: kapB('evDusKur'), y: t('Önce duşu kur.', 'Build the shower first.') }; } },
     uyku: { tur: 'en', ad: () => t('Yatağında uyu.', 'Sleep in your bed.'), dg: () => t('Yatağa git', 'Go to bed'), adim: () => E().enerji < I().C.uykuEsik ? { yer: 'yatak', y: t('Yatağa gidiyor.', 'Heading to bed.') } : null },
-    yemek: { tur: 'tk', ad: () => t('Mutfakta yemek yap.', 'Cook a meal in the kitchen.'), dg: () => t('Mutfağa git', 'Go to the kitchen'), adim: () => I().ogun() ? { yer: 'mutfak', q: '#evYap', y: t('Yemek yap’a dokun.', 'Tap Cook a meal.') } : null },
+    yemek: { tur: 'tk', ad: () => t('Mutfakta yemek yap.', 'Cook a meal in the kitchen.'), dg: () => t('Mutfağa git', 'Go to the kitchen'), adim: () => I().ogun() ? { yer: 'mutfak', q: '#evYap', y: t('Yemeğini seç.', 'Pick your meal.') } : null },
     ekim: { tur: 'tk', ad: () => (evSebYol() || {}).m, dg: () => (evSebYol() || {}).b, adim: () => { const q = evSebYol(); return q && q.m ? { f: () => evEkim(/lab/.test(q.f) ? 'lab' : 'sera') } : null; } },
     maden: { tur: 'tk', ad: () => { const q = evSebYol(); return q ? evSebBekle(q) : t('Sebze büyüyor. Bir bölüm oyna.', 'Vegetables are growing. Play a level.'); }, dg: () => t('Bölüm oyna', 'Play a level'), adim: () => ({ f: () => { if (I().icinde()) evOyna(); else oynaBasla(); } }) },
     ev: { ad: () => t('Önce evini kur.', 'Build your house first.'), dg: () => t('Evi kur', 'Build it'), adim: () => evNo() < 0 ? { f: () => yapiKurGit('ev') } : null }
