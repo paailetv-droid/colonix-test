@@ -2,7 +2,7 @@
    Düğme oyuncuyu adım adım götürür: eve girer, doğru eşyaya yürür, basılacak düğme parlar. Hiçbir şeyi kapatmaz, × ile geçilir.
    Yol her seferinde değişir (art arda aynısı gelmez), yalnız O AN yapılabilenlerden seçilir:
      enerji: içecek (gerekirse dolapta üret) | duş (gerekirse su üret) | uyku
-     tokluk: mutfakta "Yemek yap" (gerisini kahraman yapar) | hiçbir şey yoksa maden
+     tokluk: mutfakta "Yemek yap" (gerisini kahraman yapar) | yemek yoksa ve sera varsa: topla, ek ya da tohum yap | hiçbiri yoksa maden
    MALZEME HATIRLATMASI (kullanıcı kararı): arazide, sıradaki bölüm için elde kalmayan maden malzemesini aynı kartla hatırlatır, dolaba götürür, bitince "Bölüm N oyna" çıkar.
      Önce kalkan (meteorlu bölüm); kalkan varsa açılmış öteki malzemelerden elementi hazır biri. Bölüm başına en çok bir kalkan + bir başka hatırlatma; × ile o bölüm susar (v3.mh). Açlık/yorgunluk uyarısı önce gelir.
    Test: tests/can_rehber.js */
@@ -22,7 +22,8 @@
       return i.dusKur() ? { yer: 'dus', y: t('Duşa gidiyor.', 'Heading to the shower.') } : { yer: 'dus', q: kapB('evDusKur'), y: t('Önce duşu kur.', 'Build the shower first.') }; } },
     uyku: { tur: 'en', ad: () => t('Yatağında uyu.', 'Sleep in your bed.'), dg: () => t('Yatağa git', 'Go to bed'), adim: () => E().enerji < I().C.uykuEsik ? { yer: 'yatak', y: t('Yatağa gidiyor.', 'Heading to bed.') } : null },
     yemek: { tur: 'tk', ad: () => t('Mutfakta yemek yap.', 'Cook a meal in the kitchen.'), dg: () => t('Mutfağa git', 'Go to the kitchen'), adim: () => I().ogun() ? { yer: 'mutfak', q: '#evYap', y: t('Yemek yap’a dokun.', 'Tap Cook a meal.') } : null },
-    maden: { tur: 'tk', ad: () => t('Sebze büyüyor. Bir bölüm oyna.', 'Vegetables are growing. Play a level.'), dg: () => t('Bölüm oyna', 'Play a level'), adim: () => ({ f: () => { if (I().icinde()) evOyna(); else oynaBasla(); } }) },
+    ekim: { tur: 'tk', ad: () => (evSebYol() || {}).m, dg: () => (evSebYol() || {}).b, adim: () => { const q = evSebYol(); return q && q.m ? { f: () => evEkim(/lab/.test(q.f) ? 'lab' : 'sera') } : null; } },
+    maden: { tur: 'tk', ad: () => { const q = evSebYol(); return q ? evSebBekle(q) : t('Sebze büyüyor. Bir bölüm oyna.', 'Vegetables are growing. Play a level.'); }, dg: () => t('Bölüm oyna', 'Play a level'), adim: () => ({ f: () => { if (I().icinde()) evOyna(); else oynaBasla(); } }) },
     ev: { ad: () => t('Önce evini kur.', 'Build your house first.'), dg: () => t('Evi kur', 'Build it'), adim: () => evNo() < 0 ? { f: () => yapiKurGit('ev') } : null }
   };
   /* ---- maden malzemesi ---- */
@@ -39,7 +40,7 @@
     const a = MLZ.TUR.filter(k => k !== 'kalkan' && eksik(k) && mVar(k)); return a.length ? a[b % a.length] : null;
   }
   const mSus = k => { mh()[k === 'kalkan' ? 'kalkan' : 'diger'] = 1; if (k === 'hazir') mh().kalkan = 1; v3Yaz(); };
-  const KADEME = { en: [['icecek', 'dus', 'uyku']], tk: [['yemek'], ['maden']] }, son = {};
+  const KADEME = { en: [['icecek', 'dus', 'uyku']], tk: [['yemek'], ['ekim'], ['maden']] }, son = {};
   /* en hızlı kademede yapılabilenler arasından rastgele; bir öncekinden farklı */
   function sec(tur) {
     if (evNo() < 0) return 'ev'; for (const l of KADEME[tur]) { let a = l.filter(y => YOL[y].adim()); if (!a.length) continue; if (a.length > 1) a = a.filter(y => y !== son[tur]); return a[Math.floor(Math.random() * a.length)]; } return null;

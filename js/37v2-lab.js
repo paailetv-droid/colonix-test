@@ -1,6 +1,6 @@
 /* ColoniX — LABORATUVAR TEZGÂHI (kullanıcı kararı 30 Ara): elementler burada elle birleşir.
    • TAM EKRAN, İKİ ADIM (kullanıcı isteği 30 Ara): (1) formüller: önce yapılabilenler, sonra elementi eksik olanlar, en sonda kilitliler. (2) tezgâh: yalnız seçilen formülün elementleri, büyük; altta tek "Birleştir".
-   • Tohum seraya, sera yoksa (ya da yatak doluysa) penceredeki kutuya ekilir.
+   • Tohum seraya ekilir; sera yokken penceredeki kutuya. Sera kurulunca kutu kalkar (kullanıcı kararı 1 Oca); yatak doluysa tohum bekler.
    • Laboratuvar tohumu iki kat ürün verir; sebze ilk kez burada yapılınca kutuda kendiliğinden de yetişmeye başlar.
    • Formülü yazmayan iki element: seraya bilinmeyen bitki (js/37v0). Sera yoksa tepkime olmaz, element gitmez.
    • 50. bölümden sonra Roket yakıtı (H+N+O) da burada: eldeki kadarı tek seferde yakıt olur.
@@ -81,9 +81,9 @@
     if (sec === 'yakit' && ayni(L, YAKIT)) { const n = Math.min(...YAKIT.map(elde), Math.ceil((100 - yakit()) / 10)); if (n < 1) { son = Y('Yakıt deposu dolu.', 'The fuel tank is full.'); return ciz(); } harca(YAKIT, n); hkYakitEkle(10 * n); ses('saf', [20, 40, 40]); sonuc(ROKET, Y(`Yakıt %${yakit()} oldu.`, `Fuel is at ${yakit()}%.`)); v3Yaz(); return ciz(); }
     const id = SIRA.find(q => I.acik(q) && ayni(TOHUM[q].mal, L));
     if (!id && !seraVar()) { son = Y('Tepkime olmadı. Elementler sende.', 'No reaction. You kept the elements.'); ses('kaydir'); return ciz(); }
-    if (B.BX().t.length >= B.Z.kese && !(id && !bosN())) { son = Y('Önce tohumları ek.', 'Plant your seeds first.'); return ciz(); }
+    if (B.BX().t.length >= B.Z.kese) { son = Y('Önce tohumları ek.', 'Plant your seeds first.'); return ciz(); }
     harca(L);
-    if (id) { e.rec[id] = 1; if (bosN() > B.BX().t.length) { B.sebzeTohum(id); sonuc(sebIk(id), Y(`${sebAd(id)} tohumu hazır.`, `${sebAd(id)} seed is ready.`)); } else { e.labT = id; sonuc(sebIk(id), ''); } }
+    if (id) { e.rec[id] = 1; if (seraVar()) { B.sebzeTohum(id); sonuc(sebIk(id), Y(`${sebAd(id)} tohumu hazır.`, `${sebAd(id)} seed is ready.`) + (bosN() ? '' : Y(' Yatak boşalınca ek.', ' Plant it when a bed is free.'))); } else { e.labT = id; sonuc(sebIk(id), ''); } }
     else { const x = B.BX(), q = B.tohumVer(L[0], L[1], x.hav || null); x.hav = null; sonuc(tohIk(q), q.id === 'cx' ? Y('119 tohumu sende!', 'You have the 119 seed!') : Y('Bilinmeyen bir tohum çıktı.', 'An unknown seed formed.')); }
     v3Yaz(); ses('saf', [20, 40, 40]); if (window.analitik) analitik('lab', { id: id || 'bilinmeyen' }); ciz();
   }
