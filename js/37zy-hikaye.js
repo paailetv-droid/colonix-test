@@ -231,7 +231,7 @@
       try {
         const h = HK(), c = bek();
         setTimeout(() => { try {
-          if (!kolAcikMi() || document.getElementById('hkKart') || document.getElementById('tlsEkran')) return;
+          if (!kolAcikMi() || document.getElementById('uzPerde') || document.getElementById('hkKart') || document.getElementById('tlsEkran')) return;
           if (!h.giris && Z() < 6 && !c) { h.giris = 1; v3Yaz(); if (window.pinGiris && (!navigator.webdriver || window.__pinSinemaZorla)) { pinGiris(); return; } if (window.pinGiris) return; kart(t('Yalnız kaldık', 'Stranded alone'), t('Uzayda yalnızız. 6. bölümde İletişim Paneli’nden yardım çağır.', 'We are alone in space. At level 6, call for help on the Comms Panel.'), t('Tamam', 'OK')); return; }
           if (!c && window.cxDurum && cxDurum() === 'hazir' && h.bild !== 'kapi' && !odulAcik()) { h.bild = 'kapi'; v3Yaz(); kart(t('Kapı seni bekliyor', 'The Gate is waiting'), t('Öncü-1 kalkışa hazır.', 'Pioneer-1 is ready to launch.'), t('Öncü-1’e git', 'Go to Pioneer-1'), () => { if (window.rkGir) rkGir(); }); return; }
           if (c && h.bild !== c.id) { h.bild = c.id; v3Yaz(); kart(c.cagri ? t('Çağrı vakti', 'Time to call') : t('Yeni mesaj var', 'New message'), c.cagri ? t('Öncü-1’e gir, İletişim Paneli’nden yardım çağır.', 'Board Pioneer-1 and call for help.') : t('Biri cevap verdi. Öncü-1’e gir, oku.', 'Someone replied. Board Pioneer-1 and read it.'), t('Öncü-1’e git', 'Go to Pioneer-1'), () => { if (window.rkGir) rkGir(); }); }

@@ -143,6 +143,7 @@
     const ara = Yl ? Yl.nokta(rb.x, rb.y, hx, hy) : { x: hx, y: hy }, ex = ara.x - rb.x, ey = ara.y - rb.y, ed = Math.hypot(ex, ey), dx = hx - rb.x, uzk = Math.hypot(dx, hy - rb.y);
     if (ed > .01) { const k = Math.min(1, Math.min(uzk * (1 - Math.exp(-kk * dt)), 210 * dt) / ed); rb.x += ex * k; rb.y += ey * k; }
     if (Yl) { const q = Yl.it(rb.x, rb.y); rb.x = q.x; rb.y = q.y; }
+    { const U = window.uzPin ? uzPin() : null; if (U) { rb.uz = rb.uz || { x: rb.x, y: rb.y }; rb.x = U.x; rb.y = U.y; rb.sozT = 0; rb.sonKonus = performance.now(); } else if (rb.uz) { rb.x = rb.uz.x; rb.y = rb.uz.y; rb.uz = null; } } // uzaylı sahnesi: Pin kahramanın yanında çevirir
     const yakin = Math.abs(av.x - rb.x) < 170; rb.yon = yakin ? (av.x < rb.x ? 1 : -1) : rb.yon;
     pilGuncelle();
     const hareket = Math.abs(dx) > 5 || Math.abs(hy - rb.y) > 5; rb.ph = hareket ? rb.ph + dt * .9 : 0;
@@ -227,7 +228,7 @@
     if (!m) return; const n = Date.now(), kk = key || m; if (bKey[kk] && n - bKey[kk] < (bekle || 480000)) return; bKey[kk] = n;
     if (bq.length > 1) bq.shift(); bq.push(m); bSira(); // aynı söz Pin'in başında ikinci kez yazılmaz: yazılar üst üste binmesin
   };
-  function engel() { return !!(G('pinSinema') || G('pinSor') || G('hkKart') || G('tlsEkran') || G('avSec') || document.hidden || window.__duel); }
+  function engel() { return !!(G('uzPerde') || G('pinSinema') || G('pinSor') || G('hkKart') || G('tlsEkran') || G('avSec') || document.hidden || window.__duel); }
   function hatirla() { // 30 sn'de bir: en önemli tek iş
     if (navigator.webdriver && !window.__pinBildirZorla) return; if (engel() || !KA('robot')) return; const n = Date.now(); if (n - bSon < 40000) return;
     const oyunda = oyunDurumu && oyunDurumu.aktifEkran === 'game', kol = G('kolEkran') && G('kolEkran').style.display !== 'none', e = (() => { try { return window.__evIc ? __evIc.E() : null; } catch (x) { return null; } })();

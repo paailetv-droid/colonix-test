@@ -20,7 +20,7 @@
     const r = tahtaKanvas.getBoundingClientRect();
     e.textContent = yon > 0 ? '💨 ›››' : '‹‹‹ 💨'; e.style.top = (r.top + 14) + 'px'; e.style.left = (r.left + r.width / 2 - 60) + 'px'; e.style.opacity = 1; return e;
   }
-  function kapat() { const e = document.getElementById('ruzgarOk'); if (e) e.style.opacity = 0; }
+  function kapat() { const e = document.getElementById('ruzgarOk'); if (e) e.remove(); }
   baslatKanca('ozel-bolum', ic => function () {
     const r = ic.apply(this, arguments); oz = aktif(); uyari = null; kapat();
     if (oz && oyunDurumu.aktifEkran === 'game') {
@@ -43,7 +43,7 @@
     const g = yon || (Math.random() < 0.5 ? -1 : 1), s = parcaKaydir(g, 0); if (!s) parcaKaydir(-g, 0); return s ? g : -g;
   };
   setInterval(() => {
-    const d = oyunDurumu; if (d.aktifEkran !== 'game' || d.duraklatildi || !oz) return;
+    const d = oyunDurumu; if (d.aktifEkran !== 'game') { if (uyari) uyari = null; kapat(); return; } /* ok yalnız madende: bölüm ok ekrandayken biterse kolonide asılı kalmasın */ if (d.duraklatildi || !oz) return;
     if (!aktif()) { oz = null; kapat(); return; }
     if (!oz.ruzgar) return;
     if (uyari) { uyari.kalan -= 0.1; if (uyari.kalan <= 0) { const y = uyari.yon; uyari = null; kapat(); if (!parcaKaydir(y, 0)) parcaKaydir(-y, 0); } return; }

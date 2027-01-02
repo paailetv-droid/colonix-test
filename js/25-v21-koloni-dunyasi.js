@@ -496,7 +496,7 @@
     if (golSecili && (!son || Date.now() > golSecili)) golSecili = 0; const golGoster = golYakin || !!golSecili;
     { const b = G('kolGolBtn'); if (b) { const g = golGoster && !eylem && (!G('kolModal') || G('kolModal').style.display === 'none') ? '1' : '0'; if (b.dataset.g !== g) { b.dataset.g = g; b.style.display = g === '1' ? 'flex' : 'none'; } if (g === '1') { const et = golAd(); if (b.dataset.e !== et) { b.dataset.e = et; (b.firstElementChild || b).textContent = et; } b.style.left = Math.max(18, Math.min(82, (GOL.x - cam) / VW * 100)) + '%'; b.style.top = Math.max(2, (GOL.y - 70 + OY) / VHD * 100) + '%'; } } }
     { const b = G('kolTelBtn'); if (b) { const g = telYakin && (!G('kolModal') || G('kolModal').style.display === 'none') ? '1' : '0'; if (b.dataset.g !== g) { b.dataset.g = g; b.style.display = g === '1' ? 'flex' : 'none'; } if (g === '1') { b.style.left = Math.max(18, Math.min(82, (TEL.x - cam) / VW * 100)) + '%'; b.style.top = Math.max(2, (TEL.y - 118 * sc(TEL.y) + OY) / VHD * 100) + '%'; } } }
-    cam += ((son ? kamPos() : 0) - cam) * Math.min(1, dt * 6);
+    const uzK = window.uzKam ? uzKam() : null; if (uzK != null) cam = cl(uzK, 0, WW - VW); else cam += ((son ? kamPos() : 0) - cam) * Math.min(1, dt * 6);
     const f = window.olFaz ? olFaz(faz()) : faz(), isik = gunIsik(f), gece = isik < .35;
     /* gök */
     const gu = mix([5, 6, 24], pal.gu, isik), ga0 = mix(mix([18, 14, 70], pal.gu, .3), pal.ga, isik), batim = cl(1 - Math.abs(isik - .45) / .3) * (isik > .05 ? 1 : 0), ga = mix(ga0, [255, 140, 80], batim * .5);
@@ -711,7 +711,7 @@
     const tap = e => {
       const r = cv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * VW, vy = (e.clientY - r.top) / r.height * VHD - OY, wx = vx + cam;
       if (view !== S().cur) return; const gez = GZ(view); if (eylem) window.kolEylemKapat(); av.gir = false;
-      if (tabelaTikla(wx, vy, e) || (window.uzTikla && window.uzTikla(wx, vy)) || (window.rbTikla && window.rbTikla(wx, vy)) || (window.olTikla && window.olTikla(wx, vy)) || anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy)) || (window.cxTikla && window.cxTikla(wx, vy))) return;
+      if (tabelaTikla(wx, vy, e) || (window.rbTikla && window.rbTikla(wx, vy)) || (window.olTikla && window.olTikla(wx, vy)) || anTikla(wx, vy) || esyaTikla(wx, vy) || (window.zyTikla && window.zyTikla(wx, vy)) || (window.evTikla && window.evTikla(wx, vy)) || (window.rkTikla && window.rkTikla(wx, vy)) || (window.gsTikla && window.gsTikla(wx, vy)) || (window.bayrakTikla && window.bayrakTikla(wx, vy)) || (window.khTikla && window.khTikla(wx, vy)) || (window.cxTikla && window.cxTikla(wx, vy))) return;
       if (Math.abs(wx - GOL.x) < GOL.rx * 1.25 && Math.abs(vy - GOL.y) < GOL.ry * 1.45) { const q = golIt(cl(wx, 24, WW - 24), cl(vy, YT, YB), 1.04); av.tx = q.x; av.ty = q.y; av.hedefPlot = -1; av.ins = 0; window.kolEylemGoster(GOL.x - 70, GOL.y - 20, [[golAd(), () => suAltiAc()]]); return; } // su birikintisi: kıyıya yürü, üstünde seçenek
       if (Math.abs(wx - TEL.x) < 30 && vy > TEL.y - 85 * sc(TEL.y) && vy < TEL.y + 12) { if (telYakin) { teleskopKisayol(); return; } av.tx = TEL.x - 34; av.ty = TEL.y; av.hedefPlot = -1; av.ins = 0; return; } // teleskoba yürü
       if (vy < 130 && geceMi() && yapiSay() >= 3) { gokAc(); return; }
@@ -801,7 +801,7 @@
      4) hazır yükseltme 5) maden malzemesi 6) kurulmamış yapı hatırlatması 7) yeni bir şey yok: sade "Koloniye git". Element sayan dolgu yazısı YOK. */
   const YENI = { // ZORLUK.kilit anahtarı: [[ad, EN], [ne işe yarar, EN]]
     dus: [['Duşakabin', 'Shower'], ['Eve gir, duş al.', 'Go inside, take a shower.']], sir: [['Bugünün Sırrı', 'Today’s Secret'], ['Arazide parlayan nesneyi bul.', 'Find the glowing object outside.']],
-    kolonim: [['Bayrak ve fotoğraf', 'Flag and photo'], ['Bayrağını seç, fotoğraf çek.', 'Pick your flag, take a photo.']], uzayli: [['Uzaylı ziyaretçiler', 'Alien visitors'], ['Artık kolonine uğrayabilirler.', 'They may now visit your colony.']],
+    kolonim: [['Bayrak ve fotoğraf', 'Flag and photo'], ['Bayrağını seç, fotoğraf çek.', 'Pick your flag, take a photo.']],
     stil: [['Stil', 'Style'], ['Görünüşünü değiştir.', 'Change your look.']], etkinlik: [['Gökyüzü etkinliği', 'Sky events'], ['Düşen parıltılara dokun, altın topla.', 'Tap falling sparkles for gold.']]
   };
   const YAPI_VAAT = { ev: ['Kolonin burada başlıyor.', 'Your colony starts here.'], bahce: ['Evine elektrik gelsin.', 'Bring power to your home.'], panel: ['Evine sıcak su gelsin.', 'Bring hot water to your home.'], sera: ['Elementlerinden bilinmeyen bitkiler doğsun.', 'Grow unknown plants from your elements.'], kule: ['Suyun biriksin, seran susuz kalmasın.', 'Store water, keep the greenhouse alive.'] };
@@ -809,6 +809,7 @@
   function sonucKarti(d, giris) {
     const en = window.dilAl && dilAl() === 'en', t = (a, b) => en ? b : a, g = GZ(S().cur).plots, zr = Math.max(v3.zirve || 0, d.bolumNo || 1), git = [t('Koloniye git', 'Go to colony'), 'kolonAc()'];
     { const o = giris && window.olGeldi && olGeldi(zr); if (o) return o; } // fırtına kolonide bekliyor
+    { const o = giris && window.uzKart && uzKart(zr); if (o) return o; } // davetsiz misafir: sahne kendiliğinden açılır (js/37zz3), kart yedektir
     { const o = giris && window.cxKart && zr >= IZ[9].b && cxKart(zr, v3.yeniG = v3.yeniG || {}); if (o) return o; } // Kapı: anahtar hazır / kalkışta eksik olan
     v3.yb = v3.yb || {}; const yapiKart = hatirlat => {
     const y = slotMu() && giris ? SIRA.find(q => zr >= (ZORLUK.kilit['yapi_' + q] || 0) && !g.some(p => p && p.t === q)) : null;
@@ -844,7 +845,7 @@
 if (se && se.cx) { const g = ETB.gizli(); return { yeni: 1, bas: t('119 Çiçeği’nin formülü', 'The 119 Flower formula'), ic: `<div class="skF">${g.map(q => `<i class="skEl" style="${blokStil(q)}"></i>`).join('<em>+</em>')}</div><b>${t('Laboratuvarda birleştir', 'Combine them in the lab')}</b>`, dg: t('Laboratuvara git', 'Go to the lab'), is: `kolonEveGit('lab')` }; } }
     { const o = giris && window.olYaklasan && olYaklasan(zr); if (o) return o; } // yaklaşan fırtına: hazırlık eksik
     /* yeni özellik/sebze yoksa: Vael iz getirdi (iz alınana kadar bekler, kaybolmaz) */
-    { const q = giris && zvSira(zr), k = 'v_' + (ZV().iz || 0); if (q && !gor[k]) { gor[k] = 1; v3Yaz(); return { yeni: 1, bas: t('Vael geldi', 'Vael is here'), ic: `<div style="width:84px;height:84px;margin:0 auto">${vaelLevha(ZV().iz || 0, ZV().iz || 0)}</div><span>${t('Sana bir iz getirdi.', 'They brought you a trace.')}</span>`, dg: git[0], is: git[1] }; } }
+    { const q = giris && zvSira(zr), k = 'v_' + (ZV().iz || 0); if (q && !gor[k]) { gor[k] = 1; v3Yaz(); return { yeni: 1, bas: t('Vael geldi', 'Vael is here'), ic: `<div style="width:84px;height:84px;margin:0 auto">${vaelLevha(ZV().iz || 0, ZV().iz || 0)}</div><span>${t('Sana bir iz getirdi.', 'They brought you a trace.')}</span>`, dg: t('İzi al', 'Take the trace'), is: 'vaelGit()' }; } }
     /* yükseltmenin elementleri tamamlandı: aynı yükseltme en çok 3 bölüm sonunda hatırlatılır */
     { const y = giris && yukKart(false); if (y) return y; }
     /* maden malzemesi: stokta hiç yok ve elementi tamam (her tür en çok 2 kez; kalkan bittikçe her seferinde) */
@@ -1193,6 +1194,8 @@ if (se && se.cx) { const g = ETB.gizli(); return { yeni: 1, bas: t('119 Çiçeğ
   window.zvIzAl = function () { // ilk gelişte iniş sahnesi, sonra doğrudan iz
     if (zvGiris || !zvBekle()) return; if (!(ZV().iz || 0)) { zvGiris = true; return sinema('in', () => { zvGiris = false; izVer(); }); } izVer();
   };
+  /* bölüm sonu kartı "İzi al": oyuncu Vael'i arazide aramaz; kahraman yanına yürür, iz kendiliğinden alınır */
+  window.vaelGit = () => { kolonAc(); let n = 0, y = 0; const iv = setInterval(() => { if (++n > 90 || !zvBekle()) return clearInterval(iv); if (n < 6 || !kolAcik() || G('hkKart') || odulAcik()) return; if (!y) { y = 1; av.x = av.tx = ZVX - 170; av.y = av.ty = 278; cam = kamPos(); __kolGit(ZVX - 42, 272); return; } if (Math.abs(av.tx - ZVX + 42) > 60) return clearInterval(iv); /* oyuncu başka yere yürüdü */ if (Math.hypot(av.x - av.tx, av.y - av.ty) < 6) { clearInterval(iv); zvIzAl(); } }, 120); };
   function izVer() {
     const zr = v3.zirve || 0, k = zvAdet(zr); if (!zvSira(zr)) return; const zv = ZV(), i = zv.iz || 0, q = IZ[i + k - 1], en = window.dilAl && dilAl() === 'en', L = [{ tur: 'iz', k: i, s: k, ad: k > 1 ? (en ? `${k} traces` : `${k} iz`) : en ? `Trace ${i + 1}` : `${i + 1}. iz` }];
     zv.iz = i + k; zv.zs = zr; const sn = IZ[zv.iz], sb = sn && Math.max(sn.b, zr + 1), alt = kapiAnahtar(zv.iz) + (sn ? `<br>${en ? `Next trace: Level ${sb}` : `Sonraki iz: Bölüm ${sb}`}` : '');

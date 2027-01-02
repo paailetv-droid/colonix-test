@@ -134,7 +134,7 @@
     const SK = window.zySkin ? window.zySkin() : null, o = onbellek('disk' + skinKey(), 280, 150, 140, 120, g => govdeDisk(g, SK)), ac = SK ? SK[1] : '#2dd4bf';
     x.save(); x.translate(px, py); x.scale(s, s);
     ISIK(x, 0, 2, 130, 16, 45, 212, 191, .5 * st.isik + .12); ISIK(x, 0, 1, 150, 22, 255, 190, 90, .25 * st.isik);
-    x.fillStyle = 'rgba(0,0,0,.34)'; x.beginPath(); x.ellipse(0, 2, 118, 11, 0, 0, 7); x.fill();
+    if (!st.havada) { x.fillStyle = 'rgba(0,0,0,.34)'; x.beginPath(); x.ellipse(0, 2, 118, 11, 0, 0, 7); x.fill(); } // havadayken gölge yerde kalır (js/37zz3)
     bas(x, o);
     // altta yumuşak turkuaz ışık halkası + LED hatları (canlı)
     const pu = .6 + .4 * Math.sin(ts / 420); ISIK(x, 0, -14, 80, 8, 45, 212, 191, .35 * pu + .25 * st.isik);
